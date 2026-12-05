@@ -2,19 +2,23 @@
 title: Agent Skill & Workflow Program
 date: 2026-12-05
 status: none
-owner: operator
+owner: opencode
 orchestrator: opencode
 related:
   - "[[../AgentMemory/Inbox/Agent-Proposals/work-handoff-set-v2-proposal]]"
   - "[[../AgentMemory/Inbox/Agent-Proposals/2026-12-05-skill-vault-audit-integration-plan]]"
   - "[[../AgentMemory/Inbox/Agent-Proposals/2026-12-05-skill-registry]]"
   - "[[../AgentMemory/Reports/2026-12-05-setup-audit]]"
-dateModified: 2026-12-05T13:11:23.385+00:00
+dateModified: 2026-12-05T13:40:54.451+00:00
 priority: high
 tags:
   - agent-loop
   - task
 id: 966aeef2-bf5e-4eeb-8349-32201641543a
+"":
+blockedBy:
+  - uid: "[[Be direct and clear]]"
+    reltype: FINISHTOSTART
 ---
 
 Audit by Orchestration Attribute

@@ -1,0 +1,12 @@
+---
+status: open
+priority: normal
+scheduled: 2026-12-05
+dateCreated: 2026-12-05T13:38:44.545+00:00
+dateModified: 2026-12-05T13:40:52.871+00:00
+tags:
+  - task
+id: 8ce6a4c2-24ec-46f7-b06f-7436f52cf978
+---
+
+Reading the file it's not clear how the workflow goes unless you read other files trust need to make sure that whole process in precisely laid out so agent and operator both work with the file. Maybe use some visual enchantments to draw out the process quicker.

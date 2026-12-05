@@ -8,12 +8,16 @@ scheduled: 2026-12-05
 projects:
   - "[[Agent-Skill-Workflow-Program]]"
 assignees:
-  - Operator
   - OpenCode
 tags:
   - task
 dateCreated: 2026-12-05T08:10:00+00:00
-dateModified: 2026-12-05T13:00:32.173+00:00
+dateModified: 2026-12-05T14:20:00+00:00
+blockedBy:
+  - uid: "[[Need to review]]"
+    reltype: FINISHTOSTART
+tasknotes_manual_order: tnmzzzzzzzzz
+owner: opencode
 ---
 
 Review and ack proposal: `AgentMemory/Inbox/Agent-Proposals/2026-12-05-obsidian-relevance-ownership.md`.
