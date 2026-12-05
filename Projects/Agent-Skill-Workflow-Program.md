@@ -1,7 +1,7 @@
 ---
 title: Agent Skill & Workflow Program
 date: 2026-12-05
-status: active
+status: none
 owner: operator
 orchestrator: opencode
 related:
@@ -9,6 +9,12 @@ related:
   - "[[../AgentMemory/Inbox/Agent-Proposals/2026-12-05-skill-vault-audit-integration-plan]]"
   - "[[../AgentMemory/Inbox/Agent-Proposals/2026-12-05-skill-registry]]"
   - "[[../AgentMemory/Reports/2026-12-05-setup-audit]]"
+dateModified: 2026-12-05T13:11:23.385+00:00
+priority: high
+tags:
+  - agent-loop
+  - task
+id: 966aeef2-bf5e-4eeb-8349-32201641543a
 ---
 
 Audit by Orchestration Attribute
@@ -84,7 +90,8 @@ Continuously identify, implement, and validate the skills/tools/workflows agents
 8. **Close**: only after validation passes; operator confirms canonical/risky decisions.
 
 ## Live task board
-- Board (live view): `AgentMemory/Tasks/BOARD.md` (Kanban-style; TaskNotes plugin installed).
+- **Kanban (default view):** `/home/amti/AiResearch/TaskNotes/Views/kanban-default.base` (TaskNotes). Task files: `TaskNotes/Tasks/*.md` (tag `task`, status-driven).
+- Legacy/compact board: `AgentMemory/Tasks/BOARD.md` (do not use as primary).
 - Audit log: `/home/amti/ACTIVE-TASKS.md` (append-only evidence trail).
 - T2 detail records: `AgentMemory/Tasks/<handoff_id>.md`.
 - Rule: when delegating, orchestrator stays available for review/unblock/next delegation; update board status with evidence.

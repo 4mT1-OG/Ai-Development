@@ -18,6 +18,19 @@ related:
 > **Replaces/extends:** `~/.config/opencode/skills/work-handoff/SKILL.md` (current short skill) — install only after approval.
 > **Local basis:** [[Planing workarround]], [[memory-hygiene-2026-12-04]], `/home/amti/ACTIVE-TASKS.md`, `/home/amti/SHARED-MEMORY-CONVENTIONS.md`.
 
+
+## Problem
+Handoffs were ambiguous (status/ownership/evidence/loop rules).
+
+## Proposed solutions
+### Option A (recommended)
+- Versioned contract with T0/T1/T2, readiness gate, evidence, stop rules, one owner.
+
+### Option B
+- Informal chat-only handoffs.
+
+**Recommendation:** Option A (applied as v2.1).
+
 ## Objective
 Make every agent handoff a small, strict, versioned contract so work is clear, safe, verifiable, non-looping, traceable, and resumable without losing scope, ownership, or acceptance criteria.
 

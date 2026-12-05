@@ -17,6 +17,19 @@ related:
 > **Status:** Draft proposal. No moves/copies/config edits performed. Execute only with explicit approval per phase (T2).
 > **Decision (user):** Keep `/home/amti/Hesa` as **legacy vault**. Make `/home/amti/AiResearch` the **active vault/workspace**. Incorporate all agents + testing at the same time.
 
+
+## Problem
+Hesa vault mixed legacy/active state; agent paths fragmented.
+
+## Proposed solutions
+### Option A (recommended)
+- Phased migration (backup -> copy -> switch paths -> smoke tests) with Hesa kept as legacy.
+
+### Option B
+- Big-bang delete/move without backups.
+
+**Recommendation:** Option A (completed; keep as record).
+
 ## 0) Current state (verified, read-only)
 
 | Item | Current path / state |

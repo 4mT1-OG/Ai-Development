@@ -66,3 +66,4 @@ views:
         direction: DESC
     columnWidth: 280
     hideEmptyColumns: false
+    collapsedColumns: "{}"

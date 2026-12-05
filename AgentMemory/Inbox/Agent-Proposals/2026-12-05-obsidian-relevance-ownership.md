@@ -10,6 +10,27 @@ owner: opencode
 ## Goal
 Keep the AiResearch Obsidian vault relevant: useful structure, working plugins/config, low clutter, current links/notes, and skills/templates aligned with real workflows.
 
+## Detailed plan (2 solutions)
+
+### Solution A (recommended): Owner + batched hygiene (controlled)
+- **Per task (OpenCode owner):** completion gate (correct folder, no duplicate, one-line log).
+- **Weekly/batched (Pi-Bolt owner, T1 read-only scan):** produce ONE report listing misplaced/stale/duplicate items with proposed action.
+- **Review (OpenCode):** validate evidence; reject vague cleanup.
+- **Approval (Operator):** required for delete/merge/canonical moves.
+- **Metrics:** inbox count, root clutter count, unresolved proposals >24h.
+
+### Solution B: Real-time autonomous cleanup after every task
+- Pi-Bolt auto-moves/rewrites after each task.
+- Pros: fast.
+- Cons: high flood/churn risk, accidental moves, noisy git history.
+
+### Evaluation (longevity/security/efficiency)
+- Longevity: A high / B medium.
+- Security/safety: A high (approval gate) / B lower.
+- Efficiency: A high (batch) / B low (constant churn).
+
+**Recommendation:** Solution A. Pilot for 1 week, then adjust.
+
 ## Recommendation (one responsible owner per task)
 
 | Area | Responsible owner (default) | Support | Trigger |

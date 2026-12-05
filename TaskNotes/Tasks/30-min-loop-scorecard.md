@@ -1,0 +1,25 @@
+---
+id: 20261205-loop-scorecard
+title: 30-min loop scorecard
+status: done
+priority: high
+due: 2026-12-05
+scheduled: 2026-12-05
+projects:
+  - "[[Agent-Skill-Workflow-Program]]"
+assignees:
+  - OpenCode
+tags:
+  - task
+  - agent-loop
+dateCreated: 2026-12-05T07:20:00+00:00
+dateModified: 2026-12-05T13:55:00+00:00
+owner: opencode
+completedDate: 2026-12-05
+blockedBy:
+  - uid: "[[Using the]]"
+    reltype: FINISHTOSTART
+---
+
+Fill scorecard with evidence when window ends (07:50:00Z).
+Source: `AgentMemory/Reports/2026-12-05-30min-loop.md`

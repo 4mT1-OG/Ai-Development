@@ -7,6 +7,19 @@ owner: opencode
 
 # Skill Source-of-Truth Policy
 
+## Problem
+Skills drift across runtime dirs, vault copies, and agent configs.
+
+## Proposed solutions
+### Option A (recommended): Registry + vault library + explicit runtime pointers
+- Registry is index; vault library holds reviewed copies; runtime paths are explicit.
+- Any change: propose -> copy to vault -> update registry -> test -> promote.
+
+### Option B: Runtime-only skills (no vault copy)
+- Simpler, but no review/audit trail and easy drift.
+
+**Recommendation:** Option A.
+
 ## Goal
 Prevent skill drift. Make every active skill reviewable in the vault while keeping runtime paths explicit.
 

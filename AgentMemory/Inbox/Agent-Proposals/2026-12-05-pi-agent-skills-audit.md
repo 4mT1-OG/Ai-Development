@@ -37,6 +37,26 @@ No Pi-only SKILL.md skills configured in `~/.pi/agent/settings.json`.
 - **Overlap risk:** obsidian-vault write capability overlaps Pi-Bolt vault-executor remit. If Pi is read-only lane, disable or avoid write use.
 - **Good fit:** web research + evidence verification, context gathering, diagnosis summaries handed to OpenCode.
 
+## Detailed plan (2 solutions)
+
+### Solution A (recommended): Pi = lean read-only research lane
+- **Scope:** evidence packs, research briefs, log/context summaries, context-freshness checks.
+- **Allow:** archify/archify-pr, web research packages, read tools.
+- **Deny by default:** obsidian-vault write extension, vault file edits, task ownership for execution.
+- **Handoff:** T1 only; report to OpenCode with checked/not-checked.
+- **Success metric:** 0 Pi-owned write tasks; faster research handoffs.
+
+### Solution B: Pi = full execution agent
+- Give Pi vault write skills/extensions and execution ownership.
+- **Risk:** overlaps Pi-Bolt, duplicate writes, unclear ownership.
+
+### Evaluation
+- Longevity: A high (clear remit) / B low (role drift).
+- Security: A high (least privilege) / B lower.
+- Efficiency: A high for 32k local/cloud-research tasks / B lower due to conflicts.
+
+**Recommendation:** Solution A. Revisit only if Pi-Bolt unavailable and Operator approves temporary exception.
+
 ## Recommendations (no config changes applied)
 1. Keep Pi lean for 32k: avoid adding heavy skills/packages.
 2. Decide if Pi should keep `obsidian-vault` extension (write-capable) or be read-only.

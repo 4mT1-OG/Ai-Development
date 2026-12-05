@@ -13,6 +13,19 @@ related:
 > **Status:** Draft proposal (no canonical changes). Read-only audit performed 2026-12-05.
 > **Objective:** Upload/audit all agent skills into the active vault, audit current setup in detail, identify shortcomings, research fixes, brainstorm skill integration, and proof-test integration safely.
 
+## Problem
+Agent skills/configs are fragmented; missing registry and proof-tested integration.
+
+## Proposed solutions
+### Option A (recommended): Phased audit -> vault library -> proof tests
+- Inventory/read-only audit, copy missing skills to vault, define source-of-truth, run TST-001..007.
+- Small reversible steps; no Hermes migration.
+
+### Option B: Big-bang consolidation
+- Move/rename everything at once. High drift/breakage risk.
+
+**Recommendation:** Option A (phased).
+
 ## 1) Scope
 - **In scope:** OpenCode, Pi (main), Pi-Bolt, Hermes (inventory only; excluded from active orchestration for now), Agent Manager, local llama.cpp, vault conventions.
 - **Out of scope:** enabling Hermes in orchestration now; deleting legacy Hesa; installing new paid services; secret handling.

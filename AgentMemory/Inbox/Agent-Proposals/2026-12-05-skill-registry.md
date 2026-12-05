@@ -9,6 +9,18 @@ owner: opencode
 
 Read-only audit + restore action recorded. No originals deleted.
 
+## Problem
+No single reviewable index of active skills/owners/risks.
+
+## Proposed solutions
+### Option A (recommended): Maintain this registry + weekly drift check
+- Update registry on every skill change; mark owner/status/duplicates.
+
+### Option B: Ad-hoc memory
+- No file; drift repeats.
+
+**Recommendation:** Option A.
+
 ## Active / configured
 
 | Skill | Owner agent | Runtime/source path | Vault copy | Status | Notes |

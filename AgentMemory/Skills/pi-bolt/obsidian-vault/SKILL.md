@@ -1,14 +1,15 @@
 ---
 name: obsidian-vault
-description: Work with Obsidian vaults — read, search, write, and list notes inside a vault path (e.g., /home/amti/Hesa). Use when you need Pi to read or modify notes stored in an Obsidian vault.
+description: Work with Obsidian vaults — read, search, write, and list notes inside a vault path (e.g., /home/amti/AiResearch). Use when you need Pi to read or modify notes stored in an Obsidian vault.
 ---
 
 # Obsidian Vault Tools
 
 This skill exposes tools and slash commands for working with notes that live
 inside an **Obsidian vault** — a folder registered in
-`~/.config/obsidian/obsidian.json` (e.g. vault `a0ec700cb6d169de` →
-`/home/amti/Hesa`).
+`~/.config/obsidian/obsidian.json` (e.g. vault `703d513bbfe9687d` →
+`/home/amti/AiResearch`; the former vault `a0ec700cb6d169de` → `/home/amti/Hesa`
+is retired and no longer used).
 
 ## What it does
 
@@ -20,18 +21,20 @@ inside an **Obsidian vault** — a folder registered in
 ## When to use
 
 Use this skill when the user asks Pi to look at, search, create, or update
-files inside their Obsidian vault. The vault root is resolved from the
-Obsidian config, so the user can refer to notes by a vault-relative path
-like `Hesa/MyNote.md` or just `MyNote.md`.
+files inside their Obsidian vault. The vault root is configured in the
+companion extension, so the user can refer to notes by a vault-relative path
+like `AiResearch/MyNote.md` or just `MyNote.md`.
 
 ## Vault root
 
-The default vault root is `/home/amti/Hesa` (vault ID `a0ec700cb6d169de`).
+The default vault root is `/home/amti/AiResearch` (vault ID `703d513bbfe9687d`).
 Paths passed to the tools/commands may be written as:
 
 - `MyNote.md` — relative to the vault root
-- `Hesa/MyNote.md` — with the vault name prefix (stripped automatically)
-- `Vault/Hesa/MyNote.md` — fully-qualified (also stripped)
+- `AiResearch/MyNote.md` — with the vault name prefix (stripped automatically)
+- `Vault/AiResearch/MyNote.md` — fully-qualified (also stripped)
+- `Hesa/MyNote.md` — retired-vault spelling, still accepted and stripped
+  (legacy compatibility only; do not write new notes this way)
 
 Files with extensions `.md`, `.txt`, and `.markdown` are treated as notes;
 dot-directories such as `.obsidian` are ignored during listing/search.
@@ -53,9 +56,9 @@ The extension also registers matching slash commands so the user can drive the
 same operations interactively:
 
 ```
-/read-file Hesa/Welcome.md
+/read-file AiResearch/Welcome.md
 /search-notes unsloth
-/write-note Hesa/Ideas.md # My new idea
+/write-note AiResearch/Notes/Ideas.md # My new idea
 /list-notes .
 ```
 

@@ -7,6 +7,21 @@ owner: operator
 
 # Agent Remits & Model Policy
 
+## Problem
+Agent remit/model choices can drift, causing overlap and unclear ownership.
+
+## Proposed solutions
+### Option A (recommended): Fixed remits + model flexibility
+- Keep remits fixed (OpenCode orchestrates/verifies, Pi researches/read-only, Pi-Bolt vault executor).
+- Allow cloud/local model per agent/task; model does not change remit.
+- Enforce one owner per task + readiness gate.
+
+### Option B: Model-based role switching
+- Let whichever model/agent is available take any role.
+- Risk: overlap, unclear ownership, audit gaps. Not recommended.
+
+**Recommendation:** Option A. 
+
 ## Decisions (2026-12-05, operator)
 - **Pi-agent:** cloud model allowed (in addition to local option).
 - **Pi-Bolt:** cloud model allowed (in addition to local option).
