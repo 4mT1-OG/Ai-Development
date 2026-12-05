@@ -18,6 +18,10 @@ kanban-plugin: basic
 - [ ] **proposal: work-handoff-v2 (applied)** | owner: OpenCode | ack: Operator | applied; archive/move after ack | `Inbox/Agent-Proposals/work-handoff-set-v2-proposal.md`
 - [ ] **proposal: migration-hesa-to-airesearch (applied)** | owner: OpenCode | ack: Operator | completed; archive/move after ack | `Inbox/Agent-Proposals/migration-hesa-to-airesearch-plan.md`
 
+- [ ] **vault-archive-tiering** | owner: Pi-Bolt (exec) / OpenCode (verify) | create `TaskNotes/Archive/`, move 9 done cards + summary line each, resolve `[[Need to review]]`/`[[Not enough]]`/`[[Be direct and clear]]` links | `TaskNotes/Tasks/Vault archive - TaskNotes Archive + tiering.md`
+- [ ] **agentnotes-state-refresh** | owner: OpenCode | refresh AgentNotes from observable state; clear stale `blocked_reason` on ownership card | `TaskNotes/Tasks/AgentNotes state refresh.md`
+- [ ] **reverify-pi-pibolt** | owner: OpenCode | one bounded multi-file job per agent (Pi + Pi-Bolt), evidence before any "unblocked" claim | `TaskNotes/Tasks/Re-verify Pi + Pi-Bolt after config changes.md`
+
 ## Delegated (Owner active)
 
 - [ ] **30min-agent-integration-loop** | owner: OpenCode | automation `aut_2451378d30014GMb5SZYCMoBMs` every 5m until 07:50:00Z | loop running | 2026-12-05

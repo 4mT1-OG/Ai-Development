@@ -1,5 +1,5 @@
 {
-  "backoff_minutes": 120,
-  "last_action_epoch": 1796500166,
-  "last_run_epoch": 1796500166
+  "backoff_minutes": 30,
+  "last_action_epoch": 1796501966,
+  "last_run_epoch": 1796501966
 }

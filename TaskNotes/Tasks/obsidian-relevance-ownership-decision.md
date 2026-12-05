@@ -18,8 +18,7 @@ blockedBy:
     reltype: FINISHTOSTART
 tasknotes_manual_order: tneiriririri
 owner: Pi-Bolt
-blocked_reason: Operator rejected prior draft; requires fully agented Pi-Bolt hygiene
-next_action: Revise draft via Pi planning -> OpenCode validate -> resubmit final confirmation
+next_action: Operator final confirmation (approve/reject); no destructive change pending
 next_agent: none
 progress: "Done: Solution A adopted; ownership recorded; no destructive change."
 ---
@@ -39,3 +38,4 @@ Status corrected from invalid `none` -> `planning`. Operator direction: fully ag
 
 - 2026-12-05T17:46:36Z | OpenCode | done | Solution A validated and recorded in proposal; owners confirmed | next: none
 - 2026-12-05T18:59:00Z | OpenCode | final-confirmation | Solution A + ownership recorded; no destructive change; handed to Operator | next: Operator
+- 2026-12-05T21:25:00Z | OpenCode | final-confirmation | removed stale `blocked_reason` ("Operator rejected prior draft"): the draft was rewritten at 16:58 and Solution A validated at 17:46, both recorded above; the flag contradicted the card's own evidence | next: Operator

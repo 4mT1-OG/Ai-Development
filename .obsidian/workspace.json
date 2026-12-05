@@ -24,14 +24,13 @@
             "id": "c03114faeac65373",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "bases",
               "state": {
-                "file": "AgentMemory/Plans/2026-12-05-vault-optimisation-plan-DRAFT.md",
-                "mode": "source",
-                "source": false
+                "file": "TaskNotes/Views/kanban-default.base",
+                "viewName": "Kanban Board"
               },
-              "icon": "lucide-file",
-              "title": "2026-12-05-vault-optimisation-plan-DRAFT"
+              "icon": "tasknotes-simple",
+              "title": "kanban-default"
             }
           }
         ],
@@ -250,6 +249,14 @@
   },
   "active": "c03114faeac65373",
   "lastOpenFiles": [
+    "TaskNotes/Tasks/falsify-test.md",
+    "AgentMemory/Archive/Dispatch-Evidence-20261205/pibolt-archive-manifest.md",
+    "AgentMemory/Archive/Dispatch-Evidence-20261205/pi-job1.md",
+    "AgentMemory/Archive/Dispatch-Evidence-20261205",
+    "TaskNotes/Tasks/Re-verify Pi + Pi-Bolt after config changes.md",
+    "TaskNotes/Tasks/AgentNotes state refresh.md",
+    "TaskNotes/Tasks/Vault archive - TaskNotes Archive + tiering.md",
+    "AgentMemory/Plans/2026-12-05-vault-optimisation-plan-DRAFT.md",
     "AgentMemory/Plans/2026-12-05-30min-agent-integration-loop.md",
     "TaskNotes/Views/kanban-default.base",
     "AgentMemory/Reports/2026-12-05-kanban-process-diagram.md",
@@ -270,13 +277,6 @@
     "TaskNotes/Tasks/Agent progress notes + CLI status bar.md",
     "TaskNotes/Tasks/30-min-loop-scorecard.md",
     "AgentMemory/Archive/Kanban-Cleared-20261205/With loop findings propose changes.md",
-    "AgentMemory/Archive/Kanban-Cleared-20261205/Vault optimisation - compression consolidation skills.md",
-    "AgentMemory/Archive/Kanban-Cleared-20261205/triage-agent-proposals.md",
-    "AgentMemory/Archive/Kanban-Cleared-20261205/Skill - vault review compression extraction.md",
-    "AgentMemory/Archive/Kanban-Cleared-20261205/Pi-Bolt task queue watch.md",
-    "AgentMemory/Archive/Kanban-Cleared-20261205/Option A.md",
-    "AgentMemory/Archive/Kanban-Cleared-20261205/obsidian-relevance-ownership-decision.md",
-    "AgentMemory/Archive/Kanban-Cleared-20261205/Not enough.md",
     "AgentMemory/Archive/Kanban-Cleared-20261205/MANIFEST.txt",
     "AgentMemory/Archive/Kanban-Cleared-20261205",
     "TaskNotes/Views/calendar-default.base",
@@ -285,7 +285,6 @@
     "AgentMemory/AgentNotes",
     "AgentMemory/Archive/Config-Backups/kanban-rename-20261205-172009.tar.gz",
     "AgentMemory/Archive/Config-Backups",
-    "AgentMemory/Reports/sedPn28dd",
     "AgentMemory/Archive/Skill-Vendor-Backups/archify/story/brand.svg",
     "AgentMemory/Skills/pi-agent/archify/story/brand.svg",
     "AgentMemory/Skills/opencode/archify/story/brand.svg",
