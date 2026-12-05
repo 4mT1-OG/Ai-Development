@@ -175,18 +175,6 @@
   },
   "customStatuses": [
     {
-      "id": "proposition",
-      "value": "proposition",
-      "label": "Proposition",
-      "color": "#808080",
-      "isCompleted": false,
-      "isSkipped": false,
-      "excludeFromCycle": false,
-      "order": 0,
-      "autoArchive": false,
-      "autoArchiveDelay": 5
-    },
-    {
       "id": "tasks",
       "value": "tasks",
       "label": "Tasks",
@@ -238,6 +226,18 @@
       "id": "final-confirmation",
       "value": "final-confirmation",
       "label": "Final confirmation",
+      "color": "#808080",
+      "isCompleted": false,
+      "isSkipped": false,
+      "excludeFromCycle": false,
+      "order": 5,
+      "autoArchive": false,
+      "autoArchiveDelay": 5
+    },
+    {
+      "id": "blocked",
+      "value": "blocked",
+      "label": "Blocked",
       "color": "#808080",
       "isCompleted": false,
       "isSkipped": false,

@@ -20,7 +20,7 @@ owner: Pi-Bolt
 
 Pi-Bolt is responsible for queue watch (every 30 min):
 1. Check `AgentMemory/Inbox/Agent-Proposals/` for new/updated proposals.
-2. Bring proposals into TaskNotes Kanban as cards (`proposition`/`tasks`) with owner + due-for-ack.
+2. Bring proposals into TaskNotes Kanban as cards (`tasks`) with owner + due-for-ack.
 3. If actionable task exists: pick highest priority, execute per handoff + reasoning loop, update status in real time.
 4. After completion: check again immediately for next actionable task.
 5. If none: wait for next 30-min check.

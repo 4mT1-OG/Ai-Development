@@ -1,7 +1,7 @@
 ---
 title: Loop Findings — Vault Efficiency Proposition (validation needed)
 date: 2026-12-05
-status: proposed (awaiting validation)
+status: approved
 owner: opencode
 ack_due: 2026-12-06
 ---
@@ -29,7 +29,7 @@ Healthy checks pass, but **closure is incomplete**, so each loop leaves drift:
 1. **Closure gate — OpenCode, end-of-loop per batch:** if `git_changes>0`, classify changes -> either commit intended changes in one checkpoint, or open one proposal. Blocks the loop from closing while drift remains. **DONE** (git checkpoint committed).
 2. **Proposal triage — Operator + OpenCode, one batch:** tag each Inbox proposal acknowledged / approved / rejected / superseded; move applied ones out of Inbox. **DONE** (6 remaining, 2 applied moved to archive).
 3. **Skills bloat — OpenCode (approval first):** keep runtime + global skills as source; keep exactly ONE vault backup copy; remove/archive the duplicate vendor copy. Delete/move only after approval. **DONE** (Archify vendor copy archived; global install + registry intact).
-4. **Task cadence — OpenCode:** resume TaskNotes status updates at start/progress/done.
+4. **Task cadence — OpenCode:** resume TaskNotes status updates at start/progress/done. **DONE** (real-time TaskNotes updates + queue watch active).
 
 **Pros:** low flood, reversible, clear ownership. **Cons:** needs one operator ack pass.
 
@@ -57,8 +57,8 @@ Healthy checks pass, but **closure is incomplete**, so each loop leaves drift:
 1. Approve Solution A (the four steps above)?
 2. Approve the proposal triage batch now — **8 Inbox items**?
 3. Approve moving the Archify vendor vault copy to archive/external reference, keeping the global install + registry? (yes/no)
-4. Confirm loop stays **open** (no auto-close) until all A-steps are done?
+4. **Answered (Operator):** Loop is always active. Cadence: 30 min when projects/tasks available; if none, back off to 1 hour, then 2 hours. (No fixed close.)
 
 ## Completion criteria
-- [ ] All 4 validation questions answered (yes/no). Evidence: Q1=A approved, Q2=approved, Q3=yes, Q4=not answered.
+- [x] All 4 validation questions answered (yes/no). Evidence: Q1=A approved, Q2=approved, Q3=yes, Q4=always active 30m; if no projects 1h then 2h.
 - [~] Actions executed: closure checkpoint committed, proposal triage batch (2 applied archived), Archify vendor copy archived, TaskNotes cadence resumed (partial).

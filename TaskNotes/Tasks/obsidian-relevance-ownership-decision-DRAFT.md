@@ -1,7 +1,8 @@
 ---
 id: 20261205-obsidian-ownership-draft
 title: Obsidian relevance ownership — consolidated planning draft
-status: draft
+status: done
+owner: opencode
 source: AgentMemory/Inbox/Agent-Proposals/2026-12-05-obsidian-relevance-ownership.md
 prepared_by: OpenCode
 ---
@@ -61,3 +62,5 @@ The AiResearch Obsidian vault needs to stay relevant: useful structure, working 
 1. **Formalize & route:** Write the approved ownership doc to the vault (`AgentMemory/`), log the task completion, and open the recurring-task definitions.
 2. **Pilot (1 week):** Pi-Bolt runs the first read-only hygiene scan → report in `AgentMemory/Reports/` (batch ≤10, evidence format); OpenCode audits/verifies; Operator approves any canonical moves.
 3. **Measure & adjust:** Track inbox count, root clutter count, and unresolved proposals >24h; review results after the pilot and finalize cadence/owners.
+
+completedDate: 2026-12-05

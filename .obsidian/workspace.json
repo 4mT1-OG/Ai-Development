@@ -4,20 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "db9ac706b2568c51",
+        "id": "59b97857e46d8596",
         "type": "tabs",
         "children": [
           {
-            "id": "411dd1d7eea71683",
+            "id": "5e1ba1c110fde555",
             "type": "leaf",
             "state": {
-              "type": "bases",
+              "type": "markdown",
               "state": {
-                "file": "Projects/kanban-default.base",
-                "viewName": "Kanban Board"
+                "file": "AgentMemory/Reports/2026-12-05-kanban-process-diagram.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "tasknotes-simple",
-              "title": "kanban-default"
+              "icon": "lucide-file",
+              "title": "2026-12-05-kanban-process-diagram"
             }
           }
         ]
@@ -112,7 +113,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 246.5
+    "width": 200
   },
   "right": {
     "id": "37b468d44322a5cc",
@@ -239,11 +240,21 @@
       "new-3d-graph:Open 3d graph": false
     }
   },
-  "active": "411dd1d7eea71683",
+  "active": "5e1ba1c110fde555",
   "lastOpenFiles": [
+    "Projects/kanban-default.base",
+    "TaskNotes/Tasks/Need to review.md",
+    "AgentMemory/Reports/2026-12-05-kanban-stress-test.md",
+    "AgentMemory/Reports/pibolt-queue-watch.state.json",
+    "AgentMemory/Reports/pibolt-queue-watch.sh",
+    "AgentMemory/Reports/2026-12-05-kanban-process-diagram.md",
+    "AgentMemory/Reports/2026-12-05-workflow-visual.md",
+    "AgentMemory/Reports/Diagrams/workflow-visual-20261205",
+    "AgentMemory/Plans/2026-12-05-30min-agent-integration-loop.md",
+    "AgentMemory/Skills/README.md",
+    "AgentMemory/Reports/pibolt-queue-watch.log",
     "TaskNotes/Tasks/obsidian-relevance-ownership-decision-DRAFT.md",
     "TaskNotes/Tasks/With loop findings propose changes.md",
-    "Projects/kanban-default.base",
     "TaskNotes/Tasks/Pi-Bolt task queue watch.md",
     "Projects/Agent-Skill-Workflow-Program.md",
     "AgentMemory/Tasks/BOARD.md",
@@ -253,7 +264,6 @@
     "TaskNotes/Tasks/30-min-loop-scorecard.md",
     "TaskNotes/Tasks/Be direct and clear.md",
     "TaskNotes/Tasks/triage-agent-proposals.md",
-    "TaskNotes/Tasks/Need to review.md",
     "TaskNotes/Views/agenda-default.base",
     "AgentMemory/Archive/Applied-Proposals/migration-hesa-to-airesearch-plan.md",
     "AgentMemory/Archive/Applied-Proposals/work-handoff-set-v2-proposal.md",
@@ -263,20 +273,10 @@
     "AgentMemory/Archive/Skill-Vendor-Backups/archify-pr/references",
     "AgentMemory/Archive/Skill-Vendor-Backups/archify-pr/bin",
     "AgentMemory/Archive/Skill-Vendor-Backups/archify-pr/SKILL.md",
-    "AgentMemory/Archive/Skill-Vendor-Backups/archify-pr/LICENSE",
-    "AgentMemory/Archive/Skill-Vendor-Backups/archify-pr",
-    "AgentMemory/Archive/Skill-Vendor-Backups/archify/modules/code-analysis/extract/py/upstream/parser/unicode.ts",
-    "AgentMemory/Archive/Skill-Vendor-Backups/archify/modules/code-analysis/extract/py/upstream/parser/tokenizerTypes.ts",
     "AgentMemory/Archive/Skill-Vendor-Backups/archify/modules/code-analysis/import/vendor/README.md",
     "AgentMemory/Archive/Skill-Vendor-Backups/archify/modules/code-analysis/import/vendor/OASIS-LICENSE.md",
     "AgentMemory/Archive/Skill-Vendor-Backups/archify/modules/code-analysis/docs/USAGE.md",
     "AgentMemory/Archive/Skill-Vendor-Backups/archify/modules/code-analysis/docs/TS-UPSTREAM-LEDGER.md",
-    "AgentMemory/Archive/Skill-Vendor-Backups/archify/modules/code-analysis/docs/TS-SDK-PROBE.md",
-    "AgentMemory/Archive/Skill-Vendor-Backups/archify/modules/code-analysis/docs/TS-REAL-PROJECT-ACCEPTANCE.md",
-    "AgentMemory/Archive/Skill-Vendor-Backups/archify/modules/code-analysis/docs/TECH-GUIDE.md",
-    "AgentMemory/Archive/Skill-Vendor-Backups/archify/modules/code-analysis/docs/RUST.md",
-    "AgentMemory/Archive/Skill-Vendor-Backups/archify/modules/code-analysis/docs/RUST-RA-PARITY.md",
-    "AgentMemory/Archive/Skill-Vendor-Backups/archify/modules/code-analysis/docs/PYTHON.md",
     "AgentMemory/Archive/Skill-Vendor-Backups/archify/story/brand.svg",
     "AgentMemory/Skills/pi-agent/archify/story/brand.svg",
     "AgentMemory/Skills/opencode/archify/story/brand.svg",

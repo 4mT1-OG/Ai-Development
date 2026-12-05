@@ -1,9 +1,13 @@
 ---
-status: open
+status: tasks
 priority: normal
 scheduled: 2026-12-05
 dateCreated: 2026-12-05T13:59:11.480+00:00
-dateModified: 2026-12-05T14:03:57.839+00:00
+dateModified: 2026-12-05T15:20:00+00:00
+owner: opencode
+assignees:
+  - OpenCode
+  - Pi-Bolt
 tags:
   - task
 id: 3c4e6afd-1124-4f94-b55e-37d8c8634dd3

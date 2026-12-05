@@ -66,5 +66,7 @@ views:
         direction: DESC
     columnWidth: 280
     hideEmptyColumns: false
-    collapsedColumns: "{}"
-    columnOrder: '{"note.status":["none","planning","open","in-progress","final-confirmation","done","proposition","tasks","POF","validation"]}'
+    collapsedColumns: '{"note.status":["open","in-progress","POF","blocked"]}'
+    columnOrder: '{"note.status":["none","planning","POF","open","tasks","proposition","in-progress","validation","final-confirmation","done","blocked"]}'
+  - type: table
+    name: View

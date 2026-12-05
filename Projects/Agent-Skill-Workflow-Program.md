@@ -19,6 +19,7 @@ id: 966aeef2-bf5e-4eeb-8349-32201641543a
 blockedBy:
   - uid: "[[Be direct and clear]]"
     reltype: FINISHTOSTART
+tasknotes_manual_order: tnririririri
 ---
 
 Audit by Orchestration Attribute
@@ -133,6 +134,23 @@ Use for non-trivial deliverables (plans/proposals/docs). One owner per pass; sam
 
 Rules: max 3 revision loops per agent; no scope creep; evidence before done.
 
+## Status definitions (Kanban)
+- `proposition` = intake idea/proposal (rename of open). Needs triage/owner.
+- `planning-research` = Pi/OpenCode shaping plan, options, evidence.
+- `POF` = Proof of Fix (implementation done, evidence packaged for validation).
+- `tasks` = actionable execution backlog, ready to be picked up.
+- `validation` = OpenCode/agent verification in progress.
+- `final-confirmation` = awaiting Operator approve/reject.
+- `blocked` = cannot proceed (must include blocked_reason + owner).
+- `done` = verified/confirmed complete.
+
+## Queue cadence (Pi-Bolt)
+- Always active loop.
+- 30 min when projects/tasks available.
+- If no actionable projects/tasks: back off to 1 hour, then 2 hours.
+- On new actionable item: return to 30 min.
+- If a task is in `tasks`/`in-progress` (or actionable), Pi-Bolt identifies it on watch; OpenCode delegates/assigns owner if unclear. No unowned in-progress tasks.
+
 ## Continuous audit (controlled, Solution B)
 - **Per completion:** OpenCode runs Completion gate (owner: OpenCode).
 - **Batched cleanup:** Pi-Bolt runs read-only vault hygiene scan on schedule/milestone (owner: Pi-Bolt) -> one report in `AgentMemory/Reports/`.
@@ -141,7 +159,7 @@ Rules: max 3 revision loops per agent; no scope creep; evidence before done.
 
 ## Proposal workflow (required)
 - Agent creates proposal in `AgentMemory/Inbox/Agent-Proposals/` with: problem, 2 options, recommendation, risk/rollback, **ask/decision needed**, owner, due-for-ack time.
-- **Pi-Bolt (queue owner):** every 30 min checks `Inbox/Agent-Proposals/` and brings proposals into TaskNotes Kanban as cards (status `proposition`/`tasks`), with owner + due-for-ack.
+- **Pi-Bolt (queue owner):** every 30 min checks `Inbox/Agent-Proposals/` and brings proposals into TaskNotes Kanban as cards (`tasks`), with owner + due-for-ack.
 - **OpenCode (planning frame):** turns acknowledged proposal into plan + task cards (one owner each), using reasoning loop.
 - **Dispatch:** once plan/tasks are ready, OpenCode sends tasks to relevant agents (Pi research, Pi-Bolt execution) for completion; OpenCode verifies evidence.
 - **Acknowledge SLA:** bring to Operator for validation/ack within **24h** (or same day for active blockers). If no ack by due time, mark `needs_review` and escalate in ACTIVE-TASKS (no silent drift).

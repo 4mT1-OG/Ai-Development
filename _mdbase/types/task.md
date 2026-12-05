@@ -23,11 +23,12 @@ schema:
       status:
         enum: &a1
           - proposition
-          - tasks
-          - planning
+          - planning-research
           - POF
+          - tasks
           - validation
           - final-confirmation
+          - blocked
           - done
         default: proposition
       priority:

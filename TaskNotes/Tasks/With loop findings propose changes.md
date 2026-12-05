@@ -1,9 +1,10 @@
 ---
-status: proposition
+status: done
 priority: normal
 scheduled: 2026-12-05
 dateCreated: 2026-12-05T13:12:16.948+00:00
-dateModified: 2026-12-05T14:32:34.284+00:00
+dateModified: 2026-12-05T15:25:00+00:00
+completedDate: 2026-12-05
 tags:
   - task
 id: b4033a3b-e24f-4119-969a-7279475a715b
