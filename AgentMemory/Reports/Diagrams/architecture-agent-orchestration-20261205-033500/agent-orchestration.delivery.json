@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "508d2a0c-b3be-4b55-825e-0cda71f4866e",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/amti/.archify/architecture-agent-orchestration-20261205-033500/candidate.json",
+  "output": "/home/amti/.archify/architecture-agent-orchestration-20261205-033500/agent-orchestration.html",
+  "specification": {
+    "sha256": "8ec0c6c8f9cc36a12508369d871fdbc5b7c4cfe5a54aac6f633a3ecb9e34d00f",
+    "bytes": 8618
+  },
+  "artifact": {
+    "sha256": "37eda6e28712ba5d0c68307fe38dbdce4804b5b748c03a2d7e48dbddf352c8e4",
+    "bytes": 960669
+  }
+}

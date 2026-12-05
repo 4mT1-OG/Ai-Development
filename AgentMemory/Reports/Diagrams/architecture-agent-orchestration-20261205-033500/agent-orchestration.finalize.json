@@ -1,0 +1,439 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "skipped",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-12-05T03:29:28.376Z",
+  "specification": {
+    "path": "/home/amti/.archify/architecture-agent-orchestration-20261205-033500/candidate.json",
+    "sha256": "8ec0c6c8f9cc36a12508369d871fdbc5b7c4cfe5a54aac6f633a3ecb9e34d00f",
+    "bytes": 8618
+  },
+  "artifact": {
+    "path": "/home/amti/.archify/architecture-agent-orchestration-20261205-033500/agent-orchestration.html",
+    "sha256": "37eda6e28712ba5d0c68307fe38dbdce4804b5b748c03a2d7e48dbddf352c8e4",
+    "bytes": 960669
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "/home/amti/.hermes/node/bin/node",
+        "/home/amti/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/home/amti/.archify/architecture-agent-orchestration-20261205-033500/candidate.json",
+        "/home/amti/.archify/architecture-agent-orchestration-20261205-033500/agent-orchestration.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "8ec0c6c8f9cc36a12508369d871fdbc5b7c4cfe5a54aac6f633a3ecb9e34d00f",
+          "bytes": 8618
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 32646,
+      "command": [
+        "/home/amti/.hermes/node/bin/node",
+        "/home/amti/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/home/amti/.archify/architecture-agent-orchestration-20261205-033500/candidate.json",
+        "/home/amti/.archify/architecture-agent-orchestration-20261205-033500/agent-orchestration.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "508d2a0c-b3be-4b55-825e-0cda71f4866e",
+        "ok": true,
+        "command": "deliver",
+        "type": "architecture",
+        "input": "/home/amti/.archify/architecture-agent-orchestration-20261205-033500/candidate.json",
+        "output": "/home/amti/.archify/architecture-agent-orchestration-20261205-033500/agent-orchestration.html",
+        "specification": {
+          "sha256": "8ec0c6c8f9cc36a12508369d871fdbc5b7c4cfe5a54aac6f633a3ecb9e34d00f",
+          "bytes": 8618
+        },
+        "artifact": {
+          "sha256": "37eda6e28712ba5d0c68307fe38dbdce4804b5b748c03a2d7e48dbddf352c8e4",
+          "bytes": 960669
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 208,
+      "command": [
+        "/home/amti/.hermes/node/bin/node",
+        "/home/amti/.agents/skills/archify/bin/archify.mjs",
+        "check",
+        "/home/amti/.archify/architecture-agent-orchestration-20261205-033500/agent-orchestration.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "/home/amti/.archify/architecture-agent-orchestration-20261205-033500/agent-orchestration.html",
+        "artifact": {
+          "sha256": "37eda6e28712ba5d0c68307fe38dbdce4804b5b748c03a2d7e48dbddf352c8e4",
+          "bytes": 960669
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "metrics": {
+            "properCrossings": 0,
+            "resolvedCrossovers": 2,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 5.6,
+            "desktopReadabilityIssues": 0,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 9,
+            "maxBends": 3,
+            "routesOverSuggestedBends": 1,
+            "maxStretch": 1.582,
+            "routesOverSuggestedStretch": 1,
+            "minSegmentPx": 16,
+            "minInteriorSegmentPx": 88,
+            "shortSegmentCount": 0,
+            "shortEndpointSegmentCount": 0,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [
+              {
+                "left": {
+                  "id": "delegate_read",
+                  "from": "opencode",
+                  "to": "pi",
+                  "label": "delegate read (T1)",
+                  "collectionIndex": 3,
+                  "artifactIndex": 4
+                },
+                "right": {
+                  "id": "update_record",
+                  "from": "opencode",
+                  "to": "handoff_record",
+                  "label": "verify + update status",
+                  "collectionIndex": 10,
+                  "artifactIndex": 11
+                },
+                "point": [
+                  311.5506173074734,
+                  261
+                ],
+                "sharedNode": "opencode"
+              },
+              {
+                "left": {
+                  "id": "pi_returns",
+                  "from": "pi",
+                  "to": "opencode",
+                  "label": "findings + evidence",
+                  "collectionIndex": 6,
+                  "artifactIndex": 7
+                },
+                "right": {
+                  "id": "update_record",
+                  "from": "opencode",
+                  "to": "handoff_record",
+                  "label": "verify + update status",
+                  "collectionIndex": 10,
+                  "artifactIndex": 11
+                },
+                "point": [
+                  350.2,
+                  349
+                ],
+                "sharedNode": "opencode"
+              }
+            ],
+            "crowdedSides": [
+              {
+                "node": "opencode",
+                "label": "OpenCode",
+                "side": "left",
+                "relationships": 4,
+                "sidePx": 72,
+                "neededPx": 74
+              }
+            ],
+            "detours": [
+              {
+                "relationship": {
+                  "id": "update_record",
+                  "from": "opencode",
+                  "to": "handoff_record",
+                  "label": "verify + update status",
+                  "collectionIndex": 10,
+                  "artifactIndex": 11
+                },
+                "bends": 3,
+                "stretch": 1.582
+              }
+            ]
+          },
+          "leadingSpace": {
+            "measured": true,
+            "emptyTopPx": 46,
+            "emptyTopRatio": 0.069,
+            "occupiedTop": 46,
+            "viewBoxTop": 0,
+            "canvasHeight": 668,
+            "typicalNodeHeight": 72,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "legacy-930",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 930,
+            "actualBudgetPx": 930,
+            "limit": "legacy",
+            "requestedTargetPx": 7.5,
+            "requestedTargetMet": true,
+            "hardFloorPx": 6,
+            "hardFloorMet": true,
+            "minimumOwner": {
+              "kind": "boundary",
+              "id": null
+            },
+            "minimumSourceTextPx": 9,
+            "minimumProjectedTextPx": 9,
+            "semanticTextCount": 33
+          },
+          "issues": []
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "508d2a0c-b3be-4b55-825e-0cda71f4866e"
+      }
+    },
+    "browser-check": {
+      "status": "skipped",
+      "exitCode": 2,
+      "durationMs": 21,
+      "command": [
+        "/home/amti/.hermes/node/bin/node",
+        "/home/amti/.agents/skills/archify/bin/archify.mjs",
+        "browser-check",
+        "/home/amti/.archify/architecture-agent-orchestration-20261205-033500/agent-orchestration.html",
+        "--json",
+        "--require-provenance"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "skipped",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "508d2a0c-b3be-4b55-825e-0cda71f4866e",
+        "artifact": {
+          "path": "/home/amti/.archify/architecture-agent-orchestration-20261205-033500/agent-orchestration.html",
+          "sha256": "37eda6e28712ba5d0c68307fe38dbdce4804b5b748c03a2d7e48dbddf352c8e4",
+          "bytes": 960669
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "unavailable",
+          "executable": null
+        },
+        "diagnostics": [
+          {
+            "code": "viewer/chrome-unavailable",
+            "severity": "warning",
+            "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+            "subject": {
+              "artifact": "/home/amti/.archify/architecture-agent-orchestration-20261205-033500/agent-orchestration.html"
+            },
+            "evidence": {
+              "executable": null
+            },
+            "supportedFixes": [
+              "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+            ]
+          }
+        ],
+        "containment": {
+          "status": "skipped",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": []
+        },
+        "themeStates": {
+          "status": "skipped",
+          "viewports": []
+        },
+        "readability": {
+          "status": "skipped",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": []
+        },
+        "viewerChrome": {
+          "status": "skipped",
+          "viewports": []
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "receipt": "agent-orchestration.browser-check.json",
+          "files": []
+        },
+        "error": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path."
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "viewer/chrome-unavailable",
+      "severity": "warning",
+      "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+      "subject": {
+        "artifact": "/home/amti/.archify/architecture-agent-orchestration-20261205-033500/agent-orchestration.html"
+      },
+      "evidence": {
+        "executable": null
+      },
+      "supportedFixes": [
+        "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "/home/amti/.archify/architecture-agent-orchestration-20261205-033500/agent-orchestration.finalize.json",
+    "summaryReceipt": "/home/amti/.archify/architecture-agent-orchestration-20261205-033500/agent-orchestration.finalize-summary.json",
+    "browserCheckReceipt": "/home/amti/.archify/architecture-agent-orchestration-20261205-033500/agent-orchestration.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "browser-check",
+  "finishedAt": "2026-12-05T03:30:01.392Z",
+  "durationMs": 33015,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-05T02:39:29.803Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

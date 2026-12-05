@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Agent Orchestration — Handoff Contract & Abilities",
+    "subtitle": "Operator-led workflow; versioned handoffs (T0/T1/T2), Agent Manager control plane, local llama.cpp (Hermes excluded)",
+    "output": ".archify/architecture-agent-orchestration-20261205-033500/agent-orchestration.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "all",
+      "entries": {
+        "external": { "label": "Human / external actor" },
+        "frontend": { "label": "Workspace UI / control plane" },
+        "backend": { "label": "Agent / local service" },
+        "database": { "label": "Shared memory / task record" },
+        "cloud": { "label": "External model provider (unknown)" }
+      }
+    }
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    {
+      "id": "operator",
+      "type": "external",
+      "label": "Operator",
+      "sublabel": "Human (authority)",
+      "tag": "approves / owns canonical decisions",
+      "explanation": "Role: final authority. Approves risky/irreversible/canonical actions (Action | Why | Risk/rollback | Approve?). Assigns goal, resolves conflicts, receives escalations. Never bypassed by agents."
+    },
+    {
+      "id": "agent_manager",
+      "type": "frontend",
+      "label": "Agent Manager",
+      "sublabel": "Workspace GUI / control plane",
+      "tag": "task, send, wait, reserve",
+      "explanation": "Control plane. Abilities: list/read/send/wait sessions; create/move/archive/revive/kill; task list (claim/track); reserve/release files; review pane; notification hooks. Used for delegation (send_session), dependency waits (wait_for_session, no polling), and delivery checks (message_status/read_session). Not source of truth."
+    },
+    {
+      "id": "opencode",
+      "type": "backend",
+      "label": "OpenCode",
+      "sublabel": "Orchestrator / critique lane",
+      "tag": "owns handoff contract",
+      "explanation": "Role: orchestrator/critique/implementation when authorized. Uses work-handoff skill (v2): T0/T1/T2 tiers, one owner, evidence-based completion, stop after 2 identical failures. Tools: read/write/edit/glob/grep/shell/webfetch/question/subagent/skill/execute. MCP: agent-manager, automation, opencode. Skills: work-handoff, opencode, report, archify, archify-pr. Verifies; does not trust 'done' without evidence."
+    },
+    {
+      "id": "pi",
+      "type": "backend",
+      "label": "Pi",
+      "sublabel": "Read / research lane",
+      "tag": "read-only (T1)",
+      "explanation": "Role: read/research. Model: local Ornith-1.5-9B-Q4_K_M via llama-server :9931. Interactive: llama-server ext loaded; hermes-memory/web-access/goal-x available (verify load). ask-pi wrapper: read,grep,find,ls only. Accepts T1 handoffs; returns findings+evidence; no vault writes."
+    },
+    {
+      "id": "pi_bolt",
+      "type": "backend",
+      "label": "Pi-Bolt",
+      "sublabel": "Vault writer lane",
+      "tag": "proposals default (T1/T2)",
+      "explanation": "Role: Obsidian/vault writer. Model: local Ornith via llama-server :9931. Extensions: llama-server + obsidian-vault (list/search/read/write). Intended skills: obsidian-cli/headless/vault/markdown/bases/json-canvas/defuddle/knap/ponytail (verify live load). Guardrails: APPEND_SYSTEM. Writes proposals by default; canonical edits require explicit approval."
+    },
+    {
+      "id": "handoff_record",
+      "type": "database",
+      "label": "Handoff / Task Record",
+      "sublabel": "Contract + tracking",
+      "tag": "T1 row / T2 task note",
+      "explanation": "Record of delegation. T1: ACTIVE-TASKS.md row (+ message). T2: AgentMemory/Tasks/<handoff_id>.md + ACTIVE-TASKS row. Fields: owner, scope, acceptance, evidence, status, next step. No secrets. Status canonical: pending/in_progress/blocked/needs_review/completed/cancelled/failed/unknown."
+    },
+    {
+      "id": "vault",
+      "type": "database",
+      "label": "AgentMemory Vault",
+      "sublabel": "Shared Markdown source of truth",
+      "tag": "Hesa / AgentMemory",
+      "explanation": "Shared memory/artifacts: MEMORY/USER/failures (policy), skills, sessions.db (derived), proposals, tasks, reports. Markdown canonical; runtime DBs not hand-edited. Git-audited; vault-watch logs changes. Human owns canonical; Pi-Bolt writes proposals."
+    },
+    {
+      "id": "llama_server",
+      "type": "backend",
+      "label": "Local Llama Server",
+      "sublabel": "llama.cpp router :9931",
+      "tag": "NVIDIA GPU (local)",
+      "explanation": "Local inference for Pi/Pi-Bolt. systemd: llama-router.service. models-dir /home/amti/local-ai/models, --models-max 1, -c 16384. Model: Ornith-1.5-9B-Q4_K_M. 8GB VRAM shared (one chat model at a time). Loopback only."
+    },
+    {
+      "id": "model_api",
+      "type": "cloud",
+      "label": "Upstream Model API",
+      "sublabel": "OpenCode provider (unknown)",
+      "tag": "unknown endpoint / contract",
+      "explanation": "External inference for OpenCode. Exact provider/endpoint/credentials/data policy unknown (marked). External trust boundary; not used by Pi/Pi-Bolt local lane."
+    }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Operator-owned local workstation (trusted)", "wraps": ["agent_manager", "opencode", "pi", "pi_bolt", "handoff_record", "vault", "llama_server"] },
+    { "kind": "security-group", "label": "External provider boundary (unknown)", "wraps": ["model_api"] }
+  ],
+  "connections": [
+    { "id": "task", "from": "operator", "to": "agent_manager", "label": "assign goal / approve", "variant": "emphasis" },
+    { "id": "dispatch", "from": "agent_manager", "to": "opencode", "label": "open task session", "variant": "emphasis" },
+    { "id": "create_record", "from": "opencode", "to": "handoff_record", "label": "create T1/T2 contract", "variant": "emphasis" },
+    { "id": "delegate_read", "from": "opencode", "to": "pi", "label": "delegate read (T1)", "variant": "emphasis" },
+    { "id": "pi_reads_vault", "from": "pi", "to": "vault", "label": "read context / tasks" },
+    { "id": "pi_inference", "from": "pi", "to": "llama_server", "label": "local inference", "variant": "dashed" },
+    { "id": "pi_returns", "from": "pi", "to": "opencode", "label": "findings + evidence" },
+    { "id": "delegate_write", "from": "opencode", "to": "pi_bolt", "label": "delegate write (T1/T2)", "variant": "emphasis" },
+    { "id": "bolt_writes", "from": "pi_bolt", "to": "vault", "label": "write proposal (default)", "variant": "emphasis" },
+    { "id": "bolt_inference", "from": "pi_bolt", "to": "llama_server", "label": "local inference", "variant": "dashed" },
+    { "id": "update_record", "from": "opencode", "to": "handoff_record", "label": "verify + update status" },
+    { "id": "report", "from": "opencode", "to": "operator", "label": "report / request approval" },
+    { "id": "opencode_model", "from": "opencode", "to": "model_api", "label": "model calls (unknown)", "variant": "dashed" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Primary path (T1 example)", "items": ["Operator assigns goal → Agent Manager session → OpenCode creates handoff contract (one owner)", "OpenCode delegates read to Pi (send/wait) → Pi reads vault, returns findings+evidence", "OpenCode delegates write to Pi-Bolt → Pi-Bolt writes proposal to vault → OpenCode verifies/updates record → reports to Operator"] },
+    { "dot": "emerald", "title": "Handoff contract (v2 incorporated)", "items": ["T0 note / T1 delegate / T2 execute (smallest tier). Core statuses: pending/in_progress/blocked/needs_review/completed/cancelled/failed/unknown", "Stop after 2 identical failures; same signature = same action+target+error/result; progress = new evidence/state/acceptance", "Defaults: max_retries_per_step=2, max_handoff_depth=2, no_progress_rounds=2; T2 needs approval+rollback+side-effect ledger"] },
+    { "dot": "violet", "title": "Audit notes (abilities)", "items": ["OpenCode: agent-manager/automation/opencode MCP, subagents, work-handoff/report/archify skills, full FS tools w/ approval", "Pi: local llama.cpp; read-only wrapper; hermes-memory/web-access/goal-x available (verify load)", "Pi-Bolt: local llama.cpp; obsidian-vault ext + 9 intended Obsidian skills; guardrailed; proposals default", "Hermes: intentionally excluded for now"] },
+    { "dot": "amber", "title": "Unknowns / verify", "items": ["OpenCode upstream provider endpoint/credentials/data policy: unknown", "Handoff transport varies (Agent Manager send vs ask-* wrappers)", "Pi/Pi-Bolt runtime-loaded skills/extensions: verify (migration markers seen)"] }
+  ]
+}

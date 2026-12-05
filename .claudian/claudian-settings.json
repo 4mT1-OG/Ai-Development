@@ -1,8 +1,8 @@
 {
   "userName": "amti",
   "permissionMode": "normal",
-  "model": "haiku",
-  "effortLevel": "default",
+  "model": "opencode:console-nvidia/thinkingmachines/inkling-2-small",
+  "effortLevel": "high",
   "serviceTier": "default",
   "enableAutoTitleGeneration": true,
   "titleGenerationLocale": "en",
@@ -141,15 +141,46 @@
             "label": "Default",
             "value": "default"
           }
+        ],
+        "opencode/mimo-v2.6-flash-free": [],
+        "opencode/iceman-free": [],
+        "opencode/hy4-flash-free": [
+          {
+            "label": "None",
+            "value": "none"
+          },
+          {
+            "label": "High",
+            "value": "high"
+          },
+          {
+            "label": "Default",
+            "value": "default"
+          }
         ]
       },
       "visibleModels": [
-        "console-nvidia/thinkingmachines/inkling-2-small"
+        "console-nvidia/thinkingmachines/inkling-2-small",
+        "opencode/mimo-v2.6-flash-free",
+        "opencode/iceman-free",
+        "opencode/hy4-flash-free"
       ],
       "selectedModels": [
         {
+          "label": "opencode/Hy4 flash Free",
+          "rawId": "opencode/hy4-flash-free"
+        },
+        {
+          "label": "opencode/Iceman Free",
+          "rawId": "opencode/iceman-free"
+        },
+        {
           "label": "console-nvidia/Inkling 2 Small",
           "rawId": "console-nvidia/thinkingmachines/inkling-2-small"
+        },
+        {
+          "label": "opencode/MiMo-V2.6-Flash Free",
+          "rawId": "opencode/mimo-v2.6-flash-free"
         }
       ]
     },
@@ -168,10 +199,17 @@
     }
   },
   "settingsProvider": "opencode",
-  "lastSelectedChatModel": null,
+  "lastSelectedChatModel": {
+    "providerId": "opencode",
+    "model": "opencode:opencode/iceman-free"
+  },
   "inlineEditModel": null,
-  "savedProviderModel": {},
-  "savedProviderEffort": {},
+  "savedProviderModel": {
+    "opencode": "opencode:console-nvidia/thinkingmachines/inkling-2-small"
+  },
+  "savedProviderEffort": {
+    "opencode": "high"
+  },
   "savedProviderServiceTier": {},
   "savedProviderPermissionMode": {
     "claude": "auto",
@@ -182,7 +220,7 @@
   "deferMathRenderingDuringStreaming": true,
   "pluginRenderedFenceLanguages": [],
   "expandFileEditsByDefault": false,
-  "chatViewPlacement": "left-sidebar",
+  "chatViewPlacement": "right-sidebar",
   "enableZenMode": true,
   "zenModePosition": null,
   "enableDualPane": true,

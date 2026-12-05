@@ -25,6 +25,9 @@ Read-only audit + restore action recorded. No originals deleted.
 | obsidian-headless | Pi-Bolt | `.../.pi-memory/skills/obsidian-headless/SKILL.md` | `AgentMemory/Skills/pi-bolt/obsidian-headless/` | restored |  |
 | obsidian-markdown | Pi-Bolt | `.../.pi-memory/skills/obsidian-markdown/SKILL.md` | `AgentMemory/Skills/pi-bolt/obsidian-markdown/` | restored | duplicate in Hesa/copilot/skills |
 | ponytail | Pi-Bolt/Hermes overlap rule | `.../.pi-memory/skills/ponytail/SKILL.md` | `AgentMemory/Skills/pi-bolt/ponytail/` | restored | keep as only shared overlap (per prior rule) |
+| work-handoff | OpenCode | `~/.config/opencode/skills/work-handoff/SKILL.md` (+references/) | `AgentMemory/Skills/opencode/work-handoff/` | copied (vault backup) | active; canonical runtime remains ~/.config/opencode/skills |
+| archify | OpenCode (global) | `~/.agents/skills/archify/SKILL.md` | `AgentMemory/Skills/opencode/archify/` | copied (vault backup) | active global skill |
+| archify-pr | OpenCode (global) | `~/.agents/skills/archify-pr/SKILL.md` | `AgentMemory/Skills/opencode/archify-pr/` | copied (vault backup) | active global skill |
 
 ## Excluded / isolated
 | Skill set | Owner | Status | Notes |
