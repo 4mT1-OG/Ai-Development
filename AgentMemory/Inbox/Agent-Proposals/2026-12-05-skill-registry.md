@@ -1,7 +1,7 @@
 ---
 title: Skill Registry (audit)
 date: 2026-12-05
-status: draft-proposal
+status: acknowledged
 owner: opencode
 ---
 

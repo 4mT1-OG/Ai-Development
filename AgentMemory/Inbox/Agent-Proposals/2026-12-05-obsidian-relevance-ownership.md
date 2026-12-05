@@ -1,7 +1,7 @@
 ---
 title: Obsidian Relevance Ownership (brainstorm)
 date: 2026-12-05
-status: proposed
+status: acknowledged
 owner: opencode
 ---
 

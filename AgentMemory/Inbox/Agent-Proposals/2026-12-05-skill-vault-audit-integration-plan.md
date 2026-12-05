@@ -1,7 +1,7 @@
 ---
 title: Skill & Setup Audit + Vault Integration Plan
 date: 2026-12-05
-status: draft-proposal
+status: acknowledged
 owner: opencode
 related:
   - "[[migration-hesa-to-airesearch-plan]]"

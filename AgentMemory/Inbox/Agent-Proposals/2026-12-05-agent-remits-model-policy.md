@@ -1,7 +1,7 @@
 ---
 title: Agent Remits & Model Policy (decision note)
 date: 2026-12-05
-status: proposed
+status: acknowledged
 owner: operator
 ---
 

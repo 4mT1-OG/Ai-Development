@@ -1,7 +1,7 @@
 ---
 title: Pi Agent Skills/Capabilities Audit
 date: 2026-12-05
-status: draft-proposal
+status: acknowledged
 owner: opencode
 ---
 

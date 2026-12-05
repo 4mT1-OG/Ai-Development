@@ -1,7 +1,7 @@
 ---
 title: Loop Findings — Vault Efficiency Proposition (validation needed)
 date: 2026-12-05
-status: proposed
+status: acknowledged
 owner: opencode
 ack_due: 2026-12-06
 ---

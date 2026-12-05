@@ -1,7 +1,7 @@
 ---
 title: Skill Source-of-Truth Policy (proposal)
 date: 2026-12-05
-status: proposed
+status: acknowledged
 owner: opencode
 ---
 
