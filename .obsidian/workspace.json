@@ -11,13 +11,14 @@
             "id": "86448860c25abdb5",
             "type": "leaf",
             "state": {
-              "type": "bases",
+              "type": "markdown",
               "state": {
-                "file": "TaskNotes/Views/kanban-default.base",
-                "viewName": "Kanban Board"
+                "file": "AgentMemory/Templates/T1-Handoff.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "tasknotes-simple",
-              "title": "kanban-default"
+              "icon": "lucide-file",
+              "title": "T1-Handoff"
             }
           },
           {
@@ -26,16 +27,15 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "AgentMemory/Skills/README.md",
+                "file": "AgentMemory/Reports/2026-12-05-setup-audit.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "README"
+              "title": "2026-12-05-setup-audit"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -143,7 +143,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "AgentMemory/Skills/README.md",
+                "file": "AgentMemory/Templates/T1-Handoff.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -191,7 +191,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "AgentMemory/Skills/README.md",
+                "file": "AgentMemory/Templates/T1-Handoff.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -216,7 +216,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "AgentMemory/Skills/README.md",
+                "file": "AgentMemory/Templates/T1-Handoff.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -253,26 +253,29 @@
       "tasknotes:Create new task": false
     }
   },
-  "active": "877a6de62c621f54",
+  "active": "86448860c25abdb5",
   "lastOpenFiles": [
+    "AgentMemory/Skills/README.md",
+    "AgentMemory/Tasks/BOARD.md",
+    "TaskNotes/Views/mini-calendar-default.base",
+    "TaskNotes/Views/pomodoro-stats.base",
+    "TaskNotes/Views/kanban-default.base",
+    "TaskNotes/Views/calendar-default.base",
+    "TaskNotes/Views/agenda-default.base",
+    "AgentMemory/Reports/2026-12-05-setup-audit.md",
+    "AgentMemory/Reports/2026-12-05-drift-audit.md",
     "AgentMemory/Reports/2026-12-05-30min-loop.md",
     "AgentMemory/Plans/2026-12-05-30min-agent-integration-loop.md",
     "AgentMemory/Inbox/Agent-Proposals/2026-12-05-pi-agent-skills-audit.md",
     "AgentMemory/Memory/README.md",
     "AgentMemory/Memory",
     "BASE.base",
-    "TaskNotes/Views/kanban-default.base",
-    "TaskNotes/Views/mini-calendar-default.base",
-    "AgentMemory/Tasks/BOARD.md",
     "AgentMemory/Templates/T1-Handoff.md",
     "AgentMemory/Archive/Legacy-Hesa-Root/skill development.odt",
     "AgentMemory/Archive/Legacy-Hesa-Root/skill development 1.odt",
     "AgentMemory/Archive/Legacy-Hesa-Root/Planing workarround.md",
     "AgentMemory/Archive/Legacy-Hesa-Root/Persistent agen agent.odt",
-    "AgentMemory/Archive/Legacy-Hesa-Root/Persistent agen agent 1.odt",
-    "AgentMemory/Archive/Legacy-Hesa-Root/Hermes Agent initiation.odt",
     "AgentMemory/Archive/smoUI smoke ObsaliResearch (read-only first prompt) — operator.md",
-    "AgentMemory/Archive/Legacy-Hesa-Root",
     "AgentMemory/Templates/T2-Handoff.md",
     "AgentMemory/Templates/Skill-Gap.md",
     "AgentMemory/Templates/Plan-Decomposition.md",
@@ -285,12 +288,8 @@
     "AgentMemory/Inbox/Agent-Proposals/2026-12-05-skill-source-of-truth-policy.md",
     "AgentMemory/Inbox/Agent-Proposals/2026-12-05-skill-vault-audit-integration-plan.md",
     "AgentMemory/Inbox/Agent-Proposals/2026-12-05-skill-registry.md",
-    "AgentMemory/Reports/2026-12-05-drift-audit.md",
-    "AgentMemory/Reports/2026-12-05-setup-audit.md",
     "AgentMemory/Reports/Diagrams/README.md",
     "AgentMemory/Skills/opencode/work-handoff/SKILL.md",
-    "AgentMemory/Skills/opencode/archify-pr/references/pr-workflow.md",
-    "AgentMemory/Skills/opencode/archify-pr/SKILL.md",
     "AgentMemory/Skills/opencode/archify/story/brand.svg",
     "Untitled.canvas"
   ]
