@@ -24,13 +24,14 @@
             "id": "877a6de62c621f54",
             "type": "leaf",
             "state": {
-              "type": "bases",
+              "type": "markdown",
               "state": {
-                "file": "BASE.base",
-                "viewName": "View"
+                "file": "AgentMemory/Templates/T1-Handoff.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-table",
-              "title": "BASE"
+              "icon": "lucide-file",
+              "title": "T1-Handoff"
             }
           }
         ],
@@ -142,7 +143,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "BASE.base",
+                "file": "AgentMemory/Templates/T1-Handoff.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -190,7 +191,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "BASE.base",
+                "file": "AgentMemory/Templates/T1-Handoff.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -215,7 +216,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "BASE.base",
+                "file": "AgentMemory/Templates/T1-Handoff.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -252,33 +253,36 @@
       "tasknotes:Create new task": false
     }
   },
-  "active": "877a6de62c621f54",
+  "active": "28d4f1a07a40c7a4",
   "lastOpenFiles": [
+    "AgentMemory/Archive/Legacy-Hesa-Root/skill development.odt",
+    "AgentMemory/Archive/Legacy-Hesa-Root/skill development 1.odt",
+    "AgentMemory/Archive/Legacy-Hesa-Root/Planing workarround.md",
+    "AgentMemory/Archive/Legacy-Hesa-Root/Persistent agen agent.odt",
+    "AgentMemory/Archive/Legacy-Hesa-Root/Persistent agen agent 1.odt",
+    "AgentMemory/Archive/Legacy-Hesa-Root/Hermes Agent initiation.odt",
+    "AgentMemory/Archive/smoUI smoke ObsaliResearch (read-only first prompt) — operator.md",
+    "AgentMemory/Archive/Legacy-Hesa-Root",
+    "AgentMemory/Templates/T2-Handoff.md",
+    "AgentMemory/Templates/Skill-Gap.md",
+    "AgentMemory/Templates/Plan-Decomposition.md",
+    "AgentMemory/Templates/Drift-Audit-Checklist.md",
+    "AgentMemory/Tasks/BOARD.md",
+    "TaskNotes/Views/kanban-default.base",
     "Planing workarround.md",
     "BASE.base",
     "copilot/skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md",
     "copilot/skills/obsidian-bases/references/EXAMPLES.md",
     "Projects/Agent-Skill-Workflow-Program.md",
     "Projects/smoUI smoke ObsaliResearch (read-only first prompt) — operator.md",
-    "TaskNotes/Views/kanban-default.base",
     "TaskNotes/Views/mini-calendar-default.base",
     "TaskNotes/Views/relationships.base",
-    "AgentMemory/Tasks/BOARD.md",
     "TaskNotes/Views/agenda-default.base",
-    "TaskNotes/Views/calendar-default.base",
-    "TaskNotes/Views/pomodoro-stats.base",
-    "TaskNotes/Views/tasks-default.base",
-    "AgentMemory/Skills/opencode/work-handoff/references/protocol.md.bak-20261205-v2",
-    "AgentMemory/Skills/opencode/work-handoff/SKILL.md.bak-20261205-v2",
     "AgentMemory/Inbox/Agent-Proposals/2026-12-05-skill-source-of-truth-policy.md",
-    "AgentMemory/Templates/Plan-Decomposition.md",
     "AgentMemory/Inbox/Agent-Proposals/2026-12-05-skill-vault-audit-integration-plan.md",
     "AgentMemory/Inbox/Agent-Proposals/2026-12-05-skill-registry.md",
     "AgentMemory/Reports/2026-12-05-drift-audit.md",
-    "AgentMemory/Templates/Drift-Audit-Checklist.md",
     "AgentMemory/Templates/T1-Handoff.md",
-    "AgentMemory/Templates/T2-Handoff.md",
-    "AgentMemory/Templates/Skill-Gap.md",
     "AgentMemory/Reports/2026-12-05-setup-audit.md",
     "AgentMemory/Reports/Diagrams/README.md",
     "AgentMemory/Skills/opencode/work-handoff/SKILL.md",
@@ -288,8 +292,6 @@
     "AgentMemory/Skills/opencode/archify/story/brand.svg",
     "AgentMemory/Skills/opencode/archify/schemas/README.md",
     "AgentMemory/Skills/opencode/archify/references/viewer-runtime.md",
-    "AgentMemory/Skills/opencode/archify/references/update-awareness.md",
-    "AgentMemory/Skills/opencode/archify/references/story-authoring.md",
     "Untitled.canvas"
   ]
 }
