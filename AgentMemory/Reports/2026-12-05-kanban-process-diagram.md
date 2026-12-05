@@ -15,7 +15,7 @@ owner: opencode
 flowchart LR
   subgraph K["TaskNotes Kanban (linear)"]
     K1[proposition] --> K2[planning]
-    K2 --> K3[ready-to-dispatch]
+    K2 --> K3[in-progress]
     K3 --> K4[in-progress]
     K4 --> K5[verification]
     K5 --> K6[final-confirmation]

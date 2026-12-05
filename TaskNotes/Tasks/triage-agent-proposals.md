@@ -21,7 +21,8 @@ blockedBy:
   - uid: "[[Not enough]]"
     reltype: FINISHTOSTART
 tasknotes_manual_order: tndmdmdmdmdm
-next_agent: "none"
+next_agent: none
+progress: Done (pre-existing).
 ---
 Well expand on proposals deliver detailed plan at least 2 solutions and reasoning which to choose ?
 
@@ -30,3 +31,8 @@ One-batch triage (no flood): acknowledge/approve/reject/supersede proposals in `
 Owner per proposal assigned in BOARD context; Operator ack due 2026-12-06.
 
 Triage complete: 2 applied proposals moved to Archive/Applied-Proposals; remaining 6 acknowledged in Inbox. Archify vendor copy moved to Archive/Skill-Vendor-Backups.
+
+
+
+## Progress
+- 2026-12-05T17:46:59Z | OpenCode | done | completed (pre-existing card) | next: none

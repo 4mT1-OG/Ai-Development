@@ -1,19 +1,19 @@
 ---
-status: ready-to-dispatch
+status: done
 priority: normal
 scheduled: 2026-12-05
 dateCreated: 2026-12-05T13:59:11.480+00:00
-dateModified: 2026-12-05T17:05:00+00:00
-owner: opencode
+dateModified: 2026-12-05T16:58:54+00:00
+owner: Pi-Bolt
 assignees:
   - OpenCode
   - Pi-Bolt
 tags:
   - task
 id: 3c4e6afd-1124-4f94-b55e-37d8c8634dd3
-next_action: "Dispatch to Pi-Bolt for 3 reasoning loops with Pi input; produce final draft for Operator final confirmation"
-next_agent: "Pi-Bolt"
-progress: "OpenCode: ready-to-dispatch; awaiting Pi-Bolt execution (3 reasoning loops)."
+next_action: Dispatch to Pi-Bolt for 3 reasoning loops with Pi input; produce final draft for Operator final confirmation
+next_agent: none
+progress: "Done: merged into the canonical vault-optimisation and ownership notes."
 ---
 
 ## Solution A (recommended): Controlled closure + batched hygiene
@@ -32,3 +32,6 @@ Propose final draft for operators approval.
 
 ## Progress
 - 2026-12-05T17:05Z | OpenCode | ready-to-dispatch | plan set, no executor run yet | next: Pi-Bolt
+- 2026-12-05T16:58:54+00:00 | OpenCode | in-progress | dispatched to Pi-Bolt | next: OpenCode verify
+
+- 2026-12-05T17:46:36Z | OpenCode | done | superseded: folded into Vault optimisation + Obsidian ownership (overlap rule) | next: none

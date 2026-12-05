@@ -111,7 +111,17 @@ Continuously identify, implement, and validate the skills/tools/workflows agents
 - T2 detail records: `AgentMemory/Tasks/<handoff_id>.md`.
 - Rule: when delegating, orchestrator stays available for review/unblock/next delegation; update board status with evidence.
 
+## Progress tracking (required)
+Every active task card carries two things, updated in place — **no new notes**:
+- `progress:` frontmatter: one line, latest state (shown on the Kanban card).
+- `## Progress` in the body: append-only log, one line per event:
+  `- <ISO> | <agent> | <status> | <what> | next: <agent/action>`
+
+Update at **start**, at **every status change**, and at **end**. The last log line's status must equal the card's `status`.
+Enforcement: `AgentMemory/Reports/agent-status.sh --check` lists active cards missing `progress`, missing a log, or whose last log line does not match the current status. A card cannot pass `verification` while the check fails.
+
 ## Validation gate (before “done”)
+- **Never mark `done` until fully delivered**: every acceptance item must exist and be verified. Partial delivery stays `in-progress` or `verification`.
 - Evidence attached (paths/commands/output/diff).
 - Checked vs not-checked stated.
 - Tests/smoke checks run where applicable.
@@ -119,8 +129,10 @@ Continuously identify, implement, and validate the skills/tools/workflows agents
 - Rollback/backup noted for risky changes.
 
 ## Completion gate (after task, before close) — anti-flood
+- [ ] **Fully delivered**: each acceptance item exists and has evidence; otherwise not `done`.
 - [ ] Artifact in correct folder (vault format); no note in wrong area.
-- [ ] No duplicate created; update existing note instead of new one when possible.
+- [ ] No duplicate created; update the existing note instead of adding a new one.
+- [ ] **Overlap check:** compare against existing notes/scripts/drafts; keep **one canonical entry** per fact/process. If an overlap exists, merge into the canonical note and remove the duplicate (destructive → operator approval).
 - [ ] Scratch/temp moved to `AgentMemory/Archive/` or removed only with approval.
 - [ ] ACTIVE-TASKS: one-line entry only. BOARD updated. No extra report unless required.
 - [ ] If misplaced/flood found: create **one** proposal in `AgentMemory/Inbox/Agent-Proposals/` (batch items), not many notes.
@@ -130,6 +142,7 @@ When reviewing a document (any completed-task artifact):
 1. **Identify the creator:** find the agent responsible for the document (task card `owner`/`assignees`, handoff record, git author, or document frontmatter).
 2. **Discuss takeaways:** with that agent — or from their handoff/completion evidence if unavailable — confirm the most important takeaways from the completed task; record creator + takeaways in the review.
 3. **Initiate extraction:** once context is identified, extract the takeaways (≤5-bullet "what matters" into the owning Reference/project note) and apply storage tiers. Do not leave takeaways buried in the reviewed document.
+4. **Overlap check:** before extracting, search for an existing note that already covers the same context; extend that canonical note instead of creating a second entry.
 
 ## Reasoning loop (draft polish, required)
 Use for non-trivial deliverables (plans/proposals/docs). One owner per pass; same draft (no flood).
@@ -144,8 +157,7 @@ Rules: max 3 revision loops per agent; no scope creep; evidence before done.
 ## Status definitions (Kanban)
 - `proposition` = intake idea/proposal.
 - `planning` = Pi/OpenCode shaping plan, options, evidence.
-- `ready-to-dispatch` = plan approved, ready for execution handoff.
-- `in-progress` = being executed by assigned owner (includes blocked issues noted in card).
+- `in-progress` = being executed by assigned owner. **Blocked is not a status**: keep `status: in-progress`, set `blocked_reason`, and leave `next_agent` as the unblock owner. Never create a `blocked` column/status.
 - `verification` = evidence/acceptance verification in progress.
 - `final-confirmation` = awaiting Operator approve/reject.
 - `done` = verified/confirmed complete.
@@ -192,3 +204,14 @@ Rules: max 3 revision loops per agent; no scope creep; evidence before done.
 ## Change log
 - 2026-12-05: Project created. Migration to AiResearch completed; smoke tests passed (Pi/Pi-Bolt); skill registry started; Archify integrated as workflow; hourly vault git auto-push automation enabled.
 - 2026-12-05: Added required document-review & extraction rule (identify creating agent → discuss key takeaways → initiate extraction).
+
+
+
+## Essentials (reviewed 2026-12-05)
+- One owner per task; agents execute, Operator plans and gives final confirmation.
+- Six statuses only (`proposition → planning → in-progress → verification → final-confirmation → done`). Blocked is a flag, not a column.
+- Every active card carries `owner`, `next_agent`, `progress:` and an append-only `## Progress` log.
+- Completion gate: evidence, one canonical note per context, no flood. Never mark done until fully delivered.
+- When reviewing, extend the existing canonical entry; never create a second entry for the same context.
+
+> The long audit table above is historical reference (tier: Reference), not current policy.

@@ -21,7 +21,7 @@ if state_path.exists():
 backoff=int(state.get('backoff_minutes',30))
 last_action=int(state.get('last_action_epoch',0))
 
-valid={'proposition','planning','ready-to-dispatch','in-progress','verification','final-confirmation','done'}
+valid={'proposition','planning','in-progress','verification','final-confirmation','done'}
 actionable=[]
 unowned=[]
 
@@ -35,7 +35,7 @@ for f in sorted((root/'TaskNotes/Tasks').glob('*.md')):
     name=f.name
     if name == 'Pi-Bolt task queue watch.md':
         continue
-    if status in {'proposition','planning','ready-to-dispatch','in-progress','verification'}:
+    if status in {'proposition','planning','in-progress','verification'}:
         actionable.append(f"{name}:{status}:{owner or 'UNOWNED'}")
         if not owner:
             unowned.append(name)

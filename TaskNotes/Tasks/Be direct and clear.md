@@ -10,10 +10,16 @@ tags:
   - task
 id: 8ce6a4c2-24ec-46f7-b06f-7436f52cf978
 tasknotes_manual_order: tnkkkkkkkkkk
-next_agent: "none"
+next_agent: none
+progress: Done (pre-existing).
 ---
 
 Reading the file it's not clear how the workflow goes unless you read other files trust need to make sure that whole process in precisely laid out so agent and operator both work with the file. Maybe use some visual enchantments to draw out the process quicker.
 
 
 Done: `AgentMemory/Reports/2026-12-05-workflow-visual.md` (mermaid + roles + status flow + rules).
+
+
+
+## Progress
+- 2026-12-05T17:46:59Z | OpenCode | done | completed (pre-existing card) | next: none

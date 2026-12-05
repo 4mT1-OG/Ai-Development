@@ -4,24 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "160f2b2f593a6083",
+        "id": "1e5c472fc05b3fb6",
         "type": "tabs",
         "children": [
           {
-            "id": "dd70d6b0e2ce097b",
-            "type": "leaf",
-            "state": {
-              "type": "bases",
-              "state": {
-                "file": "TaskNotes/Views/kanban-default.base",
-                "viewName": "Kanban Board"
-              },
-              "icon": "tasknotes-simple",
-              "title": "kanban-default"
-            }
-          },
-          {
-            "id": "f9647024ea9e688f",
+            "id": "b2497fc9dff582b3",
             "type": "leaf",
             "state": {
               "type": "bases",
@@ -33,8 +20,7 @@
               "title": "kanban-default"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -104,17 +90,11 @@
                     {
                       "tabId": "tab-1796445497033-xj8n4ok",
                       "conversationId": "conv-1796446634510-2jbyz58wu"
-                    },
-                    {
-                      "tabId": "tab-1796451315525-8d5bi7v",
-                      "conversationId": "conv-1796446634510-2jbyz58wu",
-                      "preview": true
                     }
                   ],
-                  "activeTabId": "tab-1796451315525-8d5bi7v",
+                  "activeTabId": "tab-1796445497033-xj8n4ok",
                   "expandedTitleTabIds": [
-                    "tab-1796445497033-xj8n4ok",
-                    "tab-1796451315525-8d5bi7v"
+                    "tab-1796445497033-xj8n4ok"
                   ]
                 }
               },
@@ -126,7 +106,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 397.5
+    "width": 397.5,
+    "collapsed": true
   },
   "right": {
     "id": "37b468d44322a5cc",
@@ -253,44 +234,44 @@
       "new-3d-graph:Open 3d graph": false
     }
   },
-  "active": "28d4f1a07a40c7a4",
+  "active": "b2497fc9dff582b3",
   "lastOpenFiles": [
-    "AgentMemory/Reports/agent-status.sh",
-    "TaskNotes/Tasks/Agent progress notes + CLI status bar.md",
-    "Projects/Agent-Skill-Workflow-Program.md",
-    "TaskNotes/Views/kanban-default.base",
-    "TaskNotes/Tasks/Need to review.md",
-    "Projects/Obsidian Optimisation",
-    "TaskNotes/Tasks/Vault optimisation - compression consolidation skills.md",
-    "BASE.base",
-    "Projects/Hermes Restart/PROMPT.md",
-    "Projects/Hermes Restart/STAGING.md",
-    "AgentMemory/Reports/2026-12-05-kanban-process-diagram.md",
-    "AgentMemory/Plans/2026-12-05-vault-optimisation-plan-DRAFT.md",
-    "Projects/kanban-default.base",
-    "AgentMemory/Reports/2026-12-05-kanban-stress-test.md",
-    "AgentMemory/Reports/pibolt-queue-watch.state.json",
-    "AgentMemory/Reports/pibolt-queue-watch.sh",
-    "AgentMemory/Reports/2026-12-05-workflow-visual.md",
-    "AgentMemory/Reports/Diagrams/workflow-visual-20261205",
-    "AgentMemory/Plans/2026-12-05-30min-agent-integration-loop.md",
-    "AgentMemory/Skills/README.md",
-    "AgentMemory/Reports/pibolt-queue-watch.log",
-    "TaskNotes/Tasks/obsidian-relevance-ownership-decision-DRAFT.md",
     "TaskNotes/Tasks/With loop findings propose changes.md",
-    "TaskNotes/Tasks/Pi-Bolt task queue watch.md",
-    "AgentMemory/Tasks/BOARD.md",
-    "TaskNotes/Tasks/Ajustment.md",
-    "AgentMemory/Inbox/Agent-Proposals/2026-12-05-loop-findings-vault-efficiency-proposition.md",
-    "TaskNotes/Tasks/obsidian-relevance-ownership-decision.md",
-    "TaskNotes/Tasks/30-min-loop-scorecard.md",
-    "TaskNotes/Tasks/Be direct and clear.md",
+    "TaskNotes/Tasks/Vault optimisation - compression consolidation skills.md",
     "TaskNotes/Tasks/triage-agent-proposals.md",
-    "TaskNotes/Views/agenda-default.base",
-    "AgentMemory/Archive/Applied-Proposals/migration-hesa-to-airesearch-plan.md",
-    "AgentMemory/Archive/Applied-Proposals/work-handoff-set-v2-proposal.md",
-    "AgentMemory/Archive/Applied-Proposals",
-    "AgentMemory/Archive/Skill-Vendor-Backups/archify-pr/references/pr-workflow.md",
+    "TaskNotes/Tasks/Skill - vault review compression extraction.md",
+    "TaskNotes/Tasks/Pi-Bolt task queue watch.md",
+    "TaskNotes/Tasks/Option A.md",
+    "TaskNotes/Tasks/obsidian-relevance-ownership-decision.md",
+    "TaskNotes/Tasks/Not enough.md",
+    "TaskNotes/Tasks/Need to review.md",
+    "TaskNotes/Tasks/Be direct and clear.md",
+    "TaskNotes/Tasks/Ajustment.md",
+    "TaskNotes/Tasks/Agent progress notes + CLI status bar.md",
+    "TaskNotes/Tasks/30-min-loop-scorecard.md",
+    "AgentMemory/Archive/Kanban-Cleared-20261205/With loop findings propose changes.md",
+    "AgentMemory/Archive/Kanban-Cleared-20261205/Vault optimisation - compression consolidation skills.md",
+    "AgentMemory/Archive/Kanban-Cleared-20261205/triage-agent-proposals.md",
+    "AgentMemory/Archive/Kanban-Cleared-20261205/Skill - vault review compression extraction.md",
+    "AgentMemory/Archive/Kanban-Cleared-20261205/Pi-Bolt task queue watch.md",
+    "AgentMemory/Archive/Kanban-Cleared-20261205/Option A.md",
+    "AgentMemory/Archive/Kanban-Cleared-20261205/obsidian-relevance-ownership-decision.md",
+    "AgentMemory/Archive/Kanban-Cleared-20261205/Not enough.md",
+    "AgentMemory/Archive/Kanban-Cleared-20261205/Need to review.md",
+    "AgentMemory/Archive/Kanban-Cleared-20261205/Be direct and clear.md",
+    "AgentMemory/Archive/Kanban-Cleared-20261205/Ajustment.md",
+    "AgentMemory/Archive/Kanban-Cleared-20261205/Agent progress notes + CLI status bar.md",
+    "AgentMemory/Archive/Kanban-Cleared-20261205/30-min-loop-scorecard.md",
+    "AgentMemory/Archive/Kanban-Cleared-20261205/MANIFEST.txt",
+    "AgentMemory/Archive/Kanban-Cleared-20261205",
+    "TaskNotes/Views/calendar-default.base",
+    "TaskNotes/Views/kanban-default.base",
+    "TaskNotes/Views/mini-calendar-default.base",
+    "TaskNotes/Views/agent-notes.base",
+    "AgentMemory/AgentNotes",
+    "AgentMemory/Archive/Config-Backups/kanban-rename-20261205-172009.tar.gz",
+    "AgentMemory/Archive/Config-Backups",
+    "AgentMemory/Reports/sedPn28dd",
     "AgentMemory/Archive/Skill-Vendor-Backups/archify/story/brand.svg",
     "AgentMemory/Skills/pi-agent/archify/story/brand.svg",
     "AgentMemory/Skills/opencode/archify/story/brand.svg",

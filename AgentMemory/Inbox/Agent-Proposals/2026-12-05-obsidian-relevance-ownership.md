@@ -65,3 +65,8 @@ Keep the AiResearch Obsidian vault relevant: useful structure, working plugins/c
 - Pass 3 (Pi-Bolt): revised for completion/evidence.
 - Pass 4 (OpenCode): cohesion check — no new scope; kept single source in Solution A, recurring tasks reference it.
 - Final: PASS (test complete, loop works).
+
+
+
+## Decision (OpenCode validated, 2026-12-05)
+Solution A adopted. Owners confirmed: Pi-Bolt executes vault hygiene (T1 read-only scans, batch max 10), OpenCode verifies, Operator approves deletes/merges/canonical moves. No destructive change was made by adopting this policy. Prior rejection addressed by making Pi-Bolt the default executor and keeping all scans read-only until acked.

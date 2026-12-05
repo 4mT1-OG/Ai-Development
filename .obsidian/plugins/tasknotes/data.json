@@ -199,18 +199,6 @@
       "autoArchiveDelay": 5
     },
     {
-      "id": "ready-to-dispatch",
-      "value": "ready-to-dispatch",
-      "label": "Ready to dispatch",
-      "color": "#808080",
-      "isCompleted": false,
-      "isSkipped": false,
-      "excludeFromCycle": false,
-      "order": 2,
-      "autoArchive": false,
-      "autoArchiveDelay": 5
-    },
-    {
       "id": "in-progress",
       "value": "in-progress",
       "label": "In progress",
@@ -218,7 +206,7 @@
       "isCompleted": false,
       "isSkipped": false,
       "excludeFromCycle": false,
-      "order": 3,
+      "order": 2,
       "autoArchive": false,
       "autoArchiveDelay": 5
     },
@@ -230,7 +218,7 @@
       "isCompleted": false,
       "isSkipped": false,
       "excludeFromCycle": false,
-      "order": 4,
+      "order": 3,
       "autoArchive": false,
       "autoArchiveDelay": 5
     },
@@ -242,7 +230,7 @@
       "isCompleted": false,
       "isSkipped": false,
       "excludeFromCycle": false,
-      "order": 5,
+      "order": 4,
       "autoArchive": false,
       "autoArchiveDelay": 5
     },
@@ -253,7 +241,7 @@
       "color": "#00aa00",
       "isCompleted": true,
       "excludeFromCycle": false,
-      "order": 6,
+      "order": 5,
       "autoArchive": false,
       "autoArchiveDelay": 5,
       "isSkipped": false
@@ -329,7 +317,32 @@
   "apiPort": 8080,
   "enableMCP": false,
   "webhooks": [],
-  "userFields": [],
+  "userFields": [
+    {
+      "id": "owner",
+      "displayName": "Owner",
+      "key": "owner",
+      "type": "text"
+    },
+    {
+      "id": "next_agent",
+      "displayName": "Next agent",
+      "key": "next_agent",
+      "type": "text"
+    },
+    {
+      "id": "progress",
+      "displayName": "Progress",
+      "key": "progress",
+      "type": "text"
+    },
+    {
+      "id": "blocked_reason",
+      "displayName": "Blocked reason",
+      "key": "blocked_reason",
+      "type": "text"
+    }
+  ],
   "modalFieldsConfig": {
     "version": 1,
     "fields": [

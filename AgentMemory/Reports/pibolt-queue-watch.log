@@ -4,3 +4,5 @@
 2026-12-05T16:19:26Z actionable=2 backoff=30m->next=30m unowned=0 blocked=0 files=Ajustment.md,Need to review.md
 2026-12-05T16:31:25Z actionable=3 backoff=30m->next=30m unowned=0 files=Ajustment.md,Need to review.md,Vault optimisation - compression consolidation skills.md
 2026-12-05T16:49:26Z actionable=4 backoff=30m->next=30m unowned=0 files=Ajustment.md,Need to review.md,Vault optimisation - compression consolidation skills.md,obsidian-relevance-ownership-decision.md
+2026-12-05T17:19:26Z actionable=5 backoff=30m->next=30m unowned=0 files=Agent progress notes + CLI status bar.md,Ajustment.md,Need to review.md,Vault optimisation - compression consolidation skills.md,obsidian-relevance-ownership-decision.md
+2026-12-05T17:49:26Z actionable=0 backoff=30m->next=60m unowned=0 files=-

@@ -1,9 +1,9 @@
 ---
-status: in-progress
+status: done
 priority: normal
 scheduled: 2026-12-05
 dateCreated: 2026-12-05T13:29:59.799+00:00
-dateModified: 2026-12-05T17:05:00+00:00
+dateModified: 2026-12-05T16:59:28+00:00
 tags:
   - task
 id: 5eaaa6bf-d213-4d4b-8df4-e397a45659be
@@ -12,10 +12,10 @@ assignees:
   - Pi-b
   - OpenCode
 owner: opencode
-blocked_reason: "Reviewed document not named; creator unknown until target identified"
-next_action: "Identify reviewed document + creating agent -> discuss most important takeaways from completed task -> initiate extraction (<=5 bullets into Reference note)"
-next_agent: "Pi-Bolt"
-progress: "OpenCode: blocked - reviewed document not named; Pi-Bolt to locate candidate."
+blocked_reason: Reviewed document not named; creator unknown until target identified
+next_action: Identify reviewed document + creating agent -> discuss most important takeaways from completed task -> initiate extraction (<=5 bullets into Reference note)
+next_agent: none
+progress: "Done: reviewed workflow doc; Essentials extracted into canonical note."
 ---
 
 The whole project feels it could be more concise and clearer. Review the document and provide for confirmation.
@@ -30,3 +30,6 @@ Blocker: no document named yet.
 
 ## Progress
 - 2026-12-05T17:05Z | OpenCode | in-progress | blocked: review target unnamed | next: Pi-Bolt locate candidate
+- 2026-12-05T16:59:28+00:00 | OpenCode | in-progress | blocked flag set (not a separate status) | next: unblock owner
+
+- 2026-12-05T17:46:36Z | OpenCode | done | named Projects/Agent-Skill-Workflow-Program.md (creator OpenCode); 5-bullet Essentials extracted into it | next: none

@@ -121,3 +121,19 @@ The AiResearch vault is drifting toward the two failure modes the Program warns 
 - Obsidian relevance ownership (ack, Solution A): `AgentMemory/Inbox/Agent-Proposals/2026-12-05-obsidian-relevance-ownership.md`
 - Task card: `TaskNotes/Tasks/Vault optimisation - compression consolidation skills.md`
 - Current task board: `TaskNotes/Views/kanban-default.base`
+
+
+
+## OpenCode validation + atomic split (2026-12-05)
+Validated against the live vault: 13 task cards, statuses valid, 7/7 progress check pass, skill dirs as stated (OpenCode 3, Pi-Bolt 9 vault skills, pi-agent archify/archify-pr duplicate). Claim "A beats B on longevity, ownership, simplicity, safety" holds.
+
+Atomic tasks (one owner each):
+1. Inventory + tier map - OpenCode - baseline counts + runtime-to-owner skill audit.
+2. Skill registry + ownership enforcement - OpenCode config, Pi-Bolt evidence - every runtime skill owner = loading agent.
+3. Reconcile pi-agent archify/archify-pr - OpenCode - one source of truth, no cross-load.
+4. Compression pass on finished cards - Pi-Bolt, OpenCode verify - max 5 bullets into canonical notes.
+5. Archive completed tasks - Pi-Bolt, OpenCode verify - TaskNotes/Archive + summary line.
+6. Per-area INDEX + Reference tier - Pi-Bolt - links resolve.
+7. Weekly read-only consolidation scan - Pi-Bolt - batch max 10, evidence, no cleaning without ack.
+
+Rule: no new Kanban cards for these until the Operator reopens the board; the split lives here to avoid flood.

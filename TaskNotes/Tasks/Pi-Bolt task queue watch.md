@@ -1,24 +1,28 @@
 ---
 id: 20261205-pibolt-queue-watch
 title: Pi-Bolt task queue watch
-status: ready-to-dispatch
+status: in-progress
 priority: normal
 scheduled: 2026-12-05
 projects:
   - "[[Agent-Skill-Workflow-Program]]"
+  - "[[obsidian-relevance-ownership-decision-DRAFT]]"
 assignees:
   - Pi-Bolt
+  - OpenCode
+  - Pi
 tags:
   - task
   - agent-loop
   - recurring
 dateCreated: 2026-12-05T14:35:00+00:00
-dateModified: 2026-12-05T17:05:00+00:00
+dateModified: 2026-12-05T17:18:17.594+00:00
 recurrence: RRULE:FREQ=MINUTELY;INTERVAL=30
 owner: Pi-Bolt
 next_action: Recurring 30-min queue watch (excluded from stuck checks)
-next_agent: "Pi-Bolt"
-progress: "Pi-Bolt: 30-min queue watch active."
+next_agent: Pi-Bolt
+progress: Recurring 30-min watch validated and active.
+tasknotes_manual_order: tnupeiririrh
 ---
 
 Pi-Bolt is responsible for queue watch (every 30 min):
@@ -32,3 +36,6 @@ OpenCode then frames plan/tasks and dispatches relevant agents for assistance/co
 
 ## Progress
 - 2026-12-05T17:05Z | Pi-Bolt | ready-to-dispatch | recurring 30-min watch active | next: Pi-Bolt
+
+- 2026-12-05T17:29:02Z | Pi-Bolt | in-progress | recurring 30-min watch active | next: Pi-Bolt
+- 2026-12-05T17:46:42Z | OpenCode | in-progress | validated: automation aut_246c9e51e001qz7T3uamdF8Io6 active (30 min), script runs | next: Pi-Bolt

@@ -1,8 +1,8 @@
 ---
 id: 20261205-vault-optimisation
 title: "Vault optimisation: compression, consolidation, skills"
-status: planning
-priority: high
+status: done
+priority: normal
 due: 2026-12-12
 scheduled: 2026-12-05
 projects:
@@ -11,17 +11,17 @@ assignees:
   - OpenCode
   - Pi
   - Pi-Bolt
-owner: opencode
+owner: Pi
 tags:
   - task
   - vault
   - optimisation
 dateCreated: 2026-12-05T15:45:00+00:00
-dateModified: 2026-12-05T17:05:00+00:00
+dateModified: 2026-12-05T17:16:00.141+00:00
 tasknotes_manual_order: tnpeiriririq
-next_action: "Await Pi plan draft; OpenCode validate/split atomic tasks; dispatch"
-next_agent: "Pi-Bolt"
-progress: "OpenCode: Pi plan draft received; validating and splitting tasks."
+next_action: Await Pi plan draft; OpenCode validate/split atomic tasks; dispatch
+next_agent: none
+progress: "Done: plan validated and split into atomic tasks in the plan note."
 ---
 
 # Vault optimisation (compression, consolidation, skills)
@@ -75,3 +75,6 @@ Implications for plan: must define per-agent skill directories + enforcement (se
 
 ## Progress
 - 2026-12-05T17:05Z | OpenCode | planning | Pi plan DRAFT received | next: OpenCode validate + split
+- 2026-12-05T16:58:54+00:00 | OpenCode | in-progress | dispatched to Pi for plan review + split | next: OpenCode confirm
+
+- 2026-12-05T17:46:36Z | OpenCode | done | plan validated; atomic split (7 tasks) recorded in plan; no new cards | next: none

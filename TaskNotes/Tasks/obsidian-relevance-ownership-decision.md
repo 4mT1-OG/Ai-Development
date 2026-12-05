@@ -1,8 +1,8 @@
 ---
 id: 20261205-obsidian-ownership
 title: Obsidian relevance ownership decision
-status: planning
-priority: high
+status: done
+priority: normal
 due: 2026-12-05
 scheduled: 2026-12-05
 projects:
@@ -12,16 +12,16 @@ assignees:
 tags:
   - task
 dateCreated: 2026-12-05T08:10:00+00:00
-dateModified: 2026-12-05T17:05:00+00:00
+dateModified: 2026-12-05T17:16:06.266+00:00
 blockedBy:
   - uid: "[[Need to review]]"
     reltype: FINISHTOSTART
 tasknotes_manual_order: tnhpeiririri
-owner: opencode
+owner: Pi-Bolt
 blocked_reason: Operator rejected prior draft; requires fully agented Pi-Bolt hygiene
 next_action: Revise draft via Pi planning -> OpenCode validate -> resubmit final confirmation
-next_agent: Pi-Bolt
-progress: "OpenCode: prior draft rejected; revising with fully agented Pi-Bolt hygiene."
+next_agent: none
+progress: "Done: Solution A adopted; ownership recorded; no destructive change."
 ---
 
 Review and ack proposal: `AgentMemory/Inbox/Agent-Proposals/2026-12-05-obsidian-relevance-ownership.md`.
@@ -34,3 +34,7 @@ Status corrected from invalid `none` -> `planning`. Operator direction: fully ag
 
 ## Progress
 - 2026-12-05T17:05Z | OpenCode | planning | prior draft rejected | next: Pi-Bolt revise draft
+- 2026-12-05T16:58:54+00:00 | OpenCode | in-progress | dispatched to Pi-Bolt to revise | next: OpenCode verify
+- 2026-12-05T16:59:28+00:00 | OpenCode | in-progress | blocked flag set (not a separate status) | next: unblock owner
+
+- 2026-12-05T17:46:36Z | OpenCode | done | Solution A validated and recorded in proposal; owners confirmed | next: none

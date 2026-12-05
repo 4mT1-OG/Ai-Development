@@ -71,4 +71,8 @@ views:
     columnWidth: 280
     hideEmptyColumns: false
     collapsedColumns: "{}"
-    columnOrder: '{"note.status":["proposition","planning","ready-to-dispatch","in-progress","verification","final-confirmation","done"]}'
+    columnOrder: '{"note.status":["proposition","planning","in-progress","final-confirmation","verification","done"]}'
+  - type: tasknotesTaskList
+    name: View
+  - type: table
+    name: View 2

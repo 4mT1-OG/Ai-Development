@@ -20,8 +20,14 @@ blockedBy:
   - uid: "[[Using the]]"
     reltype: FINISHTOSTART
 tasknotes_manual_order: tnnwnwnwnwnw
-next_agent: "none"
+next_agent: none
+progress: Done (pre-existing).
 ---
 
 Fill scorecard with evidence when window ends (07:50:00Z).
 Source: `AgentMemory/Reports/2026-12-05-30min-loop.md`
+
+
+
+## Progress
+- 2026-12-05T17:46:59Z | OpenCode | done | completed (pre-existing card) | next: none

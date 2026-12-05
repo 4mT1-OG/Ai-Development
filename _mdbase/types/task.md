@@ -24,7 +24,6 @@ schema:
         enum: &a1
           - proposition
           - planning
-          - ready-to-dispatch
           - in-progress
           - verification
           - final-confirmation
@@ -77,6 +76,9 @@ schema:
       progress:
         type: string
         description: One-line latest progress, shown on the Kanban card.
+      blocked_reason:
+        type: string
+        description: Why an in-progress task is blocked; not a status.
       attachments:
         type: array
         items:

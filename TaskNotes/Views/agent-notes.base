@@ -1,0 +1,18 @@
+filters:
+  and:
+    - file.inFolder("AgentMemory/AgentNotes")
+views:
+  - type: table
+    name: Agent Notes
+    order:
+      - file.name
+      - agent
+      - state
+      - current_prompt
+      - stuck_at
+      - needs_help
+      - completing
+      - updated
+    sort:
+      - property: agent
+        direction: ASC
