@@ -17,8 +17,6 @@ kanban-plugin: basic
 
 - [ ] **30min-loop scorecard** | owner: OpenCode | finalize at T+30 with evidence | pending end of window | 2026-12-05
 
-## In Review (Orchestrator verifying)
-
 ## Blocked
 
 ## Done

@@ -55,6 +55,8 @@ Continuously identify, implement, and validate the skills/tools/workflows agents
 - [ ] Efficiency/longevity/safety are treated as primary goals, not afterthoughts.
 
 ## Agent roles (current)
+
+**Policy (2026-12-05):** Pi and Pi-Bolt may use cloud or local models as needed; local-model integration alternatives will be explored. Model choice does not change remit. **Only 1 responsible party for task completion per task.**
 | Agent | Role | Default scope | Guardrails |
 |---|---|---|---|
 | OpenCode | Orchestrator / reviewer / integrator | plan, delegate, verify, integrate, report | evidence over claims; approvals for risky actions; no sudo without approval |
