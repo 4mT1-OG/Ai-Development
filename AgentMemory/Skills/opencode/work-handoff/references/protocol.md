@@ -11,6 +11,9 @@ Full contract for T2 / disputed / high-risk handoffs. The operational skill is `
 `handoff_id, schema_version, parent_run_id, task_id, created_at, sender, receiver, orchestrator, owner, objective, why, scope, out_of_scope, inputs, context_refs, context_version, constraints, authority, allowed_tools, forbidden_actions, deliverable, acceptance, success_evidence, status, next_step, open_questions, assumptions, risks, approvals_required, retry_policy, loop_guard, checkpoint, safe_recovery_point, timeout_ms, deadline, fallback, escalation, notification, privacy, history_strategy, dedupe_key, idempotent`.
 
 Unknowns = `unknown`/`not_provided` (never inferred). Missing/stale/contradictory/unverifiable required info => clarify/reject/escalate.
+Readiness gate before dispatch: objective bounded, owner set, inputs resolvable, acceptance testable, authority sufficient, rollback/verify path known.
+Context freshness: include `context_version` (timestamp/commit/hash) when inputs can change; if refs changed since creation, revalidate or reissue. Source-of-truth on conflict: task record > referenced artifact/path > chat.
+Promote to T2 when any side effect, shared-state mutation, uncertain idempotency, or risky/irreversible action exists.
 
 ## Retry taxonomy
 - Retry only when: correctable + no prior side effect (or verified) + safe + within budget + changed condition.
@@ -40,11 +43,14 @@ Unknowns = `unknown`/`not_provided` (never inferred). Missing/stale/contradictor
 Original goal (verbatim); current state (completed/in_progress/blocked/unverified separated); side effects + pending/partial; why stopped (trigger+evidence); round ledger ref; tried/not tried/hypotheses ruled out; preserved inputs/tool results; what is needed (specific); resume instructions (checkpoint+safe recovery); safe_to_retry yes/no + why; owner.
 
 ## Roles (strict)
-- **Orchestrator:** clarify outcome (10–20% clear), package contract, one owner, atomic transfer, enforce budgets/loop rules, verify evidence, replan (first step 90%, <=30% ahead, 10 back/10 forward), track, escalate. No silent scope/owner/permission change.
+- **Orchestrator:** clarify outcome (10–20% clear), package contract, one owner, atomic transfer, enforce budgets/loop rules, verify evidence, replan (first step 90%, <=30% ahead, 10 back/10 forward), track, escalate. No silent scope/owner/permission change. Solo mode: sender may equal orchestrator; owner must still be named.
 - **Colleague:** validate; explicit accept/reject; stay in scope; allowed tools only; preserve inputs/results; verify before retry; stop after two identical; structured result + safe recovery. No hidden retry/scope expansion.
 - **Reviewer:** independent PASS/FAIL/REVIEW on real artifacts; no self-comparison/modify-to-pass.
 - **Human:** control/approve/cancel/resolve conflicts.
 - **Runtime:** enforce schema, least privilege, caps, retry rules, no non-idempotent retry, loop detection, atomic ownership, checkpoints, audit.
+
+## Multi-handoff plans
+For large work use a plan record: parent objective, child handoff IDs, depends_on/blocks, join condition, global budget/owner, shared-resource locks. Keep child handoffs small (one owner each).
 
 ## Record locations (default)
 - **T1:** ACTIVE-TASKS tracking row (+ handoff message).

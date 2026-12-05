@@ -11,17 +11,30 @@
             "id": "86448860c25abdb5",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "bases",
               "state": {
-                "file": "Planing workarround.md",
-                "mode": "source",
-                "source": false
+                "file": "TaskNotes/Views/kanban-default.base",
+                "viewName": "Kanban Board"
               },
-              "icon": "lucide-file",
-              "title": "Planing workarround"
+              "icon": "tasknotes-simple",
+              "title": "kanban-default"
+            }
+          },
+          {
+            "id": "877a6de62c621f54",
+            "type": "leaf",
+            "state": {
+              "type": "bases",
+              "state": {
+                "file": "BASE.base",
+                "viewName": "View"
+              },
+              "icon": "lucide-table",
+              "title": "BASE"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -93,15 +106,15 @@
                       "conversationId": "conv-1796446634510-2jbyz58wu"
                     },
                     {
-                      "tabId": "tab-1796448808517-0ejcnhd",
+                      "tabId": "tab-1796451315525-8d5bi7v",
                       "conversationId": "conv-1796446634510-2jbyz58wu",
                       "preview": true
                     }
                   ],
-                  "activeTabId": "tab-1796448808517-0ejcnhd",
+                  "activeTabId": "tab-1796451315525-8d5bi7v",
                   "expandedTitleTabIds": [
                     "tab-1796445497033-xj8n4ok",
-                    "tab-1796448808517-0ejcnhd"
+                    "tab-1796451315525-8d5bi7v"
                   ]
                 }
               },
@@ -113,7 +126,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 411.5
+    "width": 781.5
   },
   "right": {
     "id": "37b468d44322a5cc",
@@ -129,7 +142,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Planing workarround.md",
+                "file": "BASE.base",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -177,7 +190,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Planing workarround.md",
+                "file": "BASE.base",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -202,7 +215,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Planing workarround.md",
+                "file": "BASE.base",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -215,7 +228,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 300,
+    "collapsed": true
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -238,23 +252,37 @@
       "tasknotes:Create new task": false
     }
   },
-  "active": "86448860c25abdb5",
+  "active": "877a6de62c621f54",
   "lastOpenFiles": [
-    "BASE.base",
     "Planing workarround.md",
+    "BASE.base",
+    "copilot/skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md",
+    "copilot/skills/obsidian-bases/references/EXAMPLES.md",
+    "Projects/Agent-Skill-Workflow-Program.md",
+    "Projects/smoUI smoke ObsaliResearch (read-only first prompt) — operator.md",
+    "TaskNotes/Views/kanban-default.base",
+    "TaskNotes/Views/mini-calendar-default.base",
+    "TaskNotes/Views/relationships.base",
+    "AgentMemory/Tasks/BOARD.md",
+    "TaskNotes/Views/agenda-default.base",
+    "TaskNotes/Views/calendar-default.base",
+    "TaskNotes/Views/pomodoro-stats.base",
+    "TaskNotes/Views/tasks-default.base",
+    "AgentMemory/Skills/opencode/work-handoff/references/protocol.md.bak-20261205-v2",
+    "AgentMemory/Skills/opencode/work-handoff/SKILL.md.bak-20261205-v2",
+    "AgentMemory/Inbox/Agent-Proposals/2026-12-05-skill-source-of-truth-policy.md",
+    "AgentMemory/Templates/Plan-Decomposition.md",
+    "AgentMemory/Inbox/Agent-Proposals/2026-12-05-skill-vault-audit-integration-plan.md",
+    "AgentMemory/Inbox/Agent-Proposals/2026-12-05-skill-registry.md",
+    "AgentMemory/Reports/2026-12-05-drift-audit.md",
+    "AgentMemory/Templates/Drift-Audit-Checklist.md",
+    "AgentMemory/Templates/T1-Handoff.md",
+    "AgentMemory/Templates/T2-Handoff.md",
+    "AgentMemory/Templates/Skill-Gap.md",
     "AgentMemory/Reports/2026-12-05-setup-audit.md",
     "AgentMemory/Reports/Diagrams/README.md",
     "AgentMemory/Skills/opencode/work-handoff/SKILL.md",
-    "AgentMemory/Reports/Diagrams/architecture-agent-orchestration-20261205-033500/candidate.json",
-    "AgentMemory/Reports/Diagrams/architecture-agent-orchestration-20261205-033500/agent-orchestration.html",
-    "AgentMemory/Reports/Diagrams/architecture-agent-orchestration-20261205-033500/agent-orchestration.finalize.json",
-    "AgentMemory/Reports/Diagrams/architecture-agent-orchestration-20261205-033500/agent-orchestration.finalize-summary.json",
-    "AgentMemory/Reports/Diagrams/architecture-agent-orchestration-20261205-033500/agent-orchestration.delivery.json",
-    "AgentMemory/Reports/Diagrams/architecture-agent-orchestration-20261205-033500/agent-orchestration.browser-check.json",
-    "AgentMemory/Reports/Diagrams/architecture-agent-orchestration-20261205-033500",
-    "AgentMemory/Reports/Diagrams",
     "AgentMemory/Skills/opencode/archify-pr/references/pr-workflow.md",
-    "AgentMemory/Skills/opencode/archify-pr/bin/archify-pr.mjs",
     "AgentMemory/Skills/opencode/archify-pr/SKILL.md",
     "AgentMemory/Skills/opencode/archify/story/vendor/README.md",
     "AgentMemory/Skills/opencode/archify/story/brand.svg",
@@ -262,20 +290,6 @@
     "AgentMemory/Skills/opencode/archify/references/viewer-runtime.md",
     "AgentMemory/Skills/opencode/archify/references/update-awareness.md",
     "AgentMemory/Skills/opencode/archify/references/story-authoring.md",
-    "AgentMemory/Skills/opencode/archify/references/repository-authoring.md",
-    "AgentMemory/Skills/opencode/archify/references/pr-review.md",
-    "AgentMemory/Skills/opencode/archify/references/explainer-authoring.md",
-    "AgentMemory/Skills/opencode/archify/references/delivery-contract.md",
-    "AgentMemory/Skills/opencode/archify/references/brand-marks.md",
-    "AgentMemory/Skills/opencode/archify/references/authoring-defaults.md",
-    "AgentMemory/Skills/opencode/archify/references/authoring-contract.md",
-    "AgentMemory/Skills/opencode/archify/references/architecture-layout-repair.md",
-    "AgentMemory/Skills/opencode/archify/modules/code-analysis/import/vendor/README.md",
-    "AgentMemory/Skills/opencode/archify/modules/code-analysis/import/vendor/OASIS-LICENSE.md",
-    "AgentMemory/Skills/opencode/archify/modules/code-analysis/docs/USAGE.md",
-    "AgentMemory/Skills/opencode/archify/modules/code-analysis/docs/TS-UPSTREAM-LEDGER.md",
-    "AgentMemory/Skills/opencode/archify/modules/code-analysis/docs/TS-SDK-PROBE.md",
-    "AgentMemory/Skills/opencode/archify/modules/code-analysis/docs/TS-REAL-PROJECT-ACCEPTANCE.md",
     "Untitled.canvas"
   ]
 }

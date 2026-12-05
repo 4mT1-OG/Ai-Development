@@ -6,14 +6,22 @@
   "serviceTier": "default",
   "enableAutoTitleGeneration": true,
   "titleGenerationLocale": "en",
-  "titleGenerationModel": "",
+  "titleGenerationModel": "opencode:opencode/hy4-flash-free",
   "showTabTitlesByDefault": true,
   "chatFontScale": 100,
   "excludedTags": [],
   "mediaFolder": "",
   "systemPrompt": "",
-  "sharedEnvironmentVariables": "",
-  "envSnippets": [],
+  "sharedEnvironmentVariables": " PATH=/home/amti/.local/bin:/home/amti/.opencode/bin:/usr/local/bin:/usr/bin:/bin",
+  "envSnippets": [
+    {
+      "id": "snippet-1796452135240",
+      "name": "Home",
+      "description": "12",
+      "envVars": " PATH=/home/amti/.local/bin:/home/amti/.opencode/bin:/usr/local/bin:/usr/bin:/bin",
+      "scope": "shared"
+    }
+  ],
   "keyboardNavigation": {
     "scrollUpKey": "w",
     "scrollDownKey": "s",
@@ -49,7 +57,7 @@
       "visibleModels": [],
       "modelAliases": {},
       "environmentVariables": "",
-      "environmentHash": "",
+      "environmentHash": "runtime-input:v1:accf39aa88b10c53bbcd32490155a609b5b390e7c9f448fa34d49d3e36a2ffec",
       "selectedModels": []
     },
     "codex": {
@@ -64,7 +72,7 @@
       "responseVerbosity": "default",
       "reasoningSummary": "detailed",
       "environmentVariables": "",
-      "environmentHash": "",
+      "environmentHash": "runtime-input:v1:b13cb6d3f2e09b25358e02635b13ce3d2446d209c94f2dd4cf2fc43d331ea40c",
       "installationMethodsByHost": {},
       "wslDistroOverridesByHost": {},
       "selectedModels": []
@@ -78,7 +86,7 @@
       "cliPath": "",
       "cliPathsByHost": {},
       "environmentVariables": "",
-      "environmentHash": "",
+      "environmentHash": "runtime-input:v1:013b60d1981c9ba291170e2e47bc25ea462a9525b6035a3b2e3ba334b2fe21a0",
       "visibleModels": [],
       "modelAliases": {},
       "preferredReasoningByModel": {},
@@ -103,10 +111,12 @@
       "cliPath": "",
       "cliPathsByHost": {},
       "enabled": true,
-      "environmentHash": "",
+      "environmentHash": "runtime-input:v1:59f618f4df59377ccd4eeeae5e76ca23a3cd198126f2e27695314fa199daf605",
       "environmentVariables": "",
       "modelAliases": {},
-      "preferredThinkingByModel": {},
+      "preferredThinkingByModel": {
+        "opencode/hy4-flash-free": "high"
+      },
       "thinkingOptionsByModel": {
         "console-nvidia/thinkingmachines/inkling-2-small": [
           {
@@ -188,20 +198,41 @@
       "installationMethodsByHost": {},
       "wslDistroOverridesByHost": {},
       "cliPath": "",
-      "cliPathsByHost": {},
+      "cliPathsByHost": {
+        "device-cc2d102d3eaa0e773a678d891202aed899c7fcd91e4cd0806c12e6e96fb903f4": "/home/amti/.local/bin/pi"
+      },
       "enabled": true,
-      "environmentHash": "",
-      "environmentVariables": "",
+      "environmentHash": "runtime-input:v1:0d57066b1260bb0326d823ccb725db9e1df2cf9e54da0a4e215043d2d92c19ec",
+      "environmentVariables": " PATH=/home/amti/.local/bin:/home/amti/.opencode/bin:/usr/local/bin:/usr/bin:/bin",
       "modelAliases": {},
       "preferredThinkingByModel": {},
-      "visibleModels": [],
-      "selectedModels": []
+      "visibleModels": [
+        "pi:llama-server/ornith-ai/Ornith-1.5-9B-GGUF:Q4_K_M"
+      ],
+      "selectedModels": [
+        {
+          "api": "openai-completions",
+          "contextWindow": 128000,
+          "encodedId": "pi:llama-server/ornith-ai/Ornith-1.5-9B-GGUF:Q4_K_M",
+          "id": "ornith-ai/Ornith-1.5-9B-GGUF:Q4_K_M",
+          "input": [
+            "text"
+          ],
+          "label": "ornith-ai/Ornith-1.5-9B-GGUF:Q4_K_M",
+          "maxTokens": 16384,
+          "provider": "llama-server",
+          "reasoning": false,
+          "thinkingLevels": [
+            "off"
+          ]
+        }
+      ]
     }
   },
   "settingsProvider": "opencode",
   "lastSelectedChatModel": {
     "providerId": "opencode",
-    "model": "opencode:opencode/iceman-free"
+    "model": "opencode:opencode/hy4-flash-free"
   },
   "inlineEditModel": null,
   "savedProviderModel": {
@@ -213,7 +244,9 @@
   "savedProviderServiceTier": {},
   "savedProviderPermissionMode": {
     "claude": "auto",
-    "opencode": "normal"
+    "opencode": "normal",
+    "codex": "auto-review",
+    "deepseek": "normal"
   },
   "enableAutoScroll": true,
   "enableFlavorTexts": true,
@@ -226,11 +259,11 @@
   "enableDualPane": true,
   "dualPaneSide": "right",
   "restoreTabsOnStartup": true,
-  "allowPluginAPIActions": false,
+  "allowPluginAPIActions": true,
   "skillsSynced": false,
   "sessionManagerOrganization": "list",
   "sessionManagerSort": "last-updated",
-  "sessionAutoArchiveAfter": "off",
+  "sessionAutoArchiveAfter": "7d",
   "pinnedLinkedContentPaths": [],
   "hiddenCommands": []
 }

@@ -21,10 +21,17 @@ Do not blindly overwrite canonical files. No `sudo` unless approved. No secrets 
 |---|---|---|---|
 | **T0 note** | FYI/context, no ownership transfer | objective, context ref, sender, owner=sender, next step | no |
 | **T1 delegate** | bounded read/analysis/reversible, no external side effect | id,sender,receiver,orchestrator,owner, objective, scope/out, inputs+refs, deliverable, acceptance, timeout, next step, status | no if within policy |
-| **T2 execute** | write/delete/send/deploy/external/shared-state/irreversible | full contract + approvals + rollback + idempotency/side-effect ledger + checkpoint | yes (`Action | Why | Risk/rollback | Approve? yes/no`) |
+| **T2 execute** | write/delete/send/deploy/external/shared-state/irreversible/uncertain idempotency | full contract + approvals + rollback + idempotency/side-effect ledger + checkpoint | yes (`Action | Why | Risk/rollback | Approve? yes/no`) |
+
+**Promote to T2** when there is any side effect, shared-state mutation, uncertain idempotency, or risky/irreversible action.
 
 ## Required contract (T1/T2; unknown = `unknown`)
 `handoff_id, schema_version=work-handoff/v1, created_at, sender, receiver, orchestrator, owner, objective, scope, out_of_scope, inputs/context_refs, constraints, authority, allowed_tools, forbidden_actions, deliverable, acceptance, success_evidence, status, next_step`. T2 also: `retry_policy, loop_guard, checkpoint/safe_recovery_point, timeout_ms/deadline, fallback, escalation, approvals_required, privacy, dedupe_key, idempotent`.
+
+**Readiness gate (before dispatch):** objective bounded, owner set, inputs resolvable, acceptance testable, authority sufficient, rollback/verify path known.
+**Context freshness:** include `context_version` (timestamp/commit/hash) when inputs can change; if refs changed since handoff creation, revalidate or reissue. Source-of-truth on conflict: task record > referenced artifact/path > chat.
+**Acceptance (optional, recommended):** `verification_commands`, `required_artifacts`, `pass_criteria`.
+**Solo mode:** sender may equal orchestrator; owner must still be named.
 
 **Status (canonical):** `pending, in_progress, blocked, needs_review, completed, cancelled, failed, unknown`. (Extended labels like `accepted/rejected/returned/transfer_failed` only when tracked.)
 
@@ -45,6 +52,7 @@ Do not blindly overwrite canonical files. No `sudo` unless approved. No secrets 
 - `max_retries_per_step=2`, `max_handoff_depth=2`, `no_progress_rounds=2`, timeout required.
 - T1 record: ACTIVE-TASKS row (+ message). T2 record: `AgentMemory/Tasks/<handoff_id>.md` + ACTIVE-TASKS row.
 - Verification owner: orchestrator or named reviewer (not producer alone for risky changes).
+- Multi-handoff work: use a plan/decomposition record (parent objective, child handoff IDs, depends_on/blocks, join condition, global budget). See `AgentMemory/Templates/Plan-Decomposition.md`.
 
 ## Templates
 

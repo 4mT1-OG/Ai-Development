@@ -1,0 +1,115 @@
+---
+title: Agent Skill & Workflow Program
+date: 2026-12-05
+status: active
+owner: operator
+orchestrator: opencode
+related:
+  - "[[../AgentMemory/Inbox/Agent-Proposals/work-handoff-set-v2-proposal]]"
+  - "[[../AgentMemory/Inbox/Agent-Proposals/2026-12-05-skill-vault-audit-integration-plan]]"
+  - "[[../AgentMemory/Inbox/Agent-Proposals/2026-12-05-skill-registry]]"
+  - "[[../AgentMemory/Reports/2026-12-05-setup-audit]]"
+---
+
+Audit by Orchestration Attribute
+Attribute	Rating	Evidence in work-handoff	Gaps / Risks
+Clear goals & success criteria	Strong	Requires objective, deliverable, acceptance, success_evidence; T2 adds why; result must report evidence/checked vs not checked.	Acceptance is free-form text; no machine-verifiable schema or test command field.
+Task decomposition	Partial	Enforces “one bounded objective” and scope/out_of_scope; budgets include max_handoff_depth.	No guidance for decomposing a large goal into multiple handoffs, mapping dependencies, or defining parent/child plan structure (beyond parent_run_id in T2).
+Explicit roles & ownership	Strong	sender/receiver/orchestrator/owner; “One owner at a time”; atomic transfer (offered → accepted/rejected → owner_changed); no silent acceptance/scope/ownership drift; role duties defined.	Small ambiguity in solo/small setups where sender=orchestrator (acceptable, but could be stated explicitly).
+Structured handoffs & interfaces	Strong	Versioned contract (work-handoff/v1), required fields, T0/T1/T2 tiers, templates for handoff and result, canonical status taxonomy, explicit acceptance responses.	T1 omits some T2 fields (context_version, dedupe/idempotency, checkpoint) by design; borderline cases may be under-specified if mis-tiered.
+Shared context & state	Adequate	Requires inputs/context_refs; T2 adds context_version; protocol rejects stale/missing/contradictory required info; requires re-reading state before risky retry; records in ACTIVE-TASKS.md and AgentMemory/Tasks/<id>.md.	No explicit “source of truth” rule for conflicting refs; no artifact registry/checksum/version freshness mechanism; T0/T1 can pass stale refs with less guardrail.
+Control flow & scheduling	Adequate	Agent Manager mapping (task, send_session, wait_for_session, read_session); “one agent per workstream”; timeouts/budgets; max handoff depth/retries/no-progress rounds.	No explicit DAG/parallel-join model, priority/queueing, cancellation propagation, or global orchestrator run budget across related handoffs.
+Observability & traceability	Strong	ACTIVE-TASKS tracking row, T2 task record, round ledger, escalation packet, message_status/read_session verification, result must include side effects/partial work/unknowns/safe recovery point.	Ledger format is manual/Markdown; no required structured IDs for artifacts/commands, which limits automated auditing.
+Verification & quality gates	Strong	“Evidence over claims”; completed only when acceptance met with evidence; risky changes require independent verification owner (not producer alone); reviewer role gives PASS/FAIL/REVIEW on real artifacts.	No standard verification checklist by task type (code/test/docs/data mutation); “evidence” quality can vary unless acceptance is concrete.
+Robust error handling & recovery	Strong	Retry taxonomy, backoff/idempotency for transient errors, verify-before-retry for unknown outcomes, no blind retry for non-idempotent work, same-signature stop rule, partial-side-effect handling, checkpoint/safe recovery point, fallback/escalation.	Depends on disciplined agent behavior; runtime enforcement is described as a role but not guaranteed by this skill alone.
+Governance, safety & human escalation	Strong	T2 approvals (`Action	Why
+High-Priority Recommendations
+Add a decomposition/coordination template for multi-handoff work.
+Include: parent objective, child handoff IDs, dependencies (blocks/blocked_by), join condition, and global budget/owner.
+
+Make context freshness explicit.
+Require context_version (or commit/hash/timestamp) for T1 when inputs can change; add a rule: “if ref changed since handoff creation, revalidate or reissue handoff.”
+
+Strengthen acceptance into verifiable checks.
+Add optional fields: verification_commands, required_artifacts, expected_schema, pass_criteria. This makes orchestrator/reviewer checks less subjective.
+
+Define concurrency/conflict rules beyond files.
+Cover shared docs, external systems, deploy targets, and message channels; require a lock/resource owner or serialized execution for non-idempotent shared resources.
+
+Add a compact “handoff readiness” gate.
+Before dispatch: objective bounded, owner set, inputs resolvable, acceptance testable, authority sufficient, rollback/verify path known. Reject/escalate if any fail.
+
+Bottom Line
+work-handoff aligns well with successful agent orchestration: it is strongest where orchestration usually fails—ownership, handoff clarity, verification, and safe recovery. To make it excellent for larger multi-agent runs, add first-class support for plan decomposition, dependency tracking, and machine-checkable acceptance.# Agent Skill & Workflow Program (Continuous)
+
+## Mission
+Continuously identify, implement, and validate the skills/tools/workflows agents need so delegated work is completed to a high standard with safe, efficient, durable operation.
+
+## Success criteria
+- [ ] Every delegated task has a clear contract (owner, scope, acceptance, evidence, next step).
+- [ ] Agents receive tasks matched to their role and available skills/tools.
+- [ ] Handoffs are explicit (no silent scope/ownership drift); progress is visible in task records.
+- [ ] Completed work is **validated and tested** before operator confirmation.
+- [ ] Failures are handled safely (no blind retry; stop after 2 identical failures; unknown != success).
+- [ ] Skills are auditable (registry + vault copies) and changes are reversible/traceable.
+- [ ] Efficiency/longevity/safety are treated as primary goals, not afterthoughts.
+
+## Agent roles (current)
+| Agent | Role | Default scope | Guardrails |
+|---|---|---|---|
+| OpenCode | Orchestrator / reviewer / integrator | plan, delegate, verify, integrate, report | evidence over claims; approvals for risky actions; no sudo without approval |
+| Pi (main) | Read/research | read/search/analyze, propose | read-only by default; no hidden writes |
+| Pi-Bolt | Vault executor | implement vault/file changes per handoff; report directly to OpenCode | proposals by default; canonical only with explicit approval; evidence required |
+| Operator (human) | Authority | approve risky/canonical decisions; final confirmation | control/approve/cancel |
+| Agent Manager | Control plane | sessions, tasks, send/wait/read, reservations | not source of truth; use for coordination |
+| Hermes | Isolated (excluded for now) | none in this workflow | do not integrate/migrate skills now |
+
+## Operating workflow (work-handoff v2)
+
+**Enforcement (non-negotiable): one owner per task/handoff.**
+- Every task/handoff names exactly one `owner` before dispatch.
+- Only the owner executes; others advise/review.
+- Ownership transfer is explicit (recorded status/owner change), never silent.
+- If two agents might touch same files, reserve/serialize (`reserve_files` or one-at-a-time) and keep one owner.
+- OpenCode verifies; "done" requires evidence.
+1. **Intake**: capture request as T0/T1/T2 with acceptance criteria.
+2. **Plan**: smallest safe step; identify owner, dependencies, risks, rollback.
+3. **Skill check**: confirm agent has required skill/tool; if missing, create “skill gap” item.
+4. **Delegate**: send explicit handoff (Agent Manager send/wait) + record.
+5. **Execute**: owner performs only in-scope work; reports evidence/progress/blockers.
+6. **Validate**: orchestrator tests/verifies against acceptance (commands, file reads, diffs, smoke tests).
+7. **Record**: update ACTIVE-TASKS / T2 task note; log outcome + follow-up.
+8. **Close**: only after validation passes; operator confirms canonical/risky decisions.
+
+## Live task board
+- Board (live view): `AgentMemory/Tasks/BOARD.md` (Kanban-style; TaskNotes plugin installed).
+- Audit log: `/home/amti/ACTIVE-TASKS.md` (append-only evidence trail).
+- T2 detail records: `AgentMemory/Tasks/<handoff_id>.md`.
+- Rule: when delegating, orchestrator stays available for review/unblock/next delegation; update board status with evidence.
+
+## Validation gate (before “done”)
+- Evidence attached (paths/commands/output/diff).
+- Checked vs not-checked stated.
+- Tests/smoke checks run where applicable.
+- No unresolved unknowns for critical claims.
+- Rollback/backup noted for risky changes.
+
+## Skill lifecycle (continuous)
+1. **Detect gap** (task failed/slow/unsafe/manual).
+2. **Define** skill need (trigger, inputs, outputs, guardrails, owner).
+3. **Draft** skill/proposal in `AgentMemory/Inbox/Agent-Proposals/`.
+4. **Review** (security, overlap, source of truth).
+5. **Implement** (vault copy/registry first; runtime path only when approved).
+6. **Proof test** (T1/T2 smoke test with evidence).
+7. **Adopt** (mark active in registry) or **reject/archive**.
+
+## Metrics (track)
+- % tasks with complete handoff contract
+- % tasks validated before operator confirmation
+- Lead time (assign -> validated)
+- Rework rate / repeated-failure incidents
+- # skill gaps opened/closed
+- # unsafe actions blocked by guardrails
+
+## Change log
+- 2026-12-05: Project created. Migration to AiResearch completed; smoke tests passed (Pi/Pi-Bolt); skill registry started; Archify integrated as workflow; hourly vault git auto-push automation enabled.

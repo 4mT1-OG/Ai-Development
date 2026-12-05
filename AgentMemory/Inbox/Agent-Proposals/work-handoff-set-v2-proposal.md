@@ -157,6 +157,15 @@ A handoff is not “please look at this.” It transfers **one bounded objective
 - **Status enum:** core canonical (`pending,in_progress,blocked,needs_review,completed,cancelled,failed,unknown`); extended labels optional only when tracked.
 - **Record location:** T1 = ACTIVE-TASKS row (+ message). T2 = `AgentMemory/Tasks/<handoff_id>.md` + ACTIVE-TASKS row.
 
+## v2.1 fixes applied (2026-12-05)
+- Added readiness gate (bounded objective, owner, inputs resolvable, acceptance testable, authority sufficient, rollback/verify path).
+- Added context freshness (`context_version`) + revalidate/reissue rule; source-of-truth order on conflict (task record > artifact/path > chat).
+- Added optional verifiable acceptance fields: `verification_commands`, `required_artifacts`, `pass_criteria`.
+- Added promote-to-T2 rule (side effect/shared-state/uncertain idempotency).
+- Added solo-mode clarification (sender may equal orchestrator; owner still named).
+- Added multi-handoff decomposition template (`AgentMemory/Templates/Plan-Decomposition.md`).
+- Updated T1/T2 templates and installed skill + vault copy.
+
 ## Notes from review
 - Fixed: single canonical status set; removed duplicate `owner`; added tiers/default budgets/Agent Manager mapping/ledger template.
 - Kept as **draft/proposal** (not promoted to canonical policy). Backup: `/home/amti/backups/work-handoff-20261205-032521/work-handoff/`.
