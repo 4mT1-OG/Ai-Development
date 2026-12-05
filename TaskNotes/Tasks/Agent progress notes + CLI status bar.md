@@ -1,7 +1,7 @@
 ---
 id: 20261205-agent-progress-visibility
 title: Agent progress notes + CLI status bar
-status: done
+status: final-confirmation
 priority: high
 due: 2026-12-06
 scheduled: 2026-12-05
@@ -17,10 +17,11 @@ tags:
   - task
   - agent-loop
 dateCreated: 2026-12-05T17:05:00+00:00
-dateModified: 2026-12-05T17:28:44Z
+dateModified: 2026-12-05T18:56:00.530+00:00
 progress: "Done: workflow rule + --check + dispatch rule validated (7/7 pass)."
 contexts:
   - Status
+tasknotes_manual_order: tnririririri
 ---
 
 Upgrade the Kanban process so every active task says **where progress currently is**, who is on it, and who it goes to next. Add the same state as a one-line CLI indicator.

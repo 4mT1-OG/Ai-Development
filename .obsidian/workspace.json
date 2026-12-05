@@ -19,8 +19,22 @@
               "icon": "tasknotes-simple",
               "title": "kanban-default"
             }
+          },
+          {
+            "id": "c03114faeac65373",
+            "type": "leaf",
+            "state": {
+              "type": "bases",
+              "state": {
+                "file": "TaskNotes/Views/kanban-default.base",
+                "viewName": "Kanban Board"
+              },
+              "icon": "tasknotes-simple",
+              "title": "kanban-default"
+            }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -106,8 +120,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 397.5,
-    "collapsed": true
+    "width": 397.5
   },
   "right": {
     "id": "37b468d44322a5cc",
@@ -234,8 +247,10 @@
       "new-3d-graph:Open 3d graph": false
     }
   },
-  "active": "b2497fc9dff582b3",
+  "active": "c03114faeac65373",
   "lastOpenFiles": [
+    "Notes/opencode-free-allowance-temporary-fallback.md",
+    "TaskNotes/Views/kanban-default.base",
     "TaskNotes/Tasks/With loop findings propose changes.md",
     "TaskNotes/Tasks/Vault optimisation - compression consolidation skills.md",
     "TaskNotes/Tasks/triage-agent-proposals.md",
@@ -261,11 +276,9 @@
     "AgentMemory/Archive/Kanban-Cleared-20261205/Be direct and clear.md",
     "AgentMemory/Archive/Kanban-Cleared-20261205/Ajustment.md",
     "AgentMemory/Archive/Kanban-Cleared-20261205/Agent progress notes + CLI status bar.md",
-    "AgentMemory/Archive/Kanban-Cleared-20261205/30-min-loop-scorecard.md",
     "AgentMemory/Archive/Kanban-Cleared-20261205/MANIFEST.txt",
     "AgentMemory/Archive/Kanban-Cleared-20261205",
     "TaskNotes/Views/calendar-default.base",
-    "TaskNotes/Views/kanban-default.base",
     "TaskNotes/Views/mini-calendar-default.base",
     "TaskNotes/Views/agent-notes.base",
     "AgentMemory/AgentNotes",

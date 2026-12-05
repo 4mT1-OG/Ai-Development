@@ -1,7 +1,7 @@
 ---
 id: 20261205-obsidian-ownership
 title: Obsidian relevance ownership decision
-status: done
+status: final-confirmation
 priority: normal
 due: 2026-12-05
 scheduled: 2026-12-05
@@ -12,11 +12,11 @@ assignees:
 tags:
   - task
 dateCreated: 2026-12-05T08:10:00+00:00
-dateModified: 2026-12-05T17:16:06.266+00:00
+dateModified: 2026-12-05T18:56:33.071+00:00
 blockedBy:
   - uid: "[[Need to review]]"
     reltype: FINISHTOSTART
-tasknotes_manual_order: tnhpeiririri
+tasknotes_manual_order: tneiriririri
 owner: Pi-Bolt
 blocked_reason: Operator rejected prior draft; requires fully agented Pi-Bolt hygiene
 next_action: Revise draft via Pi planning -> OpenCode validate -> resubmit final confirmation

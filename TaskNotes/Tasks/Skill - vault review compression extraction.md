@@ -1,7 +1,7 @@
 ---
 id: 20261205-vault-review-extraction-skill
 title: "Skill: vault review, compression & extraction"
-status: done
+status: final-confirmation
 priority: normal
 due: 2026-12-10
 scheduled: 2026-12-05
@@ -19,11 +19,12 @@ tags:
   - skill
   - extraction
 dateCreated: 2026-12-05T17:30:00+00:00
-dateModified: 2026-12-05T17:46:31.751+00:00
+dateModified: 2026-12-05T18:56:14.827+00:00
 next_action: Operator confirms; then optionally mirror for Pi-Bolt.
 progress: "Done: skill + worked example validated; acceptance complete."
 contexts:
   - Status
+tasknotes_manual_order: tniririririr
 ---
 
 # Skill: vault review, compression & extraction
