@@ -1,0 +1,21 @@
+# --- regenerable plugin code and model caches (do not version) ---
+.obsidian/plugins/*/main.js
+.obsidian/plugins/*/styles.css
+.obsidian/plugins/*/node_modules/
+.obsidian/plugins/lumina/storage/
+.copilot/model-catalog-cache.json
+
+# --- runtime-owned databases (per AgentMemory/RULES.md: never commit) ---
+AgentMemory/.pi-memory/sessions.db
+AgentMemory/.pi-memory/sessions.db-wal
+AgentMemory/.pi-memory/sessions.db-shm
+AgentMemory/.pi-hermes-locks.sqlite
+AgentMemory/.pi-hermes-locks.sqlite-wal
+AgentMemory/.pi-hermes-locks.sqlite-shm
+
+# --- local trash / temp ---
+.trash/
+*.tmp
+# --- local agent/editor dirs (do not version) ---
+.claude/
+.codex/

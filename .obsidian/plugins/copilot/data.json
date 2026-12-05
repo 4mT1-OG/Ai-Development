@@ -1,0 +1,610 @@
+{
+  "userId": "a16fe93d-ff5e-4761-ad4e-cc6c94b0fb5e",
+  "isPaidUser": false,
+  "isPlusUser": false,
+  "entitlementToken": "",
+  "entitlementExpiresAt": 0,
+  "plusLicenseKey": "",
+  "openAIApiKey": "",
+  "openAIOrgId": "",
+  "huggingfaceApiKey": "",
+  "cohereApiKey": "",
+  "anthropicApiKey": "",
+  "googleApiKey": "",
+  "openRouterAiApiKey": "",
+  "xaiApiKey": "",
+  "mistralApiKey": "",
+  "deepseekApiKey": "",
+  "siliconflowApiKey": "",
+  "defaultChainType": "llm_chain",
+  "defaultModelKey": "",
+  "contextTurns": 15,
+  "userSystemPrompt": "",
+  "openAIProxyBaseUrl": "",
+  "stream": true,
+  "copilotFolder": "copilot",
+  "copilotRootHistory": [
+    "copilot"
+  ],
+  "upgradedToV8FromLegacy": false,
+  "defaultSaveFolder": "copilot/copilot-conversations",
+  "defaultConversationTag": "copilot-conversation",
+  "autosaveChat": true,
+  "autoAttachActiveNote": true,
+  "defaultOpenArea": "view",
+  "defaultSendShortcut": "enter",
+  "customPromptsFolder": "copilot/copilot-custom-prompts",
+  "qaExclusions": "copilot",
+  "qaInclusions": "",
+  "chatNoteContextPath": "",
+  "chatNoteContextTags": [],
+  "debug": false,
+  "maxSourceChunks": 30,
+  "enableInlineCitations": true,
+  "groqApiKey": "",
+  "activeModels": [],
+  "lexicalSearchRamLimit": 100,
+  "promptUsageTimestamps": {},
+  "promptSortStrategy": "timestamp",
+  "chatHistorySortStrategy": "recent",
+  "projectsFolder": "copilot/projects",
+  "defaultConversationNoteName": "{$topic}@{$date}_{$time}",
+  "inlineEditCommands": [],
+  "projectList": [],
+  "lastDismissedVersion": null,
+  "lastShownStartupVersion": null,
+  "passMarkdownImages": true,
+  "enableAutonomousAgent": true,
+  "enableCustomPromptTemplating": true,
+  "enableSelfHostMode": false,
+  "enableMiyo": false,
+  "enableMiyoSearchSkill": true,
+  "miyoSearchAll": false,
+  "miyoExtraSearchFolders": [],
+  "miyoSearchMaxResults": 20,
+  "miyoSearchMaxVariants": 2,
+  "relevantNotesLiveUpdate": true,
+  "miyoServerUrl": "",
+  "selfHostSearchProvider": "firecrawl",
+  "firecrawlApiKey": "",
+  "perplexityApiKey": "",
+  "parallelApiKey": "",
+  "exaApiKey": "",
+  "supadataApiKey": "",
+  "enableMiyoDocumentProcessing": true,
+  "enableLexicalBoosts": true,
+  "suggestedDefaultCommands": false,
+  "autonomousAgentEnabledToolIds": [
+    "localSearch",
+    "readNote",
+    "webSearch",
+    "pomodoro",
+    "youtubeTranscription",
+    "writeFile",
+    "editFile",
+    "updateMemory"
+  ],
+  "reasoningEffort": "low",
+  "verbosity": "medium",
+  "memoryFolderName": "copilot/memory",
+  "enableRecentConversations": true,
+  "maxRecentConversations": 30,
+  "enableSavedMemory": true,
+  "quickCommandIncludeNoteContext": true,
+  "autoAcceptEdits": false,
+  "diffViewMode": "split",
+  "userSystemPromptsFolder": "copilot/system-prompts",
+  "defaultSystemPromptTitle": "",
+  "autoCompactThreshold": 128000,
+  "convertedDocOutputFolder": "",
+  "agentMode": {
+    "byok": {},
+    "activeBackend": "opencode",
+    "backends": {},
+    "debugFullFrames": true,
+    "offerFeedbackCards": true,
+    "notificationSound": false,
+    "notificationSoundId": "piano",
+    "skills": {
+      "folder": "copilot/skills",
+      "builtinPreferences": {
+        "copilot-web-search": {
+          "disabled": true
+        },
+        "copilot-web-fetch": {
+          "disabled": true
+        },
+        "json-canvas": {
+          "disabledAgents": [
+            "claude",
+            "codex"
+          ]
+        }
+      }
+    },
+    "deviceProfiles": {
+      "3171e9c0-47da-4c05-a918-ebdfa018114d": {
+        "opencode": {
+          "binaryPath": "/home/amti/.obsidian-copilot/opencode/2.2.7/bin/opencode",
+          "binaryVersion": "2.2.7",
+          "binarySource": "managed",
+          "probeSessionId": "ses_dbb81ad6dffemJ0zA6fzqAt0b4"
+        }
+      }
+    }
+  },
+  "providers": {
+    "36d644bf-e066-4aa1-9142-86b9051d29c3": {
+      "providerType": "openai-compatible",
+      "displayName": "OpenCode",
+      "origin": {
+        "kind": "agent",
+        "agentType": "opencode"
+      },
+      "requiresApiKey": false,
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "addedAt": 1796445459103,
+      "apiKeyKeychainId": null
+    }
+  },
+  "configuredModels": [
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "console-nvidia/nvidia/active-speaker-detection",
+        "displayName": "console-nvidia/Active Speaker Detection"
+      },
+      "configuredModelId": "4963fa7d-1ae5-4b4a-8daf-439a98e9619b",
+      "configuredAt": 1796445459482
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "console-nvidia/nvidia/bevformer",
+        "displayName": "console-nvidia/bevformer"
+      },
+      "configuredModelId": "19887d29-22ec-4314-b733-50cf02bae9ca",
+      "configuredAt": 1796445459483
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "console-nvidia/z-ai/glm-5.3-flash",
+        "displayName": "console-nvidia/GLM-5.3-Flash"
+      },
+      "configuredModelId": "5c546312-e5d3-475e-88e4-c3ceae44f084",
+      "configuredAt": 1796445459483
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "console-nvidia/thinkingmachines/inkling-2-small",
+        "displayName": "console-nvidia/Inkling 2 Small"
+      },
+      "configuredModelId": "b29256a4-fcd2-4f86-a86f-a2fd4cb9d290",
+      "configuredAt": 1796445459484
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "console-nvidia/nvidia/ising-calibration-1.5-31b",
+        "displayName": "console-nvidia/Ising Calibration 1.5 31B"
+      },
+      "configuredModelId": "3f794d5b-d7b0-4ebe-87f9-97052536f330",
+      "configuredAt": 1796445459484
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "console-nvidia/moonshotai/kimi-k3.1-pro",
+        "displayName": "console-nvidia/Kimi K3.1 Pro"
+      },
+      "configuredModelId": "204ed64b-7812-4032-85da-e1e345985f87",
+      "configuredAt": 1796445459484
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "console-nvidia/poolside/laguna-xs-2.1",
+        "displayName": "console-nvidia/Laguna XS 2.1"
+      },
+      "configuredModelId": "7f14b16e-2b18-46f3-94dd-119b52feae54",
+      "configuredAt": 1796445459484
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "console-nvidia/nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
+        "displayName": "console-nvidia/llama-3.1-nemotron-safety-guard-8b-v3"
+      },
+      "configuredModelId": "64f8632a-c2ac-4e34-993b-05dbb12ce1f6",
+      "configuredAt": 1796445459484
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "console-nvidia/minimaxai/minimax-m3.1-flash",
+        "displayName": "console-nvidia/MiniMax-M3.1-Flash"
+      },
+      "configuredModelId": "e2308ec8-12f7-4655-abe7-a544dfd1bf1b",
+      "configuredAt": 1796445459484
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "console-nvidia/mistralai/mistral-large-4-1t-a52b",
+        "displayName": "console-nvidia/Mistral Large 4"
+      },
+      "configuredModelId": "ae5abfc7-06fa-4dbf-8185-84d18962f2cf",
+      "configuredAt": 1796445459484
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "console-nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        "displayName": "console-nvidia/Nemotron 3 Nano Omni"
+      },
+      "configuredModelId": "31a1c9e4-49cf-4692-9943-c3b454de482f",
+      "configuredAt": 1796445459485
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "console-nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+        "displayName": "console-nvidia/Nemotron 3 Ultra 550B A55B"
+      },
+      "configuredModelId": "400ced67-0638-4c47-8d06-9039394584c6",
+      "configuredAt": 1796445459485
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "console-nvidia/nvidia/nemotron-3.5-bolt-e4b",
+        "displayName": "console-nvidia/Nemotron 3.5 Bolt E4B"
+      },
+      "configuredModelId": "add13854-2c7c-4fe3-b587-cc30734f40c2",
+      "configuredAt": 1796445459485
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "console-nvidia/nvidia/nemotron-3.5-content-safety",
+        "displayName": "console-nvidia/Nemotron 3.5 Content Safety"
+      },
+      "configuredModelId": "11ddc65f-fa1a-404a-82d4-e984488ae872",
+      "configuredAt": 1796445459485
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "console-nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+        "displayName": "console-nvidia/Nemotron 3.5 Lightning 30B A3B"
+      },
+      "configuredModelId": "b5e0e9bc-c50c-4d83-90fd-24455d14fbc1",
+      "configuredAt": 1796445459485
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "console-nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "displayName": "console-nvidia/Nemotron 3.5 Super VL 120B A12B"
+      },
+      "configuredModelId": "b4e0b15a-866b-4f3e-a7da-b6e693af2c20",
+      "configuredAt": 1796445459485
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "console-nvidia/google/google-paligemma",
+        "displayName": "console-nvidia/paligemma"
+      },
+      "configuredModelId": "056170a8-d6fc-491c-b0f3-9f1f152490e1",
+      "configuredAt": 1796445459485
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "console-nvidia/nvidia/riva-translate-4b-instruct-v2",
+        "displayName": "console-nvidia/Riva Translate 4B Instruct v2"
+      },
+      "configuredModelId": "8c0163e2-bdc3-4bc6-850d-6f796fce7d35",
+      "configuredAt": 1796445459485
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "console-nvidia/nvidia/sparsedrive",
+        "displayName": "console-nvidia/sparsedrive"
+      },
+      "configuredModelId": "3f0d5f83-afed-4d53-9376-d39371e09d1e",
+      "configuredAt": 1796445459485
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "console-nvidia/stepfun-ai/step-5-preview",
+        "displayName": "console-nvidia/Step 5 Preview"
+      },
+      "configuredModelId": "5ed1ff7f-6ce0-4550-8106-ad71471e89bc",
+      "configuredAt": 1796445459485
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "console-nvidia/nvidia/streampetr",
+        "displayName": "console-nvidia/streampetr"
+      },
+      "configuredModelId": "0d769a5e-e087-4291-8fa1-bd40a4f36268",
+      "configuredAt": 1796445459486
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "console-nvidia/nvidia/studiovoice",
+        "displayName": "console-nvidia/studiovoice"
+      },
+      "configuredModelId": "48e54410-2fdd-4118-9833-d3588a6f0a41",
+      "configuredAt": 1796445459486
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "console-nvidia/nvidia/synthetic-video-detector",
+        "displayName": "console-nvidia/synthetic-video-detector"
+      },
+      "configuredModelId": "3cd8f6ef-4376-4f2c-b15f-93daa17d58e5",
+      "configuredAt": 1796445459486
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "opencode/big-pickle",
+        "displayName": "opencode/Big Pickle"
+      },
+      "configuredModelId": "f31d58d9-376f-4b66-a880-73b65c700f33",
+      "configuredAt": 1796445459486
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "opencode/hy4-flash-free",
+        "displayName": "opencode/Hy4 flash Free"
+      },
+      "configuredModelId": "a40cfa4d-8b7c-4d0a-9fda-dd4e6a11faba",
+      "configuredAt": 1796445459486
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "opencode/iceman-free",
+        "displayName": "opencode/Iceman Free"
+      },
+      "configuredModelId": "748714a5-aee5-4a56-85f3-2445433444d5",
+      "configuredAt": 1796445459486
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "opencode/mimo-v2.6-flash-free",
+        "displayName": "opencode/MiMo-V2.6-Flash Free"
+      },
+      "configuredModelId": "4884cc3e-d959-407c-95cc-2a8f77dce1a0",
+      "configuredAt": 1796445459486
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "opencode/nemotron-3.5-lightning-free",
+        "displayName": "opencode/Nemotron 3.5 Lightning Free"
+      },
+      "configuredModelId": "37045699-5d06-4fb1-9c6b-edb55122a9d3",
+      "configuredAt": 1796445459486
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "opencode/nemotron-3.5-super-vl-free",
+        "displayName": "opencode/Nemotron 3.5 Super VL Free"
+      },
+      "configuredModelId": "5c33bd0e-dfcb-426a-a7c4-1738819bd4ba",
+      "configuredAt": 1796445459486
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "opencode/seaglass-alpha-free",
+        "displayName": "opencode/Seaglass Alpha Free"
+      },
+      "configuredModelId": "1b879e17-c5d0-4275-8874-92da842d105b",
+      "configuredAt": 1796445459486
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "opencode/subq-savant-1.4-free",
+        "displayName": "opencode/SubQ Savant 1.4 Free"
+      },
+      "configuredModelId": "88bdf410-6f7a-4f26-bc9a-de7272f1e7d8",
+      "configuredAt": 1796445459487
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "opencode/tidepool-alpha-free",
+        "displayName": "opencode/Tidepool Alpha Free"
+      },
+      "configuredModelId": "278787a0-5288-427b-8617-7d5c99f0d39e",
+      "configuredAt": 1796445459487
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "opencode/tinsel-alpha-free",
+        "displayName": "opencode/Tinsel Alpha Free"
+      },
+      "configuredModelId": "5d3ff5c6-a53f-408b-b798-4623f1f9d539",
+      "configuredAt": 1796445459487
+    }
+  ],
+  "backends": {
+    "opencode": {
+      "enabledModels": [
+        "4963fa7d-1ae5-4b4a-8daf-439a98e9619b",
+        "19887d29-22ec-4314-b733-50cf02bae9ca",
+        "5c546312-e5d3-475e-88e4-c3ceae44f084"
+      ]
+    }
+  },
+  "copilotPlusCatalog": {
+    "models": [
+      {
+        "id": "copilot-plus-flash",
+        "displayName": "Copilot Plus Flash",
+        "description": "The default model: fastest responses and the most quota.",
+        "toolCall": true,
+        "reasoning": true,
+        "reasoningEfforts": [],
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 1048576
+        }
+      },
+      {
+        "id": "glm-5.2",
+        "displayName": "GLM-5.2",
+        "description": "A frontier open-weight model.",
+        "toolCall": true,
+        "reasoning": true,
+        "reasoningEfforts": [],
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 1048576
+        }
+      },
+      {
+        "id": "glm-5.3-flash",
+        "displayName": "GLM-5.3-Flash",
+        "description": "Fast, cost-efficient coding and long-horizon agent tasks.",
+        "toolCall": true,
+        "reasoning": true,
+        "reasoningEfforts": [],
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 1048576
+        }
+      },
+      {
+        "id": "deepseek-v4-pro",
+        "displayName": "DeepSeek V4 Pro",
+        "description": "A top-tier model for the hardest reasoning and agentic tasks.",
+        "toolCall": true,
+        "reasoning": true,
+        "reasoningEfforts": [],
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 1048576
+        }
+      },
+      {
+        "id": "deepseek-v4.1-flash",
+        "displayName": "DeepSeek V4.1 Flash",
+        "description": "Fast multimodal reasoning for coding and agentic tasks.",
+        "toolCall": true,
+        "reasoning": true,
+        "reasoningEfforts": [],
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 1048576
+        }
+      },
+      {
+        "id": "mimo-v2.6-flash",
+        "displayName": "MiMo V2.6 Flash",
+        "description": "Cost-effective model for everyday use.",
+        "toolCall": true,
+        "reasoning": true,
+        "reasoningEfforts": [],
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 1048576
+        }
+      },
+      {
+        "id": "minimax-m3",
+        "displayName": "MiniMax M3",
+        "description": "Long-context model for coding and agentic tasks.",
+        "toolCall": true,
+        "reasoning": true,
+        "reasoningEfforts": [],
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 524288
+        }
+      }
+    ],
+    "defaultEnabledIds": [
+      "copilot-plus-flash",
+      "glm-5.3-flash",
+      "deepseek-v4.1-flash"
+    ]
+  },
+  "copilotPlusModelChoices": {},
+  "connectors": [],
+  "customConnectors": [],
+  "miyoConnectionMode": "local",
+  "_keychainVaultId": "fbefffc2",
+  "settingsVersion": 17
+}

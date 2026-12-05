@@ -1,0 +1,274 @@
+{
+  "main": {
+    "id": "85472223d7dd756b",
+    "type": "split",
+    "children": [
+      {
+        "id": "4abfe930e8b681fa",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "7607cffe294a93a6",
+            "type": "leaf",
+            "state": {
+              "type": "bases",
+              "state": {
+                "file": "BASE.base",
+                "viewName": "View"
+              },
+              "icon": "lucide-table",
+              "title": "BASE"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "ee46359c5e60907a",
+    "type": "split",
+    "children": [
+      {
+        "id": "2aea2f7b272b1109",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "28d4f1a07a40c7a4",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "d5af22bcb9380106",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": true,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "d350b2f6a36a7feb",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          },
+          {
+            "id": "066e269a96d58925",
+            "type": "leaf",
+            "state": {
+              "type": "claudian-view",
+              "state": {
+                "tabWorkspace": {
+                  "version": 1,
+                  "openTabs": [
+                    {
+                      "tabId": "tab-1796445497033-xj8n4ok",
+                      "conversationId": null,
+                      "draftModel": "opencode:console-nvidia/thinkingmachines/inkling-2-small",
+                      "providerId": "opencode"
+                    }
+                  ],
+                  "activeTabId": "tab-1796445497033-xj8n4ok",
+                  "expandedTitleTabIds": [
+                    "tab-1796445497033-xj8n4ok"
+                  ]
+                }
+              },
+              "icon": "bot",
+              "title": "Claudian"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 473.5
+  },
+  "right": {
+    "id": "37b468d44322a5cc",
+    "type": "split",
+    "children": [
+      {
+        "id": "dcbe6b2a0b719c98",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "4ac4efa2574eeae4",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "BASE.base",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": true,
+                "unlinkedCollapsed": false
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "9be824758959ff0f",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "897b65645b445381",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "0f68f62146c60796",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "Planing workarround.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          },
+          {
+            "id": "e73e69f3022bc076",
+            "type": "leaf",
+            "state": {
+              "type": "copilot-agent-chat-view",
+              "state": {},
+              "icon": "copilot-agent",
+              "title": "Copilot Chat"
+            }
+          },
+          {
+            "id": "c455bf60f1ed4345",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "BASE.base",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false,
+      "copilot:Open Copilot Chat": false,
+      "obsidian-git:Open Git source control": false,
+      "realclaudian:Open Claudian": false,
+      "tasknotes:Open mini calendar view": true,
+      "tasknotes:Open calendar view": false,
+      "tasknotes:Open tasks view": false,
+      "tasknotes:Open agenda view": true,
+      "tasknotes:Open Kanban board": true,
+      "tasknotes:Open Pomodoro timer": true,
+      "tasknotes:Create new task": false
+    }
+  },
+  "active": "28d4f1a07a40c7a4",
+  "lastOpenFiles": [
+    "Planing workarround.md",
+    "Hand off protocol.md",
+    "TaskNotes/Views/tasks-default.base",
+    "TaskNotes/Views/relationships.base",
+    "TaskNotes/Views/pomodoro-stats.base",
+    "TaskNotes/Views/mini-calendar-default.base",
+    "TaskNotes/Views/kanban-default.base",
+    "TaskNotes/Views/calendar-default.base",
+    "TaskNotes/Views/agenda-default.base",
+    "copilot/skills/json-canvas/SKILL.md",
+    "copilot/skills/json-canvas/LICENSE",
+    "copilot/skills/json-canvas/references/EXAMPLES.md",
+    "copilot/skills/json-canvas/references",
+    "copilot/skills/json-canvas",
+    "copilot/skills/obsidian-bases/SKILL.md",
+    "copilot/skills/obsidian-bases/references/EXAMPLES.md",
+    "copilot/skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md",
+    "_mdbase/settings/dev.tasknotes.md",
+    "_mdbase/contracts/tasknotes.settings/1.1.0.md",
+    "_mdbase/contracts/mdbase.app-settings/2.0.0.md",
+    "_mdbase/contracts/tasknotes.settings/1.0.0.md",
+    "_mdbase/contracts/mdbase.app-settings/1.0.0.md",
+    "_mdbase/contracts/tasknotes.task/0.3.0-rc.7.md",
+    "_mdbase/README.md",
+    "_mdbase/types/task.md",
+    "_mdbase/types/tasknotes-settings.md",
+    "AgentMemory/Reports/2026-12-05-setup-audit.md",
+    "AgentMemory/Inbox/Agent-Proposals/2026-12-05-skill-registry.md",
+    "AgentMemory/Skills/README.md",
+    "AgentMemory/Skills/pi-bolt/ponytail/SKILL.md",
+    "AgentMemory/Skills/pi-bolt/obsidian-markdown/references/PROPERTIES.md",
+    "AgentMemory/Skills/pi-bolt/obsidian-markdown/references/EMBEDS.md",
+    "AgentMemory/Skills/pi-bolt/obsidian-markdown/references/CALLOUTS.md",
+    "AgentMemory/Skills/pi-bolt/obsidian-markdown/SKILL.md",
+    "AgentMemory/Skills/pi-bolt/obsidian-headless/SKILL.md",
+    "AgentMemory/Skills/pi-bolt/obsidian-cli/SKILL.md"
+  ]
+}
