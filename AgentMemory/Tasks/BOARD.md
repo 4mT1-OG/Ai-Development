@@ -9,6 +9,15 @@ kanban-plugin: basic
 
 ## Inbox / Proposed
 
+- [ ] **proposal: agent-remits-model-policy** | owner: OpenCode | ack: Operator (due 2026-12-06) | decision recorded, needs ack | `Inbox/Agent-Proposals/2026-12-05-agent-remits-model-policy.md`
+- [ ] **proposal: obsidian-relevance-ownership** | owner: Pi-Bolt (exec) / OpenCode (verify) | ack: Operator (due 2026-12-06) | assigns vault hygiene owner | `Inbox/Agent-Proposals/2026-12-05-obsidian-relevance-ownership.md`
+- [ ] **proposal: skill-source-of-truth-policy** | owner: OpenCode | ack: Operator (due 2026-12-06) | prevent skill drift | `Inbox/Agent-Proposals/2026-12-05-skill-source-of-truth-policy.md`
+- [ ] **proposal: pi-agent-skills-audit** | owner: OpenCode | ack: Operator (due 2026-12-06) | Pi role/overlap review | `Inbox/Agent-Proposals/2026-12-05-pi-agent-skills-audit.md`
+- [ ] **proposal: skill-vault-audit-integration-plan** | owner: OpenCode | ack: Operator (due 2026-12-06) | remaining phases pending | `Inbox/Agent-Proposals/2026-12-05-skill-vault-audit-integration-plan.md`
+- [ ] **proposal: skill-registry (triage)** | owner: OpenCode | ack: Operator | promote to Decisions/keep updated | `Inbox/Agent-Proposals/2026-12-05-skill-registry.md`
+- [ ] **proposal: work-handoff-v2 (applied)** | owner: OpenCode | ack: Operator | applied; archive/move after ack | `Inbox/Agent-Proposals/work-handoff-set-v2-proposal.md`
+- [ ] **proposal: migration-hesa-to-airesearch (applied)** | owner: OpenCode | ack: Operator | completed; archive/move after ack | `Inbox/Agent-Proposals/migration-hesa-to-airesearch-plan.md`
+
 ## Delegated (Owner active)
 
 - [ ] **30min-agent-integration-loop** | owner: OpenCode | automation `aut_2451378d30014GMb5SZYCMoBMs` every 5m until 07:50:00Z | loop running | 2026-12-05

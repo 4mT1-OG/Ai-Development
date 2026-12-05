@@ -22,6 +22,11 @@ owner: operator
 | Pi-Bolt | Vault executor / writer | delegated vault/file changes, Obsidian-skill execution, reporting evidence to OpenCode | no independent task ownership beyond assigned task; no canonical promotion without approval |
 | Operator | Final authority | approvals, priorities, canonical decisions | n/a |
 
+## Shared-skill rule
+- Pi-Bolt: may use Obsidian skills only for delegated vault/Obsidian tasks.
+- Pi (main): does not use shared Obsidian vault skills/extensions by default; read/research only.
+- OpenCode: uses its own skills; does not load Obsidian executor skills.
+
 ## Enforcement
 - Every task/handoff has exactly one `owner`.
 - OpenCode verifies before completion.

@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "AgentMemory/Templates/T1-Handoff.md",
+                "file": "AgentMemory/Tasks/BOARD.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "T1-Handoff"
+              "title": "BOARD"
             }
           },
           {
@@ -255,6 +255,9 @@
   },
   "active": "86448860c25abdb5",
   "lastOpenFiles": [
+    "TaskNotes/Views/kanban-default.base",
+    "TaskNotes/Views/tasks-default.base",
+    "AgentMemory/Templates/T1-Handoff.md",
     "AgentMemory/Reports/2026-12-05-opencode-gpu-crash-65804.md",
     "AgentMemory/Skills/pi-agent/archify-pr/references/pr-workflow.md",
     "AgentMemory/Skills/pi-agent/archify-pr/bin/archify-pr.mjs",
@@ -268,7 +271,6 @@
     "AgentMemory/Skills/pi-agent/archify/story/vendor/entities-LICENSE.txt",
     "AgentMemory/Skills/pi-agent/archify/story/vendor/README.md",
     "AgentMemory/Skills/pi-agent/archify/story/vendor",
-    "AgentMemory/Skills/pi-agent/archify/story/tool.mjs",
     "AgentMemory/Skills/pi-agent/archify/story/brand.svg",
     "AgentMemory/Skills/pi-agent/archify/schemas/README.md",
     "AgentMemory/Skills/pi-agent/archify/renderers/workflow/README.md",
@@ -290,8 +292,6 @@
     "AgentMemory/Skills/pi-agent/archify/references/delivery-contract.md",
     "AgentMemory/Skills/pi-agent/archify/references/brand-marks.md",
     "AgentMemory/Skills/pi-agent/archify/references/authoring-defaults.md",
-    "AgentMemory/Skills/pi-agent/archify/references/authoring-contract.md",
-    "AgentMemory/Skills/pi-agent/archify/references/architecture-layout-repair.md",
     "AgentMemory/Skills/opencode/archify/story/brand.svg",
     "Untitled.canvas"
   ]

@@ -96,6 +96,25 @@ Continuously identify, implement, and validate the skills/tools/workflows agents
 - No unresolved unknowns for critical claims.
 - Rollback/backup noted for risky changes.
 
+## Completion gate (after task, before close) — anti-flood
+- [ ] Artifact in correct folder (vault format); no note in wrong area.
+- [ ] No duplicate created; update existing note instead of new one when possible.
+- [ ] Scratch/temp moved to `AgentMemory/Archive/` or removed only with approval.
+- [ ] ACTIVE-TASKS: one-line entry only. BOARD updated. No extra report unless required.
+- [ ] If misplaced/flood found: create **one** proposal in `AgentMemory/Inbox/Agent-Proposals/` (batch items), not many notes.
+
+## Continuous audit (controlled, Solution B)
+- **Per completion:** OpenCode runs Completion gate (owner: OpenCode).
+- **Batched cleanup:** Pi-Bolt runs read-only vault hygiene scan on schedule/milestone (owner: Pi-Bolt) -> one report in `AgentMemory/Reports/`.
+- **Review/integrate:** OpenCode verifies; Operator approves destructive merges/deletes/moves of canonical content.
+- **No auto-flood:** no agent creates new notes per task beyond required record + optional single proposal.
+
+## Proposal workflow (required)
+- Agent creates proposal in `AgentMemory/Inbox/Agent-Proposals/` with: problem, 2 options, recommendation, risk/rollback, **ask/decision needed**, owner, due-for-ack time.
+- **Acknowledge SLA:** bring to Operator for validation/ack within **24h** (or same day for active blockers). If no ack by due time, mark `needs_review` and escalate in ACTIVE-TASKS (no silent drift).
+- Status: `draft` -> `proposed` -> `acknowledged` -> `approved/rejected/superseded`.
+- After decision: move/apply; do not leave stale proposals in Inbox.
+
 ## Skill lifecycle (continuous)
 1. **Detect gap** (task failed/slow/unsafe/manual).
 2. **Define** skill need (trigger, inputs, outputs, guardrails, owner).
