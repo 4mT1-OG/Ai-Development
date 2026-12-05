@@ -38,3 +38,4 @@ Status corrected from invalid `none` -> `planning`. Operator direction: fully ag
 - 2026-12-05T16:59:28+00:00 | OpenCode | in-progress | blocked flag set (not a separate status) | next: unblock owner
 
 - 2026-12-05T17:46:36Z | OpenCode | done | Solution A validated and recorded in proposal; owners confirmed | next: none
+- 2026-12-05T18:59:00Z | OpenCode | final-confirmation | Solution A + ownership recorded; no destructive change; handed to Operator | next: Operator

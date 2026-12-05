@@ -64,3 +64,4 @@ Delete the skill directory. No data loss; canonical notes are unchanged until th
 
 - 2026-12-05T17:29:02Z | OpenCode | final-confirmation | skill implemented + validated; awaiting operator | next: Operator
 - 2026-12-05T17:46:36Z | OpenCode | done | added real worked example; acceptance complete | next: none
+- 2026-12-05T18:59:00Z | OpenCode | final-confirmation | skill present at ~/.config/opencode/skills/vault-review-extraction/, worked example + acceptance verified | next: Operator
