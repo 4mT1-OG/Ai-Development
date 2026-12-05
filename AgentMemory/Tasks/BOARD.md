@@ -11,7 +11,11 @@ kanban-plugin: basic
 
 ## Delegated (Owner active)
 
+- [ ] **30min-agent-integration-loop** | owner: OpenCode | automation `aut_2451378d30014GMb5SZYCMoBMs` every 5m until 07:50:00Z | loop running | 2026-12-05
+
 ## In Review (Orchestrator verifying)
+
+- [ ] **30min-loop scorecard** | owner: OpenCode | finalize at T+30 with evidence | pending end of window | 2026-12-05
 
 ## In Review (Orchestrator verifying)
 
