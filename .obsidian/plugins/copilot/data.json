@@ -597,6 +597,675 @@
       },
       "configuredModelId": "20938eb5-1f6f-4d0b-8eec-723bc9e1d397",
       "configuredAt": 1796465756471
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "zai/glm-4-32b-0414-128k",
+        "displayName": "zai/GLM-4-32B-0414-128K",
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 128000,
+          "output": 128000
+        },
+        "reasoning": false,
+        "toolCall": true,
+        "releaseDate": "2025-04-14",
+        "cost": {
+          "input": 0.1,
+          "output": 0.1
+        }
+      },
+      "configuredModelId": "d00e259b-0086-4035-9b8b-89d75a7dba37",
+      "configuredAt": 1796506817707
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "zai/glm-4.5",
+        "displayName": "zai/GLM-4.5",
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 131072,
+          "output": 98304
+        },
+        "reasoning": true,
+        "toolCall": true,
+        "releaseDate": "2025-07-28",
+        "cost": {
+          "input": 0.6,
+          "output": 2.2,
+          "cacheRead": 0.11
+        }
+      },
+      "configuredModelId": "5ca8ac05-3e80-44fc-9f0e-1daa976d0227",
+      "configuredAt": 1796506817709
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "zai/glm-4.5-air",
+        "displayName": "zai/GLM-4.5-Air",
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 131072,
+          "output": 98304
+        },
+        "reasoning": true,
+        "toolCall": true,
+        "releaseDate": "2025-07-28",
+        "cost": {
+          "input": 0.2,
+          "output": 1.1,
+          "cacheRead": 0.03
+        }
+      },
+      "configuredModelId": "ce2fa3c6-8366-48b2-91fd-efcde589052b",
+      "configuredAt": 1796506817709
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "zai/glm-4.5-airx",
+        "displayName": "zai/GLM-4.5-AirX",
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 128000,
+          "output": 128000
+        },
+        "reasoning": false,
+        "toolCall": true,
+        "releaseDate": "2025-07-28",
+        "cost": {
+          "input": 1.1,
+          "output": 4.5,
+          "cacheRead": 0.22
+        }
+      },
+      "configuredModelId": "c8bfcf81-f741-4245-b26b-825e9c42172f",
+      "configuredAt": 1796506817709
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "zai/glm-4.5-flash",
+        "displayName": "zai/GLM-4.5-Flash"
+      },
+      "configuredModelId": "554f4e44-9d9b-4589-afbc-baacdf651bc8",
+      "configuredAt": 1796506817709
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "zai/glm-4.5-x",
+        "displayName": "zai/GLM-4.5-X",
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 128000,
+          "output": 128000
+        },
+        "reasoning": true,
+        "toolCall": true,
+        "releaseDate": "2025-07-28",
+        "cost": {
+          "input": 2.2,
+          "output": 8.9,
+          "cacheRead": 0.45
+        }
+      },
+      "configuredModelId": "311a1c83-9438-47c0-961e-535d026db81a",
+      "configuredAt": 1796506817709
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "zai/glm-4.5v",
+        "displayName": "zai/GLM-4.5V",
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 128000,
+          "output": 16000
+        },
+        "reasoning": true,
+        "toolCall": true,
+        "releaseDate": "2025-08-11",
+        "cost": {
+          "input": 0.6,
+          "output": 1.8,
+          "cacheRead": 0.11
+        }
+      },
+      "configuredModelId": "0cfddbdb-0b45-4cd2-a6ef-d5dbdd88e458",
+      "configuredAt": 1796506817710
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "zai/glm-4.6",
+        "displayName": "zai/GLM-4.6",
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 202752,
+          "output": 131072
+        },
+        "reasoning": true,
+        "toolCall": true,
+        "releaseDate": "2025-09-30",
+        "cost": {
+          "input": 0.6,
+          "output": 2.2,
+          "cacheRead": 0.11
+        }
+      },
+      "configuredModelId": "f4278686-1bb3-4fb0-8c16-facae1403024",
+      "configuredAt": 1796506817710
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "zai/glm-4.6v",
+        "displayName": "zai/GLM-4.6V",
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 128000,
+          "output": 16000
+        },
+        "reasoning": true,
+        "toolCall": true,
+        "releaseDate": "2025-12-08",
+        "cost": {
+          "input": 0.3,
+          "output": 0.9,
+          "cacheRead": 0.05
+        }
+      },
+      "configuredModelId": "b3fe7da0-0f1f-4694-806d-585fac94b500",
+      "configuredAt": 1796506817710
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "zai/glm-4.6v-flash",
+        "displayName": "zai/GLM-4.6V-Flash"
+      },
+      "configuredModelId": "84466f53-5bce-436d-a70f-1f69597643fa",
+      "configuredAt": 1796506817710
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "zai/glm-4.6v-flashx",
+        "displayName": "zai/GLM-4.6V-FlashX",
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 128000,
+          "output": 16000
+        },
+        "reasoning": true,
+        "toolCall": true,
+        "releaseDate": "2025-12-08",
+        "cost": {
+          "input": 0.04,
+          "output": 0.4,
+          "cacheRead": 0.004
+        }
+      },
+      "configuredModelId": "f516fbcd-0f3e-41cd-a979-5cc0e4b3e4e8",
+      "configuredAt": 1796506817710
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "zai/glm-4.7",
+        "displayName": "zai/GLM-4.7",
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 202752,
+          "output": 131072
+        },
+        "reasoning": true,
+        "toolCall": true,
+        "releaseDate": "2025-12-22",
+        "cost": {
+          "input": 0.6,
+          "output": 2.2,
+          "cacheRead": 0.11
+        }
+      },
+      "configuredModelId": "b42e63f3-2167-4a84-8d11-91a7d16be132",
+      "configuredAt": 1796506817710
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "zai/glm-4.7-flash",
+        "displayName": "zai/GLM-4.7-Flash",
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 200000,
+          "output": 128000
+        },
+        "reasoning": true,
+        "toolCall": true,
+        "releaseDate": "2026-01-19",
+        "cost": {
+          "input": 0.07,
+          "output": 0.4
+        }
+      },
+      "configuredModelId": "84528b95-b38f-48ce-a9f4-d5ee5092ff9f",
+      "configuredAt": 1796506817710
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "zai/glm-4.7-flashx",
+        "displayName": "zai/GLM-4.7-FlashX",
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 200000,
+          "output": 128000
+        },
+        "reasoning": true,
+        "toolCall": true,
+        "releaseDate": "2026-01-19",
+        "cost": {
+          "input": 0.07,
+          "output": 0.4,
+          "cacheRead": 0.01
+        }
+      },
+      "configuredModelId": "4ab7031c-7f5a-4513-9c14-82bc76c3f942",
+      "configuredAt": 1796506817710
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "zai/glm-5",
+        "displayName": "zai/GLM-5",
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 202752,
+          "output": 131072
+        },
+        "reasoning": true,
+        "toolCall": true,
+        "releaseDate": "2026-02-12",
+        "cost": {
+          "input": 1,
+          "output": 3.2,
+          "cacheRead": 0.2
+        }
+      },
+      "configuredModelId": "ec7aab37-88c8-4992-b434-4ecd79626d29",
+      "configuredAt": 1796506817710
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "zai/glm-5-turbo",
+        "displayName": "zai/GLM-5-Turbo",
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 202752,
+          "output": 131072
+        },
+        "reasoning": true,
+        "toolCall": true,
+        "releaseDate": "2026-03-16",
+        "cost": {
+          "input": 1.2,
+          "output": 4,
+          "cacheRead": 0.24
+        }
+      },
+      "configuredModelId": "ad307796-1a44-494b-94ac-0e6439906bde",
+      "configuredAt": 1796506817710
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "zai/glm-5.1",
+        "displayName": "zai/GLM-5.1",
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 202752,
+          "output": 131072
+        },
+        "reasoning": true,
+        "toolCall": true,
+        "releaseDate": "2026-04-07",
+        "cost": {
+          "input": 1.4,
+          "output": 4.4,
+          "cacheRead": 0.26
+        }
+      },
+      "configuredModelId": "5542e041-fb7e-416e-b635-0bdad0c87984",
+      "configuredAt": 1796506817711
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "zai/glm-5.2",
+        "displayName": "zai/GLM-5.2",
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 1000000,
+          "output": 131072
+        },
+        "reasoning": true,
+        "toolCall": true,
+        "releaseDate": "2026-06-13",
+        "cost": {
+          "input": 1.4,
+          "output": 4.4,
+          "cacheRead": 0.26
+        }
+      },
+      "configuredModelId": "b17df51f-6443-48b2-95b5-0e58c7eee3a6",
+      "configuredAt": 1796506817711
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "zai/glm-5.3",
+        "displayName": "zai/GLM-5.3",
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 1000000,
+          "output": 128000
+        },
+        "reasoning": true,
+        "toolCall": true,
+        "releaseDate": "2026-08-14",
+        "cost": {
+          "input": 1.4,
+          "output": 4.4,
+          "cacheRead": 0.26
+        }
+      },
+      "configuredModelId": "edf3fa16-487b-4006-a082-4d11f39a59f9",
+      "configuredAt": 1796506817711
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "zai/glm-5.3-flash",
+        "displayName": "zai/GLM-5.3-Flash",
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 1048576,
+          "output": 131072
+        },
+        "reasoning": true,
+        "toolCall": true,
+        "releaseDate": "2026-08-26",
+        "cost": {
+          "input": 0.15,
+          "output": 0.5,
+          "cacheRead": 0.03
+        }
+      },
+      "configuredModelId": "6204802c-8cc4-46cc-afcf-23cf9f6bacd5",
+      "configuredAt": 1796506817711
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "zai/glm-5.3-flashx",
+        "displayName": "zai/GLM-5.3-FlashX",
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 1048576,
+          "output": 131072
+        },
+        "reasoning": true,
+        "toolCall": true,
+        "releaseDate": "2026-09-18",
+        "cost": {
+          "input": 0.37,
+          "output": 1.25,
+          "cacheRead": 0.075
+        }
+      },
+      "configuredModelId": "7468fa38-ecba-45b5-b974-1aa7b8e0a271",
+      "configuredAt": 1796506817711
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "zai/glm-5.3-flashx-legal",
+        "displayName": "zai/GLM-5.3-FlashX-Legal",
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 1000000,
+          "output": 131072
+        },
+        "reasoning": true,
+        "toolCall": true,
+        "releaseDate": "2026-11-02",
+        "cost": {
+          "input": 0.37,
+          "output": 1.25,
+          "cacheRead": 0.075
+        }
+      },
+      "configuredModelId": "468e94d6-7c5f-448a-9c44-8a5d1deaf189",
+      "configuredAt": 1796506817711
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "zai/glm-5.4",
+        "displayName": "zai/GLM-5.4",
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 1000000,
+          "output": 131072
+        },
+        "reasoning": true,
+        "toolCall": true,
+        "releaseDate": "2026-11-23",
+        "cost": {
+          "input": 1.4,
+          "output": 4.4,
+          "cacheRead": 0.26
+        }
+      },
+      "configuredModelId": "df4bd7ab-932b-4ab1-8911-10fcaf84708e",
+      "configuredAt": 1796506817711
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "zai/glm-5v-turbo",
+        "displayName": "zai/GLM-5V-Turbo",
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "limits": {
+          "context": 200000,
+          "output": 128000
+        },
+        "reasoning": true,
+        "toolCall": true,
+        "releaseDate": "2026-04-01",
+        "cost": {
+          "input": 1.2,
+          "output": 4,
+          "cacheRead": 0.24
+        }
+      },
+      "configuredModelId": "069ddec1-5bab-41ab-96c2-a283a96e64e1",
+      "configuredAt": 1796506817711
     }
   ],
   "backends": {

@@ -8,3 +8,5 @@
 2026-12-05T17:49:26Z actionable=0 backoff=30m->next=60m unowned=0 files=-
 2026-12-05T19:49:26Z actionable=0 backoff=120m->next=120m unowned=0 files=-
 2026-12-05T20:19:26Z actionable=3 backoff=120m->next=30m unowned=0 files=AgentNotes state refresh.md,Re-verify Pi + Pi-Bolt after config changes.md,Vault archive - TaskNotes Archive + tiering.md
+2026-12-05T21:27:41Z actionable=1 backoff=30m->next=30m unowned=0 files=Vault archive - TaskNotes Archive + tiering.md
+2026-12-05T21:49:26Z actionable=1 backoff=30m->next=30m unowned=0 files=Vault archive - TaskNotes Archive + tiering.md
