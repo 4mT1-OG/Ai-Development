@@ -175,14 +175,14 @@
   },
   "customStatuses": [
     {
-      "id": "tasks",
-      "value": "tasks",
-      "label": "Tasks",
+      "id": "proposition",
+      "value": "proposition",
+      "label": "Proposition",
       "color": "#808080",
       "isCompleted": false,
       "isSkipped": false,
       "excludeFromCycle": false,
-      "order": 1,
+      "order": 0,
       "autoArchive": false,
       "autoArchiveDelay": 5
     },
@@ -194,15 +194,27 @@
       "isCompleted": false,
       "isSkipped": false,
       "excludeFromCycle": false,
+      "order": 1,
+      "autoArchive": false,
+      "autoArchiveDelay": 5
+    },
+    {
+      "id": "ready-to-dispatch",
+      "value": "ready-to-dispatch",
+      "label": "Ready to dispatch",
+      "color": "#808080",
+      "isCompleted": false,
+      "isSkipped": false,
+      "excludeFromCycle": false,
       "order": 2,
       "autoArchive": false,
       "autoArchiveDelay": 5
     },
     {
-      "id": "POF",
-      "value": "POF",
-      "label": "POF",
-      "color": "#808080",
+      "id": "in-progress",
+      "value": "in-progress",
+      "label": "In progress",
+      "color": "#0066cc",
       "isCompleted": false,
       "isSkipped": false,
       "excludeFromCycle": false,
@@ -211,9 +223,9 @@
       "autoArchiveDelay": 5
     },
     {
-      "id": "validation",
-      "value": "validation",
-      "label": "Validation",
+      "id": "verification",
+      "value": "verification",
+      "label": "Verification",
       "color": "#808080",
       "isCompleted": false,
       "isSkipped": false,
@@ -235,26 +247,13 @@
       "autoArchiveDelay": 5
     },
     {
-      "id": "blocked",
-      "value": "blocked",
-      "label": "Blocked",
-      "color": "#808080",
-      "isCompleted": false,
-      "isSkipped": false,
-      "excludeFromCycle": false,
-      "order": 5,
-      "autoArchive": false,
-      "autoArchiveDelay": 5
-    },
-    {
       "id": "done",
       "value": "done",
       "label": "Done",
       "color": "#00aa00",
       "isCompleted": true,
       "excludeFromCycle": false,
-      "nextStatus": "open",
-      "order": 3,
+      "order": 6,
       "autoArchive": false,
       "autoArchiveDelay": 5,
       "isSkipped": false
@@ -484,14 +483,20 @@
     "contexts",
     "tags",
     "blocked",
-    "blocking"
+    "blocking",
+    "owner",
+    "next_agent",
+    "progress"
   ],
   "inlineVisibleProperties": [
     "status",
     "priority",
     "due",
     "scheduled",
-    "recurrence"
+    "recurrence",
+    "owner",
+    "next_agent",
+    "progress"
   ],
   "enableMdbaseSpec": true,
   "hideMdbaseFolders": true,

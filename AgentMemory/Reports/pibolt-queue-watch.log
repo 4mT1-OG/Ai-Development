@@ -1,3 +1,6 @@
 2026-12-05T14:58:55Z actionable=2 Pi-Bolt task queue watch.md,With loop findings propose changes.md
 2026-12-05T15:19:17Z actionable=1 backoff=30m->next=30m unowned=0 blocked=1 files=Ajustment.md
 2026-12-05T15:49:26Z actionable=1 backoff=30m->next=30m unowned=0 blocked=1 files=Ajustment.md
+2026-12-05T16:19:26Z actionable=2 backoff=30m->next=30m unowned=0 blocked=0 files=Ajustment.md,Need to review.md
+2026-12-05T16:31:25Z actionable=3 backoff=30m->next=30m unowned=0 files=Ajustment.md,Need to review.md,Vault optimisation - compression consolidation skills.md
+2026-12-05T16:49:26Z actionable=4 backoff=30m->next=30m unowned=0 files=Ajustment.md,Need to review.md,Vault optimisation - compression consolidation skills.md,obsidian-relevance-ownership-decision.md

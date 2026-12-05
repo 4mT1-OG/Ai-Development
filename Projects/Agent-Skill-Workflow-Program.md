@@ -1,7 +1,7 @@
 ---
 title: Agent Skill & Workflow Program
 date: 2026-12-05
-status: none
+status: planning
 owner: opencode
 orchestrator: opencode
 related:
@@ -9,7 +9,7 @@ related:
   - "[[../AgentMemory/Inbox/Agent-Proposals/2026-12-05-skill-vault-audit-integration-plan]]"
   - "[[../AgentMemory/Inbox/Agent-Proposals/2026-12-05-skill-registry]]"
   - "[[../AgentMemory/Reports/2026-12-05-setup-audit]]"
-dateModified: 2026-12-05T13:40:54.451+00:00
+dateModified: 2026-12-05T16:45:26.386+00:00
 priority: high
 tags:
   - agent-loop
@@ -19,7 +19,7 @@ id: 966aeef2-bf5e-4eeb-8349-32201641543a
 blockedBy:
   - uid: "[[Be direct and clear]]"
     reltype: FINISHTOSTART
-tasknotes_manual_order: tnririririri
+tasknotes_manual_order: tnbceiririri
 ---
 
 Audit by Orchestration Attribute
@@ -82,11 +82,12 @@ Continuously identify, implement, and validate the skills/tools/workflows agents
 
 **Agreed flow:**
 1. **Pi-Bolt (30-min queue loop):** checks proposals/tasks every 30 min, brings actionable items to Kanban.
-2. **Pi (planning + research):** uses `pi-goal-x` / `need → goal` to clarify, brainstorm 2 solutions, and deliver consolidated draft/proposal with evidence (no canonical changes without approval).
-3. **OpenCode (confirm + delegate):** confirms plan, splits into tasks, assigns one owner each, dispatches.
-4. **Pi-Bolt / assigned agents (execute):** complete tasks via reasoning loop; update cards/logs with evidence.
-5. **OpenCode (verify):** verifies evidence/completion; prepares final confirmation.
-6. **Operator:** final confirmation only (approve/reject).
+2. **Owner assigned/actionable:** Pi-Bolt reaches out to **Pi** and **OpenCode** in parallel with the same task context.
+3. **Pi (planning + research):** uses `pi-goal-x` / `need → goal` to clarify, brainstorm 2 solutions, and deliver consolidated draft/proposal with evidence (no canonical changes without approval).
+4. **OpenCode (validate/confirm + delegate):** validates Pi plan, confirms, splits into tasks, assigns one owner each, dispatches.
+5. **Pi-Bolt / assigned agents (execute):** complete tasks via reasoning loop; update cards/logs with evidence.
+6. **OpenCode (verify):** verifies evidence/completion; prepares final confirmation.
+7. **Operator:** final confirmation only (approve/reject).
 
 **Enforcement (non-negotiable): one owner per task/handoff.**
 - Every task/handoff names exactly one `owner` before dispatch.
@@ -124,6 +125,12 @@ Continuously identify, implement, and validate the skills/tools/workflows agents
 - [ ] ACTIVE-TASKS: one-line entry only. BOARD updated. No extra report unless required.
 - [ ] If misplaced/flood found: create **one** proposal in `AgentMemory/Inbox/Agent-Proposals/` (batch items), not many notes.
 
+## Document review & extraction (required)
+When reviewing a document (any completed-task artifact):
+1. **Identify the creator:** find the agent responsible for the document (task card `owner`/`assignees`, handoff record, git author, or document frontmatter).
+2. **Discuss takeaways:** with that agent — or from their handoff/completion evidence if unavailable — confirm the most important takeaways from the completed task; record creator + takeaways in the review.
+3. **Initiate extraction:** once context is identified, extract the takeaways (≤5-bullet "what matters" into the owning Reference/project note) and apply storage tiers. Do not leave takeaways buried in the reviewed document.
+
 ## Reasoning loop (draft polish, required)
 Use for non-trivial deliverables (plans/proposals/docs). One owner per pass; same draft (no flood).
 1. **OpenCode (frame):** define objective/acceptance/risks; delegate.
@@ -135,13 +142,12 @@ Use for non-trivial deliverables (plans/proposals/docs). One owner per pass; sam
 Rules: max 3 revision loops per agent; no scope creep; evidence before done.
 
 ## Status definitions (Kanban)
-- `proposition` = intake idea/proposal (rename of open). Needs triage/owner.
-- `planning-research` = Pi/OpenCode shaping plan, options, evidence.
-- `POF` = Proof of Fix (implementation done, evidence packaged for validation).
-- `tasks` = actionable execution backlog, ready to be picked up.
-- `validation` = OpenCode/agent verification in progress.
+- `proposition` = intake idea/proposal.
+- `planning` = Pi/OpenCode shaping plan, options, evidence.
+- `ready-to-dispatch` = plan approved, ready for execution handoff.
+- `in-progress` = being executed by assigned owner (includes blocked issues noted in card).
+- `verification` = evidence/acceptance verification in progress.
 - `final-confirmation` = awaiting Operator approve/reject.
-- `blocked` = cannot proceed (must include blocked_reason + owner).
 - `done` = verified/confirmed complete.
 
 ## Queue cadence (Pi-Bolt)
@@ -185,3 +191,4 @@ Rules: max 3 revision loops per agent; no scope creep; evidence before done.
 
 ## Change log
 - 2026-12-05: Project created. Migration to AiResearch completed; smoke tests passed (Pi/Pi-Bolt); skill registry started; Archify integrated as workflow; hourly vault git auto-push automation enabled.
+- 2026-12-05: Added required document-review & extraction rule (identify creating agent → discuss key takeaways → initiate extraction).

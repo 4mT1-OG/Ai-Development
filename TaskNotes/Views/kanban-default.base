@@ -1,5 +1,6 @@
 filters:
   and:
+    - file.inFolder("TaskNotes/Tasks")
     - file.hasTag("task")
     - file.hasTag("archived") != true
 formulas:
@@ -51,6 +52,9 @@ views:
       direction: ASC
     order:
       - status
+      - owner
+      - next_agent
+      - progress
       - priority
       - due
       - scheduled
@@ -66,7 +70,5 @@ views:
         direction: DESC
     columnWidth: 280
     hideEmptyColumns: false
-    collapsedColumns: '{"note.status":["open","in-progress","POF","blocked"]}'
-    columnOrder: '{"note.status":["none","planning","POF","open","tasks","proposition","in-progress","validation","final-confirmation","done","blocked"]}'
-  - type: table
-    name: View
+    collapsedColumns: "{}"
+    columnOrder: '{"note.status":["proposition","planning","ready-to-dispatch","in-progress","verification","final-confirmation","done"]}'

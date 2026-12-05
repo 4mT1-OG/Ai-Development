@@ -5,6 +5,7 @@ status: done
 owner: opencode
 source: AgentMemory/Inbox/Agent-Proposals/2026-12-05-obsidian-relevance-ownership.md
 prepared_by: OpenCode
+next_agent: "none"
 ---
 
 # Obsidian Relevance Ownership — Consolidated Planning Draft

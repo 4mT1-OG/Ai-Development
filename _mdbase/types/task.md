@@ -23,12 +23,11 @@ schema:
       status:
         enum: &a1
           - proposition
-          - planning-research
-          - POF
-          - tasks
-          - validation
+          - planning
+          - ready-to-dispatch
+          - in-progress
+          - verification
           - final-confirmation
-          - blocked
           - done
         default: proposition
       priority:
@@ -69,6 +68,15 @@ schema:
           minLength: 1
           pattern: \S
         uniqueItems: true
+      owner:
+        type: string
+        description: Agent responsible for completing this task.
+      next_agent:
+        type: string
+        description: Agent this task is handed off to next.
+      progress:
+        type: string
+        description: One-line latest progress, shown on the Kanban card.
       attachments:
         type: array
         items:

@@ -1,7 +1,7 @@
 ---
 title: Kanban Process Diagram (Agent Responsibilities + Weak Spots)
 date: 2026-12-05
-status: draft-for-review
+status: active
 owner: opencode
 ---
 
@@ -9,100 +9,118 @@ owner: opencode
 
 ## Process (detailed)
 
+### 1) TaskNotes Kanban (status flow)
+
 ```mermaid
-flowchart TD
-  %% Entry / queue
-  subgraph PB["Pi-Bolt (Queue owner, 30-min loop)"]
-    PB0[Every 30 min: watch queue] --> PB1{Actionable item?\nstatus: tasks/planning/POF}
-    PB1 -- No --> PB2[Backoff: 1h -> 2h\nif new item: return 30m]
-    PB1 -- Yes --> PB3[Identify card + owner/status]
-    PB3 --> PB4{Owner assigned?}
-    PB4 -- No --> OC0[Escalate to OpenCode for owner assignment]
-    PB4 -- Yes --> R1[Hand off to assigned owner]
-  end
-
-  %% Planning
-  subgraph PI["Pi (Planning + Research)"]
-    PI1[Receive planning task/proposal context] --> PI2[Clarify goal\npi-goal-x / need->goal]
-    PI2 --> PI3[Research + evidence gather]
-    PI3 --> PI4[Draft consolidated plan:\nproblem, 2 options, recommendation,\nrisks, execution plan]
-    PI4 --> OC1[Send draft to OpenCode for confirmation]
-  end
-
-  %% Orchestration
-  subgraph OC["OpenCode (Orchestrator / Verifier)"]
-    OC0 --> OC0a[Assign one owner per task\nupdate TaskNotes card]
-    OC1 --> OC2[Review plan\ncheck scope/risks/acceptance]
-    OC2 --> OC3{Plan acceptable?}
-    OC3 -- No --> PI1[Return blocker/fixes to Pi]
-    OC3 -- Yes --> OC4[Split into tasks\nset status/owner/deps\nmove card to tasks/planning/POF]
-    OC4 --> OC5[Dispatch handoff to agent\nT1/T2 + evidence contract]
-    OC5 --> EX1
-    OC6[Verify evidence vs acceptance] --> OC7{Complete?}
-    OC7 -- No, 1 blocker --> EX1[Return to owner for fix/polish]
-    OC7 -- Yes --> OC8[Prepare final confirmation pack]
-    OC8 --> OP1
-  end
-
-  %% Execution / reasoning loop
-  subgraph EX["Execution (Pi-Bolt / assigned agent)"]
-    EX1[Receive assigned task] --> EX2[Pass 2: build big things + evidence]
-    EX2 --> OC6a[OpenCode test/review]
-    OC6a --> EX3[Pass 4: completion + polish\nsame draft, no scope creep]
-    EX3 --> OC6
-  end
-
-  %% Operator
-  subgraph OP["Operator"]
-    OP1[Final confirmation only\napprove/reject] --> OP2{Approved?}
-    OP2 -- No --> OC2[Back to OpenCode for revision plan]
-    OP2 -- Yes --> DN1[Mark done\narchive/move applied items]
-  end
-
-  DN1 --> PB0
-
-  %% Status mapping
-  subgraph KB["TaskNotes Kanban statuses"]
-    S1[tasks] --> S2[planning]
-    S2 --> S3[POF]
-    S3 --> S4[validation]
-    S4 --> S5[final-confirmation]
-    S5 --> S6[done]
+flowchart LR
+  subgraph K["TaskNotes Kanban (linear)"]
+    K1[proposition] --> K2[planning]
+    K2 --> K3[ready-to-dispatch]
+    K3 --> K4[in-progress]
+    K4 --> K5[verification]
+    K5 --> K6[final-confirmation]
+    K6 --> K7[done]
   end
 ```
 
+### 2) Task Queue (event-driven)
+
+```mermaid
+flowchart TD
+  %% Task Queue (event-driven)
+  subgraph Q["Task Queue (event-driven)"]
+    Q1["Task created/updated<br/>status: proposition"] --> Q2{Owner assigned?}
+    Q2 -- No --> Q3["Auto-assign owner<br/>round-robin / skill match"]
+    Q3 --> Q4[Emit task.ready event]
+    Q2 -- Yes --> Q4
+  end
+
+  Q4 --> P1
+
+  %% Pi: Plan & Research
+  subgraph P["Pi: Plan & Research"]
+    P1[Receive task.ready] --> P2["Clarify goal<br/>(use skill: pi-goal-x / need-goal)"]
+    P2 --> P3[Research + evidence]
+    P3 --> P4["Draft plan:<br/>problem, 2 options, recommendation,<br/>risks, exec plan"]
+    P4 --> P5[Emit plan.ready + evidence pack]
+    P6[Return with specific blockers] --> P2
+  end
+
+  P5 --> O1
+
+  %% OpenCode: Validate & Dispatch
+  subgraph O["OpenCode: Validate & Dispatch"]
+    O1[Receive plan.ready] --> O2{Plan OK?}
+    O2 -- No --> P6
+    O2 -- Yes --> O3["Split into atomic tasks<br/>set status/owner/deps"]
+    O3 --> O4[Emit task.dispatch per task]
+  end
+
+  O4 --> A1
+
+  %% Agent (Pi-Bolt / assigned)
+  subgraph A["Agent (Pi-Bolt / assigned)"]
+    A1[Receive task.dispatch] --> A2["Execute task<br/>Pass 1: build + evidence"]
+    A2 --> A3{Self-check vs acceptance}
+    A3 -- Fail/gap --> A4[Return to owner with exact gap]
+    A4 --> A2
+    A3 -- Pass --> A5["Pass 2: polish + final evidence"]
+    A5 --> A6[Emit task.complete + evidence pack]
+  end
+
+  A6 --> V1
+
+  %% OpenCode: Verify & Close
+  subgraph V["OpenCode: Verify & Close"]
+    V1["task.complete → Verify evidence vs acceptance"] --> V2{Complete?}
+    V2 -- No, 1 blocker --> A4
+    V2 -- Yes --> V3[Emit task.verified]
+  end
+
+  V3 --> OP1
+
+  %% Operator
+  subgraph OP["Operator"]
+    OP1["task.verified → Approve/Reject"] --> OP2{Approved?}
+    OP2 -- No --> O1
+    OP2 -- Yes --> OP3["Mark done → archive"]
+  end
+
+  OP3 -. updates .-> K7[TaskNotes: done]
+```
 ## Agent responsibilities (RACI-lite)
 
-| Stage / action | Pi-Bolt | Pi | OpenCode | Operator |
-|---|---|---|---|---|
-| 30-min queue watch / backoff | **Owner** | - | Escalation target | - |
-| Identify actionable cards / missing owner | **Owner** | - | Assigns owner | - |
-| Goal clarification / research / draft plan | - | **Owner** | Confirms | - |
-| Plan confirmation / task split / dispatch | - | Input | **Owner** | - |
-| Execute task (vault/work) | **Owner** (default) | only if assigned | Verifies | - |
-| Reasoning loop (big things + completion/polish) | **Owner** | when assigned | Tests/reviews/confirms | - |
-| Evidence verification | Provides evidence | Provides evidence | **Owner** | - |
-| Final confirmation | - | - | Prepares pack | **Owner (approve/reject)** |
-| Archive/move applied items, close card | Executes when assigned | - | Confirms | - |
+| Stage / action                                         | Pi-Bolt                | Pi                 | OpenCode               | Operator                   |
+| ------------------------------------------------------ | ---------------------- | ------------------ | ---------------------- | -------------------------- |
+| 30-min queue watch / backoff                           | **Owner**              | -                  | Escalation target      | -                          |
+| Identify actionable cards / missing owner              | **Owner**              | -                  | Assigns owner          | -                          |
+| On owner assigned: notify Pi + OpenCode in parallel    | **Owner**              | Receives context   | Receives context       | -                          |
+| Goal clarification / research / draft plan             | -                      | **Owner**          | Validates              | -                          |
+| Plan validation / confirmation / task split / dispatch | -                      | Revises on blocker | **Owner**              | -                          |
+| Execute task (vault/work)                              | **Owner** (default)    | only if assigned   | Verifies               | -                          |
+| Reasoning loop (big things + completion/polish)        | **Owner**              | when assigned      | Tests/reviews/confirms | -                          |
+| Evidence verification                                  | Provides evidence      | Provides evidence  | **Owner**              | -                          |
+| Final confirmation                                     | -                      | -                  | Prepares pack          | **Owner (approve/reject)** |
+| Archive/move applied items, close card                 | Executes when assigned | -                  | Confirms               | -                          |
 
 ## Weak spots / shortcomings (current)
 
-1. **Backoff not actually automated**: workflow states 30m → 1h → 2h, but automation `aut_2469ba610001ZZpW00BgIumvAV` is fixed every 30 min (and still greps `proposition`). *Risk:* noise or missed cadence rule.
-2. **Queue watch is “detect-only”, not dispatch**: automation logs actionable count; it doesn’t create handoffs/assign owners. *Risk:* backlog seen but not acted on.
-3. **Pi-Bolt execution reliability**: `pi-bolt -p --no-session` aborted in some runs (same signature observed earlier). *Risk:* stalled execution; needs fallback path (OpenCode/manual) and logging.
-4. **AM TUI delivery can queue**: idle Pi TUI messages may remain queued (known issue). *Risk:* false sense of delegation.
-5. **Status semantics unclear**: `POF` not defined; `in-progress` used historically but not in schema enum. *Risk:* cards disappear/mis-group in Kanban.
-6. **Dual tracking drift**: TaskNotes cards + `ACTIVE-TASKS.md` + proposal frontmatter can diverge. *Risk:* conflicting “truth”.
-7. **Proposal→Task sync is manual**: Pi-Bolt is assigned to bring proposals to Kanban, but no proven automated mechanism. *Risk:* stale inbox.
-8. **No blocked/escalation state**: schema has no `blocked/needs-review`; blocked items may sit in wrong column. *Risk:* hidden blockers.
-9. **Ownership enforcement is social, not mechanical**: “one owner per task / no unowned in-progress” depends on discipline. *Risk:* orphan tasks.
-10. **Operator gate can bottleneck final confirmation**: by design only operator confirms, but no SLA/reminder. *Risk:* done work piles up in `final-confirmation`.
-11. **Evidence location not standardized in card**: cards may lack path to proof/report/diff. *Risk:* verification slow/incomplete.
+1. **Backoff script exists, but fixed 30-min automation still triggers it**: v2 automation runs every 30 min; script enforces backoff by skipping. Acceptable but not true scheduler backoff. *Risk:* minor noise/wakeups.
+2. **Watch ≠ dispatch**: watcher logs actionable/unowned/blocked but does not create handoffs/assign owners automatically. *Risk:* backlog seen but idle.
+3. **Parallel Pi+OpenCode handoff not automated**: process now requires Pi-Bolt to reach out to Pi and OpenCode in parallel; no tested mechanism/script. *Risk:* manual drift.
+4. **Pi-Bolt execution reliability**: `pi-bolt -p --no-session` has aborted before. *Risk:* stalled execution; needs fallback + evidence.
+5. **AM TUI delivery can queue**: idle Pi TUI messages may remain queued (known issue). *Risk:* false sense of delegation.
+6. **Status/order semantics**: tab order is by TaskNotes view/config; status keys are clean but "POF" meaning must stay shared (Proof of Fix). *Risk:* misuse.
+7. **Dual tracking drift**: TaskNotes cards + `ACTIVE-TASKS.md` + proposal frontmatter can diverge. *Risk:* conflicting truth.
+8. **Proposal→Task sync is manual**: 5 acknowledged proposals currently have no TaskNotes cards (batch policy needed). *Risk:* stale inbox.
+9. **Blocked handling**: blocked status exists, but no SLA/escalation automation. *Risk:* hidden blockers.
+10. **Ownership/evidence not mechanical**: one-owner rule and evidence links depend on discipline; cards lack required fields.
+11. **Operator final-confirmation bottleneck**: no reminder/SLA for final confirmation queue. *Risk:* done work piles up.
 
-## Suggested fixes (minimal, Solution-A style)
+## Suggested fixes (minimal)
 
-- Define statuses: `tasks, planning, POF(proof-of-fit/plan-of-fix - pick one), validation, final-confirmation, done`; add `blocked` or use tag+note rule.
-- Replace fixed automation with a small script that enforces backoff and updates a single log line.
-- Make queue-watch output a **single report** and create/refresh one “dispatch needed” card when unowned actionable items exist.
-- Add card template fields: `owner`, `evidence`, `next_action`, `blocked_reason`.
-- Keep TaskNotes as primary; make `ACTIVE-TASKS.md` a compact index only. 
+- Add a single "dispatch" script/output: when actionable+owner exists, emit handoff payloads for Pi and OpenCode.
+- Keep TaskNotes as primary; `ACTIVE-TASKS.md` as compact index only.
+- Add required card fields: `owner`, `evidence`, `next_action`, `blocked_reason`.
+- Define proposal batch rule: one card per active proposal or one batch tracker (no flood).
+- Run live dispatch stress test on `Ajustment.md`.

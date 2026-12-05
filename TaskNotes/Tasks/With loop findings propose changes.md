@@ -3,7 +3,7 @@ status: done
 priority: normal
 scheduled: 2026-12-05
 dateCreated: 2026-12-05T13:12:16.948+00:00
-dateModified: 2026-12-05T15:25:00+00:00
+dateModified: 2026-12-05T16:49:17+00:00
 completedDate: 2026-12-05
 tags:
   - task
@@ -14,6 +14,7 @@ owner: opencode
 blockedBy:
   - uid: "[[Ajustment]]"
     reltype: FINISHTOSTART
+next_agent: "none"
 ---
 
 Propose changes to increase vault efficiency with information provided. Dont forget to send me the proposition to validate

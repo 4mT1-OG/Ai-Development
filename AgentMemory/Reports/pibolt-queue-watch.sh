@@ -21,10 +21,10 @@ if state_path.exists():
 backoff=int(state.get('backoff_minutes',30))
 last_action=int(state.get('last_action_epoch',0))
 
-valid={'proposition','planning-research','POF','tasks','validation','final-confirmation','blocked','done'}
+valid={'proposition','planning','ready-to-dispatch','in-progress','verification','final-confirmation','done'}
 actionable=[]
 unowned=[]
-blocked=[]
+
 for f in sorted((root/'TaskNotes/Tasks').glob('*.md')):
     s=f.read_text()
     def get(k):
@@ -35,12 +35,11 @@ for f in sorted((root/'TaskNotes/Tasks').glob('*.md')):
     name=f.name
     if name == 'Pi-Bolt task queue watch.md':
         continue
-    if status in {'proposition','planning-research','POF','tasks','validation'}:
+    if status in {'proposition','planning','ready-to-dispatch','in-progress','verification'}:
         actionable.append(f"{name}:{status}:{owner or 'UNOWNED'}")
         if not owner:
             unowned.append(name)
-    if status=='blocked':
-        blocked.append(name)
+    
 
 count=len(actionable)
 # backoff decision
@@ -62,7 +61,7 @@ if should_run:
     state['last_run_epoch']=now
     state['last_action_epoch']=now
     state['backoff_minutes']=next_backoff
-    line=f"{ts} actionable={count} backoff={backoff}m->next={next_backoff}m unowned={len(unowned)} blocked={len(blocked)} files={','.join([a.split(':')[0] for a in actionable]) or '-'}"
+    line=f"{ts} actionable={count} backoff={backoff}m->next={next_backoff}m unowned={len(unowned)} files={','.join([a.split(':')[0] for a in actionable]) or '-'}"
     with log_path.open('a') as fh: fh.write(line+'\n')
     print(line)
     if unowned:

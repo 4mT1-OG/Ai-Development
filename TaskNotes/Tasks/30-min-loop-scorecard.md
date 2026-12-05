@@ -13,12 +13,14 @@ tags:
   - task
   - agent-loop
 dateCreated: 2026-12-05T07:20:00+00:00
-dateModified: 2026-12-05T14:30:00+00:00
+dateModified: 2026-12-05T16:49:17+00:00
 owner: opencode
 completedDate: 2026-12-05
 blockedBy:
   - uid: "[[Using the]]"
     reltype: FINISHTOSTART
+tasknotes_manual_order: tnnwnwnwnwnw
+next_agent: "none"
 ---
 
 Fill scorecard with evidence when window ends (07:50:00Z).
