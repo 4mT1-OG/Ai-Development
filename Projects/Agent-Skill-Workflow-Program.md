@@ -67,6 +67,7 @@ Continuously identify, implement, and validate the skills/tools/workflows agents
 ## Agent roles (current)
 
 **Policy (2026-12-05):** Pi and Pi-Bolt may use cloud or local models as needed; local-model integration alternatives will be explored. Model choice does not change remit. **Only 1 responsible party for task completion per task.**
+**Operator involvement (2026-12-05):** Operator participates in **planning** and **final confirmation** only. Agents complete all other stages end-to-end with evidence.
 | Agent | Role | Default scope | Guardrails |
 |---|---|---|---|
 | OpenCode | Orchestrator / reviewer / integrator | plan, delegate, verify, integrate, report | evidence over claims; approvals for risky actions; no sudo without approval |
@@ -77,6 +78,14 @@ Continuously identify, implement, and validate the skills/tools/workflows agents
 | Hermes | Isolated (excluded for now) | none in this workflow | do not integrate/migrate skills now |
 
 ## Operating workflow (work-handoff v2)
+
+**Agreed flow:**
+1. **Pi-Bolt (30-min queue loop):** checks proposals/tasks every 30 min, brings actionable items to Kanban.
+2. **Pi (planning + research):** uses `pi-goal-x` / `need → goal` to clarify, brainstorm 2 solutions, and deliver consolidated draft/proposal with evidence (no canonical changes without approval).
+3. **OpenCode (confirm + delegate):** confirms plan, splits into tasks, assigns one owner each, dispatches.
+4. **Pi-Bolt / assigned agents (execute):** complete tasks via reasoning loop; update cards/logs with evidence.
+5. **OpenCode (verify):** verifies evidence/completion; prepares final confirmation.
+6. **Operator:** final confirmation only (approve/reject).
 
 **Enforcement (non-negotiable): one owner per task/handoff.**
 - Every task/handoff names exactly one `owner` before dispatch.
@@ -114,6 +123,16 @@ Continuously identify, implement, and validate the skills/tools/workflows agents
 - [ ] ACTIVE-TASKS: one-line entry only. BOARD updated. No extra report unless required.
 - [ ] If misplaced/flood found: create **one** proposal in `AgentMemory/Inbox/Agent-Proposals/` (batch items), not many notes.
 
+## Reasoning loop (draft polish, required)
+Use for non-trivial deliverables (plans/proposals/docs). One owner per pass; same draft (no flood).
+1. **OpenCode (frame):** define objective/acceptance/risks; delegate.
+2. **Pi-Bolt (big things):** build draft covering key items + evidence.
+3. **OpenCode (test/review):** test claims, find gaps, give concrete fixes (max 5).
+4. **Pi-Bolt (completion + polish):** fill gaps, make acceptance pass-ready, polish for presentation (no new scope).
+5. **OpenCode (confirm):** query task completeness, verify evidence, confirm plan completion; only then present/mark done. If not complete -> one blocker + return to step 4.
+
+Rules: max 3 revision loops per agent; no scope creep; evidence before done.
+
 ## Continuous audit (controlled, Solution B)
 - **Per completion:** OpenCode runs Completion gate (owner: OpenCode).
 - **Batched cleanup:** Pi-Bolt runs read-only vault hygiene scan on schedule/milestone (owner: Pi-Bolt) -> one report in `AgentMemory/Reports/`.
@@ -122,6 +141,9 @@ Continuously identify, implement, and validate the skills/tools/workflows agents
 
 ## Proposal workflow (required)
 - Agent creates proposal in `AgentMemory/Inbox/Agent-Proposals/` with: problem, 2 options, recommendation, risk/rollback, **ask/decision needed**, owner, due-for-ack time.
+- **Pi-Bolt (queue owner):** every 30 min checks `Inbox/Agent-Proposals/` and brings proposals into TaskNotes Kanban as cards (status `proposition`/`tasks`), with owner + due-for-ack.
+- **OpenCode (planning frame):** turns acknowledged proposal into plan + task cards (one owner each), using reasoning loop.
+- **Dispatch:** once plan/tasks are ready, OpenCode sends tasks to relevant agents (Pi research, Pi-Bolt execution) for completion; OpenCode verifies evidence.
 - **Acknowledge SLA:** bring to Operator for validation/ack within **24h** (or same day for active blockers). If no ack by due time, mark `needs_review` and escalate in ACTIVE-TASKS (no silent drift).
 - Status: `draft` -> `proposed` -> `acknowledged` -> `approved/rejected/superseded`.
 - After decision: move/apply; do not leave stale proposals in Inbox.

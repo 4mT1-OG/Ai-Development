@@ -22,11 +22,14 @@ schema:
         minLength: 1
       status:
         enum: &a1
-          - none
-          - open
-          - in-progress
+          - proposition
+          - tasks
+          - planning
+          - POF
+          - validation
+          - final-confirmation
           - done
-        default: open
+        default: proposition
       priority:
         enum: &a3
           - none

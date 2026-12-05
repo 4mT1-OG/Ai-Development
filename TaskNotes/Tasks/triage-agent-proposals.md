@@ -15,7 +15,7 @@ tags:
   - task
   - proposals
 dateCreated: 2026-12-05T08:00:00+00:00
-dateModified: 2026-12-05T14:05:00+00:00
+dateModified: 2026-12-05T14:30:00+00:00
 owner: opencode
 blockedBy:
   - uid: "[[Not enough]]"

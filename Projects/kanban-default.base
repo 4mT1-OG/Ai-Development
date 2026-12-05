@@ -67,3 +67,4 @@ views:
     columnWidth: 280
     hideEmptyColumns: false
     collapsedColumns: "{}"
+    columnOrder: '{"note.status":["none","planning","open","in-progress","final-confirmation","done","proposition","tasks","POF","validation"]}'

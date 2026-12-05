@@ -14,7 +14,10 @@ Keep the AiResearch Obsidian vault relevant: useful structure, working plugins/c
 
 ### Solution A (recommended): Owner + batched hygiene (controlled)
 - **Per task (OpenCode owner):** completion gate (correct folder, no duplicate, one-line log).
-- **Weekly/batched (Pi-Bolt owner, T1 read-only scan):** produce ONE report listing misplaced/stale/duplicate items with proposed action.
+- **Weekly/batched (Pi-Bolt owner, T1 read-only scan):** produce ONE report listing misplaced/stale/duplicate items with proposed action. **Batch size max 10 items per report.** **Do NOT clean when:** items are in active use (open/ACTIVE-TASKS references), unresolved tasks, unreviewed proposals, or under a live migration. Scans are read-only; no move/delete/rewrite happens without approval.
+- **Scan evidence format:** each finding as `{id|path}` + `issue` (misplaced/stale/duplicate/broken) + `proposed_action` + `confidence: high|medium|low` + `references` (task/notes). One line per finding; no inline editing of source.
+- **Escalation if owner unavailable:** if the responsible owner is offline/blocked, T1 (Pi-Bolt) drafts the proposal and holds it in `AgentMemory/Inbox/` for the next available owner; no autonomous action taken. Do not silently act as an unconfirmed owner.
+- **Proposal routing after ack:** acknowledged proposals are moved to `AgentMemory/Inbox/Pending-Actions/` with `{owner, date, ack, action}`, not left untracked in the inbox.
 - **Review (OpenCode):** validate evidence; reject vague cleanup.
 - **Approval (Operator):** required for delete/merge/canonical moves.
 - **Metrics:** inbox count, root clutter count, unresolved proposals >24h.
@@ -50,7 +53,15 @@ Keep the AiResearch Obsidian vault relevant: useful structure, working plugins/c
 - Operator owns final approval for canonical deletions/merges/policy.
 
 ## Suggested recurring tasks
-- Weekly: vault hygiene scan (T1, Pi-Bolt) -> report in `AgentMemory/Reports/`.
+- Weekly: vault hygiene scan (T1, Pi-Bolt) -> report in `AgentMemory/Reports/` with batch ≤10, evidence format, and ack'd items routed to `AgentMemory/Inbox/Pending-Actions/`.
 - Weekly: stale/open task compression (OpenCode).
 - On change: skill registry + drift audit.
 - Monthly: plugin/config smoke check (Operator + Claudian).
+
+
+## Review loop (test)
+- Pass 1 (Pi-Bolt): draft.
+- Pass 2 (OpenCode): key items fixed (5).
+- Pass 3 (Pi-Bolt): revised for completion/evidence.
+- Pass 4 (OpenCode): cohesion check — no new scope; kept single source in Solution A, recurring tasks reference it.
+- Final: PASS (test complete, loop works).
