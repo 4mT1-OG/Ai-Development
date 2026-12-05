@@ -19,7 +19,7 @@ kanban-plugin: basic
 
 ## Done
 
-- [x] **vault-audit-20261205-pibolt** | owner: OpenCode (fallback) | audit completed; clutter archived; git clean | 2026-12-05
+- [x] **vault-audit-20261205-pibolt (deepened)** | owner: OpenCode (fallback) | structure/refs/git/secret-pattern scan done; no secrets/DBs tracked; clutter+accidental file archived; issues resolved | 2026-12-05
 - [x] **migration-hesa-to-airesearch** | owner: OpenCode | Phases A-C + smoke tests PASS | 2026-12-05
 - [x] **work-handoff-v2.1** | owner: OpenCode | skill/templates updated, synced to vault | 2026-12-05
 - [x] **smoke-am-proof (f8ba9eba)** | owner: OpenCode/Pi-Bolt session | AM roundtrip PASS | 2026-12-05
