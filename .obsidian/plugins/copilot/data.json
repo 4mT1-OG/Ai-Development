@@ -1266,6 +1266,15 @@
       },
       "configuredModelId": "87b7e172-a1a1-4a2b-92d5-34554e6194f7",
       "configuredAt": 1796738857569
+    },
+    {
+      "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
+      "info": {
+        "id": "opencode/muse-ember-1.1-free",
+        "displayName": "opencode/Muse Ember 1.1 Free"
+      },
+      "configuredModelId": "d26037ff-fef4-44c1-9671-60303bc85ddd",
+      "configuredAt": 1796748958470
     }
   ],
   "backends": {

@@ -30,7 +30,7 @@
               "type": "bases",
               "state": {
                 "file": "TaskNotes/Views/message-board.base",
-                "viewName": "Message Board"
+                "viewName": "By Agent"
               },
               "pinned": true,
               "icon": "tasknotes-simple",
@@ -43,16 +43,44 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Re-verify Pi + Pi-Bolt after config changes.md",
+                "file": "TaskNotes/Messages/msg-1796747226661-610192e8.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Re-verify Pi + Pi-Bolt after config changes"
+              "title": "msg-1796747226661-610192e8"
+            }
+          },
+          {
+            "id": "b459b8164db3621e",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "agent-memory/Reports/Communication-Issues/TRACKER.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "TRACKER"
+            }
+          },
+          {
+            "id": "524b724a5ce6eb22",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "agent-memory/Processes/kanban-process.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "kanban-process"
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 4
       }
     ],
     "direction": "vertical"
@@ -189,7 +217,7 @@
               "type": "all-properties",
               "state": {
                 "sortOrder": "frequency",
-                "showSearch": false,
+                "showSearch": true,
                 "searchQuery": ""
               },
               "icon": "lucide-archive",
@@ -202,7 +230,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "AgentMemory/Templates/T1-Handoff.md",
+                "file": "TaskNotes/Views/kanban-default.base",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -236,7 +264,7 @@
             }
           }
         ],
-        "currentTab": 2
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
@@ -265,46 +293,46 @@
       "new-3d-graph:Open 3d graph": false
     }
   },
-  "active": "188ae04b813afda9",
+  "active": "524b724a5ce6eb22",
   "lastOpenFiles": [
-    "Re-verify Pi + Pi-Bolt after config changes.md",
-    "TaskNotes/Messages/msg-1796745352213-34ec458f.md",
+    "agent-memory/Reports/2026-12-05-kanban-process-diagram.md",
+    "agent-memory/Processes/kanban-process.md",
+    "agent-memory/Memory/README.md",
+    "agent-memory/References",
+    "agent-memory/Default-Practices",
+    "agent-memory/Processes",
+    "TaskNotes/Messages/msg-1796748667502-f07a2395.md",
     "TaskNotes/Messages/messages.db-journal",
-    "TaskNotes/Messages/msg-1796745341098-035c6e83.md",
-    "TaskNotes/Messages/messages.db",
-    "scripts/__pycache__/msg-queue.cpython-313.pyc",
-    "scripts/__pycache__",
-    "OMP handover and omp reintegration.md",
-    "BASE.base",
-    "TaskNotes/Views/message-board.base",
-    "AgentMemory/Skills/README.md",
-    "AgentMemory/Reports/2026-12-05-kanban-process-diagram.md",
-    "scripts/process-message-commands.sh",
-    "scripts/on-task-status-change.sh",
-    "AgentMemory/Reports/Communication-Issues/TRACKER.md",
-    "AgentMemory/Reports/Communication-Issues",
     "TaskNotes/Views/kanban-default.base",
-    "TaskNotes/Tasks/OMP handover and integration.md",
-    "TaskNotes/Messages/msg-20261208-151955-final-001.md",
-    "TaskNotes/Messages/msg-20261208-151904-final-001.md",
-    "TaskNotes/Messages/msg-20261208-151859-final-001.md",
-    "TaskNotes/Messages/msg-20261208-151817-final-001.md",
-    "AgentMemory/Archive/Applied-Proposals/2026-12-05-skill-vault-audit-integration-plan.md",
-    "AgentMemory/Archive/Applied-Proposals/2026-12-05-obsidian-relevance-ownership.md",
-    "AgentMemory/Archive/Applied-Proposals/2026-12-05-loop-findings-vault-efficiency-proposition.md",
-    "AgentMemory/Archive/Applied-Proposals/2026-12-05-skill-source-of-truth-policy.md",
-    "AgentMemory/Archive/Applied-Proposals/2026-12-05-skill-registry.md",
-    "AgentMemory/Archive/Applied-Proposals/2026-12-05-pi-agent-skills-audit.md",
-    "AgentMemory/Archive/Applied-Proposals/2026-12-05-agent-remits-model-policy.md",
-    "TaskNotes/Tasks/Obsidian-Relevance-Ownership.md",
-    "TaskNotes/Tasks/Agent-Remits--Model-Policy.md",
-    "TaskNotes/Tasks/Skill-Vault-Audit-Integration-Plan.md",
-    "TaskNotes/Tasks/Pi-Agent-Skills-Audit.md",
-    "TaskNotes/Tasks/Obsidian Relevance Ownership.md",
-    "TaskNotes/Tasks/Agent Remits & Model Policy.md",
-    "TaskNotes/Messages/msg-20261208-150534-final-test.md",
-    "AgentMemory/Archive/Skill-Vendor-Backups/archify/story/brand.svg",
-    "AgentMemory/Skills/pi-agent/archify/story/brand.svg",
+    "TaskNotes/Messages/msg-1796748414160-bbdaefc7.md",
+    "TaskNotes/Messages/msg-1796748414156-47b16cbf.md",
+    "TaskNotes/Messages/msg-1796748414151-a042b9a0.md",
+    "TaskNotes/Messages/msg-1796748414145-fdf8b1dc.md",
+    "TaskNotes/Views/message-board.base",
+    "TaskNotes/Messages/msg-1796748215010-fcf7ee8e.md",
+    "TaskNotes/Messages/msg-1796748215001-2bbb5c3e.md",
+    "TaskNotes/Messages/msg-1796748214994-0c4cbc8b.md",
+    "TaskNotes/Messages/msg-1796748214988-6d3cbc03.md",
+    "TaskNotes/Messages/msg-1796748214982-408350fa.md",
+    "time",
+    "os",
+    "uuid",
+    "sqlite3",
+    "agent-memory/Reports/Communication-Issues/TRACKER.md",
+    "TaskNotes/Tasks/Implement-Message-Board-Commands.md",
+    "TaskNotes/Tasks/Setup-Pi-Agent-for-Research-Tasks.md",
+    "TaskNotes/Tasks/Setup-Cron-Services-for-Automated-Queue-Processing.md",
+    "TaskNotes/Tasks/Fix-Message-Board-Visibility-in-Obsidian.md",
+    "TaskNotes/Messages/msg-1796747950190-cec1b1a8.md",
+    "TaskNotes/Messages/msg-1796747950186-1a163e06.md",
+    "TaskNotes/Messages/msg-1796747950181-b95c11be.md",
+    "TaskNotes/Messages/msg-1796747950170-17440332.md",
+    "agent-memory/Plans/2026-12-08-opencode-omp-handover.md",
+    "agent-memory/Plans/2026-12-05-vault-review-extraction-skill-DRAFT.md",
+    "agent-memory/Plans/2026-12-05-vault-optimisation-plan-DRAFT.md",
+    "agent-memory/Plans/2026-12-05-30min-agent-integration-loop.md",
+    "agent-memory/Archive/Skill-Vendor-Backups/archify/story/brand.svg",
+    "agent-memory/Skills/pi-agent/archify/story/brand.svg",
     "AgentMemory/Skills/opencode/archify/story/brand.svg",
     "Untitled.canvas"
   ]
