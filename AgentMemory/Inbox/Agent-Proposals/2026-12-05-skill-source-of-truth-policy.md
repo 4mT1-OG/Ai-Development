@@ -1,7 +1,7 @@
 ---
 title: Skill Source-of-Truth Policy (proposal)
 date: 2026-12-05
-status: acknowledged
+status: superseded
 owner: opencode
 ---
 
@@ -39,3 +39,6 @@ Prevent skill drift. Make every active skill reviewable in the vault while keepi
 - Pi-Bolt 9 skills: runtime + vault library synced.
 - OpenCode/global 3 skills: runtime active; vault backup copy exists.
 - Hermes 74: excluded as-is.
+
+## Superseded 2026-12-06 (Phase 3, data-management plan)
+Option A is implemented: registry maintained in this file + `skill-registry.md`, vault library holds reviewed copies for **all** OpenCode skills (3/3 backed up, cmp-verified), runtime paths explicit in each agent's `settings.json`. No further action; kept for the audit trail. Operator decision still open on the duplicate skills and the `Skills/pi-agent/` mislabel.

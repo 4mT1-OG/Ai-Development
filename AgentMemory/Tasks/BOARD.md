@@ -44,3 +44,5 @@ kanban-plugin: basic
 - One owner per task. Status moves only with evidence.
 - ACTIVE-TASKS.md remains the audit log; this board is the live view.
 - Use handoff templates in `AgentMemory/Templates/`.
+
+- 2026-12-06 (Phase 1 archive): cards named in this board's Done section — including `[[Be direct and clear]]`, `[[Need to review]]`, `[[Not enough]]` — moved to `TaskNotes/Archive/`. Wikilinks resolve by basename vault-wide; this note records the move. No lines were deleted.

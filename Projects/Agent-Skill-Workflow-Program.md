@@ -215,3 +215,5 @@ Rules: max 3 revision loops per agent; no scope creep; evidence before done.
 - When reviewing, extend the existing canonical entry; never create a second entry for the same context.
 
 > The long audit table above is historical reference (tier: Reference), not current policy.
+
+> **2026-12-06 (Phase 1 archive):** the `[[Be direct and clear]]` card referenced in `blockedBy` above has moved to `TaskNotes/Archive/Be direct and clear.md`. Wikilinks resolve by basename vault-wide, so no edit was needed; this note records the move.

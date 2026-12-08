@@ -26,3 +26,4 @@ Proposition sent (2026-12-05): `AgentMemory/Inbox/Agent-Proposals/2026-12-05-loo
 
 ## Progress
 - 2026-12-05T17:46:59Z | OpenCode | done | completed (pre-existing card) | next: none
+- 2026-12-06T00:59:00Z | OpenCode | done | archived: moved from TaskNotes/Tasks/ to TaskNotes/Archive/ by Phase 1 (operator-approved, moves only, zero deletions); content unchanged | next: none

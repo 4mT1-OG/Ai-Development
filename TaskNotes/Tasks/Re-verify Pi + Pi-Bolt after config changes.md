@@ -1,6 +1,6 @@
 ---
 id: 20261205-reverify-pi-pibolt
-title: "Re-verify Pi + Pi-Bolt after config changes"
+title: Re-verify Pi + Pi-Bolt after config changes
 status: final-confirmation
 priority: high
 projects:
@@ -12,11 +12,14 @@ tags:
   - agent-loop
   - verification
 dateCreated: 2026-12-05T19:59:00Z
-dateModified: 2026-12-05T19:59:00Z
+dateModified: 2026-12-05T22:18:32.629+00:00
 owner: opencode
 next_action: Dispatch one bounded read-only job per agent, then verify evidence
 next_agent: none
 progress: "Proposition: two config changes landed since the last agent verification; both agents are recorded stuck."
+blockedBy:
+  - uid: "[[compress the development notes]]"
+    reltype: FINISHTOSTART
 ---
 
 Pairs with `AgentNotes state refresh` — that card fixes the record, this one establishes whether the record should say "unblocked" by actually running the agents.

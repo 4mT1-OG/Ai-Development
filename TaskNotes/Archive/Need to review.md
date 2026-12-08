@@ -33,3 +33,4 @@ Blocker: no document named yet.
 - 2026-12-05T16:59:28+00:00 | OpenCode | in-progress | blocked flag set (not a separate status) | next: unblock owner
 
 - 2026-12-05T17:46:36Z | OpenCode | done | named Projects/Agent-Skill-Workflow-Program.md (creator OpenCode); 5-bullet Essentials extracted into it | next: none
+- 2026-12-06T00:59:00Z | OpenCode | done | archived: moved from TaskNotes/Tasks/ to TaskNotes/Archive/ by Phase 1 (operator-approved, moves only, zero deletions); content unchanged | next: none

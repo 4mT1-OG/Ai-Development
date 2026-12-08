@@ -3,7 +3,7 @@ title: Skills Library
 date: 2026-12-05
 status: draft
 ---
-tyy
+/tyy
 # Skills Library (vault copy)
 
 Purpose: reviewable, versionable copies/index of agent skills. This is **not** the runtime source unless a config points here.

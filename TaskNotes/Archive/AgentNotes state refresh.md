@@ -1,7 +1,7 @@
 ---
 id: 20261205-agentnotes-state-refresh
-title: "AgentNotes state refresh (stale flags, prompts, blocked reasons)"
-status: final-confirmation
+title: AgentNotes state refresh (stale flags, prompts, blocked reasons)
+status: done
 priority: normal
 projects:
   - "[[Agent-Skill-Workflow-Program]]"
@@ -12,11 +12,12 @@ tags:
   - agent-loop
   - observability
 dateCreated: 2026-12-05T19:59:00Z
-dateModified: 2026-12-05T19:59:00Z
+dateModified: 2026-12-05T22:17:41.174+00:00
 owner: opencode
 next_action: Refresh AgentNotes from live state; correction runs through the vault-review-extraction skill
 next_agent: none
 progress: "Proposition: AgentNotes and card flags are reporting last-known state, not current state."
+completedDate: 2026-12-05
 ---
 
 Closes weak spot #7 of `AgentMemory/Reports/2026-12-05-kanban-process-diagram.md` (dual tracking drift between TaskNotes cards, ACTIVE-TASKS and AgentNotes) and #10 (ownership/evidence not mechanical).
@@ -52,3 +53,4 @@ Also: OpenCode's `current_prompt` still names the agent-notes dashboard as in-fl
 ## Progress
 - 2026-12-05T19:59:00Z | OpenCode | proposition | card created from operator request; drift items enumerated with evidence | next: opencode
 - 2026-12-05T21:25:00Z | OpenCode | final-confirmation | all three AgentNotes refreshed from observable state (agent-manager sessions, team-status.sh, settings.json, smoke-run artifacts, card Progress logs); stale blocked_reason on obsidian-ownership cleared with dated log line; superseded 17:40 claims retained in a `Superseded` section; team-status.sh now reports needs: none for all three | next: Operator
+- 2026-12-06T00:59:00Z | OpenCode | done | archived: moved from TaskNotes/Tasks/ to TaskNotes/Archive/ by Phase 1 (operator-approved, moves only, zero deletions); content unchanged | next: none

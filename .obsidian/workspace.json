@@ -8,33 +8,35 @@
         "type": "tabs",
         "children": [
           {
-            "id": "b2497fc9dff582b3",
+            "id": "f403bcd78d6ceef3",
             "type": "leaf",
             "state": {
-              "type": "bases",
+              "type": "markdown",
               "state": {
-                "file": "TaskNotes/Views/kanban-default.base",
-                "viewName": "Kanban Board"
+                "file": "AgentMemory/Skills/README.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "tasknotes-simple",
-              "title": "kanban-default"
+              "icon": "lucide-file",
+              "title": "README"
             }
           },
           {
-            "id": "c03114faeac65373",
+            "id": "45b725e49bced9eb",
             "type": "leaf",
+            "pinned": true,
             "state": {
               "type": "bases",
               "state": {
                 "file": "TaskNotes/Views/kanban-default.base",
                 "viewName": "Kanban Board"
               },
+              "pinned": true,
               "icon": "tasknotes-simple",
               "title": "kanban-default"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -247,44 +249,44 @@
       "new-3d-graph:Open 3d graph": false
     }
   },
-  "active": "c03114faeac65373",
+  "active": "f403bcd78d6ceef3",
   "lastOpenFiles": [
-    "TaskNotes/Tasks/falsify-test.md",
-    "AgentMemory/Archive/Dispatch-Evidence-20261205/pibolt-archive-manifest.md",
-    "AgentMemory/Archive/Dispatch-Evidence-20261205/pi-job1.md",
-    "AgentMemory/Archive/Dispatch-Evidence-20261205",
-    "TaskNotes/Tasks/Re-verify Pi + Pi-Bolt after config changes.md",
-    "TaskNotes/Tasks/AgentNotes state refresh.md",
-    "TaskNotes/Tasks/Vault archive - TaskNotes Archive + tiering.md",
-    "AgentMemory/Plans/2026-12-05-vault-optimisation-plan-DRAFT.md",
-    "AgentMemory/Plans/2026-12-05-30min-agent-integration-loop.md",
+    "Projects/Agent-Skill-Workflow-Program.md",
     "TaskNotes/Views/kanban-default.base",
-    "AgentMemory/Reports/2026-12-05-kanban-process-diagram.md",
-    "AgentMemory/Reports/2026-12-05-opencode-gpu-crash-65804.md",
-    "AgentMemory/Reports/2026-12-05-kanban-stress-test.md",
-    "Notes/opencode-free-allowance-temporary-fallback.md",
-    "TaskNotes/Tasks/With loop findings propose changes.md",
-    "TaskNotes/Tasks/Vault optimisation - compression consolidation skills.md",
-    "TaskNotes/Tasks/triage-agent-proposals.md",
-    "TaskNotes/Tasks/Skill - vault review compression extraction.md",
-    "TaskNotes/Tasks/Pi-Bolt task queue watch.md",
-    "TaskNotes/Tasks/Option A.md",
-    "TaskNotes/Tasks/obsidian-relevance-ownership-decision.md",
-    "TaskNotes/Tasks/Not enough.md",
-    "TaskNotes/Tasks/Need to review.md",
-    "TaskNotes/Tasks/Be direct and clear.md",
-    "TaskNotes/Tasks/Ajustment.md",
-    "TaskNotes/Tasks/Agent progress notes + CLI status bar.md",
-    "TaskNotes/Tasks/30-min-loop-scorecard.md",
-    "AgentMemory/Archive/Kanban-Cleared-20261205/With loop findings propose changes.md",
+    "TaskNotes/Archive/vault-watch.service.md",
+    "TaskNotes/Archive/triage-agent-proposals.md",
+    "TaskNotes/Archive/pibolt-queue-watch (no-unit).md",
+    "TaskNotes/Archive/obsidian-state-save.service.md",
+    "TaskNotes/Archive/obsidian-relevance-ownership-decision.md",
+    "TaskNotes/Archive/obsidian-git-auto-backup (no-unit).md",
+    "TaskNotes/Archive/llama-router.service.md",
+    "TaskNotes/Archive/embeddings-server.service.md",
+    "TaskNotes/Archive/With loop findings propose changes.md",
+    "TaskNotes/Archive/Vault optimisation - compression consolidation skills.md",
+    "TaskNotes/Archive/Vault archive - TaskNotes Archive + tiering.md",
+    "TaskNotes/Archive/Skill - vault review compression extraction.md",
+    "TaskNotes/Archive/Option A.md",
+    "TaskNotes/Archive/Not enough.md",
+    "TaskNotes/Archive/Need to review.md",
+    "TaskNotes/Archive/Legacy process cleanup 2026-12-05.md",
+    "TaskNotes/Archive/Be direct and clear.md",
+    "TaskNotes/Archive/Ajustment.md",
+    "TaskNotes/Archive/AgentNotes state refresh.md",
+    "TaskNotes/Archive/Agent progress notes + CLI status bar.md",
+    "TaskNotes/Archive/30-min-loop-scorecard.md",
+    "TaskNotes/Archive",
+    "AgentMemory/Skills/opencode/vault-review-extraction/SKILL.md",
+    "AgentMemory/Skills/opencode/vault-review-extraction",
+    "AgentMemory/Skills/opencode/team-utilisation/SKILL.md",
+    "AgentMemory/Skills/opencode/team-utilisation",
+    "TaskNotes/Tasks/Legacy process cleanup 2026-12-05.md",
+    "AgentMemory/Archive/Config-Backups/20261205-pibolt-queue-watch.pre-reconcile.md",
+    "TaskNotes/Views/cron-services.base",
+    "AgentMemory/Archive/Dispatch-Evidence-20261205",
     "AgentMemory/Archive/Kanban-Cleared-20261205/MANIFEST.txt",
     "AgentMemory/Archive/Kanban-Cleared-20261205",
     "TaskNotes/Views/calendar-default.base",
     "TaskNotes/Views/mini-calendar-default.base",
-    "TaskNotes/Views/agent-notes.base",
-    "AgentMemory/AgentNotes",
-    "AgentMemory/Archive/Config-Backups/kanban-rename-20261205-172009.tar.gz",
-    "AgentMemory/Archive/Config-Backups",
     "AgentMemory/Archive/Skill-Vendor-Backups/archify/story/brand.svg",
     "AgentMemory/Skills/pi-agent/archify/story/brand.svg",
     "AgentMemory/Skills/opencode/archify/story/brand.svg",

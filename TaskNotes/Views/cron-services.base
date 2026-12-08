@@ -1,0 +1,36 @@
+---
+name: cron-services
+description: Recurring services and automation on this box — one row per scheduled job, with live status, cadence, owner, and what it is for.
+---
+
+Every recurring job that touches this vault or the agent team, in one place.
+Two of them have **no systemd unit** (marked `no-unit`) — `systemctl` cannot see them, so this tab is the only place the full set is visible.
+
+## Field meanings
+- **unit**: systemd unit name, or `no-unit` for jobs driven by another mechanism.
+- **state**: `active` / `inactive` / `unknown` — from `systemctl --user is-active` at build time; treat as a build-time snapshot, re-check with the command in the Status column.
+- **cadence**: how often it runs, not its uptime.
+- **owner**: who fixes it when it breaks.
+- **what**: one line, no more.
+
+filters:
+  or:
+    - file.inFolder("TaskNotes/Tasks")
+    - file.inFolder("TaskNotes/Archive")
+    - file.hasTag("cron")
+views:
+  - type: table
+    name: Cron Services
+    order:
+      - file.name
+      - unit
+      - state
+      - cadence
+      - owner
+      - what
+      - status_cmd
+      - health
+      - updated
+    sort:
+      - property: unit
+        direction: ASC

@@ -63,3 +63,4 @@ Remove the `progress` field and `## Progress` sections; delete the check block. 
 - 2026-12-05T17:29:09Z | OpenCode | verification | process integrated; agent-status.sh --check 7/7 pass | next: Operator
 - 2026-12-05T17:46:36Z | OpenCode | done | 7/7 progress check pass; config validated | next: none
 - 2026-12-05T18:59:00Z | OpenCode | final-confirmation | evidence verified: workflow rule + --check + dispatch rule in place; handed to Operator | next: Operator
+- 2026-12-06T00:59:00Z | OpenCode | done | archived: moved from TaskNotes/Tasks/ to TaskNotes/Archive/ by Phase 1 (operator-approved, moves only, zero deletions); content unchanged | next: none

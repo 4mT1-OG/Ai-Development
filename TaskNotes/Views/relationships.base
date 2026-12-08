@@ -65,6 +65,7 @@ views:
       - property: tasknotes_manual_order
         direction: DESC
     hideEmptyColumns: true
+    columnOrder: '{"note.status":["in-progress","final-confirmation","done"]}'
   - type: tasknotesTaskList
     name: Occurrences
     filters:

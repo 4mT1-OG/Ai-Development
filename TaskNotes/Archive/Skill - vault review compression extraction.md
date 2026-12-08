@@ -1,7 +1,7 @@
 ---
 id: 20261205-vault-review-extraction-skill
 title: "Skill: vault review, compression & extraction"
-status: final-confirmation
+status: done
 priority: normal
 due: 2026-12-10
 scheduled: 2026-12-05
@@ -19,12 +19,13 @@ tags:
   - skill
   - extraction
 dateCreated: 2026-12-05T17:30:00+00:00
-dateModified: 2026-12-05T18:56:14.827+00:00
+dateModified: 2026-12-05T22:17:18.079+00:00
 next_action: Operator confirms; then optionally mirror for Pi-Bolt.
 progress: "Done: skill + worked example validated; acceptance complete."
 contexts:
   - Status
 tasknotes_manual_order: tniririririr
+completedDate: 2026-12-05
 ---
 
 # Skill: vault review, compression & extraction
@@ -65,3 +66,4 @@ Delete the skill directory. No data loss; canonical notes are unchanged until th
 - 2026-12-05T17:29:02Z | OpenCode | final-confirmation | skill implemented + validated; awaiting operator | next: Operator
 - 2026-12-05T17:46:36Z | OpenCode | done | added real worked example; acceptance complete | next: none
 - 2026-12-05T18:59:00Z | OpenCode | final-confirmation | skill present at ~/.config/opencode/skills/vault-review-extraction/, worked example + acceptance verified | next: Operator
+- 2026-12-06T00:59:00Z | OpenCode | done | archived: moved from TaskNotes/Tasks/ to TaskNotes/Archive/ by Phase 1 (operator-approved, moves only, zero deletions); content unchanged | next: none

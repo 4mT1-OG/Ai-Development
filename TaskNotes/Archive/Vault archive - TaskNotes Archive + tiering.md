@@ -1,7 +1,7 @@
 ---
 id: 20261205-vault-archive-tiering
 title: "Vault archive: TaskNotes/Archive + tiering"
-status: verification
+status: done
 priority: normal
 projects:
   - "[[Agent-Skill-Workflow-Program]]"
@@ -13,11 +13,12 @@ tags:
   - vault
   - archive
 dateCreated: 2026-12-05T19:59:00Z
-dateModified: 2026-12-05T19:59:00Z
+dateModified: 2026-12-05T22:16:43.037+00:00
 owner: Pi-Bolt
 next_action: Pi-Bolt scopes the move; OpenCode verifies evidence before final confirmation
 next_agent: none
 progress: "Proposition: create the archive layer specified in three places but present in zero."
+completedDate: 2026-12-05
 ---
 
 Implements Phase 4 of `AgentMemory/Plans/2026-12-05-vault-optimisation-plan-DRAFT.md` (archived there as "4 — Archive completed tasks").
@@ -57,3 +58,5 @@ TaskNotes will not move anything on its own: `moveArchivedTasks: false` and `aut
 ## Progress
 - 2026-12-05T19:59:00Z | OpenCode | proposition | card created from operator request; scoping defined; awaiting owner pickup | next: Pi-Bolt
 - 2026-12-05T20:35:00Z | OpenCode | verification | Pi-Bolt PASS on cloud: move manifest produced, read-only, 9 done cards + incoming-wikilink map; 2 live wikilink sites outside Tasks/ (Program:20 `[[Be direct and clear]]`, BOARD.md prose) + `.obsidian/workspace.json` stale paths. Confirms archive can be prepared without breaking links | next: Pi-Bolt
+- 2026-12-06T00:45:00Z | OpenCode | in-progress | Operator approved Phase 1 (shared-state mutation authorised; moves only, zero deletions, `git mv` so history follows). Dispatched Pi-Bolt on radius/recursive/flint with a bounded brief: move 21 `done` cards to TaskNotes/Archive/, leave the 4 live cards, append one summary line each, re-point the 2 live wikilinks, no commit/push/no plumbing. Brief: /tmp/omp-dispatch/pibolt-phase1-brief.md | next: Pi-Bolt
+- 2026-12-06T01:02:00Z | OpenCode | verification | Pi-Bolt dispatch stalled (9m24s, TLS connected, zero output bytes, zero vault fds; same agent completed a same-shape job in 44s earlier) and was stopped. Operator approved orchestrator execution under delegation (agent of record unchanged). Executed: 21 `done` cards moved via `git mv` (14 RM = rename tracked), 4 live cards untouched, one dated summary line appended to each moved card, dated notes appended to Program.md + BOARD.md. Verified: 0 deletions, no commit made, `--check` 4/4, Kanban board now shows exactly the 4 live cards | next: Operator

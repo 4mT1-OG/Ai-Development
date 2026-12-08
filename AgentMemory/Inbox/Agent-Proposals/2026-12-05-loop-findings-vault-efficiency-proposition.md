@@ -1,7 +1,7 @@
 ---
 title: Loop Findings — Vault Efficiency Proposition (validation needed)
 date: 2026-12-05
-status: approved
+status: superseded
 owner: opencode
 ack_due: 2026-12-06
 ---
@@ -62,3 +62,6 @@ Healthy checks pass, but **closure is incomplete**, so each loop leaves drift:
 ## Completion criteria
 - [x] All 4 validation questions answered (yes/no). Evidence: Q1=A approved, Q2=approved, Q3=yes, Q4=always active 30m; if no projects 1h then 2h.
 - [~] Actions executed: closure checkpoint committed, proposal triage batch (2 applied archived), Archify vendor copy archived, TaskNotes cadence resumed (partial).
+
+## Superseded 2026-12-06 (Phase 3, data-management plan)
+The measured failure ("git_changes stuck at 7 => closure never closes") is handled by the hourly obsidian-git auto-backup, which commits every hour; the 25 dirty files at 00:40Z are the normal inter-backup window, not stalled closure. Card-level closure is enforced by `agent-status.sh --check` (4/4). No further action; kept for the audit trail.

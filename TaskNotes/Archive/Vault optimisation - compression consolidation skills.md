@@ -78,3 +78,4 @@ Implications for plan: must define per-agent skill directories + enforcement (se
 - 2026-12-05T16:58:54+00:00 | OpenCode | in-progress | dispatched to Pi for plan review + split | next: OpenCode confirm
 
 - 2026-12-05T17:46:36Z | OpenCode | done | plan validated; atomic split (7 tasks) recorded in plan; no new cards | next: none
+- 2026-12-06T00:59:00Z | OpenCode | done | archived: moved from TaskNotes/Tasks/ to TaskNotes/Archive/ by Phase 1 (operator-approved, moves only, zero deletions); content unchanged | next: none
