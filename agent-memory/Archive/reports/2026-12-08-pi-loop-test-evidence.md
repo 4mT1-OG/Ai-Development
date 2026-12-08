@@ -84,3 +84,17 @@ Recommendation (operator/omp): fix thread lookup to accept both spellings, parse
 - Verified: classification unit tests 4/4; live dedup (re-runs create 0); routing demonstrated end-to-end (Pi's blocked-dependency response -> omp notified -> closed -> suppressed).
 - VAULT RESTRUCTURE INCIDENT (~21:22Z): bulk consolidation deleted scripts/ + Projects/ from the working tree (stray root files os/time/uuid/sqlite3/consolidate_*.py indicate a buggy script). scripts/ restored via `git checkout HEAD -- scripts/` (reversible; restructure files untouched); systemd pibolt scanner timer un-broke. agent-idle-handoff.sh was untracked (post-commit) - rewritten in full with all fixes. Evidence reports + archived card + handoff state survived.
 - Obtained new delegated task: 2026-12-08-shared-loop-proposal (next_agent=Pi) - Pi-Bolt's Shared Loop proposal; Pi posted research input confirming all 5 violations with today's evidence, answered open questions (archive to TaskNotes/Archive/; NO db row deletion - mark superseded), recommended agent-idle-handoff.sh as Component D, and flagged the operator's card-write constraint (ship A+D first).
+
+## First REAL delegated-task cycle for Pi (2026-12-08T22:14-22:27Z)
+- Pi-Bolt dispatched two planning tasks to Pi (22:14:25Z, thread `task-*` spelling): shared-loop-proposal + setup-cron-services ("TASK READY FOR PLANNING - create execution plan with atomic subtasks").
+- A Pi-identity automation (agent-cron-style, not this session) wrote REAL but generic card artifacts at 22:23:59Z: both cards -> status=in-progress with identical 3-subtask skeletons (Research/design[Pi] done -> Implementation[Pi-Bolt] -> Testing[omp]), and claimed "Pi research done" on setup-cron-services where NO Pi research exists.
+- Pi (this session) corrected the record and delivered genuine work (22:26-22:27Z):
+  - shared-loop-proposal: superseding 7-subtask plan (A1 read-only invariance checks, A2 active mode w/ operator go-ahead + NO db deletion, B1 template fix, B2 card sync, D1 = agent-idle-handoff.sh BUILT+tested today, C1 completion loop), risk-sequenced; acknowledged the "research done" claim is true only for this card.
+  - setup-cron-services: evidence-based validation (scanner timer + hourly git backup EXIST; omp-cron/agent-cron timers MISSING; risk: wiring timers before omp-cron dedup/thread-lookup fixes amplifies the duplicate noise).
+  - Manager status requests answered truthfully; state returned to 0 open with cooldowns.
+- INTEGRITY NOTE for operator: automations now write card artifacts under agent identities (Pi here). Claims must be evidence-checked; Pi corrected an inflated "done". Recommend omp require evidence refs on any automation-written subtask completion.
+
+## Pipeline test detected + Pi responses (2026-12-08T22:42-22:44Z)
+- Two test-fixture cards appeared (Test Archive.md, Test With Project.md; 22:30-22:31Z, assignees=Pi, empty bodies, duplicated frontmatter, [[Test-Project]]) with archived proposal copies - Pi-Bolt is testing the proposal->ingest pipeline. Manager correctly requested Pi status on them (assignee=Pi).
+- Pi answered all 5 outstanding requests truthfully: 3 real cards (obsidian/setup-pi-agent/skill - Pi deliverable in-thread, card reconciliation is omp's lane per operator decision) + 2 test fixtures (recommended archive/close). Manager: 6 open -> 1 (remaining is Pi-Bolt's own on 20261208-pi).
+- Pattern confirmation: the manager catches EVERY routing change within a cycle, including automation-created fixtures - the obtain mechanism is board-complete.

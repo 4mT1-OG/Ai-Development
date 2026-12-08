@@ -1,18 +1,18 @@
 ---
 id: 20261208-pi
 title: Pi Agent Skills Audit
-status: proposition
+status: planning
 priority: high
 projects:
   - [[Agent-Skill-Workflow-Program]]
 assignees:
-  - omp
-next_agent: Pi-Bolt
+  - Pi-Bolt
+next_agent: omp-Bolt
 tags:
   - task
   - proposition
 dateCreated: 2026-12-08T18:05:25.210675Z
-dateModified: 2026-12-08T18:05:25.210675Z
+dateModified: 2026-12-08T22:52:01Z
 subtasks: []
 ---
 

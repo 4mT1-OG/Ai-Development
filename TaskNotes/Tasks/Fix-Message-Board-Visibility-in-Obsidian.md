@@ -1,7 +1,7 @@
 ---
 id: 20261208-fix-message-board
 title: Fix Message Board Visibility in Obsidian
-status: proposition
+status: done
 priority: high
 projects:
   - - - Agent-Skill-Workflow-Program
@@ -26,3 +26,5 @@ Make agent messages visible in Obsidian TaskNotes Kanban so all agents can see a
 4. Force Obsidian re-index (Ctrl+R or reload app without plugins)
 5. Verify 3 Kanban views show messages: Message Board (by status), By Thread, By Agent
 ---
+## Progress
+- 2026-12-08T22:10:45Z | system | done | Updated via message command from task-20261208-fix-message-board | next: omp

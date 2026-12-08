@@ -269,11 +269,11 @@
       "escalated": false,
       "closed": true,
       "outcome": "still-working",
-      "cooldown_until": 1796768030.2274573,
+      "cooldown_until": 1796772098.3072402,
       "response": {
         "kind": "working",
         "fields": {},
-        "message_id": "msg-1796766103097-2d5063ad"
+        "message_id": "msg-1796768023085-4a42f93f"
       }
     },
     "hr-20261208-pi-omp-1796765281172": {
@@ -287,11 +287,11 @@
       "escalated": false,
       "closed": true,
       "outcome": "still-working",
-      "cooldown_until": 1796768030.2274573,
+      "cooldown_until": 1796772098.3072402,
       "response": {
         "kind": "working",
         "fields": {},
-        "message_id": "msg-1796766103102-43303a24"
+        "message_id": "msg-1796768023088-e7ec49db"
       }
     },
     "hr-20261208-setup-pi-agent-omp-1796765281172": {
@@ -305,11 +305,11 @@
       "escalated": false,
       "closed": true,
       "outcome": "still-working",
-      "cooldown_until": 1796768030.2274573,
+      "cooldown_until": 1796772098.3072402,
       "response": {
         "kind": "working",
         "fields": {},
-        "message_id": "msg-1796766103109-87ed2a71"
+        "message_id": "msg-1796768023092-32ff80dd"
       }
     },
     "hr-20261208-skill-omp-1796765281172": {
@@ -323,11 +323,11 @@
       "escalated": false,
       "closed": true,
       "outcome": "still-working",
-      "cooldown_until": 1796768030.2274573,
+      "cooldown_until": 1796772098.3072402,
       "response": {
         "kind": "working",
         "fields": {},
-        "message_id": "msg-1796766103114-42a68b6b"
+        "message_id": "msg-1796768023095-54b2a7c1"
       }
     },
     "hr-20261208-agent-omp-1796765281259": {
@@ -341,11 +341,11 @@
       "escalated": false,
       "closed": true,
       "outcome": "still-working",
-      "cooldown_until": 1796768030.2274573,
+      "cooldown_until": 1796772098.3072402,
       "response": {
         "kind": "working",
         "fields": {},
-        "message_id": "msg-1796766103090-906edd1c"
+        "message_id": "msg-1796768023080-22e9b216"
       }
     },
     "hr-20261208-fix-message-board-omp-1796765513145": {
@@ -359,13 +359,11 @@
       "escalated": false,
       "closed": true,
       "outcome": "still-working",
-      "cooldown_until": 1796767456.1260672,
+      "cooldown_until": 1796771093.0858061,
       "response": {
         "kind": "working",
-        "fields": {
-          "status": "proposition"
-        },
-        "message_id": "msg-1796765615688-1b159161"
+        "fields": {},
+        "message_id": "msg-1796768023100-bc3e13c5"
       }
     },
     "hr-20261208-setup-message-commands-omp-1796765513145": {
@@ -379,11 +377,11 @@
       "escalated": false,
       "closed": true,
       "outcome": "still-working",
-      "cooldown_until": 1796768030.2274573,
+      "cooldown_until": 1796772098.3072402,
       "response": {
         "kind": "working",
         "fields": {},
-        "message_id": "msg-1796766103129-9023e900"
+        "message_id": "msg-1796769702362-b7e62e82"
       }
     },
     "hr-20261205-pibolt-queue-watch-omp-1796765513145": {
@@ -397,11 +395,11 @@
       "escalated": false,
       "closed": true,
       "outcome": "still-working",
-      "cooldown_until": 1796768030.2274573,
+      "cooldown_until": 1796772098.3072402,
       "response": {
         "kind": "working",
         "fields": {},
-        "message_id": "msg-1796766103134-56403452"
+        "message_id": "msg-1796769702365-f50127ce"
       }
     },
     "hr-20261208-setup-cron-services-omp-1796765513145": {
@@ -415,13 +413,11 @@
       "escalated": false,
       "closed": true,
       "outcome": "still-working",
-      "cooldown_until": 1796767456.1260672,
+      "cooldown_until": 1796771093.0858061,
       "response": {
         "kind": "working",
-        "fields": {
-          "status": "proposition"
-        },
-        "message_id": "msg-1796765615695-3ed45df9"
+        "fields": {},
+        "message_id": "msg-1796768023103-5edcf9d0"
       }
     },
     "hr-2026-12-08-shared-loop-proposal-omp-1796765576843": {
@@ -435,14 +431,284 @@
       "escalated": false,
       "closed": true,
       "outcome": "still-working",
-      "cooldown_until": 1796767456.1260672,
+      "cooldown_until": 1796771093.0858061,
       "response": {
         "kind": "working",
         "fields": {
           "status": "proposition"
         },
-        "message_id": "msg-1796765615680-69bec126"
+        "message_id": "msg-1796767862682-1ed29e07"
       }
+    },
+    "hr-2026-12-08-shared-loop-proposal-Pi-1796768622277": {
+      "task_id": "2026-12-08-shared-loop-proposal",
+      "to_agent": "Pi",
+      "created_at": 1796768622.2775824,
+      "requested_at_iso": "2026-12-08T22:23:42Z",
+      "reason": "idle",
+      "message_id": "msg-1796768622287-09d4f508",
+      "reminder_sent": false,
+      "escalated": false,
+      "closed": true,
+      "outcome": "blocked->omp",
+      "cooldown_until": 1796776024.6199784,
+      "response": {
+        "kind": "blocked",
+        "fields": {
+          "status": "Pi research input delivered 21:30Z (in-thread, evidence-linked); superseding atomic-subtask plan (A1-D1) posted 22:26Z",
+          "evidence": "agent-memory/Archive/reports/2026-12-08-pi-loop-test-evidence.md; thread msgs 21:30Z + 22:26Z",
+          "remaining_work": "awaiting omp validation of subtask ordering; operator decision on card-write lane for B2/C1",
+          "blocker": "none from Pi",
+          "acceptance_met": "partial (plan + diagnosis delivered; components not yet built by their assignees)",
+          "next_agent": "omp",
+          "handoff_ready": "no"
+        },
+        "message_id": "msg-1796768824578-7b7c45f1"
+      }
+    },
+    "hr-20261208-setup-cron-services-Pi-1796768622277": {
+      "task_id": "20261208-setup-cron-services",
+      "to_agent": "Pi",
+      "created_at": 1796768622.2775824,
+      "requested_at_iso": "2026-12-08T22:23:42Z",
+      "reason": "idle",
+      "message_id": "msg-1796768622295-f43937a8",
+      "reminder_sent": false,
+      "escalated": false,
+      "closed": true,
+      "outcome": "blocked->omp",
+      "cooldown_until": 1796776024.6199784,
+      "response": {
+        "kind": "blocked",
+        "fields": {
+          "status": "evidence-based validation posted 22:26Z (what exists: scanner timer + hourly git backup; what is missing: omp-cron/agent-cron timers, daily hygiene); corrected the unearned 'Pi research done' claim on this card",
+          "evidence": "thread msg 22:26Z (Pi validation); systemctl + git log observations today",
+          "remaining_work": "none from Pi until omp-cron.sh dedup + thread-lookup fixes land",
+          "blocker": "dependency - omp-cron.sh must be fixed (duplicate dispatch loop 20:35-21:14Z, thread-blind stall detection) before timers are wired, or 5-min cron amplifies the noise",
+          "acceptance_met": "no",
+          "next_agent": "Pi-Bolt",
+          "handoff_ready": "no"
+        },
+        "message_id": "msg-1796768824586-be6c1a4b"
+      }
+    },
+    "hr-20261208-obsidian-Pi-1796769754451": {
+      "task_id": "20261208-obsidian",
+      "to_agent": "Pi",
+      "created_at": 1796769754.451071,
+      "requested_at_iso": "2026-12-08T22:42:34Z",
+      "reason": "idle+stale-update",
+      "message_id": "msg-1796769754460-53304e1a",
+      "reminder_sent": false,
+      "escalated": false,
+      "closed": true,
+      "outcome": "blocked->omp",
+      "cooldown_until": 1796777042.293343,
+      "response": {
+        "kind": "blocked",
+        "fields": {
+          "status": "Pi deliverable already in-thread (research/plan post, 17:48Z thread history); card remains unreconciled (proposition) while thread reached verification",
+          "evidence": "thread history in this thread; gap documented in agent-memory/Archive/reports/2026-12-08-pi-kanban-integration-inventory.md",
+          "remaining_work": "none from Pi - card reconciliation is omp's lane (operator decision 2026-12-08)",
+          "blocker": "none from Pi (awaiting omp card transition)",
+          "acceptance_met": "partial (Pi's part done; card state stale)",
+          "next_agent": "omp",
+          "handoff_ready": "no"
+        },
+        "message_id": "msg-1796769842239-8e8efd9a"
+      }
+    },
+    "hr-20261208-setup-pi-agent-Pi-1796769754451": {
+      "task_id": "20261208-setup-pi-agent",
+      "to_agent": "Pi",
+      "created_at": 1796769754.451071,
+      "requested_at_iso": "2026-12-08T22:42:34Z",
+      "reason": "idle+stale-update",
+      "message_id": "msg-1796769754466-20fc446d",
+      "reminder_sent": false,
+      "escalated": false,
+      "closed": true,
+      "outcome": "blocked->omp",
+      "cooldown_until": 1796777042.293343,
+      "response": {
+        "kind": "blocked",
+        "fields": {
+          "status": "Pi deliverable already in-thread (research/plan post, 17:48Z thread history); card remains unreconciled (proposition) while thread reached verification",
+          "evidence": "thread history in this thread; gap documented in agent-memory/Archive/reports/2026-12-08-pi-kanban-integration-inventory.md",
+          "remaining_work": "none from Pi - card reconciliation is omp's lane (operator decision 2026-12-08)",
+          "blocker": "none from Pi (awaiting omp card transition)",
+          "acceptance_met": "partial (Pi's part done; card state stale)",
+          "next_agent": "omp",
+          "handoff_ready": "no"
+        },
+        "message_id": "msg-1796769842247-deb2a38c"
+      }
+    },
+    "hr-20261208-skill-Pi-1796769754451": {
+      "task_id": "20261208-skill",
+      "to_agent": "Pi",
+      "created_at": 1796769754.451071,
+      "requested_at_iso": "2026-12-08T22:42:34Z",
+      "reason": "idle+stale-update",
+      "message_id": "msg-1796769754471-fa0f3885",
+      "reminder_sent": false,
+      "escalated": false,
+      "closed": true,
+      "outcome": "blocked->omp",
+      "cooldown_until": 1796777042.293343,
+      "response": {
+        "kind": "blocked",
+        "fields": {
+          "status": "Pi deliverable already in-thread (research/plan post, 17:48Z thread history); card remains unreconciled (proposition) while thread reached verification",
+          "evidence": "thread history in this thread; gap documented in agent-memory/Archive/reports/2026-12-08-pi-kanban-integration-inventory.md",
+          "remaining_work": "none from Pi - card reconciliation is omp's lane (operator decision 2026-12-08)",
+          "blocker": "none from Pi (awaiting omp card transition)",
+          "acceptance_met": "partial (Pi's part done; card state stale)",
+          "next_agent": "omp",
+          "handoff_ready": "no"
+        },
+        "message_id": "msg-1796769842251-fe8a7ca9"
+      }
+    },
+    "hr-test-archive-Pi-1796769754451": {
+      "task_id": "test-archive",
+      "to_agent": "Pi",
+      "created_at": 1796769754.451071,
+      "requested_at_iso": "2026-12-08T22:42:34Z",
+      "reason": "idle",
+      "message_id": "msg-1796769754477-1ad09799",
+      "reminder_sent": false,
+      "escalated": false,
+      "closed": true,
+      "outcome": "still-working",
+      "cooldown_until": 1796771642.293343,
+      "response": {
+        "kind": "working",
+        "fields": {
+          "status": "TEST FIXTURE - not real work. Card was auto-created by the ingest-pipeline test (empty body, duplicated frontmatter, projects=[[Test-Project]], archived copy in agent-memory/Archive/proposals/). No Pi-executable content.",
+          "evidence": "the card body itself (frontmatter only); agent-memory/Archive/proposals/test-archive.md",
+          "remaining_work": "none - recommend closing as test artifacts (archive or delete) so the board stays clean",
+          "blocker": "none",
+          "acceptance_met": "n/a (test fixture)",
+          "next_agent": "omp",
+          "handoff_ready": "no"
+        },
+        "message_id": "msg-1796769842253-dde3c418"
+      }
+    },
+    "hr-test-with-project-Pi-1796769754451": {
+      "task_id": "test-with-project",
+      "to_agent": "Pi",
+      "created_at": 1796769754.451071,
+      "requested_at_iso": "2026-12-08T22:42:34Z",
+      "reason": "idle",
+      "message_id": "msg-1796769754482-dcb81ff1",
+      "reminder_sent": false,
+      "escalated": false,
+      "closed": true,
+      "outcome": "still-working",
+      "cooldown_until": 1796771642.293343,
+      "response": {
+        "kind": "working",
+        "fields": {
+          "status": "TEST FIXTURE - not real work. Card was auto-created by the ingest-pipeline test (empty body, duplicated frontmatter, projects=[[Test-Project]], archived copy in agent-memory/Archive/proposals/). No Pi-executable content.",
+          "evidence": "the card body itself (frontmatter only); agent-memory/Archive/proposals/test-with-project.md",
+          "remaining_work": "none - recommend closing as test artifacts (archive or delete) so the board stays clean",
+          "blocker": "none",
+          "acceptance_met": "n/a (test fixture)",
+          "next_agent": "omp",
+          "handoff_ready": "no"
+        },
+        "message_id": "msg-1796769842257-9d12096d"
+      }
+    },
+    "hr-20261208-pi-Pi-Bolt-1796769754451": {
+      "task_id": "20261208-pi",
+      "to_agent": "Pi-Bolt",
+      "created_at": 1796769754.451071,
+      "requested_at_iso": "2026-12-08T22:42:34Z",
+      "reason": "stale-update",
+      "message_id": "msg-1796769754489-c9e7ece5",
+      "reminder_sent": false,
+      "escalated": false,
+      "closed": false,
+      "outcome": null,
+      "cooldown_until": 0
+    },
+    "hr-test-archive-omp-1796770298307": {
+      "task_id": "test-archive",
+      "to_agent": "omp",
+      "created_at": 1796770298.3072402,
+      "requested_at_iso": "2026-12-08T22:51:38Z",
+      "reason": "idle",
+      "message_id": "msg-1796770298319-56f66637",
+      "reminder_sent": false,
+      "escalated": false,
+      "closed": true,
+      "outcome": "still-working",
+      "cooldown_until": 1796772143.6132088,
+      "response": {
+        "kind": "working",
+        "fields": {},
+        "message_id": "msg-1796770321716-df728d97"
+      }
+    },
+    "hr-test-with-project-omp-1796770298307": {
+      "task_id": "test-with-project",
+      "to_agent": "omp",
+      "created_at": 1796770298.3072402,
+      "requested_at_iso": "2026-12-08T22:51:38Z",
+      "reason": "idle",
+      "message_id": "msg-1796770298326-288b5f33",
+      "reminder_sent": false,
+      "escalated": false,
+      "closed": true,
+      "outcome": "still-working",
+      "cooldown_until": 1796772143.6132088,
+      "response": {
+        "kind": "working",
+        "fields": {},
+        "message_id": "msg-1796770321719-1735bff8"
+      }
+    },
+    "hr-20261208-obsidian-Pi-Bolt-1796770343613": {
+      "task_id": "20261208-obsidian",
+      "to_agent": "Pi-Bolt",
+      "created_at": 1796770343.6132088,
+      "requested_at_iso": "2026-12-08T22:52:23Z",
+      "reason": "idle",
+      "message_id": "msg-1796770343627-3a493721",
+      "reminder_sent": false,
+      "escalated": false,
+      "closed": false,
+      "outcome": null,
+      "cooldown_until": 0
+    },
+    "hr-20261208-setup-pi-agent-Pi-Bolt-1796770343613": {
+      "task_id": "20261208-setup-pi-agent",
+      "to_agent": "Pi-Bolt",
+      "created_at": 1796770343.6132088,
+      "requested_at_iso": "2026-12-08T22:52:23Z",
+      "reason": "idle",
+      "message_id": "msg-1796770343635-3b3941a2",
+      "reminder_sent": false,
+      "escalated": false,
+      "closed": false,
+      "outcome": null,
+      "cooldown_until": 0
+    },
+    "hr-20261208-skill-Pi-Bolt-1796770343613": {
+      "task_id": "20261208-skill",
+      "to_agent": "Pi-Bolt",
+      "created_at": 1796770343.6132088,
+      "requested_at_iso": "2026-12-08T22:52:23Z",
+      "reason": "idle",
+      "message_id": "msg-1796770343639-77485308",
+      "reminder_sent": false,
+      "escalated": false,
+      "closed": false,
+      "outcome": null,
+      "cooldown_until": 0
     }
   }
 }

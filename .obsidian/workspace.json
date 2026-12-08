@@ -38,56 +38,17 @@
             }
           },
           {
-            "id": "2220bbf19178166d",
-            "type": "leaf",
-            "state": {
-              "type": "bases",
-              "state": {
-                "file": "TaskNotes/Views/message-board.base",
-                "viewName": "Message Board"
-              },
-              "icon": "tasknotes-simple",
-              "title": "message-board"
-            }
-          },
-          {
-            "id": "6f41044573434a8f",
-            "type": "leaf",
-            "state": {
-              "type": "bases",
-              "state": {
-                "file": "TaskNotes/Views/kanban-default.base",
-                "viewName": "Kanban Board"
-              },
-              "icon": "tasknotes-simple",
-              "title": "kanban-default"
-            }
-          },
-          {
-            "id": "71863c7d191ef8cb",
-            "type": "leaf",
-            "state": {
-              "type": "bases",
-              "state": {
-                "file": "TaskNotes/Views/kanban-default.base",
-                "viewName": "Kanban Board"
-              },
-              "icon": "tasknotes-simple",
-              "title": "kanban-default"
-            }
-          },
-          {
             "id": "e05e9ebfb536d5f1",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "agent-memory/References/agent-remits.md",
+                "file": "agent-memory/Active/projects/registry.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "agent-remits"
+              "title": "registry"
             }
           },
           {
@@ -105,7 +66,7 @@
             }
           }
         ],
-        "currentTab": 6
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -191,8 +152,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 339.5,
-    "collapsed": true
+    "width": 339.5
   },
   "right": {
     "id": "37b468d44322a5cc",
@@ -208,7 +168,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "agent-memory/References/processes/kanban-process.md",
+                "file": "agent-memory/Active/projects/registry.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -256,7 +216,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "agent-memory/References/processes/kanban-process.md",
+                "file": "agent-memory/Active/projects/registry.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -281,7 +241,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "agent-memory/References/processes/kanban-process.md",
+                "file": "agent-memory/Active/projects/registry.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -319,44 +279,44 @@
       "new-3d-graph:Open 3d graph": false
     }
   },
-  "active": "6d21abbbf26e7f81",
+  "active": "e05e9ebfb536d5f1",
   "lastOpenFiles": [
-    "TaskNotes/Messages/msg-1796767063084-ffd2ee5d.md",
-    "TaskNotes/Messages/msg-1796767063077-5859c243.md",
-    "TaskNotes/Messages/msg-1796767063073-b0c2879f.md",
-    "TaskNotes/Messages/msg-1796767063068-c24d1fee.md",
-    "TaskNotes/Messages/msg-1796767063063-668f36d5.md",
-    "TaskNotes/Messages/msg-1796767063057-429daba5.md",
-    "TaskNotes/Messages/msg-1796767063053-a9345634.md",
-    "TaskNotes/Messages/msg-1796767063048-331d896e.md",
-    "TaskNotes/Messages/msg-1796767063041-3c0f54f7.md",
-    "TaskNotes/Messages/messages.db-journal",
-    "TaskNotes/Messages/msg-1796766948683-8b0dff1c.md",
-    "TaskNotes/Messages/msg-1796766948676-8019e79a.md",
-    "TaskNotes/Messages/msg-1796766948670-78658561.md",
-    "TaskNotes/Messages/msg-1796766922893-b895205d.md",
-    "TaskNotes/Messages/msg-1796766922886-1282a6ac.md",
-    "TaskNotes/Messages/msg-1796766922881-3a75738d.md",
-    "TaskNotes/Messages/msg-1796766900262-01fd3734.md",
-    "TaskNotes/Messages/msg-1796766900256-c0c48880.md",
-    "TaskNotes/Messages/msg-1796766900250-1b0c9a2b.md",
-    "TaskNotes/Messages/msg-1796766543929-fdae0793.md",
-    "TaskNotes/Messages/msg-1796766543924-63e87ed9.md",
-    "TaskNotes/Messages/msg-1796766543918-26d4d3e2.md",
-    "TaskNotes/Messages/msg-1796766525119-41b742ad.md",
-    "TaskNotes/Messages/msg-1796766525107-2d6b22be.md",
-    "TaskNotes/Messages/msg-1796766525102-b93f1a91.md",
-    "TaskNotes/Messages/Archive",
-    "TaskNotes/Messages/msg-1796766343075-c59e352c.md",
-    "TaskNotes/Messages/msg-1796766343060-8061504e.md",
+    "agent-memory/Active/projects/index.md",
+    "agent-memory/References/agent-remits.md",
+    "agent-memory/References/processes/kanban-process.md",
+    "TaskNotes/Messages/messages.db-shm",
+    "TaskNotes/Messages/messages.db-wal",
     "TaskNotes/Views/kanban-default.base",
+    "TaskNotes/Messages/msg-1796770363035-5c011fa6.md",
+    "TaskNotes/Messages/msg-1796770363028-27000cac.md",
+    "TaskNotes/Messages/msg-1796770363024-ded392a2.md",
+    "TaskNotes/Messages/msg-1796770363018-3a6d63b1.md",
+    "TaskNotes/Messages/msg-1796770363011-40627f81.md",
+    "TaskNotes/Messages/msg-1796770363007-6a8f29f9.md",
+    "TaskNotes/Messages/msg-1796770363001-651ccd1f.md",
+    "TaskNotes/Messages/msg-1796770362996-56ae0fff.md",
+    "TaskNotes/Messages/msg-1796770344031-c71708fc.md",
+    "TaskNotes/Messages/msg-1796770344027-90f6f13c.md",
+    "TaskNotes/Messages/msg-1796770344020-1710421d.md",
+    "TaskNotes/Messages/msg-1796770344016-f855c963.md",
+    "TaskNotes/Messages/msg-1796770344012-d71bc6de.md",
+    "TaskNotes/Messages/msg-1796770344007-46360c88.md",
+    "TaskNotes/Messages/msg-1796770344003-573d2afb.md",
+    "TaskNotes/Messages/msg-1796770343995-3eb52254.md",
+    "TaskNotes/Messages/msg-1796770343989-6568668d.md",
+    "TaskNotes/Messages/msg-1796770343983-996910f1.md",
+    "TaskNotes/Messages/msg-1796770343642-7e1ed9f7.md",
+    "TaskNotes/Messages/msg-1796770343637-658167aa.md",
+    "TaskNotes/Messages/msg-1796770343633-2b0cdd12.md",
+    "TaskNotes/Messages/msg-1796770321724-9edbfd6d.md",
+    "TaskNotes/Messages/msg-1796770321719-9397d7ff.md",
+    "TaskNotes/Views/message-board.base",
+    "scripts/task-handover-daemon.sh",
+    "agent-memory/Archive/proposals/rejected",
+    "TaskNotes/Messages/messages.db-journal",
+    "TaskNotes/Messages/Archive",
     "scripts/agent-idle-handoff.sh",
     "scripts/process-message-commands.sh",
-    "scripts/pi-kanban-scanner.sh",
-    "scripts/on-task-status-change.sh",
-    "scripts/omp-cron.sh",
-    "scripts/msg-queue.py",
-    "scripts/dispatch-to-pibolt.sh",
     "agent-memory/Archive/skill-vendor-backups/archify/story/brand.svg",
     "agent-memory/References/skills/pi/archify/story/brand.svg",
     "agent-memory/Archive/Skill-Vendor-Backups/archify/story/brand.svg",

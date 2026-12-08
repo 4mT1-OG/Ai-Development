@@ -1,19 +1,37 @@
 ---
 id: 2026-12-08-shared-loop-proposal
 title: 2026-12-08-shared-loop-proposal
-status: proposition
+status: in-progress
 priority: high
 projects:
   - [[Agent-Skill-Workflow-Program]]
 assignees:
-  - Pi-Bolt
-next_agent: Pi
+  - Pi
+next_agent: omp
 tags:
   - task
   - proposition
 dateCreated: 2026-12-08T21:13:13Z
-dateModified: 2026-12-08T21:13:13Z
-subtasks: []
+dateModified: 2026-12-08T22:23:59Z
+subtasks:
+  - id: sub-001
+    title: Research and design
+    assignees: [Pi]
+    next_agent: omp
+    depends_on: []
+    status: done
+  - id: sub-002
+    title: Implementation
+    assignees: [Pi-Bolt]
+    next_agent: omp
+    depends_on: [sub-001]
+    status: in-progress
+  - id: sub-003
+    title: Testing and verification
+    assignees: [omp]
+    next_agent: Operator
+    depends_on: [sub-002]
+    status: pending
 ---
 
 # Shared Loop — Implementation Proposal
@@ -28,7 +46,7 @@ subtasks: []
 
 1. **5 legacy `task-*` threads** (duplicates of clean threads): `task-20261205-pibolt-queue-watch`, `task-20261208-fix-message-board`, `task-20261208-pi-loop-test`, `task-20261208-setup-cron-services`, `task-20261208-setup-message-commands`.
 2. **2 orphan threads** without a task card: `20261208-omp-handover-omp-reintegration` (task archived), `20261208-pi-loop-test` (no task card).
-3. Task card `status:` fields lag behind message statuses (e.g., "Fix Message Board Visibility" card still `status: proposition` while its thread shows progression to `verification`).
+3. Task card `status:` fields lag behind message statuses (e.g., "Fix Message Board Visibility" card still `status: in-progress` while its thread shows progression to `verification`).
 4. `scripts/on-task-status-change.sh` is broken (calls nonexistent `am-send-hook.sh`) and is not wired to anything.
 5. `send_message` template in `scripts/agent-message-board.py` lacks a `projects:` field and has a duplicate `status:` key in the frontmatter.
 

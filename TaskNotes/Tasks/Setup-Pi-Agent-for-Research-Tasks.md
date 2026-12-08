@@ -1,18 +1,18 @@
 ---
 id: 20261208-setup-pi-agent
 title: Setup Pi Agent for Research Tasks
-status: proposition
+status: planning
 priority: high
 projects:
   - [[Agent-Skill-Workflow-Program]]
 assignees:
-  - omp
-next_agent: Pi
+  - Pi-Bolt
+next_agent: omp
 tags:
   - task
   - proposition
 dateCreated: 2026-12-08T18:05:25.209570Z
-dateModified: 2026-12-08T18:05:25.209570Z
+dateModified: 2026-12-08T22:52:01Z
 subtasks: []
 ---
 

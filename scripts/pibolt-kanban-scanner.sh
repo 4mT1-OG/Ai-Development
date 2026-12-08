@@ -38,13 +38,38 @@ for prop_file in sorted(proposals_dir.glob('*.md')):
     
     task_id = get_field('id') or prop_file.stem
     title = get_field('title') or prop_file.stem
-    project = get_field('projects') or ''
+    project_raw = get_field('projects')
+    
+    # Parse projects field - must have at least one project
+    projects = []
+    if project_raw:
+        for line in project_raw.split('\n'):
+            line = line.strip()
+            if line.startswith('- '):
+                projects.append(line[2:].strip())
+    
+    # VALIDATE: Proposal must link to a project (source of truth for aim)
+    if not projects:
+        print(f"  REJECTED: {task_id} - no projects field. Proposal must link to a project.")
+        # Archive rejected proposal
+        archive_dir = Path('/home/amti/AiResearch/agent-memory/Archive/proposals/rejected')
+        archive_dir.mkdir(parents=True, exist_ok=True)
+        archive_file = archive_dir / prop_file.name
+        prop_file.rename(archive_file)
+        print(f"  Archived rejected proposal: {archive_file}")
+        continue
     
     # Check if already ingested
     thread_id = f'task-{task_id}'
     cursor.execute('SELECT COUNT(*) FROM messages WHERE thread = ?', (thread_id,))
     if cursor.fetchone()[0] > 0:
         print(f"  Already ingested: {task_id}")
+        # Archive the proposal file since it's already been processed
+        archive_dir = Path('/home/amti/AiResearch/agent-memory/Archive/proposals')
+        archive_dir.mkdir(parents=True, exist_ok=True)
+        archive_file = archive_dir / prop_file.name
+        prop_file.rename(archive_file)
+        print(f"  Archived proposal: {archive_file}")
         continue
     
     # Create Kanban task card in TaskNotes/Tasks/
@@ -53,13 +78,15 @@ for prop_file in sorted(proposals_dir.glob('*.md')):
     task_file = task_dir / f'{title}.md'
     
     if not task_file.exists():
+        # Format projects for YAML
+        projects_yaml = "\n".join([f"  - {p}" for p in projects])
         task_content = f"""---
 id: {task_id}
 title: {title}
 status: proposition
 priority: high
 projects:
-  - [[Agent-Skill-Workflow-Program]]
+{projects_yaml}
 assignees:
   - Pi-Bolt
 next_agent: Pi
@@ -85,7 +112,13 @@ subtasks: []
         priority='high'
     )
     print(f'Ingested proposal: {task_id} -> notified Pi-Bolt: {msg_id}')
-
+    
+    # Archive the proposal after successful ingestion
+    archive_dir = Path('/home/amti/AiResearch/agent-memory/Archive/proposals')
+    archive_dir.mkdir(parents=True, exist_ok=True)
+    archive_file = archive_dir / prop_file.name
+    prop_file.rename(archive_file)
+    print(f"  Archived proposal: {archive_file}")
 # 2. SCAN TaskNotes/Tasks/ FOR ACTIONABLE TASKS AND UPDATE ASSIGNEES
 actionable = []
 for f in sorted(Path('/home/amti/AiResearch/TaskNotes/Tasks').glob('*.md')):
