@@ -268,12 +268,12 @@
       "reminder_sent": false,
       "escalated": false,
       "closed": true,
-      "outcome": "still-working",
-      "cooldown_until": 1796772098.3072402,
+      "outcome": "unclassified-response->omp",
+      "cooldown_until": 1796779531.7953672,
       "response": {
-        "kind": "working",
+        "kind": "unknown",
         "fields": {},
-        "message_id": "msg-1796768023085-4a42f93f"
+        "message_id": "msg-1796772050948-25d3ae6b"
       }
     },
     "hr-20261208-pi-omp-1796765281172": {
@@ -286,12 +286,12 @@
       "reminder_sent": false,
       "escalated": false,
       "closed": true,
-      "outcome": "still-working",
-      "cooldown_until": 1796772098.3072402,
+      "outcome": "unclassified-response->omp",
+      "cooldown_until": 1796779531.7953672,
       "response": {
-        "kind": "working",
+        "kind": "unknown",
         "fields": {},
-        "message_id": "msg-1796768023088-e7ec49db"
+        "message_id": "msg-1796772050953-1feb3de1"
       }
     },
     "hr-20261208-setup-pi-agent-omp-1796765281172": {
@@ -304,12 +304,12 @@
       "reminder_sent": false,
       "escalated": false,
       "closed": true,
-      "outcome": "still-working",
-      "cooldown_until": 1796772098.3072402,
+      "outcome": "unclassified-response->omp",
+      "cooldown_until": 1796779531.7953672,
       "response": {
-        "kind": "working",
+        "kind": "unknown",
         "fields": {},
-        "message_id": "msg-1796768023092-32ff80dd"
+        "message_id": "msg-1796772050961-44d3d9a4"
       }
     },
     "hr-20261208-skill-omp-1796765281172": {
@@ -322,12 +322,12 @@
       "reminder_sent": false,
       "escalated": false,
       "closed": true,
-      "outcome": "still-working",
-      "cooldown_until": 1796772098.3072402,
+      "outcome": "unclassified-response->omp",
+      "cooldown_until": 1796779531.7953672,
       "response": {
-        "kind": "working",
+        "kind": "unknown",
         "fields": {},
-        "message_id": "msg-1796768023095-54b2a7c1"
+        "message_id": "msg-1796772050964-d13bf19c"
       }
     },
     "hr-20261208-agent-omp-1796765281259": {
@@ -341,7 +341,7 @@
       "escalated": false,
       "closed": true,
       "outcome": "still-working",
-      "cooldown_until": 1796772098.3072402,
+      "cooldown_until": 1796776005.3520637,
       "response": {
         "kind": "working",
         "fields": {},
@@ -359,7 +359,7 @@
       "escalated": false,
       "closed": true,
       "outcome": "still-working",
-      "cooldown_until": 1796771093.0858061,
+      "cooldown_until": 1796775102.2001123,
       "response": {
         "kind": "working",
         "fields": {},
@@ -376,12 +376,12 @@
       "reminder_sent": false,
       "escalated": false,
       "closed": true,
-      "outcome": "still-working",
-      "cooldown_until": 1796772098.3072402,
+      "outcome": "unclassified-response->omp",
+      "cooldown_until": 1796779531.7953672,
       "response": {
-        "kind": "working",
+        "kind": "unknown",
         "fields": {},
-        "message_id": "msg-1796769702362-b7e62e82"
+        "message_id": "msg-1796772050944-c6f014ba"
       }
     },
     "hr-20261205-pibolt-queue-watch-omp-1796765513145": {
@@ -393,13 +393,13 @@
       "message_id": "msg-1796765513172-a1e28ced",
       "reminder_sent": false,
       "escalated": false,
-      "closed": true,
-      "outcome": "still-working",
+      "closed": false,
+      "outcome": "ready-no-evidence",
       "cooldown_until": 1796772098.3072402,
       "response": {
-        "kind": "working",
+        "kind": "ready",
         "fields": {},
-        "message_id": "msg-1796769702365-f50127ce"
+        "message_id": "msg-1796770882766-2733807a"
       }
     },
     "hr-20261208-setup-cron-services-omp-1796765513145": {
@@ -411,13 +411,13 @@
       "message_id": "msg-1796765513177-e17e8bea",
       "reminder_sent": false,
       "escalated": false,
-      "closed": true,
-      "outcome": "still-working",
-      "cooldown_until": 1796771093.0858061,
+      "closed": false,
+      "outcome": "ready-no-evidence",
+      "cooldown_until": 1796773060.4657197,
       "response": {
-        "kind": "working",
+        "kind": "ready",
         "fields": {},
-        "message_id": "msg-1796768023103-5edcf9d0"
+        "message_id": "msg-1796772616305-1497b678"
       }
     },
     "hr-2026-12-08-shared-loop-proposal-omp-1796765576843": {
@@ -430,14 +430,12 @@
       "reminder_sent": false,
       "escalated": false,
       "closed": true,
-      "outcome": "still-working",
-      "cooldown_until": 1796771093.0858061,
+      "outcome": "unclassified-response->omp",
+      "cooldown_until": 1796780502.2001123,
       "response": {
-        "kind": "working",
-        "fields": {
-          "status": "proposition"
-        },
-        "message_id": "msg-1796767862682-1ed29e07"
+        "kind": "unknown",
+        "fields": {},
+        "message_id": "msg-1796772427162-a02b1123"
       }
     },
     "hr-2026-12-08-shared-loop-proposal-Pi-1796768622277": {
@@ -581,19 +579,11 @@
       "escalated": false,
       "closed": true,
       "outcome": "still-working",
-      "cooldown_until": 1796771642.293343,
+      "cooldown_until": 1796775559.049973,
       "response": {
         "kind": "working",
-        "fields": {
-          "status": "TEST FIXTURE - not real work. Card was auto-created by the ingest-pipeline test (empty body, duplicated frontmatter, projects=[[Test-Project]], archived copy in agent-memory/Archive/proposals/). No Pi-executable content.",
-          "evidence": "the card body itself (frontmatter only); agent-memory/Archive/proposals/test-archive.md",
-          "remaining_work": "none - recommend closing as test artifacts (archive or delete) so the board stays clean",
-          "blocker": "none",
-          "acceptance_met": "n/a (test fixture)",
-          "next_agent": "omp",
-          "handoff_ready": "no"
-        },
-        "message_id": "msg-1796769842253-dde3c418"
+        "fields": {},
+        "message_id": "msg-1796771983089-5dabb395"
       }
     },
     "hr-test-with-project-Pi-1796769754451": {
@@ -607,19 +597,11 @@
       "escalated": false,
       "closed": true,
       "outcome": "still-working",
-      "cooldown_until": 1796771642.293343,
+      "cooldown_until": 1796775559.049973,
       "response": {
         "kind": "working",
-        "fields": {
-          "status": "TEST FIXTURE - not real work. Card was auto-created by the ingest-pipeline test (empty body, duplicated frontmatter, projects=[[Test-Project]], archived copy in agent-memory/Archive/proposals/). No Pi-executable content.",
-          "evidence": "the card body itself (frontmatter only); agent-memory/Archive/proposals/test-with-project.md",
-          "remaining_work": "none - recommend closing as test artifacts (archive or delete) so the board stays clean",
-          "blocker": "none",
-          "acceptance_met": "n/a (test fixture)",
-          "next_agent": "omp",
-          "handoff_ready": "no"
-        },
-        "message_id": "msg-1796769842257-9d12096d"
+        "fields": {},
+        "message_id": "msg-1796771983095-14ad9be1"
       }
     },
     "hr-20261208-pi-Pi-Bolt-1796769754451": {
@@ -629,8 +611,8 @@
       "requested_at_iso": "2026-12-08T22:42:34Z",
       "reason": "stale-update",
       "message_id": "msg-1796769754489-c9e7ece5",
-      "reminder_sent": false,
-      "escalated": false,
+      "reminder_sent": true,
+      "escalated": true,
       "closed": false,
       "outcome": null,
       "cooldown_until": 0
@@ -645,12 +627,12 @@
       "reminder_sent": false,
       "escalated": false,
       "closed": true,
-      "outcome": "still-working",
-      "cooldown_until": 1796772143.6132088,
+      "outcome": "unclassified-response->omp",
+      "cooldown_until": 1796779531.7953672,
       "response": {
-        "kind": "working",
+        "kind": "unknown",
         "fields": {},
-        "message_id": "msg-1796770321716-df728d97"
+        "message_id": "msg-1796772050968-1aa9c789"
       }
     },
     "hr-test-with-project-omp-1796770298307": {
@@ -663,12 +645,12 @@
       "reminder_sent": false,
       "escalated": false,
       "closed": true,
-      "outcome": "still-working",
-      "cooldown_until": 1796772143.6132088,
+      "outcome": "unclassified-response->omp",
+      "cooldown_until": 1796779531.7953672,
       "response": {
-        "kind": "working",
+        "kind": "unknown",
         "fields": {},
-        "message_id": "msg-1796770321719-1735bff8"
+        "message_id": "msg-1796772050971-1c1a394f"
       }
     },
     "hr-20261208-obsidian-Pi-Bolt-1796770343613": {
@@ -678,8 +660,8 @@
       "requested_at_iso": "2026-12-08T22:52:23Z",
       "reason": "idle",
       "message_id": "msg-1796770343627-3a493721",
-      "reminder_sent": false,
-      "escalated": false,
+      "reminder_sent": true,
+      "escalated": true,
       "closed": false,
       "outcome": null,
       "cooldown_until": 0
@@ -691,8 +673,8 @@
       "requested_at_iso": "2026-12-08T22:52:23Z",
       "reason": "idle",
       "message_id": "msg-1796770343635-3b3941a2",
-      "reminder_sent": false,
-      "escalated": false,
+      "reminder_sent": true,
+      "escalated": true,
       "closed": false,
       "outcome": null,
       "cooldown_until": 0
@@ -704,7 +686,116 @@
       "requested_at_iso": "2026-12-08T22:52:23Z",
       "reason": "idle",
       "message_id": "msg-1796770343639-77485308",
+      "reminder_sent": true,
+      "escalated": true,
+      "closed": false,
+      "outcome": null,
+      "cooldown_until": 0
+    },
+    "hr-2026-12-08-opencode-reintegration-omp-1796771260465": {
+      "task_id": "2026-12-08-opencode-reintegration",
+      "to_agent": "omp",
+      "created_at": 1796771260.4657197,
+      "requested_at_iso": "2026-12-08T23:07:40Z",
+      "reason": "idle",
+      "message_id": "msg-1796771260495-9feb6b12",
       "reminder_sent": false,
+      "escalated": false,
+      "closed": false,
+      "outcome": "ready-no-evidence",
+      "cooldown_until": 1796773672.9825828,
+      "response": {
+        "kind": "ready",
+        "fields": {},
+        "message_id": "msg-1796772616297-086e0ad2"
+      }
+    },
+    "hr-2026-12-08-opencode-reintegration-Pi-1796771723084": {
+      "task_id": "2026-12-08-opencode-reintegration",
+      "to_agent": "Pi",
+      "created_at": 1796771723.0848954,
+      "requested_at_iso": "2026-12-08T23:15:23Z",
+      "reason": "idle",
+      "message_id": "msg-1796771723106-1b8ef0f1",
+      "reminder_sent": false,
+      "escalated": false,
+      "closed": true,
+      "outcome": "blocked->omp",
+      "cooldown_until": 1796779072.9825828,
+      "response": {
+        "kind": "blocked",
+        "fields": {
+          "status": "operator-originated 10-phase proposal ingested; Pi's implementation plan (opencode-02 context-assembly spec + existing-component mapping + sequencing) posted 23:1xZ in-thread",
+          "evidence": "thread msg 'PI PLAN: opencode-02...'; card body (10 phases, subtask table); scripts/agent-idle-handoff.sh (implements opencode-08 spec)",
+          "remaining_work": "OMP validation of the plan; opencode-01 contract schema as atomic card; confirm orchestration runtime + OpenCode invocation method (proposal Next Steps #4) before implementation",
+          "blocker": "decision - orchestration language/runtime + OpenCode invocation method unconfirmed (opencode serve + pty daemons observed running; ACP/RPC available)",
+          "acceptance_met": "no",
+          "next_agent": "omp",
+          "handoff_ready": "no"
+        },
+        "message_id": "msg-1796771872946-d83f054d"
+      }
+    },
+    "hr-2026-12-08-opencode-reintegration-Pi-Bolt-1796772355609": {
+      "task_id": "2026-12-08-opencode-reintegration",
+      "to_agent": "Pi-Bolt",
+      "created_at": 1796772355.6095128,
+      "requested_at_iso": "2026-12-08T23:25:55Z",
+      "reason": "idle",
+      "message_id": "msg-1796772355630-e4388946",
+      "reminder_sent": true,
+      "escalated": true,
+      "closed": false,
+      "outcome": null,
+      "cooldown_until": 0
+    },
+    "hr-test-archive-Pi-Bolt-1796772355609": {
+      "task_id": "test-archive",
+      "to_agent": "Pi-Bolt",
+      "created_at": 1796772355.6095128,
+      "requested_at_iso": "2026-12-08T23:25:55Z",
+      "reason": "idle",
+      "message_id": "msg-1796772355638-ac64523d",
+      "reminder_sent": true,
+      "escalated": true,
+      "closed": false,
+      "outcome": null,
+      "cooldown_until": 0
+    },
+    "hr-test-with-project-Pi-Bolt-1796772355609": {
+      "task_id": "test-with-project",
+      "to_agent": "Pi-Bolt",
+      "created_at": 1796772355.6095128,
+      "requested_at_iso": "2026-12-08T23:25:55Z",
+      "reason": "idle",
+      "message_id": "msg-1796772355647-503f57cd",
+      "reminder_sent": true,
+      "escalated": true,
+      "closed": false,
+      "outcome": null,
+      "cooldown_until": 0
+    },
+    "hr-20261208-setup-message-commands-Pi-Bolt-1796772810390": {
+      "task_id": "20261208-setup-message-commands",
+      "to_agent": "Pi-Bolt",
+      "created_at": 1796772810.3904693,
+      "requested_at_iso": "2026-12-08T23:33:30Z",
+      "reason": "idle+stale-update",
+      "message_id": "msg-1796772810412-4b029809",
+      "reminder_sent": true,
+      "escalated": false,
+      "closed": false,
+      "outcome": null,
+      "cooldown_until": 0
+    },
+    "hr-20261208-setup-cron-services-Pi-Bolt-1796772810390": {
+      "task_id": "20261208-setup-cron-services",
+      "to_agent": "Pi-Bolt",
+      "created_at": 1796772810.3904693,
+      "requested_at_iso": "2026-12-08T23:33:30Z",
+      "reason": "idle",
+      "message_id": "msg-1796772810418-7e820a55",
+      "reminder_sent": true,
       "escalated": false,
       "closed": false,
       "outcome": null,

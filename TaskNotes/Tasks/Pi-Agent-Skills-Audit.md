@@ -7,13 +7,33 @@ projects:
   - [[Agent-Skill-Workflow-Program]]
 assignees:
   - Pi-Bolt
-next_agent: omp-Bolt
+next_agent: Pi-Bolt
 tags:
   - task
   - proposition
 dateCreated: 2026-12-08T18:05:25.210675Z
 dateModified: 2026-12-08T22:52:01Z
-subtasks: []
+
+subtasks:
+  - id: sub-001
+    title: Inventory all Pi agent skills and capabilities
+    assignees: [Pi]
+    next_agent: omp
+    depends_on: []
+    status: in-progress
+  - id: sub-002
+    title: Identify gaps and overlaps in skill set
+    assignees: [Pi]
+    next_agent: omp
+    depends_on: [sub-001]
+    status: pending
+  - id: sub-003
+    title: Create skill registry and integration plan
+    assignees: [OpenCode]
+    next_agent: omp
+    depends_on: [sub-002]
+    status: pending
+
 ---
 
 # Pi Agent — Skills/Capabilities Audit (2026-12-05, refreshed)

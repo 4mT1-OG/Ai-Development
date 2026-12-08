@@ -13,7 +13,27 @@ tags:
   - proposition
 dateCreated: 2026-12-08T18:05:25.210274Z
 dateModified: 2026-12-08T22:52:01Z
-subtasks: []
+
+subtasks:
+  - id: sub-001
+    title: Research ownership model for Obsidian vault
+    assignees: [Pi]
+    next_agent: omp
+    depends_on: []
+    status: in-progress
+  - id: sub-002
+    title: Define ownership boundaries and responsibilities
+    assignees: [Pi]
+    next_agent: omp
+    depends_on: [sub-001]
+    status: pending
+  - id: sub-003
+    title: Document ownership model and create handoff protocol
+    assignees: [OpenCode]
+    next_agent: omp
+    depends_on: [sub-002]
+    status: pending
+
 ---
 
 # Obsidian Relevance — Responsibility (Brainstorm)

@@ -98,3 +98,9 @@ Recommendation (operator/omp): fix thread lookup to accept both spellings, parse
 - Two test-fixture cards appeared (Test Archive.md, Test With Project.md; 22:30-22:31Z, assignees=Pi, empty bodies, duplicated frontmatter, [[Test-Project]]) with archived proposal copies - Pi-Bolt is testing the proposal->ingest pipeline. Manager correctly requested Pi status on them (assignee=Pi).
 - Pi answered all 5 outstanding requests truthfully: 3 real cards (obsidian/setup-pi-agent/skill - Pi deliverable in-thread, card reconciliation is omp's lane per operator decision) + 2 test fixtures (recommended archive/close). Manager: 6 open -> 1 (remaining is Pi-Bolt's own on 20261208-pi).
 - Pattern confirmation: the manager catches EVERY routing change within a cycle, including automation-created fixtures - the obtain mechanism is board-complete.
+
+## Second real delegated cycle: OpenCode Reintegration (2026-12-08T23:07-23:18Z)
+- Operator-proposed 10-phase OpenCode reintegration plan ingested by Pi-Bolt into card 2026-12-08-opencode-reintegration (skeleton subtasks again claim 'Research and design [Pi] done' - inflated; the 10-phase text is operator-originated).
+- Pi delivered (thread posts 23:17Z): opencode-02 context-assembly spec (7 packet fields, fail-closed reject conditions, evidence contract), component mapping against existing scripts (agent-idle-handoff.sh IMPLEMENTS the proposal's opencode-08 recovery spec line-by-line; dispatch-to-pi.sh + pi-kanban-scanner.sh cover routing; net-new work is smaller than assumed), sequencing recommendation, and the pre-implementation blocker (confirm orchestration runtime + OpenCode invocation method - opencode serve/pty daemons observed running).
+- Manager request answered truthfully; state 6 open -> 4 (all others' lanes).
+- Pattern now established: skeleton subtasks auto-claim Pi research done on every ingested card; Pi's genuine plans follow as in-thread posts. Evidence integrity maintained by Pi each time.

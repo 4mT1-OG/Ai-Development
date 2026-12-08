@@ -13,11 +13,39 @@ tags:
   - planning
 dateCreated: 2026-12-08T18:05:25.208378Z
 dateModified: 2026-12-08T18:05:25.208378Z
+
 subtasks:
-  - Add command parser to msg-queue.py (/done, /blocked, /assign, /status)
-  - Integrate with agent-message-board.py
-  - Test /done triggers verification flow
-  - Test /blocked alerts orchestrator
+  - id: sub-001
+    title: Add command parser to msg-queue.py (/done, /blocked, /assign, /status)
+    assignees: [OpenCode]
+    next_agent: omp
+    depends_on: []
+    status: in-progress
+  - id: sub-002
+    title: Integrate with agent-message-board.py
+    assignees: [OpenCode]
+    next_agent: omp
+    depends_on: [sub-001]
+    status: pending
+  - id: sub-003
+    title: Test /done triggers verification flow
+    assignees: [OpenCode]
+    next_agent: omp
+    depends_on: [sub-001]
+    status: pending
+  - id: sub-004
+    title: Test /blocked alerts orchestrator
+    assignees: [OpenCode]
+    next_agent: omp
+    depends_on: [sub-002]
+    status: pending
+  - id: sub-005
+    title: Test /assign and /status commands
+    assignees: [OpenCode]
+    next_agent: omp
+    depends_on: [sub-003]
+    status: pending
+
 ---
 
 Implement /done, /blocked, /assign commands for message board. When Pi-Bolt receives /done in a thread, update corresponding task card status to done.

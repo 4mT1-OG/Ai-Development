@@ -7,6 +7,7 @@ projects:
   - - - Agent-Skill-Workflow-Program
 assignees:
   - Operator
+  - Operator
 next_agent: omp
 tags:
   - task

@@ -1,7 +1,7 @@
 ---
 id: 20261205-pibolt-queue-watch
 title: Pi-Bolt Task Queue Watch
-status: verification
+status: done
 priority: high
 projects:
   - [[Agent-Skill-Workflow-Program]]
@@ -40,6 +40,7 @@ Establish reliable automated queue watching so Pi-Bolt never idles when tasks ar
 4. Verify scanner processes proposition→planning and delegates to Pi for planning
 5. Test end-to-end: proposal → Kanban card → message thread → Pi planning → OMP verification
 ## Progress
+- 2026-12-08T23:01:36Z | system | done | Updated via message command from task-20261205-pibolt-queue-watch | next: omp
 - 2026-12-05T17:05Z | Pi-Bolt | ready-to-dispatch | recurring 30-min watch active | next: Pi-Bolt
 
 - 2026-12-05T17:29:02Z | Pi-Bolt | in-progress | recurring 30-min watch active | next: Pi-Bolt

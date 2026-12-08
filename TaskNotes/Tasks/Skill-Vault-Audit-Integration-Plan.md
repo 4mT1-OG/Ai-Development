@@ -13,7 +13,27 @@ tags:
   - proposition
 dateCreated: 2026-12-08T18:05:25.211088Z
 dateModified: 2026-12-08T22:52:01Z
-subtasks: []
+
+subtasks:
+  - id: sub-001
+    title: Inventory all agent skills in vault
+    assignees: [Pi]
+    next_agent: omp
+    depends_on: []
+    status: in-progress
+  - id: sub-002
+    title: Map skill ownership and dependencies
+    assignees: [Pi]
+    next_agent: omp
+    depends_on: [sub-001]
+    status: pending
+  - id: sub-003
+    title: Create skill integration and proof-test plan
+    assignees: [OpenCode]
+    next_agent: omp
+    depends_on: [sub-002]
+    status: pending
+
 ---
 
 # Skill & Setup Audit + Vault Integration Plan

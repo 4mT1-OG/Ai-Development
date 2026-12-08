@@ -13,7 +13,27 @@ tags:
   - proposition
 dateCreated: 2026-12-08T18:05:25.209570Z
 dateModified: 2026-12-08T22:52:01Z
-subtasks: []
+
+subtasks:
+  - id: sub-001
+    title: Verify Pi agent skills (archify, archify-pr) are installed
+    assignees: [Pi]
+    next_agent: omp
+    depends_on: []
+    status: in-progress
+  - id: sub-002
+    title: Set up research workflow with goal clarification
+    assignees: [Pi]
+    next_agent: omp
+    depends_on: [sub-001]
+    status: pending
+  - id: sub-003
+    title: Test with sample research task
+    assignees: [Pi]
+    next_agent: omp
+    depends_on: [sub-002]
+    status: pending
+
 ---
 
 Configure Pi agent for research tasks: 1) Verify Pi agent skills (archify, archify-pr), 2. Set up research workflow, 3. Test with a sample research task.
