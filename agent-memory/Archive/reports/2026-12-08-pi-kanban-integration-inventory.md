@@ -50,3 +50,24 @@
 
 ---
 *Evidence basis: `TaskNotes/Tasks/*.md` frontmatter scanned 2026-12-08T18:03:28Z; `TaskNotes/Messages/messages.db` queried same timestamp; `agent-memory/Processes/kanban-process.md` v3.0.*
+---
+
+## 5. Operator decision + vault restructure (2026-12-08 19:20Z)
+
+**Operator decision (via goal harness, ~18:20Z), per frozen-workflow approval rule:**
+1. **Reconciliation of the 3 drifted cards — DECLINED; omp owns card writes** (omp live and mid-migration; v4.2 RACI keeps card transitions with the orchestrator). Pi does NOT touch the cards.
+2. **`20261208-setup-message-commands` execution — HOLD until omp confirms owner.** Pi posted `msg-1796757022856-3b21e15a` (thread `20261208-setup-message-commands`, to omp, 19:10:22Z, status pending — **no omp reply as of 19:10Z**) citing the git-verifiable silent reassignment (`owner: Pi` removed at 18:02:05Z, no `/assign`, no Progress entry).
+3. Approval recorded in `/home/amti/ACTIVE-TASKS.md` tracking table (2026-12-08 row).
+
+**Prepared-but-unexecuted reconciliation proposal (for omp):**
+
+| Card | Current (19:10Z) | Proposed true state | Evidence |
+|---|---|---|---|
+| `20261208-setup-pi-agent` | proposition / assignees=omp / next=Pi | `final-confirmation`, next_agent=Operator | thread: Pi "Pi Configured" → omp→Operator "Setup Complete" |
+| `20261208-obsidian` | proposition / assignees=omp / next=Pi | `final-confirmation`, next_agent=Operator | thread: Pi "Research Complete" → omp→Operator "Ownership Defined"; card body holds adopted Solution A decision |
+| `20261208-skill` | proposition / assignees=omp / next=Pi | `final-confirmation`, next_agent=Operator | thread: Pi "Plan Drafted" → omp→Operator "Plan Ready" |
+| `20261208-setup-message-commands` | planning / assignees=Pi-Bolt / next=omp | status→`in-progress` (board: "Plan Approved"); owner per omp reply | thread: Pi-Bolt "Plan Created", Pi "Research Complete", omp→Pi-Bolt "Plan Approved" |
+
+Any future write must add a `## Progress` entry citing thread evidence and a `/status` thread message (v4.2 §11: no silent status changes).
+
+**Vault restructure note (omp, 18:58Z auto-backup commit f6f4faf):** `agent-memory/` reorganized to `Active/` (proposals, session, tasks), `Archive/` (proposals, reports, tasks), `References/` (processes, skills, templates, operation-guide v1.0, agent-remits). Process doc is now **v4.2** (5 linear states, per-state max durations, CRON re-prioritization, `depends_on`/`startedAt`/`completedAt` fields). Task cards remain in `TaskNotes/Tasks/`. Pi pickup statuses in `pi-kanban-scanner.sh` already match v4.2's 5 actionable states.

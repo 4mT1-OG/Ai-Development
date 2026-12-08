@@ -10,12 +10,12 @@ source: TaskNotes/Tasks/Agent Remits & Model Policy.md
 
 ## Agent Roles (RACI)
 
-| Agent | Primary Role | Key Duties |
-|-------|-------------|------------|
-| **OMP** | Orchestrator | Validate plans, create subtasks, dispatch, verify evidence, final confirmation |
-| **Pi-Bolt** | Vault Executor | Execute vault/file operations, message board commands, subtasks |
-| **Pi** | Research/Planning | Clarify goals, research, draft plans with atomic subtasks |
-| **Operator** | Final Authority | Approve/reject, canonical decisions, define projects |
+| Agent        | Primary Role      | Key Duties                                                                     |
+| ------------ | ----------------- | ------------------------------------------------------------------------------ |
+| **OMP**      | Orchestrator      | Validate plans, create subtasks, dispatch, verify evidence, final confirmation |
+| **Pi-Bolt**  | Vault Executor    | Execute vault/file operations, message board commands, subtasks                |
+| **Pi**       | Research/Planning | Clarify goals, research, draft plans with atomic subtasks                      |
+| **Operator** | Final Authority   | Approve/reject, canonical decisions, define projects                           |
 
 ## Model Policy
 

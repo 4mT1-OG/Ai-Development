@@ -41,12 +41,12 @@ Agent remit/model choices can drift, causing overlap and unclear ownership.
 
 ## Remits (clear)
 
-| Agent | Remit | Owns | Must not do |
-|---|---|---|---|
-| OpenCode | Orchestrator / verifier / integrator | planning, delegation, acceptance verification, final integration, risk/approval gates | no silent writes without evidence; no claiming done without verification |
-| Pi (main) | Planning/research support | clarification, goal/plan drafts, research/evidence, consolidated proposal for OpenCode confirmation | no canonical changes without approval; no task completion ownership unless assigned; no orchestration drift |
-| Pi-Bolt | Vault executor / writer | delegated vault/file changes, Obsidian-skill execution, reporting evidence to OpenCode | no independent task ownership beyond assigned task; no canonical promotion without approval |
-| Operator | Final authority | approvals, priorities, canonical decisions | n/a |
+| Agent     | Remit                                | Owns                                                                                                | Must not do                                                                                                 |
+| --------- | ------------------------------------ | --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| OMP       | Orchestrator / verifier / integrator | planning, delegation, acceptance verification, final integration, risk/approval gates               | no silent writes without evidence; no claiming done without verification                                    |
+| Pi (main) | Planning/research support            | clarification, goal/plan drafts, research/evidence, consolidated proposal for OpenCode confirmation | no canonical changes without approval; no task completion ownership unless assigned; no orchestration drift |
+| Pi-Bolt   | Vault executor / writer              | delegated vault/file changes, Obsidian-skill execution, reporting evidence to OpenCode              | no independent task ownership beyond assigned task; no canonical promotion without approval                 |
+| Operator  | Final authority                      | approvals, priorities, canonical decisions                                                          | n/a                                                                                                         |
 
 ## Shared-skill rule
 - Pi-Bolt: may use Obsidian skills only for delegated vault/Obsidian tasks.
