@@ -35,8 +35,23 @@
               "icon": "tasknotes-simple",
               "title": "kanban-default"
             }
+          },
+          {
+            "id": "115ce0b13dacbd34",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Notes/opencode-free-allowance-temporary-fallback.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "opencode-free-allowance-temporary-fallback"
+            }
           }
-        ]
+        ],
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -249,10 +264,15 @@
       "new-3d-graph:Open 3d graph": false
     }
   },
-  "active": "f403bcd78d6ceef3",
+  "active": "115ce0b13dacbd34",
   "lastOpenFiles": [
-    "Projects/Agent-Skill-Workflow-Program.md",
+    "AgentMemory/Plans/2026-12-08-opencode-omp-handover.md",
+    "AgentMemory/AgentNotes/opencode.md",
     "TaskNotes/Views/kanban-default.base",
+    "TaskNotes/Views/pomodoro-stats.base",
+    "TaskNotes/Views/mini-calendar-default.base",
+    "AgentMemory/Skills/README.md",
+    "Projects/Agent-Skill-Workflow-Program.md",
     "TaskNotes/Archive/vault-watch.service.md",
     "TaskNotes/Archive/triage-agent-proposals.md",
     "TaskNotes/Archive/pibolt-queue-watch (no-unit).md",
@@ -277,16 +297,11 @@
     "TaskNotes/Archive",
     "AgentMemory/Skills/opencode/vault-review-extraction/SKILL.md",
     "AgentMemory/Skills/opencode/vault-review-extraction",
-    "AgentMemory/Skills/opencode/team-utilisation/SKILL.md",
     "AgentMemory/Skills/opencode/team-utilisation",
-    "TaskNotes/Tasks/Legacy process cleanup 2026-12-05.md",
-    "AgentMemory/Archive/Config-Backups/20261205-pibolt-queue-watch.pre-reconcile.md",
     "TaskNotes/Views/cron-services.base",
     "AgentMemory/Archive/Dispatch-Evidence-20261205",
     "AgentMemory/Archive/Kanban-Cleared-20261205/MANIFEST.txt",
     "AgentMemory/Archive/Kanban-Cleared-20261205",
-    "TaskNotes/Views/calendar-default.base",
-    "TaskNotes/Views/mini-calendar-default.base",
     "AgentMemory/Archive/Skill-Vendor-Backups/archify/story/brand.svg",
     "AgentMemory/Skills/pi-agent/archify/story/brand.svg",
     "AgentMemory/Skills/opencode/archify/story/brand.svg",
