@@ -7,9 +7,6 @@ orchestrator: omp
 notes: "2026-12-08: OMP is orchestrator; OpenCode is execution/review sub-agent only."
 related:
   - "[[../AgentMemory/Inbox/Agent-Proposals/work-handoff-set-v2-proposal]]"
-  - "[[../AgentMemory/Inbox/Agent-Proposals/2026-12-05-skill-vault-audit-integration-plan]]"
-  - "[[../AgentMemory/Inbox/Agent-Proposals/2026-12-05-skill-registry]]"
-  - "[[2026-12-05-setup-audit]]"
 dateModified: 2026-12-05T16:45:26.386+00:00
 priority: high
 tags:

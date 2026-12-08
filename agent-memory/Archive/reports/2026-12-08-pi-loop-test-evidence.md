@@ -70,3 +70,17 @@ Concrete steps this turn: messages re-queried (no omp reply; both requests still
 3. **Auto-verify is a no-op**: stalled verification only posts a self-note to omp ('Attempting auto-verify or escalating to OMP'); nothing ever moves a card from verification. Cards at verification can ONLY advance via a real verification post or operator approval.
 4. pi-kanban-scanner.sh is immune to all three (thread alias normalization, block-list frontmatter parser, explicit await/drift reporting).
 Recommendation (operator/omp): fix thread lookup to accept both spellings, parse YAML block lists (or use the scanner's parser), add sent-message dedup, and decide the intended verification actor for cards at verification.
+
+## CLOSED (2026-12-08T20:54-20:59Z)
+- Operator approved final-confirmation via goal harness (20:53Z) after the auto-verify no-op diagnosis; Pi executed done + archive per v4.2 3.6.
+- Card moved to TaskNotes/Archive/Pi-Board-Integration-Loop-Test.md (status=done, completedAt=2026-12-08T20:54:00Z, 5 Progress entries).
+- Closure posted in thread: msg-1796763539683-b9d0bd9d (includes defect #3 note for omp automation).
+- Final verification: `python3 scripts/pi-kanban-scanner.sh` exit 0; pickup_needed=3 (only omp-owned cards per operator decision); test card absent (archived).
+- GOAL TASK-5 COMPLETE. Goal state: 4/5 tasks; remaining: task-4 (setup-message-commands - Pi-Bolt executing, Pi verifies at /done).
+
+## Idle-handoff manager built + vault restructure incident (2026-12-08T21:13-21:30Z)
+- Built scripts/agent-idle-handoff.sh per operator concept brief: idle(5min)/stale(30min) gates -> structured status/handoff-readiness request to current owner (or explicit-handoff target) -> routing (ready+evidence -> verification+omp+notify-next; working -> one later check; blocked -> omp; no-response -> one reminder then escalate) -> dedup (one outstanding per task+agent, response consumed once, post-response 2h suppression).
+- Bugs found by live testing and fixed: request-id collision (agent missing from id), dry-run state mutation, duplicate BLOCKED notifications from stale entries, ping-loop after unclassified response (omp replied with an automation ACK - unparseable -> REVIEW escalation + cooldown).
+- Verified: classification unit tests 4/4; live dedup (re-runs create 0); routing demonstrated end-to-end (Pi's blocked-dependency response -> omp notified -> closed -> suppressed).
+- VAULT RESTRUCTURE INCIDENT (~21:22Z): bulk consolidation deleted scripts/ + Projects/ from the working tree (stray root files os/time/uuid/sqlite3/consolidate_*.py indicate a buggy script). scripts/ restored via `git checkout HEAD -- scripts/` (reversible; restructure files untouched); systemd pibolt scanner timer un-broke. agent-idle-handoff.sh was untracked (post-commit) - rewritten in full with all fixes. Evidence reports + archived card + handoff state survived.
+- Obtained new delegated task: 2026-12-08-shared-loop-proposal (next_agent=Pi) - Pi-Bolt's Shared Loop proposal; Pi posted research input confirming all 5 violations with today's evidence, answered open questions (archive to TaskNotes/Archive/; NO db row deletion - mark superseded), recommended agent-idle-handoff.sh as Component D, and flagged the operator's card-write constraint (ship A+D first).

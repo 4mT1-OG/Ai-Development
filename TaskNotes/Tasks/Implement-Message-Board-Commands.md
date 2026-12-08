@@ -27,5 +27,16 @@ Implement /done, /blocked, /assign commands for message board. When Pi-Bolt rece
 - [ ] Progress logged in message board
 - [ ] Results documented
 
+
+## Objective
+Implement message board commands (/done, /blocked, /assign, /status) so agents can update task status and delegate work via the message board.
+
+## Plan
+1. Add command parser to msg-queue.py for /done, /blocked, /assign, /status
+2. Integrate with agent-message-board.py to update task status on commands
+3. Test /done triggers verification flow and notifies OMP
+4. Test /blocked alerts orchestrator and sets blocked_reason
+5. Test /assign @agent reassigns task and notifies new assignee
+6. Test /status shows current task status and progress
 ## Progress
 - 2026-12-08T16:39:42.689075Z | omp | proposition | Task dispatched to Pi-Bolt via message board | next: Pi-Bolt

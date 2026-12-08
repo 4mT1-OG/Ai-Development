@@ -13507,7 +13507,7 @@ Confirm with the human before restart. Suggested floor — answer yes/no for eac
 
 ## Related
 
-- [[Hermes Restart/STAGING]]
+- [[STAGING]]
 - [[Hermes Agent initiation]]
 - [[Persistent agen agent 1]]
 - [[skill development 1]]

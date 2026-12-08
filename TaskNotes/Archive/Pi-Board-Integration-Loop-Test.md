@@ -1,21 +1,22 @@
 ---
 id: 20261208-pi-loop-test
 title: Pi Board Integration End-to-End Test
-status: verification
+status: done
 priority: high
 projects:
   - "[[Agent-Skill-Workflow-Program]]"
 assignees:
-  - omp
-next_agent: Operator
+  - Pi
+next_agent: omp
 tags:
   - task
   - test
   - pi-integration
 subtasks: []
 dateCreated: 2026-12-08T19:22:00Z
-dateModified: 2026-12-08T19:24:30Z
+dateModified: 2026-12-08T20:54:00Z
 startedAt: 2026-12-08T19:22:40Z
+completedAt: 2026-12-08T20:54:00Z
 ---
 
 # Pi Board Integration End-to-End Test
@@ -44,3 +45,5 @@ Prove the delegated-task loop for Pi works end to end:
 - 2026-12-08T19:22:00Z | omp | proposition | Test card created, next_agent=Pi (self-test dispatch) | next: Pi
 - 2026-12-08T19:22:40Z | Pi | in-progress | Obtained via pi-kanban-scanner.sh (pickup list showed this card); dispatch thread msg-1796757322889-c06dc48d; executing evidence capture | next: omp
 - 2026-12-08T19:24:30Z | Pi | verification | /done — evidence: agent-memory/Archive/reports/2026-12-08-pi-loop-test-evidence.md (scanner obtain output, card write-back trace, thread msgs msg-1796757322883-12a4cc55 / msg-1796757450529-411374ce / msg-1796757500971-44c62b8a); re-scan: card no longer in Pi pickup list (remaining 3 Pi-routed cards owned by omp per operator decision 2026-12-08) | next: Operator
+- 2026-12-08T20:53:00Z | Operator | final-confirmation | Approved closing via goal harness (operator = final authority, v4.2 §3.5). omp auto-verify diagnosed as no-op automation defect (see evidence report §20:52Z) — operator approval substitutes | next: Pi
+- 2026-12-08T20:54:00Z | Pi | done | Card archived to TaskNotes/Archive/ per operator approval. Full lifecycle proven: proposition -> in-progress -> verification -> done, Pi as obtainer/completer | next: -

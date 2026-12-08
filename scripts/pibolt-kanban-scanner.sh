@@ -13,6 +13,7 @@ import re
 from pathlib import Path
 import time
 import sqlite3
+from io import StringIO
 
 sys.path.insert(0, '/home/amti/AiResearch/scripts')
 spec = importlib.util.spec_from_file_location('agent_message_board', '/home/amti/AiResearch/scripts/agent-message-board.py')
@@ -90,34 +91,42 @@ actionable = []
 for f in sorted(Path('/home/amti/AiResearch/TaskNotes/Tasks').glob('*.md')):
     s = f.read_text()
     
-    # Extract frontmatter properly
+    # Extract frontmatter properly - only modify frontmatter
     fm_match = re.match(r'^---\n(.*?)\n---', s, re.DOTALL)
     if not fm_match:
         continue
     fm_content = fm_match.group(1)
+    body = s[fm_match.end():]  # Everything after ---
     
-    def get_field(k):
-        pattern = rf'(?m)^{re.escape(k)}:\s*(.*?)(?=\n\w+:|\n---)'
-        m = re.search(pattern, fm_content, re.DOTALL)
-        return m.group(1).strip() if m else ''
+    # Parse frontmatter with ruamel.yaml
+    from ruamel.yaml import YAML
+    from io import StringIO
     
-    status = get_field('status')
-    assignees_raw = get_field('assignees')
-    title = get_field('title')
-    task_id = get_field('id')
+    yaml = YAML()
+    yaml.preserve_quotes = True
+    yaml.default_flow_style = False
+    yaml.indent(mapping=2, sequence=4, offset=2)
     
-    # Parse assignees
-    assignees = []
-    if assignees_raw:
-        for line in assignees_raw.split('\n'):
-            line = line.strip()
-            if line.startswith('- '):
-                assignees.append(line[2:].strip())
+    try:
+        fm = YAML().load(fm_content)
+    except Exception as e:
+        print(f"  Failed to parse frontmatter for {f.name}: {e}")
+        continue
+    
+    status = fm.get('status', '')
+    assignees = fm.get('assignees', [])
+    title = fm.get('title', '')
+    task_id = fm.get('id', '')
+    
+    # Ensure assignees is a list
+    if not isinstance(assignees, list):
+        assignees = []
     
     # Auto-assign unassigned tasks
     if status in {'proposition', 'planning', 'in-progress', 'verification'} and not assignees:
         # Determine appropriate assignee based on task type
         new_assignee = 'Pi-Bolt'  # Default
+        title = fm.get('title', '')
         if 'Pi' in title or 'pi' in title.lower() or 'research' in title.lower() or 'plan' in title.lower():
             new_assignee = 'Pi'
         elif 'cron' in title.lower() or 'queue' in title.lower() or 'watch' in title.lower():
@@ -125,22 +134,33 @@ for f in sorted(Path('/home/amti/AiResearch/TaskNotes/Tasks').glob('*.md')):
         elif 'omp' in title.lower() or 'handover' in title.lower():
             new_assignee = 'omp'
         
-        # Update task file with assignee - replace the assignees section properly
-        s = f.read_text()
-        new_assignees_yaml = f'assignees:\n  - {new_assignee}\n'
-        s = re.sub(r'(assignees:.*?)(?=\n\w+:|\n---)', new_assignees_yaml, s, count=1, flags=re.DOTALL)
+        # Update frontmatter using ruamel.yaml (preserves formatting)
+        fm['assignees'] = [new_assignee]
+        
+        # Dump frontmatter back to string
+        stream = StringIO()
+        yaml = YAML()
+        yaml.preserve_quotes = True
+        yaml.default_flow_style = False
+        yaml.indent(mapping=2, sequence=4, offset=2)
+        yaml.dump(fm, stream)
+        new_fm = stream.getvalue()
+        
+        # Reconstruct the full file
+        s = f"---\n{new_fm}---{s[fm_match.end():]}"
         f.write_text(s)
         assignees = [new_assignee]
         print(f"  Auto-assigned {task_id} to {new_assignee}")
     
     # Re-parse assignees after potential update
-    assignees_raw = get_field('assignees')
-    assignees = []
-    if assignees_raw:
-        for line in assignees_raw.split('\n'):
-            line = line.strip()
-            if line.startswith('- '):
-                assignees.append(line[2:].strip())
+    fm = YAML().load(fm_content)
+    assignees = fm.get('assignees', [])
+    if not isinstance(assignees, list):
+        assignees = []
+    
+    status = fm.get('status', '')
+    title = fm.get('title', '')
+    task_id = fm.get('id', '')
     
     if status in {'proposition', 'planning', 'in-progress', 'verification'}:
         actionable.append({

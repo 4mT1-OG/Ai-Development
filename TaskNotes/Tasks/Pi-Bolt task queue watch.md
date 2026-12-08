@@ -29,6 +29,16 @@ Pi-Bolt is responsible for queue watch (every 30 min):
 
 OpenCode then frames plan/tasks and dispatches relevant agents for assistance/completion. OpenCode verifies evidence. No flood (update existing cards/logs).
 
+
+## Objective
+Establish reliable automated queue watching so Pi-Bolt never idles when tasks are available, scanning Kanban every 30 minutes via systemd timer.
+
+## Plan
+1. Verify systemd timer pibolt-kanban-scanner.timer runs every 30 minutes
+2. Fix scanner infinite loop bug (remove internal while loop, rely on systemd timer)
+3. Add deduplication: skip notification if message sent in last hour
+4. Verify scanner processes proposition→planning and delegates to Pi for planning
+5. Test end-to-end: proposal → Kanban card → message thread → Pi planning → OMP verification
 ## Progress
 - 2026-12-05T17:05Z | Pi-Bolt | ready-to-dispatch | recurring 30-min watch active | next: Pi-Bolt
 

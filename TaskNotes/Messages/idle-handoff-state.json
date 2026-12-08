@@ -1,0 +1,448 @@
+{
+  "requests": {
+    "hr-20261208-agent-1796764751805": {
+      "task_id": "20261208-agent",
+      "to_agent": "omp",
+      "created_at": 1796764751.8057837,
+      "requested_at_iso": "2026-12-08T21:19:11Z",
+      "reason": "stale-update",
+      "message_id": "msg-1796764751819-cbdf434f",
+      "reminder_sent": false,
+      "escalated": false,
+      "closed": true,
+      "outcome": "unclassified-response->omp",
+      "cooldown_until": 0,
+      "response": {
+        "kind": "unknown",
+        "fields": {},
+        "message_id": "msg-1796765176945-7a572c08"
+      }
+    },
+    "hr-20261208-obsidian-1796764751805": {
+      "task_id": "20261208-obsidian",
+      "to_agent": "omp",
+      "created_at": 1796764751.8057837,
+      "requested_at_iso": "2026-12-08T21:19:11Z",
+      "reason": "stale-update",
+      "message_id": "msg-1796764751825-e837a05f",
+      "reminder_sent": false,
+      "escalated": false,
+      "closed": true,
+      "outcome": "unclassified-response->omp",
+      "cooldown_until": 0,
+      "response": {
+        "kind": "unknown",
+        "fields": {},
+        "message_id": "msg-1796765176949-f00ee16a"
+      }
+    },
+    "hr-20261208-pi-1796764751805": {
+      "task_id": "20261208-pi",
+      "to_agent": "omp",
+      "created_at": 1796764751.8057837,
+      "requested_at_iso": "2026-12-08T21:19:11Z",
+      "reason": "stale-update",
+      "message_id": "msg-1796764751832-226900aa",
+      "reminder_sent": false,
+      "escalated": false,
+      "closed": true,
+      "outcome": "unclassified-response->omp",
+      "cooldown_until": 0,
+      "response": {
+        "kind": "unknown",
+        "fields": {},
+        "message_id": "msg-1796765176956-bb0d74d0"
+      }
+    },
+    "hr-20261208-setup-pi-agent-1796764751805": {
+      "task_id": "20261208-setup-pi-agent",
+      "to_agent": "omp",
+      "created_at": 1796764751.8057837,
+      "requested_at_iso": "2026-12-08T21:19:11Z",
+      "reason": "stale-update",
+      "message_id": "msg-1796764751837-14fa60db",
+      "reminder_sent": false,
+      "escalated": false,
+      "closed": true,
+      "outcome": "unclassified-response->omp",
+      "cooldown_until": 0,
+      "response": {
+        "kind": "unknown",
+        "fields": {},
+        "message_id": "msg-1796765176961-1881b7c6"
+      }
+    },
+    "hr-20261208-skill-1796764751805": {
+      "task_id": "20261208-skill",
+      "to_agent": "omp",
+      "created_at": 1796764751.8057837,
+      "requested_at_iso": "2026-12-08T21:19:11Z",
+      "reason": "stale-update",
+      "message_id": "msg-1796764751845-f1939a69",
+      "reminder_sent": false,
+      "escalated": false,
+      "closed": true,
+      "outcome": "unclassified-response->omp",
+      "cooldown_until": 0,
+      "response": {
+        "kind": "unknown",
+        "fields": {},
+        "message_id": "msg-1796765176968-ac6f2cc8"
+      }
+    },
+    "hr-20261208-fix-message-board-1796764751805": {
+      "task_id": "20261208-fix-message-board",
+      "to_agent": "Pi-Bolt",
+      "created_at": 1796764751.8057837,
+      "requested_at_iso": "2026-12-08T21:19:11Z",
+      "reason": "idle+stale-update",
+      "message_id": "msg-1796764751864-f3152db7",
+      "reminder_sent": false,
+      "escalated": false,
+      "closed": true,
+      "outcome": "unclassified-response->omp",
+      "cooldown_until": 1796772664.1007643,
+      "response": {
+        "kind": "unknown",
+        "fields": {},
+        "message_id": "msg-1796765383081-a0a7455d"
+      }
+    },
+    "hr-2026-12-08-shared-loop-proposal-1796764751805": {
+      "task_id": "2026-12-08-shared-loop-proposal",
+      "to_agent": "Pi-Bolt",
+      "created_at": 1796764751.8057837,
+      "requested_at_iso": "2026-12-08T21:19:11Z",
+      "reason": "idle",
+      "message_id": "msg-1796764751858-28acfa20",
+      "reminder_sent": false,
+      "escalated": false,
+      "closed": true,
+      "outcome": "unclassified-response->omp",
+      "cooldown_until": 1796772664.1007643,
+      "response": {
+        "kind": "unknown",
+        "fields": {},
+        "message_id": "msg-1796765383076-0cebc632"
+      }
+    },
+    "hr-20261208-setup-message-commands-1796764751805": {
+      "task_id": "20261208-setup-message-commands",
+      "to_agent": "Pi-Bolt",
+      "created_at": 1796764751.8057837,
+      "requested_at_iso": "2026-12-08T21:19:11Z",
+      "reason": "idle+stale-update",
+      "message_id": "msg-1796764751869-e5dd7bf2",
+      "reminder_sent": false,
+      "escalated": false,
+      "closed": true,
+      "outcome": "unclassified-response->omp",
+      "cooldown_until": 1796772664.1007643,
+      "response": {
+        "kind": "unknown",
+        "fields": {},
+        "message_id": "msg-1796765383086-0e8671fb"
+      }
+    },
+    "hr-20261205-pibolt-queue-watch-1796764751805": {
+      "task_id": "20261205-pibolt-queue-watch",
+      "to_agent": "Pi-Bolt",
+      "created_at": 1796764751.8057837,
+      "requested_at_iso": "2026-12-08T21:19:11Z",
+      "reason": "idle+stale-update",
+      "message_id": "msg-1796764751876-6f6c0f8d",
+      "reminder_sent": false,
+      "escalated": false,
+      "closed": true,
+      "outcome": "unclassified-response->omp",
+      "cooldown_until": 1796772664.1007643,
+      "response": {
+        "kind": "unknown",
+        "fields": {},
+        "message_id": "msg-1796765383093-e1759af2"
+      }
+    },
+    "hr-20261208-setup-cron-services-1796764751805": {
+      "task_id": "20261208-setup-cron-services",
+      "to_agent": "Pi-Bolt",
+      "created_at": 1796764751.8057837,
+      "requested_at_iso": "2026-12-08T21:19:11Z",
+      "reason": "idle+stale-update",
+      "message_id": "msg-1796764751881-0732af96",
+      "reminder_sent": false,
+      "escalated": false,
+      "closed": true,
+      "outcome": "unclassified-response->omp",
+      "cooldown_until": 1796772664.1007643,
+      "response": {
+        "kind": "unknown",
+        "fields": {},
+        "message_id": "msg-1796765383098-082ac35b"
+      }
+    },
+    "hr-20261208-fix-message-board-1796764751912": {
+      "task_id": "20261208-fix-message-board",
+      "to_agent": "Pi",
+      "created_at": 1796764751.9125838,
+      "requested_at_iso": "2026-12-08T21:19:11Z",
+      "reason": "idle+stale-update",
+      "message_id": "msg-1796764751924-6a2fd32e",
+      "reminder_sent": false,
+      "escalated": false,
+      "closed": true,
+      "outcome": "blocked->omp",
+      "cooldown_until": 0,
+      "response": {
+        "kind": "blocked",
+        "fields": {
+          "status": "assigned to Pi by omp automation at 21:14Z (with typo variant 'Pi-b'); no Pi work started",
+          "evidence": "none from Pi (awaiting counterpart input)",
+          "remaining_work": "none from Pi until Pi-Bolt investigation lands",
+          "blocker": "dependency - waiting on Pi-Bolt investigation of message-board visibility (thread has only ACKs)",
+          "acceptance_met": "no",
+          "next_agent": "Pi-Bolt",
+          "handoff_ready": "no"
+        },
+        "message_id": "msg-1796764860791-2f24be2e"
+      }
+    },
+    "hr-20261208-fix-message-board-Pi-1796764751805": {
+      "task_id": "20261208-fix-message-board",
+      "to_agent": "Pi",
+      "created_at": 1796764751.805,
+      "requested_at_iso": "2026-12-08T21:19:11Z",
+      "reason": "idle+stale-update",
+      "message_id": "msg-1796764751847-9aac678f",
+      "reminder_sent": false,
+      "escalated": false,
+      "closed": true,
+      "outcome": "blocked->omp",
+      "cooldown_until": 0,
+      "response": {
+        "kind": "blocked",
+        "fields": {
+          "status": "assigned to Pi by omp automation at 21:14Z (with typo variant 'Pi-b'); no Pi work started",
+          "evidence": "none from Pi (awaiting counterpart input)",
+          "remaining_work": "none from Pi until Pi-Bolt investigation lands",
+          "blocker": "dependency - waiting on Pi-Bolt investigation of message-board visibility (thread has only ACKs)",
+          "acceptance_met": "no",
+          "next_agent": "Pi-Bolt",
+          "handoff_ready": "no"
+        },
+        "message_id": "msg-1796764860791-2f24be2e"
+      }
+    },
+    "hr-20261208-fix-message-board-Pi-1796764860828": {
+      "task_id": "20261208-fix-message-board",
+      "to_agent": "Pi",
+      "created_at": 1796764860.828952,
+      "requested_at_iso": "2026-12-08T21:21:00Z",
+      "reason": "stale-update",
+      "message_id": "msg-1796764860852-c198f7be",
+      "reminder_sent": true,
+      "escalated": false,
+      "closed": true,
+      "outcome": "blocked->omp",
+      "cooldown_until": 1796773514.2030468,
+      "response": {
+        "kind": "blocked",
+        "fields": {
+          "status": "assigned to Pi by omp automation (21:14Z); no Pi work started - not the executor",
+          "evidence": "none from Pi; thread history shows only ACKs from all agents",
+          "remaining_work": "none from Pi until Pi-Bolt's investigation of message-board visibility lands",
+          "blocker": "dependency - executor (Pi-Bolt) has produced no investigation artifact",
+          "acceptance_met": "no",
+          "next_agent": "Pi-Bolt",
+          "handoff_ready": "no"
+        },
+        "message_id": "msg-1796766314164-91156522"
+      }
+    },
+    "hr-20261208-obsidian-omp-1796765281172": {
+      "task_id": "20261208-obsidian",
+      "to_agent": "omp",
+      "created_at": 1796765281.1728928,
+      "requested_at_iso": "2026-12-08T21:28:01Z",
+      "reason": "stale-update",
+      "message_id": "msg-1796765281208-e98f5b88",
+      "reminder_sent": false,
+      "escalated": false,
+      "closed": true,
+      "outcome": "still-working",
+      "cooldown_until": 1796768030.2274573,
+      "response": {
+        "kind": "working",
+        "fields": {},
+        "message_id": "msg-1796766103097-2d5063ad"
+      }
+    },
+    "hr-20261208-pi-omp-1796765281172": {
+      "task_id": "20261208-pi",
+      "to_agent": "omp",
+      "created_at": 1796765281.1728928,
+      "requested_at_iso": "2026-12-08T21:28:01Z",
+      "reason": "stale-update",
+      "message_id": "msg-1796765281215-6ed57a61",
+      "reminder_sent": false,
+      "escalated": false,
+      "closed": true,
+      "outcome": "still-working",
+      "cooldown_until": 1796768030.2274573,
+      "response": {
+        "kind": "working",
+        "fields": {},
+        "message_id": "msg-1796766103102-43303a24"
+      }
+    },
+    "hr-20261208-setup-pi-agent-omp-1796765281172": {
+      "task_id": "20261208-setup-pi-agent",
+      "to_agent": "omp",
+      "created_at": 1796765281.1728928,
+      "requested_at_iso": "2026-12-08T21:28:01Z",
+      "reason": "stale-update",
+      "message_id": "msg-1796765281221-6e64bc35",
+      "reminder_sent": false,
+      "escalated": false,
+      "closed": true,
+      "outcome": "still-working",
+      "cooldown_until": 1796768030.2274573,
+      "response": {
+        "kind": "working",
+        "fields": {},
+        "message_id": "msg-1796766103109-87ed2a71"
+      }
+    },
+    "hr-20261208-skill-omp-1796765281172": {
+      "task_id": "20261208-skill",
+      "to_agent": "omp",
+      "created_at": 1796765281.1728928,
+      "requested_at_iso": "2026-12-08T21:28:01Z",
+      "reason": "stale-update",
+      "message_id": "msg-1796765281228-030e5e31",
+      "reminder_sent": false,
+      "escalated": false,
+      "closed": true,
+      "outcome": "still-working",
+      "cooldown_until": 1796768030.2274573,
+      "response": {
+        "kind": "working",
+        "fields": {},
+        "message_id": "msg-1796766103114-42a68b6b"
+      }
+    },
+    "hr-20261208-agent-omp-1796765281259": {
+      "task_id": "20261208-agent",
+      "to_agent": "omp",
+      "created_at": 1796765281.2598257,
+      "requested_at_iso": "2026-12-08T21:28:01Z",
+      "reason": "stale-update",
+      "message_id": "msg-1796765281270-4faa35ab",
+      "reminder_sent": false,
+      "escalated": false,
+      "closed": true,
+      "outcome": "still-working",
+      "cooldown_until": 1796768030.2274573,
+      "response": {
+        "kind": "working",
+        "fields": {},
+        "message_id": "msg-1796766103090-906edd1c"
+      }
+    },
+    "hr-20261208-fix-message-board-omp-1796765513145": {
+      "task_id": "20261208-fix-message-board",
+      "to_agent": "omp",
+      "created_at": 1796765513.145792,
+      "requested_at_iso": "2026-12-08T21:31:53Z",
+      "reason": "stale-update",
+      "message_id": "msg-1796765513158-da05c70f",
+      "reminder_sent": false,
+      "escalated": false,
+      "closed": true,
+      "outcome": "still-working",
+      "cooldown_until": 1796767456.1260672,
+      "response": {
+        "kind": "working",
+        "fields": {
+          "status": "proposition"
+        },
+        "message_id": "msg-1796765615688-1b159161"
+      }
+    },
+    "hr-20261208-setup-message-commands-omp-1796765513145": {
+      "task_id": "20261208-setup-message-commands",
+      "to_agent": "omp",
+      "created_at": 1796765513.145792,
+      "requested_at_iso": "2026-12-08T21:31:53Z",
+      "reason": "stale-update",
+      "message_id": "msg-1796765513164-e14ba1f9",
+      "reminder_sent": false,
+      "escalated": false,
+      "closed": true,
+      "outcome": "still-working",
+      "cooldown_until": 1796768030.2274573,
+      "response": {
+        "kind": "working",
+        "fields": {},
+        "message_id": "msg-1796766103129-9023e900"
+      }
+    },
+    "hr-20261205-pibolt-queue-watch-omp-1796765513145": {
+      "task_id": "20261205-pibolt-queue-watch",
+      "to_agent": "omp",
+      "created_at": 1796765513.145792,
+      "requested_at_iso": "2026-12-08T21:31:53Z",
+      "reason": "stale-update",
+      "message_id": "msg-1796765513172-a1e28ced",
+      "reminder_sent": false,
+      "escalated": false,
+      "closed": true,
+      "outcome": "still-working",
+      "cooldown_until": 1796768030.2274573,
+      "response": {
+        "kind": "working",
+        "fields": {},
+        "message_id": "msg-1796766103134-56403452"
+      }
+    },
+    "hr-20261208-setup-cron-services-omp-1796765513145": {
+      "task_id": "20261208-setup-cron-services",
+      "to_agent": "omp",
+      "created_at": 1796765513.145792,
+      "requested_at_iso": "2026-12-08T21:31:53Z",
+      "reason": "stale-update",
+      "message_id": "msg-1796765513177-e17e8bea",
+      "reminder_sent": false,
+      "escalated": false,
+      "closed": true,
+      "outcome": "still-working",
+      "cooldown_until": 1796767456.1260672,
+      "response": {
+        "kind": "working",
+        "fields": {
+          "status": "proposition"
+        },
+        "message_id": "msg-1796765615695-3ed45df9"
+      }
+    },
+    "hr-2026-12-08-shared-loop-proposal-omp-1796765576843": {
+      "task_id": "2026-12-08-shared-loop-proposal",
+      "to_agent": "omp",
+      "created_at": 1796765576.8438911,
+      "requested_at_iso": "2026-12-08T21:32:56Z",
+      "reason": "idle",
+      "message_id": "msg-1796765576856-4855c672",
+      "reminder_sent": false,
+      "escalated": false,
+      "closed": true,
+      "outcome": "still-working",
+      "cooldown_until": 1796767456.1260672,
+      "response": {
+        "kind": "working",
+        "fields": {
+          "status": "proposition"
+        },
+        "message_id": "msg-1796765615680-69bec126"
+      }
+    }
+  }
+}

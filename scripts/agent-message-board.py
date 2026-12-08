@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """
-Agent Message Board Interface
-Allows agents (Pi, Pi-Bolt, omp) to read, follow, and comment on message board threads.
+Agent Message Board - Dual write to SQLite and Markdown for Obsidian Kanban.
+Thread ID = Task ID. All agents see all messages on a thread.
+Commands: /done [evidence], /blocked [reason], /assign @agent
 """
 
 import sqlite3
-import json
-import uuid
 import time
+import uuid
+import re
 from pathlib import Path
 from typing import Optional, List, Dict, Any
 
@@ -17,28 +18,24 @@ MESSAGES_DIR = Path("/home/amti/AiResearch/TaskNotes/Messages")
 
 def init_db():
     """Initialize database with schema."""
-    db_path = Path(DB_PATH)
-    db_path.parent.mkdir(parents=True, exist_ok=True)
     with sqlite3.connect(DB_PATH) as db:
-        db.executescript("""
-        CREATE TABLE IF NOT EXISTS messages (
-            id TEXT PRIMARY KEY,
-            thread TEXT NOT NULL,
-            from_agent TEXT NOT NULL,
-            to_agent TEXT NOT NULL,
-            status TEXT NOT NULL DEFAULT 'pending',
-            priority TEXT NOT NULL DEFAULT 'normal',
-            title TEXT NOT NULL,
-            content TEXT NOT NULL,
-            created_at REAL NOT NULL,
-            updated_at REAL NOT NULL
-        );
-        CREATE INDEX IF NOT EXISTS idx_thread ON messages(thread);
-        CREATE INDEX IF NOT EXISTS idx_to_agent ON messages(to_agent);
-        CREATE INDEX IF NOT EXISTS idx_from_agent ON messages(from_agent);
-        CREATE INDEX IF NOT EXISTS idx_status ON messages(status);
-        CREATE INDEX IF NOT EXISTS idx_created ON messages(created_at);
+        db.execute("""
+            CREATE TABLE IF NOT EXISTS messages (
+                id TEXT PRIMARY KEY,
+                thread TEXT NOT NULL,
+                from_agent TEXT NOT NULL,
+                to_agent TEXT NOT NULL,
+                status TEXT NOT NULL DEFAULT 'pending',
+                priority TEXT NOT NULL DEFAULT 'normal',
+                title TEXT,
+                content TEXT NOT NULL,
+                created_at REAL NOT NULL,
+                updated_at REAL NOT NULL
+            )
         """)
+        db.execute("CREATE INDEX IF NOT EXISTS idx_thread ON messages(thread)")
+        db.execute("CREATE INDEX IF NOT EXISTS idx_to_agent ON messages(to_agent)")
+        db.execute("CREATE INDEX IF NOT EXISTS idx_from_agent ON messages(from_agent)")
 
 def send_message(
     from_agent: str,
@@ -46,46 +43,52 @@ def send_message(
     content: str,
     thread: Optional[str] = None,
     priority: str = "normal",
-    message_id: Optional[str] = None,
-    title: Optional[str] = None
+    title: Optional[str] = None,
+    projects: Optional[List[str]] = None
 ) -> str:
-    """Send a message - dual writes to SQLite and Markdown."""
+    """Send a message - dual writes to SQLite and Markdown.
+    
+    thread = task_id (enforces 1 taskid = 1 thread = 1 message board)
+    """
     import uuid
     init_db()
     
     msg_id = f"msg-{int(time.time()*1000)}-{uuid.uuid4().hex[:8]}"
-    thread_id = thread or f"thread-{int(time.time())}"
+    thread_id = thread or f"task-{int(time.time())}"  # Use task-id format
     now = time.time()
     
     title = title or f"Message from {from_agent} to {to_agent}"
     to_agent = to_agent or "all"
+    projects = projects or ["[[Agent-Skill-Workflow-Program]]"]
     
     # 1. Write to SQLite (automation layer)
     with sqlite3.connect(DB_PATH) as db:
         db.execute("""
             INSERT INTO messages (id, thread, from_agent, to_agent, status, priority, title, content, created_at, updated_at)
             VALUES (?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?)
-        """, (msg_id, thread or f"thread-{int(time.time())}", from_agent, to_agent or "all",
-              priority, title or f"Message from {from_agent} to {to_agent}", content, time.time(), time.time()))
+        """, (msg_id, thread_id, from_agent, to_agent, priority, title or f"Message from {from_agent} to {to_agent}", content, time.time(), time.time()))
     
     # 2. Write Markdown for Operator view (Obsidian)
-    from pathlib import Path
     messages_dir = Path("/home/amti/AiResearch/TaskNotes/Messages")
     messages_dir.mkdir(parents=True, exist_ok=True)
     
     msg_id = f"msg-{int(time.time()*1000)}-{uuid.uuid4().hex[:8]}"
-    thread_id = thread or f"thread-{int(time.time())}"
+    thread_id = thread or f"task-{int(time.time())}"
     filename = f"msg-{int(time.time()*1000)}-{uuid.uuid4().hex[:8]}.md"
     filepath = Path("/home/amti/AiResearch/TaskNotes/Messages") / filename
     
+    projects_yaml = "\n".join([f"  - {p}" for p in projects])
+    
     content = f"""---
 id: {msg_id}
-title: "Message from {from_agent} to {to_agent}"
+title: "{title}"
 status: pending
-priority: normal
-thread: "{thread or f'thread-{int(time.time())}'}"
+priority: {priority}
+thread: "{thread_id}"
 from: "{from_agent}"
 to: "{to_agent}"
+projects:
+{projects_yaml}
 tags:
   - task
   - agent-comm
@@ -102,7 +105,7 @@ status: pending
 {content}
 
 ## Thread
-{thread or f'thread-{int(time.time())}'}
+{thread_id}
 
 ## Progress
 - {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} | {from_agent} | pending | Message sent via agent-manager | next: {to_agent}
@@ -112,12 +115,12 @@ status: pending
     
     return msg_id
 
-
 def get_messages(to_agent: Optional[str] = None, thread: Optional[str] = None, status: Optional[str] = None, from_agent: Optional[str] = None) -> List[Dict]:
     """Query messages from SQLite."""
     init_db()
     with sqlite3.connect(DB_PATH) as db:
         db.row_factory = sqlite3.Row
+        cursor = db.cursor()
         query = "SELECT * FROM messages WHERE 1=1"
         params = []
         if to_agent:
@@ -132,109 +135,155 @@ def get_messages(to_agent: Optional[str] = None, thread: Optional[str] = None, s
         if from_agent:
             query += " AND from_agent = ?"
             params.append(from_agent)
-        query += " ORDER BY created_at DESC"
-        cursor = db.execute(query, params)
+        query += " ORDER BY created_at ASC"
+        cursor.execute(query, params)
         return [dict(row) for row in cursor.fetchall()]
-
 
 def get_thread_messages(thread: str) -> List[Dict]:
     """Get all messages in a thread."""
     return get_messages(thread=thread)
 
-
 def get_agent_messages(agent: str) -> List[Dict]:
     """Get all messages for an agent (sent or received)."""
-    init_db()
-    with sqlite3.connect(DB_PATH) as db:
-        db.row_factory = sqlite3.Row
-        cursor = db.execute("""
-            SELECT * FROM messages 
-            WHERE to_agent = ? OR from_agent = ?
-            ORDER BY created_at DESC
-        """, (agent, agent))
-        return [dict(row) for row in cursor.fetchall()]
-
+    return get_messages(to_agent=agent) + get_messages(from_agent=agent)
 
 def get_threads_for_agent(agent: str) -> List[Dict]:
     """Get all threads an agent is involved in."""
     init_db()
     with sqlite3.connect(DB_PATH) as db:
         db.row_factory = sqlite3.Row
-        cursor = db.execute("""
-            SELECT DISTINCT thread, COUNT(*) as msg_count,
-                   MAX(created_at) as last_activity
-            FROM messages 
+        cursor = db.cursor()
+        cursor.execute("""
+            SELECT DISTINCT thread FROM messages 
             WHERE to_agent = ? OR from_agent = ?
-            GROUP BY thread
-            ORDER BY last_activity DESC
+            ORDER BY MAX(created_at) DESC
         """, (agent, agent))
         return [dict(row) for row in cursor.fetchall()]
 
-
 def get_thread_history(thread: str) -> List[Dict]:
     """Get full conversation history for a thread."""
-    return get_messages(thread=thread)
-
+    return get_thread_messages(thread)
 
 def mark_message_read(message_id: str, agent: str):
     """Mark a message as read by an agent (could extend with read_receipts table)."""
-    # For now, just log - could extend with read_receipts table later
     pass
-
 
 # Agent-facing functions
 def get_my_messages(agent: str) -> List[Dict]:
     """Get all messages for an agent (sent or received)."""
     return get_agent_messages(agent)
 
-
 def get_my_threads(agent: str) -> List[Dict]:
     """Get all threads an agent is involved in."""
     return get_threads_for_agent(agent)
-
 
 def get_thread_conversation(thread: str) -> List[Dict]:
     """Get full conversation for a thread."""
     return get_thread_history(thread)
 
-
 def reply_to_message(original_msg_id: str, from_agent: str, content: str, priority: str = "normal") -> str:
     """Reply to a message in the same thread."""
     init_db()
     with sqlite3.connect(DB_PATH) as db:
-        cursor = db.execute("SELECT thread, from_agent, to_agent FROM messages WHERE id = ?", (original_msg_id,))
+        db.row_factory = sqlite3.Row
+        cursor = db.cursor()
+        cursor.execute("SELECT thread, to_agent, title FROM messages WHERE id = ?", (original_msg_id,))
         row = cursor.fetchone()
         if not row:
-            raise ValueError(f"Message {original_msg_id} not found")
-        thread, orig_from, orig_to = row
-        # Reply goes to original sender
+            raise ValueError(f"Original message {original_msg_id} not found")
         return send_message(
             from_agent=from_agent,
-            to_agent=orig_from,
-            content=f"Re: {content}",
-            thread=thread,
-            priority="normal"
+            to_agent=row["to_agent"],
+            content=content,
+            thread=row["thread"],
+            priority=priority,
+            title=f"Re: {row['title']}"
         )
-
 
 def get_unread_count(agent: str) -> int:
     """Get count of unread messages for agent (pending messages addressed to them)."""
     init_db()
     with sqlite3.connect(DB_PATH) as db:
-        cursor = db.execute("""
+        cursor = db.cursor()
+        cursor.execute("""
             SELECT COUNT(*) FROM messages 
             WHERE to_agent = ? AND status = 'pending'
         """, (agent,))
         return cursor.fetchone()[0]
 
+# Command handlers
+def handle_command(agent: str, thread: str, command: str, args: str) -> bool:
+    """Process a command from an agent. Returns True if command was handled."""
+    thread_id = thread
+    init_db()
+    
+    with sqlite3.connect(DB_PATH) as db:
+        db.row_factory = sqlite3.Row
+        cursor = db.cursor()
+        
+        # Verify agent is part of this thread
+        cursor.execute("SELECT thread FROM messages WHERE thread = ? AND (from_agent = ? OR to_agent = ?)", 
+                      (thread_id, agent, agent))
+        if not cursor.fetchone():
+            return False
+        
+        if command == "/done":
+            evidence = args.strip()
+            # Update message status
+            cursor.execute("""
+                UPDATE messages SET status = 'verified', updated_at = ? 
+                WHERE thread = ? AND from_agent = ?
+            """, (time.time(), thread_id, agent))
+            
+            # Post evidence to thread
+            send_message(
+                from_agent=agent,
+                to_agent="omp",  # OMP verifies
+                content=f"/done {evidence}",
+                thread=thread_id,
+                priority="high"
+            )
+            return True
+            
+        elif command == "/blocked":
+            reason = args.strip()
+            cursor.execute("""
+                UPDATE messages SET status = 'blocked', updated_at = ? 
+                WHERE thread = ? AND from_agent = ?
+            """, (time.time(), thread_id, agent))
+            
+            send_message(
+                from_agent=agent,
+                to_agent="omp",
+                content=f"/blocked {reason}",
+                thread=thread_id,
+                priority="high"
+            )
+            return True
+            
+        elif command == "/assign":
+            # Parse @agent from args
+            match = re.match(r'@(\w+)', args.strip())
+            if not match:
+                return False
+            new_assignee = match.group(1)
+            
+            # Update task card assignees (would need to update TaskNotes/Tasks/*.md)
+            # For now, post to thread
+            send_message(
+                from_agent=agent,
+                to_agent=new_assignee,
+                content=f"/assign @{new_assignee}",
+                thread=thread_id,
+                priority="high"
+            )
+            return True
+            
+    return False
 
 if __name__ == "__main__":
-    # Quick test
     import sys
     if len(sys.argv) > 1 and sys.argv[1] == "test":
-        print("Testing agent message board...")
-        print("Threads for omp:", get_threads_for_agent("omp"))
-        print("Threads for Pi-Bolt:", get_threads_for_agent("Pi-Bolt"))
-        print("Threads for Pi:", get_threads_for_agent("Pi"))
-        print("Messages for Pi-Bolt:", len(get_agent_messages("Pi-Bolt")))
+        init_db()
+        print("Database initialized")
         print("Threads for omp:", get_threads_for_agent("omp"))

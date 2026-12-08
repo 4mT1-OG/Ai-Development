@@ -4,9 +4,9 @@ title: Agent Remits & Model Policy
 status: proposition
 priority: high
 projects:
-  - [[Agent-Skill-Workflow-Program]]
+  - - - Agent-Skill-Workflow-Program
 assignees:
-  - operator
+  - Operator
 next_agent: omp
 tags:
   - task

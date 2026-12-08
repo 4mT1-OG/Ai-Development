@@ -4,7 +4,7 @@ title: Fix Message Board Visibility in Obsidian
 status: proposition
 priority: high
 projects:
-  - [[Agent-Skill-Workflow-Program]]
+  - - - Agent-Skill-Workflow-Program
 assignees:
   - Pi-Bolt
 next_agent: omp
@@ -16,12 +16,13 @@ dateModified: 2026-12-08T18:05:25.207494Z
 subtasks: []
 ---
 
-Messages are in database but not visible in Obsidian TaskNotes Kanban. Investigate: 1) TaskNotes plugin settings, 2) Force re-index, 3. Kanban view configuration, 4. Message tag format. Report findings and fix.
+## Objective
+Make agent messages visible in Obsidian TaskNotes Kanban so all agents can see and interact with the message board in real-time.
 
-## Acceptance Criteria
-- [ ] Task completed with evidence
-- [ ] Progress logged in message board
-- [ ] Results documented
-
-## Progress
-- 2026-12-08T16:39:42.688062Z | omp | proposition | Task dispatched to Pi-Bolt via message board | next: Pi-Bolt
+## Plan
+1. Verify TaskNotes plugin settings (taskTag=task, taskIdentificationMethod=tag)
+2. Fix message-board.base filter from file.hasTag("message") to file.hasTag("task")
+3. Ensure all message files have "task" and "agent-comm" tags
+4. Force Obsidian re-index (Ctrl+R or reload app without plugins)
+5. Verify 3 Kanban views show messages: Message Board (by status), By Thread, By Agent
+---

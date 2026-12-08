@@ -17,13 +17,13 @@ privileges. Lean, reliable, token-light, human-in-the-loop. You control pace.
 
 ## Batch 0 — Barebones check (do this first)
 
-Run [[Hermes Restart/PROMPT]] with **both skill slots empty**. Confirm:
+Run [[PROMPT]] with **both skill slots empty**. Confirm:
 
 - [ ] Clean snapshot/backup of the vault, stored **outside** the agent's reach.
 - [ ] Filesystem/vault permissions reviewed; agent has least privilege.
 - [ ] No admin / elevated scope. No network. No secrets.
 - [ ] Approval gates on: nothing writes until you approve.
-- [ ] No-go rules agreed (see bottom of [[Hermes Restart/PROMPT]]).
+- [ ] No-go rules agreed (see bottom of [[PROMPT]]).
 - [ ] One tiny safe task works end-to-end with zero skills.
 
 Only after all boxes are checked, add **Batch 1**.
@@ -86,7 +86,7 @@ yet; you pick, and you confirm each pair before it is generated):
 
 ## Honesty note on my own work
 
-I generated only 4 new documents here: [[Hermes Restart/PROMPT]],
+I generated only 4 new documents here: [[PROMPT]],
 this file, and the two Batch-1 skills. Nothing was installed, enabled, or
 pointed at any real note. No files were deleted or overwritten. No backup was
 created by me; making your snapshot is step one and yours to run.

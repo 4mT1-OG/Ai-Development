@@ -40,8 +40,8 @@ Something previously ran with admin privileges and deleted your vault. That's ex
 
 A new folder `Hermes Restart/`. Total ≤ 20 cap is satisfied (4).
 
-- [[Hermes Restart/PROMPT]] — generated bare-bones master prompt (`PROMPT.md`)
-- [[Hermes Restart/STAGING]] — the two-at-a-time staging plan (`STAGING.md`)
+- [[PROMPT]] — generated bare-bones master prompt (`PROMPT.md`)
+- [[STAGING]] — the two-at-a-time staging plan (`STAGING.md`)
 - [[Hermes Restart/skills/vault-read/SKILL]] — read-only, read one note
 - [[Hermes Restart/skills/vault-search/SKILL]] — read-only, find notes
 
@@ -49,13 +49,13 @@ I verified the YAML frontmatter parses on all four.
 
 ## The structure you asked for
 
-- **Batch 0:** run [[Hermes Restart/PROMPT]] with **both skill slots empty**; confirm backup + permissions + approval gates.
+- **Batch 0:** run [[PROMPT]] with **both skill slots empty**; confirm backup + permissions + approval gates.
 - **Batch 1 (now provided):** exactly **two** simplest, lowest-risk, **read-only** skills; test on real, small tasks. No writes yet.
 - **The Pause** before adding skills 3 & 4, answered honestly in writing:
   - *Did these save effort without surprising me?*
   - *Was the token/context cost worth it?*
 - **+2 per batch**, only if both answers are yes; **total never exceeds 20**.
-- Future pairs (Batch 2+) are listed as **names only in [[Hermes Restart/STAGING]]; none are written or installed**, to honor slow, bare-bones reinstatement. Say the word and I'll generate the next pair after you've passed The Pause.
+- Future pairs (Batch 2+) are listed as **names only in [[STAGING]]; none are written or installed**, to honor slow, bare-bones reinstatement. Say the word and I'll generate the next pair after you've passed The Pause.
 
 ## No-go rules baked in (and asked back, per your note)
 
