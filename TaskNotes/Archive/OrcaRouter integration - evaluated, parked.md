@@ -6,18 +6,19 @@ priority: low
 projects:
   - "[[Agent-Skill-Workflow-Program]]"
 assignees:
-  - OpenCode
+  - omp
 tags:
   - task
   - agents
   - providers
 dateCreated: 2026-12-05T22:05:00Z
 dateModified: 2026-12-05T22:15:44.859+00:00
-owner: opencode
+owner: omp
 next_action: Revisit only if the OrcaRouter console grants this key scope for `orcarouter/auto`; otherwise no action
 next_agent: none
 progress: "Parked: credential valid, account has free entitlement, but reachable capacity is one contended model at ~66% success."
 completedDate: 2026-12-05
+tasknotes_manual_order: tnnaaaaaaaab
 ---
 
 Evaluated OrcaRouter (`api.orcarouter.ai`, OpenAI-compatible) as a provider for omp / Pi / Pi-Bolt. Decision: **not integrated, parked.** Recorded so the next session does not repeat the probe work.
@@ -57,4 +58,4 @@ Otherwise: no action. Do not add a third credential for one contended free slot.
 No config was changed, no credential was stored in any agent, nothing to revert.
 
 ## Progress
-- 2026-12-05T22:05:00Z | OpenCode | proposition | evaluation card created from operator request to continue the existing chain; probe evidence recorded; parked pending console scope grant | next: Operator
+- 2026-12-05T22:05:00Z | omp | proposition | evaluation card created from operator request to continue the existing chain; probe evidence recorded; parked pending console scope grant | next: Operator

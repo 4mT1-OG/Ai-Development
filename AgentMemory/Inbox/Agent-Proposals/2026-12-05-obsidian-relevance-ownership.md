@@ -2,7 +2,7 @@
 title: Obsidian Relevance Ownership (brainstorm)
 date: 2026-12-05
 status: acknowledged
-owner: opencode
+owner: omp
 ---
 
 # Obsidian Relevance — Responsibility (Brainstorm)
@@ -13,12 +13,12 @@ Keep the AiResearch Obsidian vault relevant: useful structure, working plugins/c
 ## Detailed plan (2 solutions)
 
 ### Solution A (recommended): Owner + batched hygiene (controlled)
-- **Per task (OpenCode owner):** completion gate (correct folder, no duplicate, one-line log).
+- **Per task (omp owner):** completion gate (correct folder, no duplicate, one-line log).
 - **Weekly/batched (Pi-Bolt owner, T1 read-only scan):** produce ONE report listing misplaced/stale/duplicate items with proposed action. **Batch size max 10 items per report.** **Do NOT clean when:** items are in active use (open/ACTIVE-TASKS references), unresolved tasks, unreviewed proposals, or under a live migration. Scans are read-only; no move/delete/rewrite happens without approval.
 - **Scan evidence format:** each finding as `{id|path}` + `issue` (misplaced/stale/duplicate/broken) + `proposed_action` + `confidence: high|medium|low` + `references` (task/notes). One line per finding; no inline editing of source.
 - **Escalation if owner unavailable:** if the responsible owner is offline/blocked, T1 (Pi-Bolt) drafts the proposal and holds it in `AgentMemory/Inbox/` for the next available owner; no autonomous action taken. Do not silently act as an unconfirmed owner.
 - **Proposal routing after ack:** acknowledged proposals are moved to `AgentMemory/Inbox/Pending-Actions/` with `{owner, date, ack, action}`, not left untracked in the inbox.
-- **Review (OpenCode):** validate evidence; reject vague cleanup.
+- **Review (omp):** validate evidence; reject vague cleanup.
 - **Approval (Operator):** required for delete/merge/canonical moves.
 - **Metrics:** inbox count, root clutter count, unresolved proposals >24h.
 
@@ -38,35 +38,35 @@ Keep the AiResearch Obsidian vault relevant: useful structure, working plugins/c
 
 | Area | Responsible owner (default) | Support | Trigger |
 |---|---|---|---|
-| Vault structure/hygiene (clutter, archive, naming) | **Pi-Bolt** (delegated executor) | OpenCode verifies | weekly / drift audit / after migrations |
+| Vault structure/hygiene (clutter, archive, naming) | **Pi-Bolt** (delegated executor) | omp verifies | weekly / drift audit / after migrations |
 | Note/content relevance (stale notes, duplicates, broken links) | **Pi-Bolt** for scan + proposal; **Operator** approves deletions/canonical merges | Claudian for interactive review | weekly review |
-| Plugin/config health (Obsidian/Claudian/plugins) | **Operator** (interactive) with **Claudian** assist | OpenCode for config-file audit | on breakage / monthly |
-| Skill/template relevance | **OpenCode** (orchestrator) proposes; **Operator** approves | Pi/Pi-Bolt provide evidence | when workflow changes |
-| Task-board/ACTIVE-TASKS compression | **OpenCode** | Pi-Bolt can draft archive | when log grows / end of milestone |
-| Canonical memory (MEMORY/USER) | **Operator** approves; **OpenCode** applies | Pi proposes deltas | on confirmed learning |
+| Plugin/config health (Obsidian/Claudian/plugins) | **Operator** (interactive) with **Claudian** assist | omp for config-file audit | on breakage / monthly |
+| Skill/template relevance | **omp** (orchestrator) proposes; **Operator** approves | Pi/Pi-Bolt provide evidence | when workflow changes |
+| Task-board/ACTIVE-TASKS compression | **omp** | Pi-Bolt can draft archive | when log grows / end of milestone |
+| Canonical memory (MEMORY/USER) | **Operator** approves; **omp** applies | Pi proposes deltas | on confirmed learning |
 
 ## Operating rule
 - **One owner per task.** No shared "everyone maintains it".
 - Default maintenance executor: **Pi-Bolt** (vault lane) via T1/T2 handoff.
 - Claudian is the **interactive** maintainer when operator is inside Obsidian (not background owner).
-- OpenCode owns audit/verification and policy alignment.
+- omp owns audit/verification and policy alignment.
 - Operator owns final approval for canonical deletions/merges/policy.
 
 ## Suggested recurring tasks
 - Weekly: vault hygiene scan (T1, Pi-Bolt) -> report in `AgentMemory/Reports/` with batch ≤10, evidence format, and ack'd items routed to `AgentMemory/Inbox/Pending-Actions/`.
-- Weekly: stale/open task compression (OpenCode).
+- Weekly: stale/open task compression (omp).
 - On change: skill registry + drift audit.
 - Monthly: plugin/config smoke check (Operator + Claudian).
 
 
 ## Review loop (test)
 - Pass 1 (Pi-Bolt): draft.
-- Pass 2 (OpenCode): key items fixed (5).
+- Pass 2 (omp): key items fixed (5).
 - Pass 3 (Pi-Bolt): revised for completion/evidence.
-- Pass 4 (OpenCode): cohesion check — no new scope; kept single source in Solution A, recurring tasks reference it.
+- Pass 4 (omp): cohesion check — no new scope; kept single source in Solution A, recurring tasks reference it.
 - Final: PASS (test complete, loop works).
 
 
 
-## Decision (OpenCode validated, 2026-12-05)
-Solution A adopted. Owners confirmed: Pi-Bolt executes vault hygiene (T1 read-only scans, batch max 10), OpenCode verifies, Operator approves deletes/merges/canonical moves. No destructive change was made by adopting this policy. Prior rejection addressed by making Pi-Bolt the default executor and keeping all scans read-only until acked.
+## Decision (omp validated, 2026-12-05)
+Solution A adopted. Owners confirmed: Pi-Bolt executes vault hygiene (T1 read-only scans, batch max 10), omp verifies, Operator approves deletes/merges/canonical moves. No destructive change was made by adopting this policy. Prior rejection addressed by making Pi-Bolt the default executor and keeping all scans read-only until acked.

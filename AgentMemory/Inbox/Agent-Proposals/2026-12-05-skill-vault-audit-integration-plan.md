@@ -2,7 +2,7 @@
 title: Skill & Setup Audit + Vault Integration Plan
 date: 2026-12-05
 status: acknowledged
-owner: opencode
+owner: omp
 related:
   - "[[migration-hesa-to-airesearch-plan]]"
   - "[[work-handoff-set-v2-proposal]]"
@@ -27,7 +27,7 @@ Agent skills/configs are fragmented; missing registry and proof-tested integrati
 **Recommendation:** Option A (phased).
 
 ## 1) Scope
-- **In scope:** OpenCode, Pi (main), Pi-Bolt, Hermes (inventory only; excluded from active orchestration for now), Agent Manager, local llama.cpp, vault conventions.
+- **In scope:** omp, Pi (main), Pi-Bolt, Hermes (inventory only; excluded from active orchestration for now), Agent Manager, local llama.cpp, vault conventions.
 - **Out of scope:** enabling Hermes in orchestration now; deleting legacy Hesa; installing new paid services; secret handling.
 - **Decision:** Leave Hermes skills as-is (do not copy/migrate into vault). Hermes remains isolated/excluded.
 
@@ -36,17 +36,17 @@ Agent skills/configs are fragmented; missing registry and proof-tested integrati
 ### Agents / control plane
 | Agent | Role | Model/runtime | Live config |
 |---|---|---|---|
-| OpenCode | orchestrator/critique | opencode provider (upstream unknown) | `~/.config/opencode/` |
+| omp | orchestrator/critique | omp provider (upstream unknown) | `~/.config/omp/` |
 | Pi (main) | read/research | local Ornith 1.5 9B Q4 via llama-server `:9931` | `~/.pi/agent/` |
-| Pi-Bolt | vault executor/writer (reports to OpenCode) | local Ornith 1.5 9B Q4 via llama-server `:9931` | `~/.pi-bolt/agent/` |
+| Pi-Bolt | vault executor/writer (reports to omp) | local Ornith 1.5 9B Q4 via llama-server `:9931` | `~/.pi-bolt/agent/` |
 | Hermes | excluded for now (inventory only) | own config `~/.hermes/config.yaml` | `~/.hermes/` |
 | Agent Manager | session control plane | hooks `~/.config/agent-manager/hooks.toml` | AM tools |
 
 ### Skills (by location)
 | Location | Count | Notes |
 |---|---:|---|
-| `~/.config/opencode/skills/` | 1 | `work-handoff` (updated v2) |
-| `~/.agents/skills/` | 2 | `archify`, `archify-pr` (global; OpenCode sees) |
+| `~/.config/omp/skills/` | 1 | `work-handoff` (updated v2) |
+| `~/.agents/skills/` | 2 | `archify`, `archify-pr` (global; omp sees) |
 | Pi-Bolt settings skill paths | 9 | obsidian-vault/defuddle/json-canvas/knap/obsidian-bases/obsidian-cli/obsidian-headless/obsidian-markdown/ponytail (now pointing to AiResearch `.pi-memory/skills/`) |
 | Pi agent skill dirs | 0 found | no SKILL.md under `~/.pi/agent` |
 | Hermes skills | 74 | many categories; includes autonomous-ai-agents, computer-use, etc. (overlap/risk) |
@@ -56,7 +56,7 @@ Agent skills/configs are fragmented; missing registry and proof-tested integrati
 ### Extensions / packages
 - **Pi main:** packages `rpiv-ask-user-question, pi-open-tui, pi-tool-repair, pi-web-access, pi-goal-x, pi-hermes-memory(git)`; extension loaded: `llama-server.ts`. `obsidian-vault` extension present but not loaded in settings.
 - **Pi-Bolt:** extensions `llama-server.ts`, `obsidian-vault/index.ts`.
-- **OpenCode:** work-handoff skill; MCP/Code Mode catalogs (agent-manager, automation, opencode).
+- **omp:** work-handoff skill; MCP/Code Mode catalogs (agent-manager, automation, omp).
 
 ### Memory / state
 - Pi memoryDir: `/home/amti/AiResearch/AgentMemory/.pi-memory` (exists; contains sessions.db*, skills dir marker; **MEMORY.md/USER.md not present**).
@@ -89,7 +89,7 @@ Agent skills/configs are fragmented; missing registry and proof-tested integrati
 ### Phase 1 — Upload/sync skills into vault (reversible)
 - [ ] Create vault skill library: `AiResearch/AgentMemory/Skills/<agent-or-shared>/<skill>/SKILL.md` (copies, not moves; originals kept).
 - [ ] Copy Pi-Bolt 9 skills from source (Hesa/.pi-memory or backup) into vault library + ensure Pi-Bolt points to vault copies.
-- [ ] Copy OpenCode skills (`work-handoff`) and global `archify*` references/index into registry (no duplication required; record source-of-truth).
+- [ ] Copy omp skills (`work-handoff`) and global `archify*` references/index into registry (no duplication required; record source-of-truth).
 - [ ] Copy Hermes skill index (not all 74 bodies unless needed) as `AgentMemory/Reports/hermes-skill-index.md`; mark excluded.
 - [ ] Add `AgentMemory/Skills/README.md` with rules: source, owner, review status, no secrets, no auto-promote.
 - **Acceptance:** every active skill has a vault record; Pi-Bolt skill paths resolve to existing files.
@@ -104,10 +104,10 @@ Agent skills/configs are fragmented; missing registry and proof-tested integrati
 
 ### Phase 3 — Skill integration design (brainstorm, no install)
 Produce `AgentMemory/Plans/skill-integration-matrix.md`:
-- Map skills to lanes: **Orchestrator (OpenCode)**, **Read/Research (Pi)**, **Vault Executor (Pi-Bolt)**, **Excluded (Hermes)**.
+- Map skills to lanes: **Orchestrator (omp)**, **Read/Research (Pi)**, **Vault Executor (Pi-Bolt)**, **Excluded (Hermes)**.
 - Rules: one owner skill per capability; no duplicate active copies; shared skills only by explicit decision (ponytail-like rule).
 - Candidate integrations:
-  - OpenCode: work-handoff + archify + report (keep). Add “vault-audit” checklist skill (new, small).
+  - omp: work-handoff + archify + report (keep). Add “vault-audit” checklist skill (new, small).
   - Pi: read/search/memory tools; consider loading obsidian-vault read-only extension (decision).
   - Pi-Bolt: Obsidian skills + ponytail + knap/defuddle only if needed; confirm no shell-heavy overlap.
   - Hermes: keep isolated.
@@ -119,7 +119,7 @@ Produce `AgentMemory/Plans/skill-integration-matrix.md`:
 |---|---|---|---|
 | TST-001 | Pi-Bolt | list/read AiResearch AgentMemory paths | output lists expected dirs |
 | TST-002 | Pi-Bolt | create proposal file in Inbox/Agent-Proposals | file exists, content correct, watcher log entry |
-| TST-003 | OpenCode | verify file + update ACTIVE-TASKS row | git diff/status + tracking row |
+| TST-003 | omp | verify file + update ACTIVE-TASKS row | git diff/status + tracking row |
 | TST-004 | Pi | read memoryDir and run memory_search smoke | tool output / no path error |
 | TST-005 | AM | send_session/wait/read_session roundtrip to Pi-Bolt | message_status delivered + read_session shows result |
 | TST-006 | Claudian (operator) | open AiResearch, read-only prompt | operator confirmation |
@@ -139,10 +139,10 @@ All tests logged in ACTIVE-TASKS and `AgentMemory/Reports/2026-12-05-integration
 ## Handoff: Skill vault audit + integration proof
 - handoff_id: skill-audit-20261205/t2-001
 - schema_version: work-handoff/v1
-- sender: opencode
+- sender: omp
 - receiver: pi-bolt
-- orchestrator: opencode
-- owner: pi-bolt (executor, reports to opencode)
+- orchestrator: omp
+- owner: pi-bolt (executor, reports to omp)
 - status: pending
 - objective: Produce vault skill registry + restore missing Pi-Bolt skill files in AiResearch library; run TST-001/002.
 - scope: read-only inventory + copy missing skill files into AiResearch/AgentMemory/Skills + create smoke-test proposal file.

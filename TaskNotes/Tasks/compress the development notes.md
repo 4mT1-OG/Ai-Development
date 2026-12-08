@@ -5,17 +5,18 @@ status: proposition
 priority: normal
 scheduled: 2026-12-05
 dateCreated: 2026-12-05T22:18:29.106+00:00
-dateModified: 2026-12-05T22:33:00.000+00:00
+dateModified: 2026-12-08T14:20:10.465+00:00
 tags:
   - task
   - vault
   - archive
-owner: opencode
+owner: omp
 next_action: Operator confirms the interpretation (which "development notes" and what compression) before execution
 next_agent: none
-progress: "Ownership taken 22:33Z; card was a bare capture with no objective — interpreting as vault compression per the vault-optimisation plan, not executing without confirmation."
+progress: Ownership taken 22:33Z; card was a bare capture with no objective — interpreting as vault compression per the vault-optimisation plan, not executing without confirmation.
 projects:
   - "[[Agent-Skill-Workflow-Program]]"
+tasknotes_manual_order: tngnaaaaaaac
 ---
 
 ## Problem
@@ -61,4 +62,4 @@ Owner taken at operator instruction 2026-12-05T22:33Z, so it stops surfacing as 
 
 ## Progress
 - 2026-12-05T22:18:29Z | (capture) | proposition | bare card created by TaskNotes quick-capture; no owner, progress or log | next: none
-- 2026-12-05T22:33:00Z | OpenCode | proposition | ownership taken per operator instruction; interpretation + scope + acceptance written; NOT executing until operator confirms which reading is intended | next: Operator
+- 2026-12-05T22:33:00Z | omp | proposition | ownership taken per operator instruction; interpretation + scope + acceptance written; NOT executing until operator confirms which reading is intended | next: Operator

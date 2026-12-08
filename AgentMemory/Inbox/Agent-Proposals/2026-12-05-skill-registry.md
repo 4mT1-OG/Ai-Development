@@ -2,7 +2,7 @@
 title: Skill Registry (audit)
 date: 2026-12-05
 status: superseded
-owner: opencode
+owner: omp
 ---
 
 # Skill Registry — 2026-12-05
@@ -25,11 +25,11 @@ No single reviewable index of active skills/owners/risks.
 
 | Skill | Owner agent | Runtime/source path | Vault copy | Status | Notes |
 |---|---|---|---|---|---|
-| team-utilisation | OpenCode | `~/.config/opencode/skills/team-utilisation/SKILL.md` | `AgentMemory/Skills/opencode/team-utilisation/` | active | **backed up 2026-12-06** (was runtime-only) |
-| vault-review-extraction | OpenCode | `~/.config/opencode/skills/vault-review-extraction/SKILL.md` | `AgentMemory/Skills/opencode/vault-review-extraction/` | active | **backed up 2026-12-06** (was runtime-only) |
-| work-handoff | OpenCode | `~/.config/opencode/skills/work-handoff/SKILL.md` | `AgentMemory/Skills/opencode/work-handoff/` | active | updated v2; has references/protocol.md |
-| archify | OpenCode (global) | `~/.agents/skills/archify/SKILL.md` | `AgentMemory/Skills/opencode/archify/` | copied (vault backup) | **mislabeled**: living under `Skills/pi-agent/` in prior audit; OpenCode-owned |
-| archify-pr | OpenCode (global) | `~/.agents/skills/archify-pr/SKILL.md` | `AgentMemory/Skills/opencode/archify-pr/` | copied (vault backup) | **mislabeled**: same, companion to archify |
+| team-utilisation | omp | `~/.config/omp/skills/team-utilisation/SKILL.md` | `AgentMemory/Skills/omp/team-utilisation/` | active | **backed up 2026-12-06** (was runtime-only) |
+| vault-review-extraction | omp | `~/.config/omp/skills/vault-review-extraction/SKILL.md` | `AgentMemory/Skills/omp/vault-review-extraction/` | active | **backed up 2026-12-06** (was runtime-only) |
+| work-handoff | omp | `~/.config/omp/skills/work-handoff/SKILL.md` | `AgentMemory/Skills/omp/work-handoff/` | active | updated v2; has references/protocol.md |
+| archify | omp (global) | `~/.agents/skills/archify/SKILL.md` | `AgentMemory/Skills/omp/archify/` | copied (vault backup) | **mislabeled**: living under `Skills/pi-agent/` in prior audit; omp-owned |
+| archify-pr | omp (global) | `~/.agents/skills/archify-pr/SKILL.md` | `AgentMemory/Skills/omp/archify-pr/` | copied (vault backup) | **mislabeled**: same, companion to archify |
 | obsidian-vault | Pi-Bolt | `AiResearch/AgentMemory/.pi-memory/skills/obsidian-vault/SKILL.md` | `AgentMemory/Skills/pi-bolt/obsidian-vault/` | restored | was missing in AiResearch; copied from backup 20261127 |
 | defuddle | Pi-Bolt | `.../.pi-memory/skills/defuddle/SKILL.md` | `AgentMemory/Skills/pi-bolt/defuddle/` | restored |  |
 | json-canvas | Pi-Bolt | `.../.pi-memory/skills/json-canvas/SKILL.md` | `AgentMemory/Skills/pi-bolt/json-canvas/` | restored | duplicate exists in Hesa/copilot/skills |
@@ -58,5 +58,5 @@ No single reviewable index of active skills/owners/risks.
 - Copied 9 Pi-Bolt skills from backup source `/home/amti/backups/hesa-backup-20261127-173003/Hesa/AgentMemory/.pi-memory/skills/` to:
   - runtime path: `/home/amti/AiResearch/AgentMemory/.pi-memory/skills/` (restores configured paths)
   - vault library: `/home/amti/AiResearch/AgentMemory/Skills/pi-bolt/`
-- **2026-12-06 (Phase 2 of data-management plan):** backed up the two runtime-only OpenCode skills — `team-utilisation`, `vault-review-extraction` — into `AgentMemory/Skills/opencode/`, byte-identical (cmp SAME). Registry rows corrected: `archify`/`archify-pr` ownership recorded as OpenCode despite the `Skills/pi-agent/` directory they were found in; stale duplicate rows removed. Duplicates in the table (json-canvas / obsidian-bases / obsidian-markdown) and the `pi-agent/` mislabel remain open decisions for the operator.
+- **2026-12-06 (Phase 2 of data-management plan):** backed up the two runtime-only omp skills — `team-utilisation`, `vault-review-extraction` — into `AgentMemory/Skills/omp/`, byte-identical (cmp SAME). Registry rows corrected: `archify`/`archify-pr` ownership recorded as omp despite the `Skills/pi-agent/` directory they were found in; stale duplicate rows removed. Duplicates in the table (json-canvas / obsidian-bases / obsidian-markdown) and the `pi-agent/` mislabel remain open decisions for the operator.
 - No originals deleted. No config changed.

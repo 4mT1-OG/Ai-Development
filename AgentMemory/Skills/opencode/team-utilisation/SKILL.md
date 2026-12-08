@@ -1,27 +1,24 @@
 ---
 name: Team Utilisation
-description: Leader loop for keeping Pi, Pi-Bolt, and OpenCode busy. Use when acting as orchestrator/leader, when an agent is idle, or when asked to "keep the team utilised". Checks the Kanban, dispatches the next actionable task to the right agent, and verifies completion.
+description: Execution-support checklist for an assigned agent (not orchestrator). Use only when OMP/Operator assigns a bounded task to execute or verify. Do not use to dispatch, prioritize, or manage other agents.
 ---
 
-# Team Utilisation
+# Team Utilisation (execution support; NOT orchestrator)
 
-You (OpenCode) are the leader. An idle agent while actionable work exists is a defect. Fix it by dispatching, not by waiting.
+**Role boundary (2026-12-08): OMP is the orchestrator/leader.** OpenCode is an execution/review sub-agent only. OpenCode MUST NOT dispatch, assign, prioritize, start/stop agent jobs, or change task ownership/status except the single task card it was explicitly assigned by OMP/Operator. If asked to orchestrate, defer to OMP.
 
-## Every leader turn
-1. Run `AiResearch/AgentMemory/Reports/team-status.sh`.
-2. If an agent has no running `pi -p` / `pi-bolt -p` job and an actionable task exists, dispatch it now:
-   - Executor: `timeout 300 pi-bolt -p --no-session "<scoped prompt>"` (background).
-   - Planner/researcher: `timeout 300 pi -p --no-session "<scoped prompt>"` (background).
-   - Prompt must name: task card path, exact output path, acceptance, and `do not edit canonical files or create notes`. Require `checked / not-checked` in the return.
-3. Update the card: `owner`, `next_agent`, `status: in-progress`, one-line `progress`, and a `## Progress` log line.
-4. When a job finishes: set `verification`, check the artifact, then `final-confirmation` (Operator) or `done`.
-5. If no actionable work: say so and back off. Never invent tasks to look busy.
+## When invoked by OMP/Operator (bounded execution)
+1. Run `AiResearch/AgentMemory/Reports/team-status.sh` (read-only context).
+2. Execute only the assigned task. Do not pick up other tasks.
+3. Update only the assigned card: `owner`/`next_agent`/`status`/`progress` and append a `## Progress` line on start and on completion (evidence only).
+4. Finish at `verification` with checked/not-checked evidence; never self-promote to `done`/`final-confirmation` except when already assigned as verifier and evidence is complete.
+5. If blocked, record blocker on the same card and return; do not reassign.
 
-## Assignment rules
-- One owner per task. Never dispatch a task that is already owned and running.
+## Reference rules (for OMP)
+- One owner per task. No dispatch/re-dispatch when owner is running.
 - Priority: unblock (`in-progress` + `blocked_reason`) > `verification` > `ready-to-dispatch` > `planning` > `proposition`.
-- Pi = planning/research (read-only drafts). Pi-Bolt = execution. OpenCode = leader, verify, integrate.
-- Max **one** running job per agent type unless a task explicitly needs parallel work.
+- Pi = planning/research (read-only drafts). Pi-Bolt = execution. OpenCode = verify/integrate only when assigned. OMP = orchestrate/dispatch/verify routing.
+- Max **one** running job per agent type unless explicitly approved.
 - **Blocked is a flag inside `in-progress`**, not a status. Keep `status: in-progress`, set `blocked_reason`, and name the unblock owner in `next_agent`.
 - Update the card; do not create a new note.
 

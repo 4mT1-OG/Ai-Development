@@ -70,7 +70,7 @@ views:
         direction: DESC
     columnWidth: 280
     hideEmptyColumns: false
-    collapsedColumns: '{"note.status":["planning"]}'
+    collapsedColumns: "{}"
     columnOrder: '{"note.status":["proposition","planning","in-progress","verification","final-confirmation","done"]}'
   - type: tasknotesTaskList
     name: View

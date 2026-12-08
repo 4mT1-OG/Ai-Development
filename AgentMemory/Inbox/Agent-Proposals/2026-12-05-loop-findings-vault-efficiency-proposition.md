@@ -2,7 +2,7 @@
 title: Loop Findings — Vault Efficiency Proposition (validation needed)
 date: 2026-12-05
 status: superseded
-owner: opencode
+owner: omp
 ack_due: 2026-12-06
 ---
 
@@ -26,10 +26,10 @@ Healthy checks pass, but **closure is incomplete**, so each loop leaves drift:
 **When:** one operator ack pass after this loop; apply per-milestone, not every tick.
 
 **Steps (who / when / action):**
-1. **Closure gate — OpenCode, end-of-loop per batch:** if `git_changes>0`, classify changes -> either commit intended changes in one checkpoint, or open one proposal. Blocks the loop from closing while drift remains. **DONE** (git checkpoint committed).
-2. **Proposal triage — Operator + OpenCode, one batch:** tag each Inbox proposal acknowledged / approved / rejected / superseded; move applied ones out of Inbox. **DONE** (6 remaining, 2 applied moved to archive).
-3. **Skills bloat — OpenCode (approval first):** keep runtime + global skills as source; keep exactly ONE vault backup copy; remove/archive the duplicate vendor copy. Delete/move only after approval. **DONE** (Archify vendor copy archived; global install + registry intact).
-4. **Task cadence — OpenCode:** resume TaskNotes status updates at start/progress/done. **DONE** (real-time TaskNotes updates + queue watch active).
+1. **Closure gate — omp, end-of-loop per batch:** if `git_changes>0`, classify changes -> either commit intended changes in one checkpoint, or open one proposal. Blocks the loop from closing while drift remains. **DONE** (git checkpoint committed).
+2. **Proposal triage — Operator + omp, one batch:** tag each Inbox proposal acknowledged / approved / rejected / superseded; move applied ones out of Inbox. **DONE** (6 remaining, 2 applied moved to archive).
+3. **Skills bloat — omp (approval first):** keep runtime + global skills as source; keep exactly ONE vault backup copy; remove/archive the duplicate vendor copy. Delete/move only after approval. **DONE** (Archify vendor copy archived; global install + registry intact).
+4. **Task cadence — omp:** resume TaskNotes status updates at start/progress/done. **DONE** (real-time TaskNotes updates + queue watch active).
 
 **Pros:** low flood, reversible, clear ownership. **Cons:** needs one operator ack pass.
 

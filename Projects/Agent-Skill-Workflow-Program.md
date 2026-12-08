@@ -2,8 +2,9 @@
 title: Agent Skill & Workflow Program
 date: 2026-12-05
 status: planning
-owner: opencode
-orchestrator: opencode
+owner: omp
+orchestrator: omp
+notes: "2026-12-08: OMP is orchestrator; OpenCode is execution/review sub-agent only."
 related:
   - "[[../AgentMemory/Inbox/Agent-Proposals/work-handoff-set-v2-proposal]]"
   - "[[../AgentMemory/Inbox/Agent-Proposals/2026-12-05-skill-vault-audit-integration-plan]]"
@@ -71,9 +72,10 @@ Continuously identify, implement, and validate the skills/tools/workflows agents
 **Operator involvement (2026-12-05):** Operator participates in **planning** and **final confirmation** only. Agents complete all other stages end-to-end with evidence.
 | Agent | Role | Default scope | Guardrails |
 |---|---|---|---|
-| OpenCode | Orchestrator / reviewer / integrator | plan, delegate, verify, integrate, report | evidence over claims; approvals for risky actions; no sudo without approval |
+| OMP | Orchestrator / reviewer / integrator | plan, delegate, verify, integrate, report | evidence over claims; approvals for risky actions; no sudo without approval |
+| OpenCode | Execution / review sub-agent (not orchestrator) | execute or verify only tasks explicitly assigned by OMP/Operator | no dispatch/prioritise/reassign/start jobs; update only assigned card; evidence required |
 | Pi (main) | Read/research | read/search/analyze, propose | read-only by default; no hidden writes |
-| Pi-Bolt | Vault executor | implement vault/file changes per handoff; report directly to OpenCode | proposals by default; canonical only with explicit approval; evidence required |
+| Pi-Bolt | Vault executor | implement vault/file changes per handoff; report directly to OMP | proposals by default; canonical only with explicit approval; evidence required |
 | Operator (human) | Authority | approve risky/canonical decisions; final confirmation | control/approve/cancel |
 | Agent Manager | Control plane | sessions, tasks, send/wait/read, reservations | not source of truth; use for coordination |
 | Hermes | Isolated (excluded for now) | none in this workflow | do not integrate/migrate skills now |
@@ -82,11 +84,11 @@ Continuously identify, implement, and validate the skills/tools/workflows agents
 
 **Agreed flow:**
 1. **Pi-Bolt (30-min queue loop):** checks proposals/tasks every 30 min, brings actionable items to Kanban.
-2. **Owner assigned/actionable:** Pi-Bolt reaches out to **Pi** and **OpenCode** in parallel with the same task context.
+2. **Owner assigned/actionable:** Pi-Bolt reaches out to **Pi** and **OMP** in parallel with the same task context.
 3. **Pi (planning + research):** uses `pi-goal-x` / `need → goal` to clarify, brainstorm 2 solutions, and deliver consolidated draft/proposal with evidence (no canonical changes without approval).
-4. **OpenCode (validate/confirm + delegate):** validates Pi plan, confirms, splits into tasks, assigns one owner each, dispatches.
+4. **OMP (validate/confirm + delegate):** validates Pi plan, confirms, splits into tasks, assigns one owner each, dispatches.
 5. **Pi-Bolt / assigned agents (execute):** complete tasks via reasoning loop; update cards/logs with evidence.
-6. **OpenCode (verify):** verifies evidence/completion; prepares final confirmation.
+6. **OMP (verify):** verifies evidence/completion; prepares final confirmation. (OpenCode may be assigned as verifier sub-agent.)
 7. **Operator:** final confirmation only (approve/reject).
 
 **Enforcement (non-negotiable): one owner per task/handoff.**
@@ -94,7 +96,7 @@ Continuously identify, implement, and validate the skills/tools/workflows agents
 - Only the owner executes; others advise/review.
 - Ownership transfer is explicit (recorded status/owner change), never silent.
 - If two agents might touch same files, reserve/serialize (`reserve_files` or one-at-a-time) and keep one owner.
-- OpenCode verifies; "done" requires evidence.
+- OMP verifies; "done" requires evidence.
 1. **Intake**: capture request as T0/T1/T2 with acceptance criteria.
 2. **Plan**: smallest safe step; identify owner, dependencies, risks, rollback.
 3. **Skill check**: confirm agent has required skill/tool; if missing, create “skill gap” item.
@@ -146,17 +148,17 @@ When reviewing a document (any completed-task artifact):
 
 ## Reasoning loop (draft polish, required)
 Use for non-trivial deliverables (plans/proposals/docs). One owner per pass; same draft (no flood).
-1. **OpenCode (frame):** define objective/acceptance/risks; delegate.
+1. **OMP (frame):** define objective/acceptance/risks; delegate.
 2. **Pi-Bolt (big things):** build draft covering key items + evidence.
-3. **OpenCode (test/review):** test claims, find gaps, give concrete fixes (max 5).
+3. **OMP (test/review):** test claims, find gaps, give concrete fixes (max 5). (OpenCode may assist if assigned.)
 4. **Pi-Bolt (completion + polish):** fill gaps, make acceptance pass-ready, polish for presentation (no new scope).
-5. **OpenCode (confirm):** query task completeness, verify evidence, confirm plan completion; only then present/mark done. If not complete -> one blocker + return to step 4.
+5. **OMP (confirm):** query task completeness, verify evidence, confirm plan completion; only then present/mark done. If not complete -> one blocker + return to step 4.
 
 Rules: max 3 revision loops per agent; no scope creep; evidence before done.
 
 ## Status definitions (Kanban)
 - `proposition` = intake idea/proposal.
-- `planning` = Pi/OpenCode shaping plan, options, evidence.
+- `planning` = Pi/OMP shaping plan, options, evidence.
 - `in-progress` = being executed by assigned owner. **Blocked is not a status**: keep `status: in-progress`, set `blocked_reason`, and leave `next_agent` as the unblock owner. Never create a `blocked` column/status.
 - `verification` = evidence/acceptance verification in progress.
 - `final-confirmation` = awaiting Operator approve/reject.
@@ -167,19 +169,19 @@ Rules: max 3 revision loops per agent; no scope creep; evidence before done.
 - 30 min when projects/tasks available.
 - If no actionable projects/tasks: back off to 1 hour, then 2 hours.
 - On new actionable item: return to 30 min.
-- If a task is in `tasks`/`in-progress` (or actionable), Pi-Bolt identifies it on watch; OpenCode delegates/assigns owner if unclear. No unowned in-progress tasks.
+- If a task is in `tasks`/`in-progress` (or actionable), Pi-Bolt identifies it on watch; OMP delegates/assigns owner if unclear. No unowned in-progress tasks.
 
 ## Continuous audit (controlled, Solution B)
-- **Per completion:** OpenCode runs Completion gate (owner: OpenCode).
+- **Per completion:** OMP runs Completion gate (owner: OMP; may assign OpenCode to verify).
 - **Batched cleanup:** Pi-Bolt runs read-only vault hygiene scan on schedule/milestone (owner: Pi-Bolt) -> one report in `AgentMemory/Reports/`.
-- **Review/integrate:** OpenCode verifies; Operator approves destructive merges/deletes/moves of canonical content.
+- **Review/integrate:** OMP verifies; Operator approves destructive merges/deletes/moves of canonical content.
 - **No auto-flood:** no agent creates new notes per task beyond required record + optional single proposal.
 
 ## Proposal workflow (required)
 - Agent creates proposal in `AgentMemory/Inbox/Agent-Proposals/` with: problem, 2 options, recommendation, risk/rollback, **ask/decision needed**, owner, due-for-ack time.
 - **Pi-Bolt (queue owner):** every 30 min checks `Inbox/Agent-Proposals/` and brings proposals into TaskNotes Kanban as cards (`tasks`), with owner + due-for-ack.
-- **OpenCode (planning frame):** turns acknowledged proposal into plan + task cards (one owner each), using reasoning loop.
-- **Dispatch:** once plan/tasks are ready, OpenCode sends tasks to relevant agents (Pi research, Pi-Bolt execution) for completion; OpenCode verifies evidence.
+- **OMP (planning frame):** turns acknowledged proposal into plan + task cards (one owner each), using reasoning loop.
+- **Dispatch:** once plan/tasks are ready, OMP sends tasks to relevant agents (Pi research, Pi-Bolt execution) for completion; OMP verifies evidence.
 - **Acknowledge SLA:** bring to Operator for validation/ack within **24h** (or same day for active blockers). If no ack by due time, mark `needs_review` and escalate in ACTIVE-TASKS (no silent drift).
 - Status: `draft` -> `proposed` -> `acknowledged` -> `approved/rejected/superseded`.
 - After decision: move/apply; do not leave stale proposals in Inbox.

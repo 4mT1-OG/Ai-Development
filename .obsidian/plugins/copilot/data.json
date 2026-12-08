@@ -1084,8 +1084,8 @@
         "id": "nvidia/thinkingmachines/inkling-2-small",
         "displayName": "nvidia/Inkling 2 Small"
       },
-      "configuredModelId": "efb0ee93-5667-4982-89da-bdc1d451425b",
-      "configuredAt": 1796738255733
+      "configuredModelId": "468317d7-2261-4538-97e7-5a5d8e2e04e0",
+      "configuredAt": 1796738857568
     },
     {
       "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
@@ -1093,8 +1093,8 @@
         "id": "nvidia/nvidia/ising-calibration-1.5-31b",
         "displayName": "nvidia/Ising Calibration 1.5 31B"
       },
-      "configuredModelId": "6cb05fab-59fd-47c0-9bf9-82f861c3a6c1",
-      "configuredAt": 1796738255733
+      "configuredModelId": "3320b7a8-110d-4019-a7a7-654af944600b",
+      "configuredAt": 1796738857568
     },
     {
       "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
@@ -1102,8 +1102,8 @@
         "id": "nvidia/moonshotai/kimi-k3.1-pro",
         "displayName": "nvidia/Kimi K3.1 Pro"
       },
-      "configuredModelId": "b6cd0afb-a557-4f20-8cc0-b3a0967c988f",
-      "configuredAt": 1796738255733
+      "configuredModelId": "f9a42ff4-93b3-4910-b8c2-d7ecd4b4fe36",
+      "configuredAt": 1796738857568
     },
     {
       "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
@@ -1111,8 +1111,8 @@
         "id": "nvidia/mistralai/mistral-large-4-1t-a52b",
         "displayName": "nvidia/Mistral Large 4"
       },
-      "configuredModelId": "7696acf0-63bf-43b6-8810-b19c49a6c6a0",
-      "configuredAt": 1796738255733
+      "configuredModelId": "c31aaf3a-c6d6-4bfb-a5b1-1c73085a33c4",
+      "configuredAt": 1796738857568
     },
     {
       "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
@@ -1120,8 +1120,8 @@
         "id": "nvidia/nvidia/nemotron-3.5-bolt-e4b",
         "displayName": "nvidia/Nemotron 3.5 Bolt E4B"
       },
-      "configuredModelId": "205c3446-8d8a-48e4-a5a8-9a36b64550ee",
-      "configuredAt": 1796738255733
+      "configuredModelId": "138021db-2538-49b5-9163-bb40cb048777",
+      "configuredAt": 1796738857568
     },
     {
       "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
@@ -1129,8 +1129,8 @@
         "id": "nvidia/nvidia/riva-translate-4b-instruct-v2",
         "displayName": "nvidia/Riva Translate 4B Instruct v2"
       },
-      "configuredModelId": "07a5217d-0348-49a4-9d0c-9806d2f26b9d",
-      "configuredAt": 1796738255734
+      "configuredModelId": "9853213c-2ebc-40ec-9a0d-19a936e27b25",
+      "configuredAt": 1796738857568
     },
     {
       "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
@@ -1138,8 +1138,8 @@
         "id": "opencode/hy4-flash-free",
         "displayName": "opencode/Hy4 flash Free"
       },
-      "configuredModelId": "94808718-b7a9-4a0e-a2db-cd47195a02e5",
-      "configuredAt": 1796738255734
+      "configuredModelId": "3b4d5b4b-e486-4df0-96f7-b74f906e100c",
+      "configuredAt": 1796738857568
     },
     {
       "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
@@ -1147,8 +1147,8 @@
         "id": "opencode/seaglass-alpha-free",
         "displayName": "opencode/Seaglass Alpha Free"
       },
-      "configuredModelId": "d0c58dec-b01a-4433-8cef-bf4a79f0f8f3",
-      "configuredAt": 1796738255734
+      "configuredModelId": "94b4986a-7455-4423-951d-cff8e4622663",
+      "configuredAt": 1796738857568
     },
     {
       "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
@@ -1156,8 +1156,8 @@
         "id": "opencode/subq-savant-1.4-free",
         "displayName": "opencode/SubQ Savant 1.4 Free"
       },
-      "configuredModelId": "83fe7764-8b6f-41d5-9e15-c6c7fe421cfc",
-      "configuredAt": 1796738255734
+      "configuredModelId": "e1f9b935-f825-4e04-8bb4-ce6744e73536",
+      "configuredAt": 1796738857568
     },
     {
       "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
@@ -1165,8 +1165,8 @@
         "id": "opencode/tidepool-alpha-free",
         "displayName": "opencode/Tidepool Alpha Free"
       },
-      "configuredModelId": "3c29575c-34c5-432c-a0d9-30273a097fdd",
-      "configuredAt": 1796738255734
+      "configuredModelId": "684035e8-38aa-4e9e-873d-f11224e48276",
+      "configuredAt": 1796738857568
     },
     {
       "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
@@ -1174,8 +1174,8 @@
         "id": "opencode/tinsel-alpha-free",
         "displayName": "opencode/Tinsel Alpha Free"
       },
-      "configuredModelId": "e892f582-d236-44e5-88a0-ebf4e3ff285a",
-      "configuredAt": 1796738255734
+      "configuredModelId": "afcad0a8-ce9d-4a31-a0d0-c00c58cf3178",
+      "configuredAt": 1796738857568
     },
     {
       "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
@@ -1202,8 +1202,8 @@
           "output": 0.1
         }
       },
-      "configuredModelId": "0056954c-0847-4bd5-82d4-4f6dd87caf8e",
-      "configuredAt": 1796738255734
+      "configuredModelId": "b0034c34-4102-47b4-b294-55f00adc9c8b",
+      "configuredAt": 1796738857568
     },
     {
       "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
@@ -1232,8 +1232,8 @@
           "cacheRead": 0.075
         }
       },
-      "configuredModelId": "655e056b-f239-48aa-9f64-57b25db37143",
-      "configuredAt": 1796738255734
+      "configuredModelId": "9f34fcd0-c1d2-40e2-99dc-414883702013",
+      "configuredAt": 1796738857569
     },
     {
       "providerId": "36d644bf-e066-4aa1-9142-86b9051d29c3",
@@ -1264,8 +1264,8 @@
           "cacheRead": 0.26
         }
       },
-      "configuredModelId": "f8ff236f-24b9-4ebf-9bb8-ccec0956408f",
-      "configuredAt": 1796738255734
+      "configuredModelId": "87b7e172-a1a1-4a2b-92d5-34554e6194f7",
+      "configuredAt": 1796738857569
     }
   ],
   "backends": {

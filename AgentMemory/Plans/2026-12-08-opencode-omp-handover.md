@@ -35,11 +35,22 @@ OpenCode is being removed as orchestrator and superseded by OMP. OpenCode must r
 5. **Automations stay as-is:** queue watch + hourly git push are shell automations (not OpenCode-only).
 6. **Known blocker to clear:** Pi/Pi-Bolt CLI abort on trivial prompt; re-verify task carries evidence.
 
+## OMP responsibilities (explicit; missed in minimum list)
+- **Orchestrate/dispatch:** pick next actionable task (priority: unblock blocked_reason > verification > ready-to-dispatch > planning > proposition), assign one owner, dispatch via `pi -p`/`pi-bolt -p` with bounded prompt+acceptance+output path; max 1 running job per agent type; no redispatch while owner running.
+- **Act on queue watch:** Pi-Bolt produces watch output; OMP decides/dispatches (queue watch does not dispatch).
+- **Card lifecycle:** set owner/next_agent/status/progress on start; append `## Progress` on start and completion; move to verification then final-confirmation; only Operator marks final confirmation done when evidence complete. Never mark done without evidence.
+- **Blocked handling:** blocked = flag inside `in-progress` (`blocked_reason` + unblock owner in `next_agent`), not a status.
+- **Verification gate:** run `agent-status.sh --check` before verification; require checked/not-checked evidence; independent verification for risky changes.
+- **Safety/approvals:** no secrets/sudo; risky/irreversible/external actions need `Action | Why | Risk/rollback | Approve? yes/no`; no new notes flood (update existing cards).
+- **Executor health gate:** Pi/Pi-Bolt currently failing smoke — do not dispatch to them until re-verified; use OpenCode only as bounded execution/review sub-agent when assigned.
+- **Skill port note:** `team-utilisation` was rewritten to remove OpenCode-as-leader; OMP needs its own leader/orchestrator skill version (do not reuse old OpenCode-leader text).
+
 ## OpenCode reintegration (keep ready)
 
 - Keep `~/.config/opencode/{AGENTS.md,opencode.json,skills/}` intact; do not delete.
-- Re-entry role: execution/review sub-agent (not orchestrator) unless explicitly restored.
+- Re-entry role: execution/review sub-agent (not orchestrator) unless explicitly restored. MUST NOT dispatch/prioritise/reassign/start jobs or touch non-assigned cards.
 - To reintegrate: confirm `opencode` binary works, point it at same AGENTS.md + skills, re-run `agent-status.sh --check`, then assign one bounded verification task.
+- Drift guard applied (2026-12-08): `team-utilisation` rewritten to execution-support-only; `AGENTS.md` role boundary added; `work-handoff` role note added; workflow program owner/orchestrator set to OMP.
 - No secrets stored; no sudo.
 
 ## Validation / acceptance

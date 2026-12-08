@@ -2,7 +2,7 @@
 title: Skill Source-of-Truth Policy (proposal)
 date: 2026-12-05
 status: superseded
-owner: opencode
+owner: omp
 ---
 
 # Skill Source-of-Truth Policy
@@ -27,7 +27,7 @@ Prevent skill drift. Make every active skill reviewable in the vault while keepi
 - **Registry is canonical index:** `AgentMemory/Inbox/Agent-Proposals/2026-12-05-skill-registry.md` (or promoted `AgentMemory/Decisions/skill-registry.md` after approval).
 - **Vault library is canonical copy:** `AgentMemory/Skills/<agent-or-shared>/<skill>/` holds reviewed copies.
 - **Runtime paths are explicit pointers:**
-  - OpenCode: `~/.config/opencode/skills/` (local) and `~/.agents/skills/` (global) — active runtime.
+  - omp: `~/.config/omp/skills/` (local) and `~/.agents/skills/` (global) — active runtime.
   - Pi-Bolt: `/home/amti/AiResearch/AgentMemory/.pi-memory/skills/` — active runtime (configured in `~/.pi-bolt/agent/settings.json`).
   - Pi (main): no skills configured; packages/extensions tracked separately.
   - Hermes: excluded/isolated; not mirrored into active vault unless decision changes.
@@ -37,8 +37,8 @@ Prevent skill drift. Make every active skill reviewable in the vault while keepi
 
 ## Current state (2026-12-05)
 - Pi-Bolt 9 skills: runtime + vault library synced.
-- OpenCode/global 3 skills: runtime active; vault backup copy exists.
+- omp/global 3 skills: runtime active; vault backup copy exists.
 - Hermes 74: excluded as-is.
 
 ## Superseded 2026-12-06 (Phase 3, data-management plan)
-Option A is implemented: registry maintained in this file + `skill-registry.md`, vault library holds reviewed copies for **all** OpenCode skills (3/3 backed up, cmp-verified), runtime paths explicit in each agent's `settings.json`. No further action; kept for the audit trail. Operator decision still open on the duplicate skills and the `Skills/pi-agent/` mislabel.
+Option A is implemented: registry maintained in this file + `skill-registry.md`, vault library holds reviewed copies for **all** omp skills (3/3 backed up, cmp-verified), runtime paths explicit in each agent's `settings.json`. No further action; kept for the audit trail. Operator decision still open on the duplicate skills and the `Skills/pi-agent/` mislabel.

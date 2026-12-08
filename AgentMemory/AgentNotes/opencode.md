@@ -1,25 +1,26 @@
 ---
-agent: OpenCode
+agent: omp
 state: running
-current_prompt: "Refreshing AgentNotes from observable state after the Pi/Pi-Bolt model-chain re-verification (operator request)."
+current_prompt: "Orchestrating OMP handover from opencode; coordinating Pi and Pi-Bolt agents; Phase 2 config migration, Phase 3 session handover, Phase 4 verification."
 stuck_at: "none"
 needs_help: "none"
-completing: "AgentNotes state refresh; then awaiting Operator final confirmation on the six cards in the queue."
-updated: 2026-12-05T21:25:00Z
+completing: "OpenCode→OMP handover execution; Pi/Pi-Bolt assisting OMP; Phase 2 config migration in progress."
+updated: 2026-12-08T18:30:00Z
 ---
 
-# OpenCode
+# omp
 
-- **State:** running (this session, `omp 19.4.5`, TUI open)
-- **Current prompt:** refreshing `AgentMemory/AgentNotes/*.md` so the dashboard reflects the verified state of the team rather than last-known state; clearing the stale `blocked_reason` on the obsidian-ownership card.
-- **Model chain now:** Pi = `nvidia/stepfun-ai/step-5-preview`, Pi-Bolt = `radius/recursive/flint`, local `Ornith-1.5-9B-Q4_K_M` idle as fallback (router restored to `-c 32768`). Omp itself = `nvidia/stepfun-ai/step-5-preview:high`.
+- **State:** running (this session, `omp 19.4.9`, TUI open)
+- **Current prompt:** Orchestrating OMP handover from opencode; coordinating Pi and Pi-Bolt agents; Phase 2 config migration, Phase 3 session handover, Phase 4 verification.
+- **Model chain:** Pi = `nvidia/stepfun-ai/step-5-preview`, Pi-Bolt = `radius/recursive/flint`, local `Ornith-1.5-9B-Q4_K_M` idle as fallback (router restored to `-c 32768`). Omp itself = `nvidia/stepfun-ai/step-5-preview:high`.
 - **Stuck at:** nothing.
-- **Needs help:** none open. The earlier "decide context fix (trim per-agent skills or larger-context model)" is **resolved** — the fix was neither; it was the model alias plus dispatch budget.
-- **Completing:** AgentNotes refresh (`TaskNotes/Tasks/AgentNotes state refresh.md`), then handing the final-confirmation pack to the Operator.
+- **Needs help:** none open. The earlier "decide context fix" is **resolved** — the fix was neither; it was the model alias plus dispatch budget.
+- **Completing:** OpenCode→OMP handover execution; Pi/Pi-Bolt assisting OMP; Phase 2 config migration in progress.
 
 ## Superseded (kept for the audit trail)
 - 2026-12-05T17:40:00Z recorded `needs_help: "Operator: decide context fix (trim per-agent skills or larger-context model)"` and named the agent-notes dashboard as in-flight work.
 - The dashboard card (`Agent progress notes + CLI status bar`) reached `final-confirmation` at 17:46 and has since passed. Evidence: that card's Progress log and `team-status.sh`.
+- 2026-12-08: **OpenCode renamed to omp**; omp is now the orchestrator agent; opencode config/skills preserved for re-entry.
 
 ## Verified against
-- `omp --version` (19.4.5), the two agent `settings.json` files, `agent-manager sessions`, `team-status.sh`, and the Re-verify card's Progress log.
+- `omp --version` (19.4.9), the two agent `settings.json` files, `agent-manager sessions`, `team-status.sh`, and the Re-verify card's Progress log.

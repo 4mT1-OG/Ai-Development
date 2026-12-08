@@ -2,7 +2,7 @@
 title: Pi Agent Skills/Capabilities Audit
 date: 2026-12-05
 status: acknowledged
-owner: opencode
+owner: omp
 ---
 
 # Pi Agent — Skills/Capabilities Audit (2026-12-05, refreshed)
@@ -35,7 +35,7 @@ No Pi-only SKILL.md skills configured in `~/.pi/agent/settings.json`.
 ## Role / overlap assessment
 - **Pi role (intended):** read/research/context-retrieval/evidence packs; short bounded tasks on 32k local model.
 - **Overlap risk:** obsidian-vault write capability overlaps Pi-Bolt vault-executor remit. If Pi is read-only lane, disable or avoid write use.
-- **Good fit:** web research + evidence verification, context gathering, diagnosis summaries handed to OpenCode.
+- **Good fit:** web research + evidence verification, context gathering, diagnosis summaries handed to omp.
 
 ## Detailed plan (2 solutions)
 
@@ -43,7 +43,7 @@ No Pi-only SKILL.md skills configured in `~/.pi/agent/settings.json`.
 - **Scope:** evidence packs, research briefs, log/context summaries, context-freshness checks.
 - **Allow:** archify/archify-pr, web research packages, read tools.
 - **Deny by default:** obsidian-vault write extension, vault file edits, task ownership for execution.
-- **Handoff:** T1 only; report to OpenCode with checked/not-checked.
+- **Handoff:** T1 only; report to omp with checked/not-checked.
 - **Success metric:** 0 Pi-owned write tasks; faster research handoffs.
 
 ### Solution B: Pi = full execution agent
@@ -61,7 +61,7 @@ No Pi-only SKILL.md skills configured in `~/.pi/agent/settings.json`.
 1. Keep Pi lean for 32k: avoid adding heavy skills/packages.
 2. Decide if Pi should keep `obsidian-vault` extension (write-capable) or be read-only.
 3. If new Pi skills are added, only non-overlapping: evidence-pack / research-brief / context-freshness checklist (vault-first, no writes).
-4. Keep OpenCode as orchestrator/verifier; Pi-Bolt as vault executor.
+4. Keep omp as orchestrator/verifier; Pi-Bolt as vault executor.
 
 ## Checked / not checked
 - Checked: settings, global skills, extension files, session inventory, prior smoke tests.
