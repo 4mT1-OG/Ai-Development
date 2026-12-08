@@ -7,6 +7,7 @@ projects:
   - "[[Agent-Skill-Workflow-Program]]"
 assignees:
   - operator
+  - omp
 tags:
   - task
   - proposal

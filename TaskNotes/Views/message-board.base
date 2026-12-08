@@ -3,7 +3,6 @@ filters:
     - file.inFolder("TaskNotes/Messages")
     - file.hasTag("task")
     - file.hasTag("archived") != true
-
 views:
   - type: tasknotesKanban
     name: Message Board
@@ -20,7 +19,6 @@ views:
     columnWidth: 300
     hideEmptyColumns: false
     columnOrder: '{"note.status":["pending","in-progress","answered","archived"]}'
-
   - type: tasknotesKanban
     name: By Thread
     groupBy:
@@ -33,7 +31,6 @@ views:
       - to
       - priority
     columnWidth: 300
-
   - type: tasknotesKanban
     name: By Agent
     groupBy:
@@ -45,3 +42,5 @@ views:
       - thread
       - priority
     columnWidth: 300
+  - type: tasknotesTaskList
+    name: View

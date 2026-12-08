@@ -38,7 +38,7 @@ kanban-plugin: basic
 - [x] **migration-hesa-to-airesearch** | owner: OpenCode | Phases A-C + smoke tests PASS | 2026-12-05
 - [x] **work-handoff-v2.1** | owner: OpenCode | skill/templates updated, synced to vault | 2026-12-05
 - [x] **smoke-am-proof (f8ba9eba)** | owner: OpenCode/Pi-Bolt session | AM roundtrip PASS | 2026-12-05
-- [x] **ui-smoke-obsidian-claudian** | owner: Operator | PASS (RW, approval required for writes) | 2026-12-05
+- [x] **ui-smoke-obsidian-claudian** | owner: Operator | PASS (RW, approval required for writes) | 2026-12-05tag:#agent-loop
 
 ## Notes
 - One owner per task. Status moves only with evidence.

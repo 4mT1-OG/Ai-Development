@@ -38,49 +38,33 @@
             }
           },
           {
-            "id": "b47bb8f807304f07",
+            "id": "2220bbf19178166d",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "bases",
               "state": {
-                "file": "TaskNotes/Messages/msg-1796747226661-610192e8.md",
-                "mode": "source",
-                "source": false
+                "file": "TaskNotes/Views/kanban-default.base",
+                "viewName": "Kanban Board"
               },
-              "icon": "lucide-file",
-              "title": "msg-1796747226661-610192e8"
+              "icon": "tasknotes-simple",
+              "title": "kanban-default"
             }
           },
           {
-            "id": "b459b8164db3621e",
+            "id": "b32932ba464ae30d",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "agent-memory/Reports/Communication-Issues/TRACKER.md",
+                "file": "TaskNotes/Tasks/Implement-Message-Board-Commands.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "TRACKER"
-            }
-          },
-          {
-            "id": "524b724a5ce6eb22",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "agent-memory/Processes/kanban-process.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "kanban-process"
+              "title": "Implement-Message-Board-Commands"
             }
           }
-        ],
-        "currentTab": 4
+        ]
       }
     ],
     "direction": "vertical"
@@ -182,7 +166,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "AgentMemory/Templates/T1-Handoff.md",
+                "file": "TaskNotes/Views/kanban-default.base",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -255,7 +239,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "AgentMemory/Templates/T1-Handoff.md",
+                "file": "TaskNotes/Views/kanban-default.base",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -264,11 +248,11 @@
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 4
       }
     ],
     "direction": "horizontal",
-    "width": 300,
+    "width": 601.5,
     "collapsed": true
   },
   "left-ribbon": {
@@ -293,44 +277,44 @@
       "new-3d-graph:Open 3d graph": false
     }
   },
-  "active": "524b724a5ce6eb22",
+  "active": "45b725e49bced9eb",
   "lastOpenFiles": [
-    "agent-memory/Reports/2026-12-05-kanban-process-diagram.md",
-    "agent-memory/Processes/kanban-process.md",
-    "agent-memory/Memory/README.md",
-    "agent-memory/References",
-    "agent-memory/Default-Practices",
-    "agent-memory/Processes",
-    "TaskNotes/Messages/msg-1796748667502-f07a2395.md",
-    "TaskNotes/Messages/messages.db-journal",
-    "TaskNotes/Views/kanban-default.base",
-    "TaskNotes/Messages/msg-1796748414160-bbdaefc7.md",
-    "TaskNotes/Messages/msg-1796748414156-47b16cbf.md",
-    "TaskNotes/Messages/msg-1796748414151-a042b9a0.md",
-    "TaskNotes/Messages/msg-1796748414145-fdf8b1dc.md",
-    "TaskNotes/Views/message-board.base",
-    "TaskNotes/Messages/msg-1796748215010-fcf7ee8e.md",
-    "TaskNotes/Messages/msg-1796748215001-2bbb5c3e.md",
-    "TaskNotes/Messages/msg-1796748214994-0c4cbc8b.md",
-    "TaskNotes/Messages/msg-1796748214988-6d3cbc03.md",
-    "TaskNotes/Messages/msg-1796748214982-408350fa.md",
-    "time",
-    "os",
-    "uuid",
-    "sqlite3",
-    "agent-memory/Reports/Communication-Issues/TRACKER.md",
     "TaskNotes/Tasks/Implement-Message-Board-Commands.md",
-    "TaskNotes/Tasks/Setup-Pi-Agent-for-Research-Tasks.md",
-    "TaskNotes/Tasks/Setup-Cron-Services-for-Automated-Queue-Processing.md",
-    "TaskNotes/Tasks/Fix-Message-Board-Visibility-in-Obsidian.md",
-    "TaskNotes/Messages/msg-1796747950190-cec1b1a8.md",
-    "TaskNotes/Messages/msg-1796747950186-1a163e06.md",
-    "TaskNotes/Messages/msg-1796747950181-b95c11be.md",
-    "TaskNotes/Messages/msg-1796747950170-17440332.md",
-    "agent-memory/Plans/2026-12-08-opencode-omp-handover.md",
-    "agent-memory/Plans/2026-12-05-vault-review-extraction-skill-DRAFT.md",
-    "agent-memory/Plans/2026-12-05-vault-optimisation-plan-DRAFT.md",
-    "agent-memory/Plans/2026-12-05-30min-agent-integration-loop.md",
+    "TaskNotes/Messages/messages.db-journal",
+    "TaskNotes/Archive/Make sure OMP is fully respobile and taken over from opencode.md",
+    "TaskNotes/Archive/Troubleshoot-Message-Board-Visibility.md",
+    "TaskNotes/Archive/compress the development notes.md",
+    "TaskNotes/Archive/Re-verify Pi + Pi-Bolt after config changes.md",
+    "agent-memory/Archive/Applied-Proposals/2026-12-08-completed-cards-archived/obsidian-relevance-ownership-decision-DRAFT.md",
+    "agent-memory/Archive/Applied-Proposals/2026-12-08-completed-cards-archived",
+    "agent-memory/Archive/Applied-Proposals/2026-12-08-config-backups-archived/kanban-rename-20261205-172009.tar.gz",
+    "agent-memory/Archive/Applied-Proposals/2026-12-08-config-backups-archived/20261205-pibolt-queue-watch.pre-reconcile.md",
+    "agent-memory/Archive/Applied-Proposals/2026-12-08-config-backups-archived",
+    "agent-memory/Archive/Applied-Proposals/2026-12-08-dispatch-evidence-archived/pibolt-archive-manifest.md",
+    "agent-memory/Archive/Applied-Proposals/2026-12-08-dispatch-evidence-archived/pi-job1.md",
+    "agent-memory/Archive/Applied-Proposals/2026-12-08-dispatch-evidence-archived",
+    "agent-memory/Archive/Applied-Proposals/2026-12-08-legacy-hesa-archived/skill development.odt",
+    "agent-memory/Archive/Applied-Proposals/2026-12-08-legacy-hesa-archived/skill development 1.odt",
+    "agent-memory/Archive/Applied-Proposals/2026-12-08-legacy-hesa-archived/Planing workarround.md",
+    "agent-memory/Archive/Applied-Proposals/2026-12-08-legacy-hesa-archived/Persistent agen agent.odt",
+    "agent-memory/Archive/Applied-Proposals/2026-12-08-legacy-hesa-archived/Persistent agen agent 1.odt",
+    "agent-memory/Archive/Applied-Proposals/2026-12-08-legacy-hesa-archived/Hermes Agent initiation.odt",
+    "agent-memory/Archive/Applied-Proposals/2026-12-08-comm-issues-tracker-archived.md",
+    "agent-memory/Archive/Applied-Proposals/2026-12-08-pi-notes-archived.md",
+    "agent-memory/Archive/Applied-Proposals/2026-12-08-pi-bolt-notes-archived.md",
+    "agent-memory/Archive/Applied-Proposals/2026-12-08-opencode-notes-archived.md",
+    "agent-memory/Archive/Applied-Proposals/2026-12-08-memory-hygiene-archived.md",
+    "agent-memory/Archive/Applied-Proposals/2026-12-08-workflow-visual-archived.md",
+    "agent-memory/Archive/Applied-Proposals/2026-12-08-setup-audit-archived.md",
+    "agent-memory/Archive/Applied-Proposals/2026-12-08-gpu-crash-archived.md",
+    "agent-memory/Archive/Applied-Proposals/2026-12-08-kanban-stress-test-archived.md",
+    "agent-memory/Archive/Applied-Proposals/2026-12-08-drift-audit-archived.md",
+    "agent-memory/Archive/Applied-Proposals/2026-12-08-30min-loop-report-archived.md",
+    "agent-memory/Archive/Applied-Proposals/2026-12-08-omp-handover-archived.md",
+    "agent-memory/Archive/Applied-Proposals/2026-12-08-vault-review-extraction-archived.md",
+    "agent-memory/Archive/Applied-Proposals/2026-12-08-30min-loop-archived.md",
+    "agent-memory/Archive/Applied-Proposals/2026-12-08-kanban-comm-process-archived.md",
+    "agent-memory/Archive/Applied-Proposals/2026-12-08-loop-findings-archived.md",
     "agent-memory/Archive/Skill-Vendor-Backups/archify/story/brand.svg",
     "agent-memory/Skills/pi-agent/archify/story/brand.svg",
     "AgentMemory/Skills/opencode/archify/story/brand.svg",
