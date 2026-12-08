@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
 # Pi-Bolt Kanban Scanner - Continuous Task Processing
-# Scans Kanban board continuously, processes tasks per kanban process diagram
+# Scans agent-memory/Active/ for proposals and TaskNotes/Tasks/ for actionable tasks
 # Ensures Pi-Bolt never idles when tasks are available
 
 set -euo pipefail
 cd /home/amti/AiResearch
 
-# Import the message queue module
 python3 << 'PYEOF'
 import sys
 import importlib.util
@@ -22,90 +21,194 @@ spec.loader.exec_module(module)
 
 print(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] Pi-Bolt Kanban Scanner started")
 
-# Connect to DB to check for recent messages
+# Connect to DB
 conn = sqlite3.connect('/home/amti/AiResearch/TaskNotes/Messages/messages.db')
 cursor = conn.cursor()
 
-# Scan for actionable tasks in TaskNotes/Tasks
-root = Path('/home/amti/AiResearch/TaskNotes/Tasks')
-actionable = []
+# 1. SCAN agent-memory/Active/proposals/ FOR NEW PROPOSALS
+proposals_dir = Path('/home/amti/AiResearch/agent-memory/Active/proposals')
+proposals_dir.mkdir(parents=True, exist_ok=True)
 
+for prop_file in sorted(proposals_dir.glob('*.md')):
+    content = prop_file.read_text()
+    def get_field(k):
+        m = re.search(rf'(?m)^{re.escape(k)}:\s*(.*)$', content)
+        return m.group(1).strip() if m else ''
+    
+    task_id = get_field('id') or prop_file.stem
+    title = get_field('title') or prop_file.stem
+    project = get_field('projects') or ''
+    
+    # Check if already ingested
+    thread_id = f'task-{task_id}'
+    cursor.execute('SELECT COUNT(*) FROM messages WHERE thread = ?', (thread_id,))
+    if cursor.fetchone()[0] > 0:
+        print(f"  Already ingested: {task_id}")
+        continue
+    
+    # Create Kanban task card in TaskNotes/Tasks/
+    task_dir = Path('/home/amti/AiResearch/TaskNotes/Tasks')
+    task_dir.mkdir(parents=True, exist_ok=True)
+    task_file = task_dir / f'{title}.md'
+    
+    if not task_file.exists():
+        task_content = f"""---
+id: {task_id}
+title: {title}
+status: proposition
+priority: high
+projects:
+  - [[Agent-Skill-Workflow-Program]]
+assignees:
+  - Pi-Bolt
+next_agent: Pi
+tags:
+  - task
+  - proposition
+dateCreated: {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
+dateModified: {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
+subtasks: []
+---
+
+{content}
+"""
+        task_file.write_text(task_content)
+        print(f"Created task card: {task_file}")
+    
+    # Create message thread
+    msg_id = module.send_message(
+        from_agent='omp',
+        to_agent='Pi-Bolt',
+        content=f'NEW PROPOSITION ASSIGNED: {title}\n\nTask ID: {task_id}\nStatus: proposition\n\nPlease review this proposition and move to planning phase.\nYour responsibilities:\n1. Review the proposal\n2. Create execution plan with Pi if needed\n3. Move task to "planning" status\n4. Coordinate with Pi for implementation if needed\n\nTask thread: task-{task_id}',
+        thread=thread_id,
+        priority='high'
+    )
+    print(f'Ingested proposal: {task_id} -> notified Pi-Bolt: {msg_id}')
+
+# 2. SCAN TaskNotes/Tasks/ FOR ACTIONABLE TASKS AND UPDATE ASSIGNEES
+actionable = []
 for f in sorted(Path('/home/amti/AiResearch/TaskNotes/Tasks').glob('*.md')):
     s = f.read_text()
-    def get(k):
-        m = re.search(r'(?m)^' + re.escape(k) + r':\s*(.*)$', s)
+    
+    # Extract frontmatter properly
+    fm_match = re.match(r'^---\n(.*?)\n---', s, re.DOTALL)
+    if not fm_match:
+        continue
+    fm_content = fm_match.group(1)
+    
+    def get_field(k):
+        pattern = rf'(?m)^{re.escape(k)}:\s*(.*?)(?=\n\w+:|\n---)'
+        m = re.search(pattern, fm_content, re.DOTALL)
         return m.group(1).strip() if m else ''
-    status = get('status')
-    owner = get('owner')
-    title = get('title')
-    task_id = get('id')
+    
+    status = get_field('status')
+    assignees_raw = get_field('assignees')
+    title = get_field('title')
+    task_id = get_field('id')
+    
+    # Parse assignees
+    assignees = []
+    if assignees_raw:
+        for line in assignees_raw.split('\n'):
+            line = line.strip()
+            if line.startswith('- '):
+                assignees.append(line[2:].strip())
+    
+    # Auto-assign unassigned tasks
+    if status in {'proposition', 'planning', 'in-progress', 'verification'} and not assignees:
+        # Determine appropriate assignee based on task type
+        new_assignee = 'Pi-Bolt'  # Default
+        if 'Pi' in title or 'pi' in title.lower() or 'research' in title.lower() or 'plan' in title.lower():
+            new_assignee = 'Pi'
+        elif 'cron' in title.lower() or 'queue' in title.lower() or 'watch' in title.lower():
+            new_assignee = 'Pi-Bolt'
+        elif 'omp' in title.lower() or 'handover' in title.lower():
+            new_assignee = 'omp'
+        
+        # Update task file with assignee - replace the assignees section properly
+        s = f.read_text()
+        new_assignees_yaml = f'assignees:\n  - {new_assignee}\n'
+        s = re.sub(r'(assignees:.*?)(?=\n\w+:|\n---)', new_assignees_yaml, s, count=1, flags=re.DOTALL)
+        f.write_text(s)
+        assignees = [new_assignee]
+        print(f"  Auto-assigned {task_id} to {new_assignee}")
+    
+    # Re-parse assignees after potential update
+    assignees_raw = get_field('assignees')
+    assignees = []
+    if assignees_raw:
+        for line in assignees_raw.split('\n'):
+            line = line.strip()
+            if line.startswith('- '):
+                assignees.append(line[2:].strip())
+    
     if status in {'proposition', 'planning', 'in-progress', 'verification'}:
         actionable.append({
             'file': f.name,
             'title': title,
             'status': status,
-            'owner': owner,
+            'assignees': assignees,
             'task_id': task_id
         })
 
-print(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] Pi-Bolt Kanban Scanner started")
-print(f"Found {len(actionable)} actionable tasks:")
+print(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] Found {len(actionable)} actionable tasks:")
 
 for task in actionable:
-    print(f"  {task['task_id']} | {task['title']} | {task['status']} | {task['owner']}")
+    print(f"  {task['task_id']} | {task['title']} | {task['status']} | {task['assignees']}")
 
-# Process each actionable task ONCE per scan
+# 3. PROCESS EACH ACTIONABLE TASK
 for task in actionable:
-    if task['owner'] == 'Pi-Bolt' and task['status'] in {'proposition', 'planning', 'in-progress', 'verification'}:
-        print(f"Processing: {task['title']} ({task['task_id']})")
+    assignees = task.get('assignees', [])
+    is_pibolt_task = 'Pi-Bolt' in assignees
+    is_pi_task = 'Pi' in assignees
+    is_omp_task = 'omp' in assignees or 'OMP' in assignees
+    
+    # Only Pi-Bolt processes tasks assigned to it
+    if not is_pibolt_task:
+        continue
+    
+    print(f"Processing: {task['title']} ({task['task_id']})")
+    
+    thread_id = f'task-{task["task_id"]}'
+    
+    # Check recent messages to avoid spam
+    cursor.execute('''
+        SELECT COUNT(*) FROM messages 
+        WHERE thread = ? AND from_agent = 'omp' AND to_agent = 'Pi-Bolt'
+        AND created_at > datetime('now', '-1 hour')
+    ''', (thread_id,))
+    recent_count = cursor.fetchone()[0]
+    
+    if recent_count > 0:
+        print(f"  Skipping - already sent {recent_count} message(s) in last hour")
+        continue
+    
+    if task['status'] == 'proposition':
+        print(f"Processing proposition: {task['title']} ({task['task_id']})")
         
-        # Check if we already sent a message for this task recently (within last hour)
-        thread_id = f'task-{task["task_id"]}'
-        cursor.execute('''
-            SELECT COUNT(*) FROM messages 
-            WHERE thread = ? AND from_agent = 'omp' AND to_agent = 'Pi-Bolt'
-            AND created_at > datetime('now', '-1 hour')
-        ''', (thread_id,))
-        recent_count = cursor.fetchone()[0]
-        
-        if recent_count > 0:
-            print(f"  Skipping - already sent {recent_count} message(s) in last hour")
-            continue
-        
-        # Handle proposition -> planning transition
-        if task['status'] == 'proposition':
-            print(f"Processing proposition: {task['title']} ({task['task_id']})")
-            
-            # Notify Pi-Bolt of new proposition (self-notification for processing)
-            msg_id = module.send_message(
-                from_agent='omp',
-                to_agent='Pi-Bolt',
-                content=f'NEW PROPOSITION ASSIGNED: {task["title"]}\n\nTask ID: {task["task_id"]}\nStatus: proposition\n\nPlease review this proposition and move to planning phase.\nYour responsibilities:\n1. Review the proposal\n2. Create execution plan with Pi if needed\n4. Move task to "planning" status\n5. Coordinate with Pi for implementation if needed\n\nTask thread: task-{task["task_id"]}',
-                thread=thread_id,
-                priority='high'
-            )
-            print(f'Notified Pi-Bolt of new proposition: {msg_id}')
-        
-        # Handle planning -> in-progress transition
-        elif task['status'] == 'planning':
-            print(f"Task in planning: {task['title']}")
-            # Check if Pi has created a plan
-            # Pi-Bolt should coordinate with Pi for implementation
+        # Notify Pi-Bolt to review and move to planning
+        msg_id = module.send_message(
+            from_agent='omp',
+            to_agent='Pi-Bolt',
+            content=f'NEW PROPOSITION ASSIGNED: {task["title"]}\n\nTask ID: {task["task_id"]}\nStatus: proposition\n\nPlease review this proposition and move to planning phase.\nYour responsibilities:\n1. Review the proposal\n2. Create execution plan with Pi if needed\n3. Move task to "planning" status\n4. Coordinate with Pi for implementation if needed\n\nTask thread: task-{task["task_id"]}',
+            thread=thread_id,
+            priority='high'
+        )
+        print(f'Notified Pi-Bolt of new proposition: {msg_id}')
+    
+    elif task['status'] == 'planning':
+        print(f"Task in planning: {task['title']} - waiting for Pi plan")
+    
+    elif task['status'] == 'in-progress':
+        print(f"Task in progress: {task['title']} - Pi-Bolt should execute")
+    
+    elif task['status'] == 'verification':
+        print(f"Task in verification: {task['title']} - waiting for OMP verification")
 
-        # Handle in-progress tasks
-        elif task['status'] == 'in-progress':
-            print(f"Task in progress: {task['title']}")
-            # Continue working on task
-            
-        # Handle verification tasks
-        elif task['status'] == 'verification':
-            print(f"Task in verification: {task['title']}")
-
-# Handle completed tasks - notify orchestrator
+# 4. HANDLE COMPLETED TASKS - NOTIFY ORCHESTRATOR
 for task in actionable:
     if task['status'] == 'done':
         print(f"Task completed: {task['title']}")
-        # Check if we already notified
         thread_id = f'task-{task["task_id"]}'
         cursor.execute('''
             SELECT COUNT(*) FROM messages 
@@ -115,7 +218,6 @@ for task in actionable:
         recent_count = cursor.fetchone()[0]
         
         if recent_count == 0:
-            # Notify orchestrator (omp) of completion
             module.send_message(
                 from_agent='system',
                 to_agent='omp',

@@ -127,7 +127,12 @@ def scan_threads():
         db.close()
     threads = {}
     for mid, thread, fa, ta, st, title, ts in rows:
-        th = threads.setdefault(thread, {"messages": [], "to_pi": 0, "pi_replies": 0})
+        # Normalize thread spelling: omp automation uses 'task-<id>' while
+        # cards/older messages use '<id>' (process v4.2 says thread_id=task_id).
+        key = thread[len("task-"):] if thread.startswith("task-") else thread
+        th = threads.setdefault(key, {"messages": [], "to_pi": 0, "pi_replies": 0,
+                                     "aliases": set()})
+        th["aliases"].add(thread)
         th["messages"].append({"id": mid, "from": fa, "to": ta,
                                "status": st, "title": title, "at": ts})
         if ta == "Pi":
@@ -139,7 +144,7 @@ def scan_threads():
         if th["to_pi"] == 0:
             continue  # thread never addressed to Pi
         last = th["messages"][-1]
-        card = cards.get(thread) or cards.get(thread.replace("task-", ""))
+        card = cards.get(thread)
         card_status = card["status"] if card else None
         # Pi was assigned but never replied (assignment is latest to-Pi message)
         awaiting_pi = (last["to"] == "Pi" and th["pi_replies"] == 0)
@@ -152,6 +157,7 @@ def scan_threads():
         out.append({
             "thread": thread,
             "messages": th["messages"],
+            "aliases": sorted(th["aliases"]),
             "to_pi": th["to_pi"],
             "pi_replies": th["pi_replies"],
             "last": last,
@@ -217,7 +223,7 @@ def main(argv):
         }, indent=2, default=str))
         return 0
 
-    log("Pi Kanban Scanner started (read-only, v3.0 schema)")
+    log("Pi Kanban Scanner started (read-only, v4.2 schema)")
     log()
     log(f"[1] CARDS ROUTED TO PI (next_agent=Pi / assignees=Pi, actionable) - {len(routed)}")
     for c in routed:
@@ -229,9 +235,11 @@ def main(argv):
         last = t["last"]
         flag = " <-- AWAITING PI" if t["awaiting_pi"] else ""
         drift = f" DRIFT[{t['drift']}]" if t["drift"] else ""
+        alias = (f" ALIAS[{','.join(a for a in t['aliases'] if a != t['thread'])}]"
+                 if len(t["aliases"]) > 1 else "")
         log(f"    {t['thread']} | last={last['status']} by {last['from']}->{last['to']}"
             f" ({last['title']}) | card={t['card_status']} | "
-            f"to_pi={t['to_pi']} pi_replies={t['pi_replies']}{flag}{drift}")
+            f"to_pi={t['to_pi']} pi_replies={t['pi_replies']}{flag}{drift}{alias}")
         if show_threads:
             for m in t["messages"]:
                 log(f"        - {m['at']} {m['from']}->{m['to']} [{m['status']}] {m['title']}")

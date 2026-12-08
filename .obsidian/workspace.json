@@ -30,7 +30,7 @@
               "type": "bases",
               "state": {
                 "file": "TaskNotes/Views/message-board.base",
-                "viewName": "By Thread"
+                "viewName": "Message Board"
               },
               "pinned": true,
               "icon": "tasknotes-simple",
@@ -51,20 +51,7 @@
             }
           },
           {
-            "id": "57318f8df5b04072",
-            "type": "leaf",
-            "state": {
-              "type": "bases",
-              "state": {
-                "file": "TaskNotes/Views/message-board.base",
-                "viewName": "Message Board"
-              },
-              "icon": "tasknotes-simple",
-              "title": "message-board"
-            }
-          },
-          {
-            "id": "88a99faa502ae01b",
+            "id": "6f41044573434a8f",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -78,7 +65,7 @@
             }
           }
         ],
-        "currentTab": 4
+        "currentTab": 3
       }
     ],
     "direction": "vertical"
@@ -164,7 +151,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 339.5
+    "width": 339.5,
+    "collapsed": true
   },
   "right": {
     "id": "37b468d44322a5cc",
@@ -291,44 +279,44 @@
       "new-3d-graph:Open 3d graph": false
     }
   },
-  "active": "88a99faa502ae01b",
+  "active": "6f41044573434a8f",
   "lastOpenFiles": [
-    "TaskNotes/Tasks/Agent Remits & Model Policy.md",
-    "TaskNotes/Views/message-board.base",
-    "agent-memory/References/processes/kanban-process.md",
-    "Projects/Agent-Skill-Workflow-Program.md",
-    "agent-memory/Active/projects/registry.md",
-    "agent-memory/Active/projects/index.md",
-    "agent-memory/Active/projects",
-    "TaskNotes/Views/kanban-default.base",
-    "TaskNotes/Messages/msg-1796757500979-ef41edd8.md",
+    "TaskNotes/Messages/msg-1796763480273-c1297df4.md",
+    "TaskNotes/Messages/msg-1796763480268-f2a0ebd5.md",
     "TaskNotes/Messages/messages.db-journal",
-    "TaskNotes/Messages/msg-1796757450537-7e743fc3.md",
-    "agent-memory/Archive/reports/2026-12-08-pi-loop-test-evidence.md",
-    "TaskNotes/Messages/msg-1796757322889-418d5ea2.md",
-    "TaskNotes/Tasks/Pi-Board-Integration-Loop-Test.md",
-    "agent-memory/Archive/reports/Diagrams/README.md",
-    "agent-memory/References/templates/Drift-Audit-Checklist.md",
-    "agent-memory/References/agent-remits.md",
-    "agent-memory/References/operation-guide.md",
-    "agent-memory/References/work-ethic-aims.md",
-    "TaskNotes/Messages/msg-1796757022856-3a56dc3c.md",
+    "TaskNotes/Messages/msg-1796763404971-d903743a.md",
+    "TaskNotes/Messages/msg-1796763404964-8eaac3aa.md",
+    "TaskNotes/Messages/msg-1796763334531-0cd20f28.md",
+    "TaskNotes/Messages/msg-1796763334524-a5f84e7a.md",
+    "TaskNotes/Messages/msg-1796763283053-0cdb6e0a.md",
+    "TaskNotes/Messages/msg-1796763283048-1afded0d.md",
+    "TaskNotes/Messages/msg-1796763283042-33e3c753.md",
+    "TaskNotes/Messages/msg-1796763119409-e75433eb.md",
+    "TaskNotes/Messages/msg-1796763119403-4de2c4da.md",
+    "TaskNotes/Messages/msg-1796763030547-753c333c.md",
+    "TaskNotes/Messages/msg-1796763030541-c2180c64.md",
+    "TaskNotes/Messages/msg-1796762954912-9fc25c19.md",
+    "TaskNotes/Messages/msg-1796762954905-0a27ec7c.md",
+    "TaskNotes/Messages/msg-1796762879990-e10ade9c.md",
+    "TaskNotes/Messages/msg-1796762879983-f6b42d2c.md",
+    "TaskNotes/Messages/msg-1796762818381-f35acea3.md",
+    "TaskNotes/Messages/msg-1796762818376-242772ea.md",
+    "TaskNotes/Messages/msg-1796762762545-700eae7c.md",
+    "TaskNotes/Messages/msg-1796762762538-5acd0822.md",
+    "TaskNotes/Messages/msg-1796762717446-02e7b271.md",
+    "TaskNotes/Messages/msg-1796762717439-d8d570bf.md",
+    "TaskNotes/Messages/msg-1796762583181-c0c72436.md",
+    "TaskNotes/Messages/msg-1796762583175-49a61520.md",
+    "TaskNotes/Messages/msg-1796762583169-6216a85f.md",
+    "scripts/agent-cron.sh",
+    "scripts/omp-cron.sh",
+    "TaskNotes/Views/message-board.base",
+    "TaskNotes/Views/kanban-default.base",
+    "scripts/dispatch-to-pi.sh",
+    "agent-memory/Active/projects",
     "TaskNotes/Views/cron-services.base",
     "TaskNotes/Views/agenda-default.base",
-    "agent-memory/References/skills/index.md",
     "BASE.base",
-    "agent-memory/References/skills/OMP/work-handoff/references/protocol.md.bak-20261205-v2",
-    "agent-memory/References/skills/OMP/work-handoff/references/protocol.md",
-    "agent-memory/References/skills/OMP/work-handoff/references",
-    "agent-memory/References/skills/OMP/work-handoff/SKILL.md.bak-20261205-v2",
-    "agent-memory/References/skills/OMP/work-handoff/SKILL.md",
-    "agent-memory/References/skills/OMP/team-utilisation/SKILL.md",
-    "agent-memory/References/skills/OMP/vault-review-extraction/SKILL.md",
-    "agent-memory/Archive/reports/2026-12-08-pi-kanban-integration-inventory.md",
-    "agent-memory/Archive/reports/2026-12-08-pi-bolt-kanban-message-board-consolidated.md",
-    "agent-memory/Archive/skill-vendor-backups/archify-pr/references/pr-workflow.md",
-    "agent-memory/Archive/skill-vendor-backups/archify-pr/SKILL.md",
-    "agent-memory/Archive/skill-vendor-backups/archify/modules/code-analysis/import/vendor/README.md",
     "agent-memory/Archive/skill-vendor-backups/archify/story/brand.svg",
     "agent-memory/References/skills/pi/archify/story/brand.svg",
     "agent-memory/Archive/Skill-Vendor-Backups/archify/story/brand.svg",

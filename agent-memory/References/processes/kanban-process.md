@@ -3,9 +3,9 @@ title: Kanban Process - Permanent Operating Procedure
 date: 2026-12-08
 status: active
 owner: omp
-version: 4.6
+version: 4.14
 ---
-
+o
 # Kanban Process - Permanent Operating Procedure
 
 This document defines the canonical Kanban process for the agent team. All agents must follow this process for task management and communication.
@@ -67,25 +67,25 @@ flowchart LR
 flowchart TD
   %% PROPOSITION (Operator only)
   OP_NEW[Operator creates proposition] --> PROP[proposition]
-  PROP -->|Project aim defined<br/>in projects field| PROP_READY[Proposition ready]
+  PROP -->|Project aim defined in projects field| PROP_READY[Proposition ready]
   
   %% PI-BOLT PICKS UP PROPOSITION (Cron 30min)
-  PROP_READY -->|Saved to<br/>agent-memory/Active/proposals/| PROP_FILE[Proposal file]
-  CRON30[Cron 30min<br/>Pi-Bolt] -->|Scans proposals/| PICKUP[Pi-Bolt picks up]
-  PICKUP -->|Creates Kanban card<br/>+ Message thread| KANBAN[Task in Kanban<br/>status: proposition]
-  KANBAN -->|Assignees: Pi-Bolt<br/>next_agent: Pi| PROP_DONE[Proposition in Kanban]
+  PROP_READY -->|Saved to agent-memory/Active/proposals/| PROP_FILE[Proposal file]
+  CRON30[Cron 30min Pi-Bolt] -->|Scans proposals/| PICKUP[Pi-Bolt picks up]
+  PICKUP -->|Creates Kanban card + Message thread| KANBAN[Task in Kanban status: proposition]
+  KANBAN -->|Assignees: Pi-Bolt next_agent: Pi| PROP_DONE[Proposition in Kanban]
   
   %% PI-AGENT PLANNING & RESEARCH
   PROP_DONE -->|Assigned to Pi| PLAN[planning]
-  PLAN -->|Pi: Research + goal clarification<br/>+ plan with atomic subtasks| PLAN_PI[Pi plans]
-  PLAN_PI --> SUBTASKS[Atomic subtasks<br/>+ assignees + next_agent + depends_on<br/>+ project link]
+  PLAN -->|Pi: Research + goal clarification + plan with atomic subtasks| PLAN_PI[Pi plans]
+  PLAN_PI --> SUBTASKS[Atomic subtasks + assignees + next_agent + depends_on + project link]
   SUBTASKS -->|OMP validates plan| VALID{Plan OK?}
   VALID -->|No| PLAN_PI
   VALID -->|Yes| PLAN_APPROVED[Plan approved by OMP]
   
   %% OMP CREATES SUBTASKS & DELEGATES
-  PLAN_APPROVED -->|OMP creates subtask cards| SUBTASK_CARDS[Subtasks in Kanban<br/>status: in-progress]
-  SUBTASK_CARDS -->|OMP delegates<br/>assignees + next_agent| DISPATCH[Parallel dispatch<br/>to agents]
+  PLAN_APPROVED -->|OMP creates subtask cards| SUBTASK_CARDS[Subtasks in Kanban status: in-progress]
+  SUBTASK_CARDS -->|OMP delegates assignees + next_agent| DISPATCH[Parallel dispatch to agents]
   
   %% PARALLEL EXECUTION
   DISPATCH --> EXEC[Execute subtask]
@@ -99,15 +99,15 @@ flowchart TD
   %% VERIFICATION (OMP Framework)
   DONE1 --> VERIFY{Auto-verifiable?}
   VERIFY -->|Yes| AUTOV[AUTO-VERIFIED]
-  VERIFY -->|No| OMPV[OMP verifies<br/>see OMP Verification Framework]
-  AUTOV --> ALL_DONE{All subtasks<br/>verified?}
+  VERIFY -->|No| OMPV[OMP verifies see OMP Verification Framework]
+  AUTOV --> ALL_DONE{All subtasks verified?}
   OMPV --> ALL_DONE
   ALL_DONE -->|Yes| FINAL[final-confirmation]
   ALL_DONE -->|No| WAIT[Wait for remaining]
   
   %% FINAL CONFIRMATION
   FINAL --> OP[Operator approves]
-  OP -->|Yes| ARCHIVE[done → archive]
+  OP -->|Yes| ARCHIVE[done to archive]
   OP -->|No| EXEC
   
   %% CRON MONITORS ALL (see 2.3)
@@ -128,16 +128,16 @@ flowchart TD
 | **Planning & Research** | Pi (primary) | OMP / Pi-Bolt | Kanban proposition | Atomic subtasks with `assignees`, `next_agent`, `depends_on`, project link |
 | **Plan Validation** | OMP (only) | - | Pi's plan | Approved plan or rejection with blockers |
 | **Subtask Creation** | OMP (only) | - | Approved plan | Subtask Kanban cards + Message threads |
-| **Execution** | Pi-Bolt (vault) / Pi (research) / OMP (coord) | Each other | Dispatched subtask | `/done [evidence]` in message thread |
+| **Execution** | Pi-Bolt (vault) / Pi (research) / OMP (coord) | Each other | Dispatched subtask | `done evidence` in message thread |
 | **Verification** | OMP (framework) / Auto (simple) | - | Evidence + acceptance criteria | `verified` or rejection with gap |
-| **Final Confirmation** | Operator (only) | - | OMP verification pack | `done` → archive |
+| **Final Confirmation** | Operator (only) | - | OMP verification pack | `done` to archive |
 
 **Key Points:**
 - **Proposition only by Operator** - defines project aim in `projects` field
 - **Pi-Bolt cron (30min)** scans `agent-memory/Active/proposals/`, creates Kanban + message thread
 - **Pi-Agent** does planning & research; produces atomic subtasks with `depends_on`
 - **OMP validates plan**, creates subtasks, delegates to agents (parallel dispatch)
-- **Agents pull from queue** when `depends_on` met; log `/done [evidence]` in message thread
+- **Agents pull from queue** when `depends_on` met; log `done evidence` in message thread
 - **OMP Verification Framework** (detailed below) validates evidence against acceptance criteria
 - **Parallel by default** - all ready subtasks dispatched simultaneously
 - **Message board** - single thread per task (thread_id = task_id), all communication logged
@@ -148,46 +148,46 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  CRON[OMP Cron<br/>every 5min] --> SCAN[Scan ALL tasks<br/>ALL statuses]
+  CRON[OMP Cron every 5min] --> SCAN[Scan ALL tasks ALL statuses]
   SCAN --> COMPUTE[Compute: stalled = now - last_activity]
   
-  COMPUTE --> D1{stalled > 10m<br/>proposition?}
-  D1 -->|Yes| A1[Auto-assign<br/>investigator + planner]
+  COMPUTE --> D1{stalled > 10m proposition?}
+  D1 -->|Yes| A1[Auto-assign investigator + planner]
   D1 -->|No| D2
   
-  COMPUTE --> D2{stalled > 30m<br/>planning?}
-  D2 -->|Yes| A2[Fallback planner<br/>OMP / Pi-Bolt]
+  COMPUTE --> D2{stalled > 30m planning?}
+  D2 -->|Yes| A2[Fallback planner OMP / Pi-Bolt]
   D2 -->|No| D3
   
-  COMPUTE --> D3{stalled > 30m<br/>in-progress?}
-  D3 -->|Yes| A3[Re-dispatch to<br/>available agent]
+  COMPUTE --> D3{stalled > 30m in-progress?}
+  D3 -->|Yes| A3[Re-dispatch to available agent]
   D3 -->|No| D4
   
-  COMPUTE --> D4{stalled > 15m<br/>verification?}
-  D4 -->|Yes| A4[Auto-verify simple<br/>or OMP escalate]
+  COMPUTE --> D4{stalled > 15m verification?}
+  D4 -->|Yes| A4[Auto-verify simple or OMP escalate]
   D4 -->|No| D5
   
-  COMPUTE --> D5{stalled > 60m<br/>final-confirmation?}
+  COMPUTE --> D5{stalled > 60m final-confirmation?}
   D5 -->|Yes| A5[Nudge Operator]
   D5 -->|No| D6
   
-  COMPUTE --> D6{unassigned<br/>assignees empty?}
-  D6 -->|Yes| A6[Auto-assign by<br/>skill + availability]
+  COMPUTE --> D6{unassigned assignees empty?}
+  D6 -->|Yes| A6[Auto-assign by skill + availability]
   D6 -->|No| D7
   
-  COMPUTE --> D7{blocked<br/>blocked_reason set?}
-  D7 -->|Yes| A7[Escalate to<br/>Operator]
+  COMPUTE --> D7{blocked blocked_reason set?}
+  D7 -->|Yes| A7[Escalate to Operator]
   D7 -->|No| D8
   
-  COMPUTE --> D8{deps met<br/>depends_on all verified?}
-  D8 -->|Yes| A9[Dispatch ready<br/>subtasks in parallel]
+  COMPUTE --> D8{deps met depends_on all verified?}
+  D8 -->|Yes| A9[Dispatch ready subtasks in parallel]
   D8 -->|No| D9
   
-  COMPUTE --> D9{priority shift<br/>high + aging?}
-  D9 -->|Yes| A10[Re-prioritize<br/>queue order]
+  COMPUTE --> D9{priority shift high + aging?}
+  D9 -->|Yes| A10[Re-prioritize queue order]
   D9 -->|No| METRICS
   
-  A1 --> METRICS[Emit board_health<br/>metrics]
+  A1 --> METRICS[Emit board_health metrics]
   A2 --> METRICS
   A3 --> METRICS
   A4 --> METRICS
@@ -198,8 +198,8 @@ flowchart TD
   A10 --> METRICS
   
   METRICS --> ALERT{alerts?}
-  ALERT -->|Yes| NOTIFY[Notify OMP<br/>action items]
-  ALERT -->|No| END[Next cycle<br/>in 5min]
+  ALERT -->|Yes| NOTIFY[Notify OMP action items]
+  ALERT -->|No| END[Next cycle in 5min]
 ```
 
 **OMP Cron-Service** runs every 5 minutes, scans all tasks across all statuses, computes stall time, and takes immediate action. Emits `board_health` metrics each cycle.
@@ -220,48 +220,170 @@ flowchart TD
 
 ---
 
-### 2.4 OMP Verification Framework
+### 2.4 Agent Cron-Service - Task Awareness (Every 15min)
+
+```mermaid
+flowchart TD
+  CRON15[Agent Cron every 15min] --> CHECK[Check Message Board]
+  CHECK --> MY_TASKS{Messages where to_agent = me?}
+  MY_TASKS -->|Yes| NOTIFY[Process my tasks]
+  MY_TASKS -->|No| END[Wait next cycle]
+  
+  NOTIFY --> READ[Read message thread~~(thread_id = task_id)]
+  READ --> TASK_INFO[Extract: task_id, assignees, next_agent, status, evidence]
+  TASK_INFO --> ACTION{ACTION?}
+  ACTION -->|Execute| EXEC[Execute subtask done evidence]
+  ACTION -->|Delegate| DELEGATE[Update assignees next_agent]
+  ACTION -->|Block| BLOCK[Set blocked_reason blocked reason]
+  ACTION -->|Verify| VERIFY[Verify evidence done]
+  ACTION -->|Wait| WAIT[deps not met]
+  
+  EXEC --> POST[Post done evidence in message thread]
+  DELEGATE --> POST
+  VERIFY --> POST
+  POST --> NOTIFY_NEXT[Notify next_agent via message board]
+  NOTIFY_NEXT --> END
+```
+
+**Agent Cron-Service (Every 15min):**
+- Each agent runs cron every 15 minutes
+- Scans message board for messages where `to_agent = me`
+- For each task where agent is in `assignees` or is `next_agent`
+- Reads full message thread (thread_id = task_id)
+- Takes action: Execute, Delegate, Block, Verify, or Wait
+- On completion/delegation: posts update to message thread
+- Notifies `next_agent` via message board
+
+**Message Board Protocol - Universal Visibility:**
+- **1 taskid = 1 thread = 1 message board** (thread_id = task_id)
+- **All agents see ALL messages** on each task thread
+- Each agent filters for their own tasks (`to_agent = me` or `assignees` contains me)
+- Single source of truth - no hidden context
+
+---
+
+### 2.5 Bounded Prepare to Self-Check to Handoff Loop
+
+Every agent completing a task follows this bounded loop (revision limit: 2 passes):
+
+```mermaid
+flowchart TD
+  START[Agent receives assigned task] --> CHECK[Check scope criteria dependencies and status]
+  CHECK --> WORK[Produce or revise deliverable]
+  WORK --> SELF[Self-check every acceptance criterion]
+  SELF --> PASS{Ready to hand off?}
+  PASS -->|No revisions remain| FIX[Fix gaps record checks]
+  FIX --> SELF
+  PASS -->|No revision limit reached| ESCALATE[Post unresolved gaps to thread request OMP decision]
+  PASS -->|Yes| EVIDENCE[Post deliverable evidence checks and limitations]
+  EVIDENCE --> HANDOFF[Update status and ownership for next stage]
+  HANDOFF --> NEXT[Notify next_agent]
+```
+
+**Revision Limit:** Maximum 2 self-revision passes. If criteria still cannot be met after 2 passes, post exact blocker and request OMP decision.
+
+**Guardrail:** The revision loop must NOT silently rewrite the task's goal or acceptance criteria. If those need changing, OMP records the proposed change and obtains appropriate approval before work continues.
+
+---
+
+### 2.6 Agent-Specific Sequences
+
+| Agent | Before Handoff: Improve and Check | Handoff |
+|---|---|---|
+| **Pi-Bolt - proposition intake** | Confirm proposal is operator-created has clear aim and project link not already ingested. Check required task fields; create/reuse task/thread idempotently. Flag missing info rather than inventing it. | Set status to `planning`; assign Pi-agent; set different `next_agent`. Include proposal source and unanswered questions in thread. |
+| **Pi-agent - research and plan** | Check research supports plan; state assumptions and risks; split into atomic subtasks with owners distinct next_agents acceptance criteria valid dependencies. Check for missing criteria and dependency cycles. Revise within limit. | Send plan to OMP for review. Keep in `planning`; assign OMP; set different `next_agent`. Include plan version and evidence or references in thread. |
+| **Implementing agent - subtask work** | Confirm task assigned to you and dependencies met. Implement only scoped subtask; run acceptance checks; inspect result; attach evidence. Fix failures within revision limit. | Set status to `verification`; assign OMP; set different `next_agent`. Post what changed checks run results and known limitations. |
+| **OMP - plan review / verification** | For plan: check scope task breakdown ownership dependencies risks testability before approving. For implementation: independently compare evidence with every acceptance criterion; do not rely on implementer's self-check. | If passed: record verification move subtask to `done`. If not: record exact gaps set to `in-progress` assign implementer set different `next_agent`. |
+
+---
+
+### 2.7 OMP Verification Framework
 
 ```mermaid
 flowchart TD
   EVIDENCE[Subtask done evidence] --> CHECK{Auto-verifiable?}
-  CHECK -->|Yes: criteria matched| AUTO_PASS[AUTO-VERIFIED]
+  CHECK -->|Yes criteria matched| AUTO_PASS[AUTO-VERIFIED]
   CHECK -->|No| OMP_REVIEW[OMP Review]
   
   OMP_REVIEW --> CRITERIA[Check acceptance criteria]
-  CRITERIA --> EVIDENCE_MATCH{Evidence matches<br/>all criteria?}
+  CRITERIA --> EVIDENCE_MATCH{Evidence matches all criteria?}
   EVIDENCE_MATCH -->|Yes| PASS[VERIFIED]
-  EVIDENCE_MATCH -->|Partial| PARTIAL[PARTIAL - request more]
-  EVIDENCE_MATCH -->|No| FAIL[REJECTED - gap identified]
+  EVIDENCE_MATCH -->|Partial| PARTIAL[PARTIAL request more]
+  EVIDENCE_MATCH -->|No| FAIL[REJECTED gap identified]
   
-  PARTIAL --> GAP[Document exact gap<br/>in message thread]
+  PARTIAL --> GAP[Document exact gap in message thread]
   FAIL --> GAP
-  GAP --> REWORK[Return to assignee<br/>with exact gap]
+  GAP --> REWORK[Return to assignee with exact gap]
   REWORK --> EVIDENCE
   
-  PASS --> ALL_DONE{All subtasks<br/>verified?}
+  PASS --> ALL_DONE{All subtasks verified?}
   ALL_DONE -->|Yes| FINAL[final-confirmation]
   ALL_DONE -->|No| WAIT
 ```
 
-**OMP Verification Steps:**
-1. **Receive evidence** from `/done [evidence]` in message thread
-2. **Check auto-verifiable** - criteria are objectively matchable (file exists, test passes, lint clean)
-3. **If complex** - OMP reviews: compares evidence against acceptance criteria in subtask
-4. **Document result** in message thread: `VERIFIED` / `PARTIAL: [gap]` / `REJECTED: [gap]`
-5. **If gap** - return to assignee with exact gap description
-6. **All subtasks verified** → task moves to `final-confirmation`
+**OMP Verification Record** - For every plan and completed task, OMP records **criterion to evidence to result to reviewer**:
 
-**Verification Criteria Types:**
-| Type | Auto-Verifiable | Example |
+| Criterion | Evidence | Result | Reviewer |
+|---|---|---|---|
+| Proposition quality |  |  | OMP |
+| Plan quality |  |  | OMP |
+| Execution evidence |  |  | OMP |
+| Independent validation |  |  | OMP |
+| Integration & coverage |  |  | OMP |
+| Operator gate |  |  | Operator |
+
+**Verification Gates (All Must Pass):**
+
+| Gate | Check | If Fail |
 |---|---|---|
-| File exists | Yes | `File TaskNotes/Tasks/xyz.md exists` |
-| Test passes | Yes | `pytest tests/ -xvs` exits 0 |
-| Lint clean | Yes | `ruff check .` exits 0 |
-| Content matches | Yes | `grep "pattern" file` matches |
-| Design review | No | Architecture meets requirements |
-| Security audit | No | No secrets, proper auth |
-| UX validation | No | User flow works end-to-end |
+| **1. Proposition Quality** | Aim clear in scope linked to project testable | Send back to Operator agents must not invent the task |
+| **2. Plan Quality** | Each subtask has one owner a bounded deliverable dependencies acceptance criteria and a fallback assumptions and risks visible | Reject plan return to Pi with blockers |
+| **3. Execution Evidence** | Artifact/result provided checks performed limitations documented | Done message alone is not evidence request evidence |
+| **4. Independent Validation** | OMP runs applicable checks inspects deliverable against each criterion | Implementing agent cannot mark its own work verified |
+| **5. Integration & Coverage** | Dependencies satisfied subtasks fit together every original acceptance criterion addressed | Reject return with integration gaps |
+| **6. Operator Gate** | Operator acceptance ONLY after OMP verification passes | Operator approval distinct from technical verification |
+
+**OMP Verification Steps:**
+1. **Receive evidence** from `done evidence` in message thread
+2. **Check auto-verifiable** - criteria are objectively matchable (file exists test passes lint clean)
+3. **If complex** - OMP reviews compares evidence against acceptance criteria in subtask
+4. **Record verification** in message thread using verification record table:
+   - Criterion to Evidence to Result (PASS/FAIL/PARTIAL) to Reviewer (OMP)
+5. **If FAIL or PARTIAL** - subtask stays in `verification`; OMP records finding with criterion evidence result reviewer
+6. **Rework assigned** - change subtask status to `in-progress`; set `assignees` to responsible agent; set `next_agent` to a different agent; document exact gap in message thread
+7. **When rework complete** - agent posts new evidence; cycle repeats from step 1
+8. **After all criteria PASS** - mark subtask `done`; store verification result evidence links and reviewer in message thread (or note)
+9. **All subtasks VERIFIED** - task moves to `final-confirmation`
+
+**Verification Gates (All Must Pass):**
+
+| Gate | Check | If Fail |
+|---|---|---|
+| **1. Proposition Quality** | Aim clear in scope linked to project testable | Send back to Operator agents must not invent the task |
+| **2. Plan Quality** | Each subtask has one owner a bounded deliverable dependencies acceptance criteria and a fallback assumptions and risks visible | Reject plan return to Pi with blockers |
+| **3. Execution Evidence** | Artifact/result provided checks performed limitations documented | Done message alone is not evidence request evidence |
+| **4. Independent Validation** | OMP runs applicable checks inspects deliverable against each criterion | Implementing agent cannot mark its own work verified |
+| **5. Integration & Coverage** | Dependencies satisfied subtasks fit together every original acceptance criterion addressed | Reject return with integration gaps |
+| **6. Operator Gate** | Operator acceptance ONLY after OMP verification passes | Operator approval distinct from technical verification |
+
+**Verification Gates Detail:**
+
+| Gate | Criterion | Required Evidence | Auto-Verifiable |
+|---|---|---|---|
+| **1. Proposition Quality** | Aim clear in scope linked to project testable | Proposition text project link | No OMP judgment |
+| **2. Plan Quality** | Each subtask owner deliverable deps criteria fallback risks visible | Subtask cards risk register | Partial structure check |
+| **3. Execution Evidence** | Artifact checks run limitations documented | File paths test output logs | Partial file/test existence |
+| **4. Independent Validation** | OMP runs checks inspects deliverable | Test output inspection notes | No OMP must run |
+| **5. Integration & Coverage** | Deps satisfied subtasks fit all criteria addressed | Dependency graph criteria trace | No OMP review |
+| **6. Operator Gate** | Operator acceptance after OMP passes | OMP verification pack | No Operator only |
+
+**Auto-Verifiable Types (OMP still records):**
+| Type | Check | Example |
+|---|---|---|
+| File exists | `test -f path` | `File TaskNotes/Tasks/xyz.md exists` |
+| Test passes | Command exits 0 | `pytest tests/ -xvs` exits 0 |
+| Lint clean | Command exits 0 | `ruff check .` exits 0 |
+| Content matches | `grep pattern file` | `grep pattern file` matches |
 
 ---
 
@@ -294,6 +416,7 @@ flowchart TD
 | Execution (pull queue) | **Owner** | **Owner** | Monitors | - |
 | Verify complex | Evidence | Evidence | **Owner** | - |
 | Final approve | - | - | Pack | **Owner** |
+| Agent cron (15min) task check | **Owner** | **Owner** | **Owner** | **Owner** |
 
 **Key shift**: OMP is the only "always-on" agent via CRON. Others pull work when ready.
 
@@ -338,17 +461,21 @@ subtasks:
 ```
 
 **Critical fields for zero-idle:**
-- `depends_on` → enables parallel dispatch when deps met
-- `assignees` + `next_agent` (always different) → enforced handoff
-- `startedAt` / `completedAt` → CRON computes stall time
+- `depends_on` enables parallel dispatch when deps met
+- `assignees` + `next_agent` (always different) enforced handoff
+- `startedAt` / `completedAt` CRON computes stall time
 
 ---
 
-## 7. Message Board Protocol (Unchanged)
+## 7. Message Board Protocol (Universal Visibility)
 
-- **One thread per task** (thread_id = task_id)
+- **1 taskid = 1 thread = 1 message board** (thread_id = task_id)
+- **All agents see ALL messages** on each task thread
+- Each agent filters for their tasks (`to_agent = me` or `assignees` contains me)
+- Single source of truth - no hidden context
 - Required tags: `task`, `agent-comm`
 - Commands: `/done [evidence]`, `/blocked [reason]`, `/assign @agent`
+- On completion/delegation: agent posts update, notifies `next_agent`
 
 ---
 
@@ -356,14 +483,20 @@ subtasks:
 
 1. **Zero idle** - Every task has assignees or auto-assigned within 5min
 2. **Parallel by default** - All ready subtasks dispatched simultaneously
-3. **assignees ≠ next_agent** - Always different agents
+3. **assignees not next_agent** - Always different agents
 4. **Subtasks have `depends_on`** - Enables dependency-gated parallelism
 5. **Auto-verify simple** - OMP only handles complex
-6. **CRON heartbeat 5min** - Scans all states, acts on anomalies
+6. **CRON heartbeat 5min** - Scans all states acts on anomalies
 7. **Pull queue** - Agents self-dispatch when deps met (not push-only)
 8. **Proposition only by Operator** - defines project aim in `projects` field
-9. **Pi-Bolt cron (30min)** scans proposals, creates Kanban + message thread
+9. **Pi-Bolt cron (30min)** scans proposals creates Kanban + message thread
 10. **OMP Verification Framework** mandatory for complex evidence
+11. **Agent cron (15min)** checks message board for their tasks
+12. **On completion/delegation** - agent posts update notifies `next_agent`
+13. **Failed/partial verification** - subtask stays in `verification`; OMP records finding; rework assigned with status to `in-progress` new assignees different next_agent
+14. **After all criteria pass** - mark subtask `done`; store verification result evidence links reviewer in message thread
+15. **Revision limit: 2 passes** - agents self-revise at most twice before escalating
+16. **No silent goal/criteria changes** - OMP must approve any goal or criteria changes
 
 ---
 
@@ -383,4 +516,4 @@ board_health:
 
 ---
 
-*Canonical process v4.6. OMP Cron-Service (5min) + Pi-Bolt Proposal Cron (30min) are the heartbeats ensuring zero idle time.*
+*Canonical process v4.14. OMP Cron-Service (5min) + Pi-Bolt Proposal Cron (30min) + Agent Task Cron (15min) are the heartbeats ensuring zero idle time.*

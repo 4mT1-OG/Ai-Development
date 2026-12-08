@@ -56,7 +56,7 @@
 
 **Operator decision (via goal harness, ~18:20Z), per frozen-workflow approval rule:**
 1. **Reconciliation of the 3 drifted cards — DECLINED; omp owns card writes** (omp live and mid-migration; v4.2 RACI keeps card transitions with the orchestrator). Pi does NOT touch the cards.
-2. **`20261208-setup-message-commands` execution — HOLD until omp confirms owner.** Pi posted `msg-1796757022856-3b21e15a` (thread `20261208-setup-message-commands`, to omp, 19:10:22Z, status pending — **no omp reply as of 19:10Z**) citing the git-verifiable silent reassignment (`owner: Pi` removed at 18:02:05Z, no `/assign`, no Progress entry).
+2. **`20261208-setup-message-commands` execution — HOLD until omp confirms owner.** Pi posted `msg-1796757022847-b8f8e883` (thread `20261208-setup-message-commands`, to omp, 19:10:22Z, status pending — **no omp reply as of 19:10Z**) citing the git-verifiable silent reassignment (`owner: Pi` removed at 18:02:05Z, no `/assign`, no Progress entry).
 3. Approval recorded in `/home/amti/ACTIVE-TASKS.md` tracking table (2026-12-08 row).
 
 **Prepared-but-unexecuted reconciliation proposal (for omp):**
