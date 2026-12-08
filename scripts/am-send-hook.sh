@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Agent-manager send hook: creates a message file in TaskNotes/Messages/
-# Args: $1=session_id $2=from $3=to $4=message $5=message_id $6=thread $7=priority
+# Args: $1=session_id $2=from $3=to $4=message $5=message_id $6=thread $7=priority $8=task_id
 
 set -euo pipefail
 
@@ -11,6 +11,7 @@ MESSAGE="${4:-}"
 MESSAGE_ID="${5:-}"
 THREAD="${6:-}"
 PRIORITY="${7:-normal}"
+TASK_ID="${8:-}"
 
 # Validate required args
 if [[ -z "$SESSION_ID" || -z "$FROM" || -z "$TO" || -z "$MESSAGE" ]]; then
@@ -47,6 +48,11 @@ if [[ -z "$TO" ]]; then
     TO="all"
 fi
 
+# Generate task_id if not provided (derive from thread if task-* pattern)
+if [[ -z "$TASK_ID" && "$THREAD" =~ ^task-(.+)$ ]]; then
+    TASK_ID="${BASH_REMATCH[1]}"
+fi
+
 # Build frontmatter and content
 cat > "$FILEPATH" <<EOF
 ---
@@ -55,6 +61,7 @@ title: "Message from $FROM to $TO"
 status: pending
 priority: $PRIORITY
 thread: "$THREAD"
+task_id: "$TASK_ID"
 from: "$FROM"
 to: "$TO"
 tags:
@@ -74,6 +81,9 @@ $MESSAGE
 
 ## Thread
 $THREAD
+
+## Task Link
+${TASK_ID:+[[Task: $TASK_ID]]}
 
 ## Progress
 - $(date -u +%Y-%m-%dT%H:%M:%SZ) | $FROM | pending | Message sent via agent-manager | next: $TO

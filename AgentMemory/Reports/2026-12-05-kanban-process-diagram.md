@@ -1,8 +1,8 @@
 ---
 title: Kanban Process Diagram (Agent Responsibilities + Weak Spots)
-date: 2026-12-05
+date: 2026-12-08
 status: active
-owner: opencode
+owner: omp
 ---
 
 # Kanban Process Diagram
@@ -48,8 +48,8 @@ flowchart TD
 
   P5 --> O1
 
-  %% OpenCode: Validate & Dispatch
-  subgraph O["OpenCode: Validate & Dispatch"]
+  %% OMP: Validate & Dispatch (was OpenCode)
+  subgraph O["OMP: Validate & Dispatch"]
     O1[Receive plan.ready] --> O2{Plan OK?}
     O2 -- No --> P6
     O2 -- Yes --> O3["Split into atomic tasks<br/>set status/owner/deps"]
@@ -70,8 +70,8 @@ flowchart TD
 
   A6 --> V1
 
-  %% OpenCode: Verify & Close
-  subgraph V["OpenCode: Verify & Close"]
+  %% OMP: Verify & Close (was OpenCode)
+  subgraph V["OMP: Verify & Close"]
     V1["task.complete → Verify evidence vs acceptance"] --> V2{Complete?}
     V2 -- No, 1 blocker --> A4
     V2 -- Yes --> V3[Emit task.verified]
@@ -90,11 +90,11 @@ flowchart TD
 ```
 ## Agent responsibilities (RACI-lite)
 
-| Stage / action                                         | Pi-Bolt                | Pi                 | OpenCode               | Operator                   |
+| Stage / action                                         | Pi-Bolt                | Pi                 | OMP                  | Operator                   |
 | ------------------------------------------------------ | ---------------------- | ------------------ | ---------------------- | -------------------------- |
 | 30-min queue watch / backoff                           | **Owner**              | -                  | Escalation target      | -                          |
 | Identify actionable cards / missing owner              | **Owner**              | -                  | Assigns owner          | -                          |
-| On owner assigned: notify Pi + OpenCode in parallel    | **Owner**              | Receives context   | Receives context       | -                          |
+| On owner assigned: notify Pi + OMP in parallel         | **Owner**              | Receives context   | Receives context       | -                          |
 | Goal clarification / research / draft plan             | -                      | **Owner**          | Validates              | -                          |
 | Plan validation / confirmation / task split / dispatch | -                      | Revises on blocker | **Owner**              | -                          |
 | Execute task (vault/work)                              | **Owner** (default)    | only if assigned   | Verifies               | -                          |
@@ -107,20 +107,30 @@ flowchart TD
 
 1. **Backoff script exists, but fixed 30-min automation still triggers it**: v2 automation runs every 30 min; script enforces backoff by skipping. Acceptable but not true scheduler backoff. *Risk:* minor noise/wakeups.
 2. **Watch ≠ dispatch**: watcher logs actionable/unowned/blocked but does not create handoffs/assign owners automatically. *Risk:* backlog seen but idle.
-3. **Parallel Pi+OpenCode handoff not automated**: process now requires Pi-Bolt to reach out to Pi and OpenCode in parallel; no tested mechanism/script. *Risk:* manual drift.
+3. **Parallel Pi+OMP handoff not automated**: process now requires Pi-Bolt to reach out to Pi and OMP in parallel; no tested mechanism/script. *Risk:* manual drift.
 4. **Pi-Bolt execution reliability**: `pi-bolt -p --no-session` has aborted before. *Risk:* stalled execution; needs fallback + evidence.
 5. **AM TUI delivery can queue**: idle Pi TUI messages may remain queued (known issue). *Risk:* false sense of delegation.
 6. **Status/order semantics**: tab order is by TaskNotes view/config; status keys are clean but "POF" meaning must stay shared (Proof of Fix). *Risk:* misuse.
 7. **Dual tracking drift**: TaskNotes cards + `ACTIVE-TASKS.md` + proposal frontmatter can diverge. *Risk:* conflicting truth.
 8. **Proposal→Task sync is manual**: 5 acknowledged proposals currently have no TaskNotes cards (batch policy needed). *Risk:* stale inbox.
 9. **Blocked handling**: blocked status exists, but no SLA/escalation automation. *Risk:* hidden blockers.
-10. **Ownership/evidence not mechanical**: one-owner rule and evidence links depend on discipline; cards lack required fields.
-11. **Operator final-confirmation bottleneck**: no reminder/SLA for final confirmation queue. *Risk:* done work piles up.
+11. **Ownership/evidence not mechanical**: one-owner rule and evidence links depend on discipline; cards lack required fields.
+12. **Operator final-confirmation bottleneck**: no reminder/SLA for final confirmation queue. *Risk:* done work piles up.
 
 ## Suggested fixes (minimal)
 
-- Add a single "dispatch" script/output: when actionable+owner exists, emit handoff payloads for Pi and OpenCode.
+- Add a single "dispatch" script/output: when actionable+owner exists, emit handoff payloads for Pi and OMP.
 - Keep TaskNotes as primary; `ACTIVE-TASKS.md` as compact index only.
 - Add required card fields: `owner`, `evidence`, `next_action`, `blocked_reason`.
 - Define proposal batch rule: one card per active proposal or one batch tracker (no flood).
 - Run live dispatch stress test on `Ajustment.md`.
+
+## Updated Weak Spots (reflecting OMP as orchestrator)
+
+1. **Parallel Pi+OMP handoff not automated**: process requires Pi-Bolt to reach out to Pi and OMP in parallel; no tested mechanism/script. *Risk:* manual drift.
+2. **Pi-Bolt execution reliability**: `pi-bolt -p --no-session` has aborted before. *Risk:* stalled execution; needs fallback + evidence.
+3. **AM TUI delivery can queue**: idle Pi TUI messages may remain queued (known issue). *Risk:* false sense of delegation.
+4. **Dual tracking drift**: TaskNotes cards + `ACTIVE-TASKS.md` + proposal frontmatter can diverge. *Risk:* conflicting truth.
+9. **Blocked handling**: blocked status exists, but no SLA/escalation automation. *Risk:* hidden blockers.
+11. **Ownership/evidence not mechanical**: one-owner rule and evidence links depend on discipline; cards lack required fields.
+12. **Operator final-confirmation bottleneck**: no reminder/SLA for final confirmation queue. *Risk:* done work piles up.

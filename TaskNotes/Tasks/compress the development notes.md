@@ -1,11 +1,11 @@
 ---
 id: a098619f-b36f-41c0-9cfc-d733041fd461
 title: Compress the development notes
-status: proposition
+status: done
 priority: normal
 scheduled: 2026-12-05
 dateCreated: 2026-12-05T22:18:29.106+00:00
-dateModified: 2026-12-08T14:20:10.465+00:00
+dateModified: 2026-12-08T20:05:00Z
 tags:
   - task
   - vault

@@ -1,18 +1,8 @@
----
-name: message-board
-description: Agent message board for inter-agent communication and coordination
----
-
-## Agent Message Board
-
-Centralized message board for all agents to communicate, coordinate, and share updates.
-
 filters:
   and:
     - file.inFolder("TaskNotes/Messages")
     - file.hasTag("message")
     - file.hasTag("archived") != true
-
 views:
   - type: tasknotesKanban
     name: Message Board
@@ -29,7 +19,6 @@ views:
     columnWidth: 300
     hideEmptyColumns: false
     columnOrder: '{"note.status":["pending","in-progress","answered","archived"]}'
-
   - type: tasknotesKanban
     name: By Thread
     groupBy:
@@ -41,8 +30,7 @@ views:
       - from
       - to
       - priority
-      columnWidth: 300
-
+    columnWidth: 300
   - type: tasknotesKanban
     name: By Agent
     groupBy:
@@ -53,4 +41,6 @@ views:
       - status
       - thread
       - priority
-      columnWidth: 300
+    columnWidth: 300
+  - type: kanban
+    name: View

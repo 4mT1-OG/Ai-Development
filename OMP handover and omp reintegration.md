@@ -12,7 +12,7 @@ tags:
   - task
   - agent-loop
 dateCreated: 2026-12-08T14:00:56Z
-dateModified: 2026-12-08T17:30:00Z
+dateModified: 2026-12-08T20:30:00Z
 owner: omp
 next_action: Execute Phase 2 (config migration), Phase 3 (session handover), Phase 4 (verification)
 next_agent: omp
@@ -47,6 +47,8 @@ omp is being removed as orchestrator and superseded by OMP. omp must remain rein
 - Storing secrets; sudo.
 
 ## Progress
+
+- 2026-12-08T20:00:00Z | omp | in-progress | Skills copied, AGENTS.md migrated, OpenCode archived, message board live; testing Pi/Pi-Bolt smoke | next: omp
 
 - 2026-12-08T19:30:00Z | omp | in-progress | OpenCode session archived (revivable); skills active; AGENTS.md migrated; message board wired; OpenCode session archived (revivable) | next: omp
 

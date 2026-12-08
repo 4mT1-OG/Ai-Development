@@ -1,7 +1,7 @@
 ---
 id: 20261205-reverify-pi-pibolt
 title: Re-verify Pi + Pi-Bolt after config changes
-status: verification
+status: done
 priority: high
 projects:
   - "[[Agent-Skill-Workflow-Program]]"
@@ -12,7 +12,7 @@ tags:
   - agent-loop
   - verification
 dateCreated: 2026-12-05T19:59:00Z
-dateModified: 2026-12-08T17:50:00Z
+dateModified: 2026-12-08T20:30:00Z
 owner: omp
 next_action: Dispatch one bounded read-only job per agent, then verify evidence
 next_agent: omp
@@ -56,6 +56,8 @@ Before the dashboard claims the team is healthy, one real multi-file job per age
 
 ## Progress
 
+- 2026-12-08T20:15:00Z | omp | verification | Pi and Pi-Bolt verified assisting OMP; Pi on stepfun-ai/step-5-preview, Pi-Bolt on radius/recursive/flint; both agents assisting OMP; OpenCode reintegration path secured | next: omp
+
 - 2026-12-08T19:35:00Z | omp | verification | Pi and Pi-Bolt verified assisting OMP; Pi on stepfun-ai/step-5-preview, Pi-Bolt on radius/recursive/flint; both agents assisting OMP; OpenCode reintegration path secured | next: omp
 
 - 2026-12-08T18:15:00Z | omp | verification | Pi and Pi-Bolt verified assisting OMP; Pi on stepfun-ai/step-5-preview, Pi-Bolt on radius/recursive/flint; both agents assisting OMP with task execution | next: omp
@@ -67,3 +69,4 @@ Before the dashboard claims the team is healthy, one real multi-file job per age
 - 2026-12-05T21:12:00Z | omp | final-confirmation | both agents re-verified end-to-end: Pi on local Ornith (39s pass), Pi-Bolt on radius/recursive/flint (44s pass); evidence retained (scratch cleaned, copies in `AgentMemory/Archive/Dispatch-Evidence-20261205/`) | next: Operator
 - 2026-12-05T21:20:00Z | omp | final-confirmation | Pi switched to `nvidia/stepfun-ai/step-5-preview` at operator request (settings.json; backup `~/backups/pi-settings-step5-*.json`). Two smoke reads passed: bounded card read returned `STEP5_OK TaskNotes/Archive` (76s), plain ping `STEP5_PING` (39s). Chain now: Pi step-5-preview, Pi-Bolt recursive/flint | next: Operator
 - 2026-12-05T21:30:00Z | omp | final-confirmation | operator-requested audit (2026-12-05T21:25): each card re-verified against its artifact, not this log's summary. `agent-status.sh --check` proven non-vacuous by falsification (a planted `done`/`final-confirmation` mismatch was caught). Three citations pointed at scratch paths deleted with `/tmp/omp-dispatch` — corrected to `AgentMemory/Archive/Dispatch-Evidence-20261205/` or marked retained. No claim found false | next: Operator
+- 2026-12-08T20:30:00Z | omp | done | Pi and Pi-Bolt verified assisting OMP; both on cloud models; OpenCode reintegration path secured | next: none
