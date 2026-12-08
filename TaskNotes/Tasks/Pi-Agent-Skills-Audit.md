@@ -4,17 +4,16 @@ title: Pi Agent Skills Audit
 status: proposition
 priority: high
 projects:
-  - "[[Agent-Skill-Workflow-Program]]"
+  - [[Agent-Skill-Workflow-Program]]
 assignees:
   - omp
+next_agent: Pi-Bolt
 tags:
   - task
-  - proposal
-dateCreated: 2026-12-08T15:15:31.464104Z
-dateModified: 2026-12-08T15:15:31.464110Z
-owner: omp
-next_agent: omp
-progress: "Proposed: Pi Agent Skills Audit (from AgentMemory/Inbox/Agent-Proposals/2026-12-05-pi-agent-skills-audit.md) | next: omp"
+  - proposition
+dateCreated: 2026-12-08T18:05:25.210675Z
+dateModified: 2026-12-08T18:05:25.210675Z
+subtasks: []
 ---
 
 # Pi Agent — Skills/Capabilities Audit (2026-12-05, refreshed)
@@ -81,3 +80,8 @@ No Pi-only SKILL.md skills configured in `~/.pi/agent/settings.json`.
 
 ## Progress
 - 2026-12-08T15:15:31.464112Z | omp | proposition | Proposal moved to Kanban from Inbox; awaiting operator/owner decision | next: omp
+
+## Acceptance Criteria
+- [ ] Task completed with evidence
+- [ ] Progress logged in message board
+- [ ] Results documented

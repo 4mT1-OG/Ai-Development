@@ -30,7 +30,7 @@
               "type": "bases",
               "state": {
                 "file": "TaskNotes/Views/message-board.base",
-                "viewName": "By Agent"
+                "viewName": "By Thread"
               },
               "pinned": true,
               "icon": "tasknotes-simple",
@@ -43,28 +43,15 @@
             "state": {
               "type": "bases",
               "state": {
-                "file": "TaskNotes/Views/kanban-default.base",
-                "viewName": "Kanban Board"
+                "file": "TaskNotes/Views/message-board.base",
+                "viewName": "Message Board"
               },
               "icon": "tasknotes-simple",
-              "title": "kanban-default"
-            }
-          },
-          {
-            "id": "b32932ba464ae30d",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "TaskNotes/Tasks/Implement-Message-Board-Commands.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Implement-Message-Board-Commands"
+              "title": "message-board"
             }
           }
-        ]
+        ],
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -166,7 +153,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "TaskNotes/Views/kanban-default.base",
+                "file": "TaskNotes/Views/message-board.base",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -214,7 +201,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "TaskNotes/Views/kanban-default.base",
+                "file": "TaskNotes/Views/message-board.base",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -239,7 +226,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "TaskNotes/Views/kanban-default.base",
+                "file": "TaskNotes/Views/message-board.base",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -277,44 +264,45 @@
       "new-3d-graph:Open 3d graph": false
     }
   },
-  "active": "45b725e49bced9eb",
+  "active": "2220bbf19178166d",
   "lastOpenFiles": [
-    "TaskNotes/Tasks/Implement-Message-Board-Commands.md",
-    "TaskNotes/Messages/messages.db-journal",
-    "TaskNotes/Archive/Make sure OMP is fully respobile and taken over from opencode.md",
-    "TaskNotes/Archive/Troubleshoot-Message-Board-Visibility.md",
-    "TaskNotes/Archive/compress the development notes.md",
-    "TaskNotes/Archive/Re-verify Pi + Pi-Bolt after config changes.md",
-    "agent-memory/Archive/Applied-Proposals/2026-12-08-completed-cards-archived/obsidian-relevance-ownership-decision-DRAFT.md",
-    "agent-memory/Archive/Applied-Proposals/2026-12-08-completed-cards-archived",
-    "agent-memory/Archive/Applied-Proposals/2026-12-08-config-backups-archived/kanban-rename-20261205-172009.tar.gz",
-    "agent-memory/Archive/Applied-Proposals/2026-12-08-config-backups-archived/20261205-pibolt-queue-watch.pre-reconcile.md",
-    "agent-memory/Archive/Applied-Proposals/2026-12-08-config-backups-archived",
-    "agent-memory/Archive/Applied-Proposals/2026-12-08-dispatch-evidence-archived/pibolt-archive-manifest.md",
-    "agent-memory/Archive/Applied-Proposals/2026-12-08-dispatch-evidence-archived/pi-job1.md",
-    "agent-memory/Archive/Applied-Proposals/2026-12-08-dispatch-evidence-archived",
-    "agent-memory/Archive/Applied-Proposals/2026-12-08-legacy-hesa-archived/skill development.odt",
-    "agent-memory/Archive/Applied-Proposals/2026-12-08-legacy-hesa-archived/skill development 1.odt",
-    "agent-memory/Archive/Applied-Proposals/2026-12-08-legacy-hesa-archived/Planing workarround.md",
-    "agent-memory/Archive/Applied-Proposals/2026-12-08-legacy-hesa-archived/Persistent agen agent.odt",
-    "agent-memory/Archive/Applied-Proposals/2026-12-08-legacy-hesa-archived/Persistent agen agent 1.odt",
-    "agent-memory/Archive/Applied-Proposals/2026-12-08-legacy-hesa-archived/Hermes Agent initiation.odt",
-    "agent-memory/Archive/Applied-Proposals/2026-12-08-comm-issues-tracker-archived.md",
-    "agent-memory/Archive/Applied-Proposals/2026-12-08-pi-notes-archived.md",
-    "agent-memory/Archive/Applied-Proposals/2026-12-08-pi-bolt-notes-archived.md",
-    "agent-memory/Archive/Applied-Proposals/2026-12-08-opencode-notes-archived.md",
-    "agent-memory/Archive/Applied-Proposals/2026-12-08-memory-hygiene-archived.md",
-    "agent-memory/Archive/Applied-Proposals/2026-12-08-workflow-visual-archived.md",
-    "agent-memory/Archive/Applied-Proposals/2026-12-08-setup-audit-archived.md",
-    "agent-memory/Archive/Applied-Proposals/2026-12-08-gpu-crash-archived.md",
-    "agent-memory/Archive/Applied-Proposals/2026-12-08-kanban-stress-test-archived.md",
-    "agent-memory/Archive/Applied-Proposals/2026-12-08-drift-audit-archived.md",
-    "agent-memory/Archive/Applied-Proposals/2026-12-08-30min-loop-report-archived.md",
-    "agent-memory/Archive/Applied-Proposals/2026-12-08-omp-handover-archived.md",
-    "agent-memory/Archive/Applied-Proposals/2026-12-08-vault-review-extraction-archived.md",
-    "agent-memory/Archive/Applied-Proposals/2026-12-08-30min-loop-archived.md",
-    "agent-memory/Archive/Applied-Proposals/2026-12-08-kanban-comm-process-archived.md",
-    "agent-memory/Archive/Applied-Proposals/2026-12-08-loop-findings-archived.md",
+    "TaskNotes/Views/kanban-default.base",
+    "TaskNotes/Views/message-board.base",
+    "agent-memory/References/agent-remits.md",
+    "agent-memory/References/processes/kanban-process.md",
+    "TaskNotes/Views/cron-services.base",
+    "TaskNotes/Views/agenda-default.base",
+    "agent-memory/References/skills/index.md",
+    "BASE.base",
+    "agent-memory/References/skills/OMP/work-handoff/references/protocol.md.bak-20261205-v2",
+    "agent-memory/References/skills/OMP/work-handoff/references/protocol.md",
+    "agent-memory/References/skills/OMP/work-handoff/references",
+    "agent-memory/References/skills/OMP/work-handoff/SKILL.md.bak-20261205-v2",
+    "agent-memory/References/skills/OMP/work-handoff/SKILL.md",
+    "agent-memory/References/skills/OMP/team-utilisation/SKILL.md",
+    "agent-memory/References/skills/OMP/vault-review-extraction/SKILL.md",
+    "agent-memory/References/skills/OMP/work-handoff",
+    "agent-memory/References/skills/OMP/vault-review-extraction",
+    "agent-memory/Archive/reports/Diagrams/README.md",
+    "agent-memory/Archive/reports/2026-12-08-pi-kanban-integration-inventory.md",
+    "agent-memory/Archive/reports/2026-12-08-pi-bolt-kanban-message-board-consolidated.md",
+    "agent-memory/Archive/skill-vendor-backups/archify-pr/references/pr-workflow.md",
+    "agent-memory/Archive/skill-vendor-backups/archify-pr/SKILL.md",
+    "agent-memory/Archive/skill-vendor-backups/archify/modules/code-analysis/import/vendor/README.md",
+    "agent-memory/Archive/skill-vendor-backups/archify/modules/code-analysis/import/vendor/OASIS-LICENSE.md",
+    "agent-memory/Archive/skill-vendor-backups/archify/modules/code-analysis/docs/USAGE.md",
+    "agent-memory/Archive/skill-vendor-backups/archify/modules/code-analysis/docs/TS-UPSTREAM-LEDGER.md",
+    "agent-memory/Archive/skill-vendor-backups/archify/modules/code-analysis/docs/TS-SDK-PROBE.md",
+    "agent-memory/Archive/skill-vendor-backups/archify/modules/code-analysis/docs/TS-REAL-PROJECT-ACCEPTANCE.md",
+    "agent-memory/Archive/skill-vendor-backups/archify/modules/code-analysis/docs/TECH-GUIDE.md",
+    "agent-memory/Archive/skill-vendor-backups/archify/modules/code-analysis/docs/RUST.md",
+    "agent-memory/Archive/skill-vendor-backups/archify/modules/code-analysis/docs/RUST-RA-PARITY.md",
+    "agent-memory/Archive/skill-vendor-backups/archify/modules/code-analysis/docs/PYTHON.md",
+    "agent-memory/Archive/skill-vendor-backups/archify/modules/code-analysis/docs/LANGUAGE-REFERENCE.md",
+    "agent-memory/Archive/skill-vendor-backups/archify/modules/code-analysis/docs/JAVA.md",
+    "agent-memory/Archive/skill-vendor-backups/archify/modules/code-analysis/docs/GO.md",
+    "agent-memory/Archive/skill-vendor-backups/archify/story/brand.svg",
+    "agent-memory/References/skills/pi/archify/story/brand.svg",
     "agent-memory/Archive/Skill-Vendor-Backups/archify/story/brand.svg",
     "agent-memory/Skills/pi-agent/archify/story/brand.svg",
     "AgentMemory/Skills/opencode/archify/story/brand.svg",

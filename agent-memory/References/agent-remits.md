@@ -1,0 +1,40 @@
+---
+title: Agent Remits & Model Policy
+date: 2026-12-08
+status: active
+owner: operator
+source: TaskNotes/Tasks/Agent Remits & Model Policy.md
+---
+
+# Agent Remits & Model Policy
+
+## Agent Roles (RACI)
+
+| Agent | Primary Role | Key Duties |
+|-------|-------------|------------|
+| **OMP** | Orchestrator | Validate plans, create subtasks, dispatch, verify evidence, final confirmation |
+| **Pi-Bolt** | Vault Executor | Execute vault/file operations, message board commands, subtasks |
+| **Pi** | Research/Planning | Clarify goals, research, draft plans with atomic subtasks |
+| **Operator** | Final Authority | Approve/reject, canonical decisions, define projects |
+
+## Model Policy
+
+- **All agents**: Local model `nvidia/nemotron-3-ultra-550b-a55b`
+- **No cloud models** for production tasks
+- **Operator** may use cloud for validation
+
+## Skill Ownership
+
+Each agent owns specific skills (see `References/skills/index.md`):
+- **OpenCode**: `team-utilisation`, `vault-review-extraction`, `work-handoff`
+- **Pi-Bolt**: 9 Obsidian skills (`defuddle`, `json-canvas`, `knap`, `obsidian-*`, `ponytail`)
+- **Pi**: `archify`, `archify-pr`
+
+## Task Schema
+
+All tasks use `TaskNotes/Tasks/` with frontmatter:
+- `id`, `title`, `status`, `priority`
+- `projects`: Main objective (e.g., `[[Agent-Skill-Workflow-Program]]`)
+- `assignees`: Current responsible agent(s)
+- `next_agent`: Different agent for handoff
+- `subtasks`: Atomic work items (created in planning)

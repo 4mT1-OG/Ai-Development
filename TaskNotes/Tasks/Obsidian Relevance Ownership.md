@@ -2,19 +2,18 @@
 id: 20261208-obsidian
 title: Obsidian Relevance Ownership
 status: proposition
-priority: normal
+priority: high
 projects:
-  - "[[Agent-Skill-Workflow-Program]]"
+  - [[Agent-Skill-Workflow-Program]]
 assignees:
   - omp
+next_agent: Pi
 tags:
   - task
-  - proposal
-dateCreated: 2026-12-08T15:13:21.595671Z
-dateModified: 2026-12-08T15:13:21.595671Z
-owner: omp
-next_agent: omp
-progress: "Proposed: Obsidian Relevance Ownership (from AgentMemory/Inbox/Agent-Proposals/2026-12-05-obsidian-relevance-ownership.md) | next: omp"
+  - proposition
+dateCreated: 2026-12-08T18:05:25.210274Z
+dateModified: 2026-12-08T18:05:25.210274Z
+subtasks: []
 ---
 
 # Obsidian Relevance — Responsibility (Brainstorm)
@@ -85,3 +84,8 @@ Solution A adopted. Owners confirmed: Pi-Bolt executes vault hygiene (T1 read-on
 
 ## Progress
 - 2026-12-08T15:13:21.596458Z | omp | proposition | Proposal moved to Kanban from Inbox; awaiting operator/owner decision | next: omp
+
+## Acceptance Criteria
+- [ ] Task completed with evidence
+- [ ] Progress logged in message board
+- [ ] Results documented

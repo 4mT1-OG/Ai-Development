@@ -4,18 +4,16 @@ title: Agent Remits & Model Policy
 status: proposition
 priority: high
 projects:
-  - "[[Agent-Skill-Workflow-Program]]"
+  - [[Agent-Skill-Workflow-Program]]
 assignees:
   - operator
-  - omp
+next_agent: omp
 tags:
   - task
-  - proposal
-dateCreated: 2026-12-08T15:13:21.595671Z
-dateModified: 2026-12-08T15:13:21.595671Z
-owner: operator
-next_agent: operator
-progress: "Proposed: Agent Remits & Model Policy (from AgentMemory/Inbox/Agent-Proposals/2026-12-05-agent-remits-model-policy.md) | next: operator"
+  - proposition
+dateCreated: 2026-12-08T18:05:25.209914Z
+dateModified: 2026-12-08T18:05:25.209914Z
+subtasks: []
 ---
 
 # Agent Remits & Model Policy
@@ -62,3 +60,8 @@ Agent remit/model choices can drift, causing overlap and unclear ownership.
 
 ## Progress
 - 2026-12-08T15:13:21.595809Z | omp | proposition | Proposal moved to Kanban from Inbox; awaiting operator/owner decision | next: operator
+
+## Acceptance Criteria
+- [ ] Task completed with evidence
+- [ ] Progress logged in message board
+- [ ] Results documented

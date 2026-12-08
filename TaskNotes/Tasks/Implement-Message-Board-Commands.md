@@ -2,22 +2,22 @@
 id: 20261208-setup-message-commands
 title: Implement Message Board Commands
 status: planning
-priority: medium
-scheduled: 2026-12-08T16:39:42.689068Z
+priority: high
 projects:
-  - "[[Agent-Skill-Workflow-Program]]"
+  - [[Agent-Skill-Workflow-Program]]
 assignees:
   - Pi-Bolt
-  - Pi
+next_agent: omp
 tags:
   - task
-  - proposal
-dateCreated: 2026-12-08T16:39:42.689071Z
-dateModified: 2026-12-08T17:05:30.127+00:00
-owner: Pi
-next_action: Pi begins execution
-next_agent: Pi
-progress: "Proposed: Implement /done, /blocked, /assign commands for message board. When Pi-Bolt receives /done in a thre... | next: Pi-Bolt"
+  - planning
+dateCreated: 2026-12-08T18:05:25.208378Z
+dateModified: 2026-12-08T18:05:25.208378Z
+subtasks:
+  - Add command parser to msg-queue.py (/done, /blocked, /assign, /status)
+  - Integrate with agent-message-board.py
+  - Test /done triggers verification flow
+  - Test /blocked alerts orchestrator
 ---
 
 Implement /done, /blocked, /assign commands for message board. When Pi-Bolt receives /done in a thread, update corresponding task card status to done.

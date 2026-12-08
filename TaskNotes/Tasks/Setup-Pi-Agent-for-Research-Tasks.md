@@ -2,21 +2,18 @@
 id: 20261208-setup-pi-agent
 title: Setup Pi Agent for Research Tasks
 status: proposition
-priority: medium
-scheduled: 2026-12-08T16:39:42.688924Z
+priority: high
 projects:
-  - "[[Agent-Skill-Workflow-Program]]"
+  - [[Agent-Skill-Workflow-Program]]
 assignees:
   - omp
+next_agent: Pi
 tags:
   - task
-  - proposal
-dateCreated: 2026-12-08T16:39:42.688928Z
-dateModified: 2026-12-08T16:39:42.688930Z
-owner: omp
-next_action: omp begins execution
-next_agent: omp
-progress: "Proposed: Configure Pi agent for research tasks: 1) Verify Pi agent skills (archify, archify-pr), 2. Set up re... | next: omp"
+  - proposition
+dateCreated: 2026-12-08T18:05:25.209570Z
+dateModified: 2026-12-08T18:05:25.209570Z
+subtasks: []
 ---
 
 Configure Pi agent for research tasks: 1) Verify Pi agent skills (archify, archify-pr), 2. Set up research workflow, 3. Test with a sample research task.

@@ -19,6 +19,7 @@ views:
     columnWidth: 300
     hideEmptyColumns: false
     columnOrder: '{"note.status":["pending","in-progress","answered","archived"]}'
+    collapsedColumns: "{}"
   - type: tasknotesKanban
     name: By Thread
     groupBy:

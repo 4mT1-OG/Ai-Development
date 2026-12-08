@@ -4,17 +4,16 @@ title: Skill Vault Audit Integration Plan
 status: proposition
 priority: high
 projects:
-  - "[[Agent-Skill-Workflow-Program]]"
+  - [[Agent-Skill-Workflow-Program]]
 assignees:
   - omp
+next_agent: Pi
 tags:
   - task
-  - proposal
-dateCreated: 2026-12-08T15:15:31.464428Z
-dateModified: 2026-12-08T15:15:31.464434Z
-owner: omp
-next_agent: omp
-progress: "Proposed: Skill Vault Audit Integration Plan (from AgentMemory/Inbox/Agent-Proposals/2026-12-05-skill-vault-audit-integration-plan.md) | next: omp"
+  - proposition
+dateCreated: 2026-12-08T18:05:25.211088Z
+dateModified: 2026-12-08T18:05:25.211088Z
+subtasks: []
 ---
 
 # Skill & Setup Audit + Vault Integration Plan
@@ -171,3 +170,8 @@ All tests logged in ACTIVE-TASKS and `AgentMemory/Reports/2026-12-05-integration
 
 ## Progress
 - 2026-12-08T15:15:31.464436Z | omp | proposition | Proposal moved to Kanban from Inbox; awaiting operator/owner decision | next: omp
+
+## Acceptance Criteria
+- [ ] Task completed with evidence
+- [ ] Progress logged in message board
+- [ ] Results documented
