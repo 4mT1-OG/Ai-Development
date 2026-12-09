@@ -5,8 +5,8 @@ owner: Pi (planning); OpenCode (frame + confirm)
 taskref: "TaskNotes/Tasks/Vault optimisation - compression consolidation skills.md"
 program: "[[../Projects/Agent-Skill-Workflow-Program]]"
 related:
-  - "[[../AgentMemory/Inbox/Agent-Proposals/2026-12-05-skill-source-of-truth-policy]]" (acknowledged)
-  - "[[../AgentMemory/Inbox/Agent-Proposals/2026-12-05-obsidian-relevance-ownership]]" (acknowledged, Solution A)
+  - "[[../AgentMemory/Inbox/Agent-Proposals/2026-12-05-skill-source-of-truth-policy]]"
+  - "[[../AgentMemory/Inbox/Agent-Proposals/2026-12-05-obsidian-relevance-ownership]]"
 date: 2026-12-05
 ---
 

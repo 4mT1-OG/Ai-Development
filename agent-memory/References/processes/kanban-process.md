@@ -111,95 +111,55 @@ flowchart TD
   OP -->|No| EXEC
 ```
 
-*CRON monitoring across all states is covered in §2.3 (OMP) and §2.4 (per-agent).*
-
-**Agent Responsibility Chain:**
-
-| Phase | Primary Agent | Fallback Agent | Trigger / Input | Output |
-|---|---|---|---|---|
-| **Execution** | Pi-Bolt (vault) / Pi (research) / OMP (coord) / **Antigravity (`agy`)** (code/tests) | Each other | Dispatched subtask | `done evidence` in message thread |
-126:| **Verification** | OMP (framework) / Auto (simple) | - | Evidence + acceptance criteria | `verified` or rejection with gap |
-127:| **Final Confirmation** | Operator (only) | - | OMP verification pack | `done` to archive |
-128:
-129:**Key Points:**
-130:- **Proposition only by Operator** — defines project aim in `projects` field
-131:- **Pi-Bolt cron (30min)** scans `agent-memory/Active/proposals/`, creates Kanban + message thread
-132:- **Pi-Agent** does planning & research; produces atomic subtasks with `depends_on`
-133:- **OMP validates plan**, creates subtasks, delegates to agents (parallel dispatch)
-134:- **Agents pull from queue** when `depends_on` met; log `done evidence` in message thread
-135:- **Antigravity (`agy`) handles code implementation and test subtasks** — sole assignee while working
-136:- **OMP Verification Framework** (detailed below) validates evidence against acceptance criteria
-137:- **Parallel by default** — all ready subtasks dispatched simultaneously
-139:- **Handover daemon (5min)** nudges idle agents once per task state; notification-only, never sets status (§2.8)
-- **Pi-Bolt cron (30min)** scans `agent-memory/Active/proposals/`, creates Kanban + message thread
-- **Pi-Agent** does planning & research; produces atomic subtasks with `depends_on`
-- **OMP validates plan**, creates subtasks, delegates to agents (parallel dispatch)
-- **Agents pull from queue** when `depends_on` met; log `done evidence` in message thread
-- **OpenCode (`opencode`) handles code implementation and test subtasks** — sole assignee while working
-- **OMP Verification Framework** (detailed below) validates evidence against acceptance criteria
-- **Parallel by default** — all ready subtasks dispatched simultaneously
-- **Message board** — single thread per task (thread_id = task_id), all communication logged
-- **Handover daemon (5min)** nudges idle agents once per task state; notification-only, never sets status (§2.8)
-
----
-
-### 2.3 OMP Cron-Service Scan Board - Heartbeat
-
 ```mermaid
 flowchart TD
-  CRON["OMP Cron every 5min"] --> SCAN["Scan ALL tasks ALL statuses"]
-  SCAN --> COMPUTE["Compute: stalled = now - last_activity"]
-  
-  COMPUTE --> D1{"stalled > 10m proposition?"}
-  D1 -->|Yes| A1["Auto-assign investigator + planner"]
-  D1 -->|No| D2
-  
-  COMPUTE --> D2{"stalled > 30m planning?"}
-  D2 -->|Yes| A2["Fallback planner OMP / Pi-Bolt"]
-  D2 -->|No| D3
-  
-  COMPUTE --> D3{"stalled > 30m in-progress?"}
-  D3 -->|Yes| A3["Re-dispatch to available agent"]
-  D3 -->|No| D4
-  
-  COMPUTE --> D4{"stalled > 15m verification?"}
-  D4 -->|Yes| A4["Auto-verify simple or OMP escalate"]
-  D4 -->|No| D5
-  
-  COMPUTE --> D5{"stalled > 60m final-confirmation?"}
-  D5 -->|Yes| A5["Nudge Operator"]
-  D5 -->|No| D6
-  
-  COMPUTE --> D6{"unassigned assignees empty?"}
-  D6 -->|Yes| A6["Auto-assign by skill + availability"]
-  D6 -->|No| D7
-  
-  COMPUTE --> D7{"blocked blocked_reason set?"}
-  D7 -->|Yes| A7["Escalate to Operator"]
-  D7 -->|No| D8
-  
-  COMPUTE --> D8{"deps met depends_on all verified?"}
-  D8 -->|Yes| A9["Dispatch ready subtasks in parallel"]
-  D8 -->|No| D9
-  
-  COMPUTE --> D9{"priority shift high + aging?"}
-  D9 -->|Yes| A10["Re-prioritize queue order"]
-  D9 -->|No| METRICS
-  
-  A1 --> METRICS["Emit board_health metrics"]
-  A2 --> METRICS
-  A3 --> METRICS
-  A4 --> METRICS
-  A5 --> METRICS
-  A6 --> METRICS
-  A7 --> METRICS
-  A9 --> METRICS
-  A10 --> METRICS
-  
-  METRICS --> ALERT{"alerts?"}
-  ALERT -->|Yes| NOTIFY["Notify OMP action items"]
-  ALERT -->|No| END["Next cycle in 5min"]
+  PROJECT["Project note: source of truth for project aim"] --> PROPOSE["Operator or agent proposes a task or change"]
+  PROPOSE --> LINK["Link proposition to project; derive task aim from project aim"]
+  LINK --> AIMCHECK{"Aligned with current project aim?"}
+  AIMCHECK -->|Yes| SAVE["Save to Active/proposals"]
+  AIMCHECK -->|No; project aim change proposed| OP_AIM["Operator reviews proposed aim change"]
+  OP_AIM -->|Approved| UPDATE["Update project note, then revise proposition"]
+  OP_AIM -->|Not approved| CLOSE["Return or close proposition"]
+  UPDATE --> LINK
+
+  CRON["Pi-Bolt poller: every 30 min"] --> SCAN["Scan and claim unprocessed proposals"]
+  SAVE --> SCAN
+  SCAN --> DEDUPE{"Already ingested?"}
+  DEDUPE -->|Yes| SKIP["Skip duplicate"]
+  DEDUPE -->|No| INGEST["Create proposition card and message thread"]
+  INGEST --> PLAN["Set status: planning; assign Pi-agent"]
+  PLAN --> PI["Pi-agent researches and drafts atomic plan"]
+  PI --> OMP_PLAN["OMP checks scope, criteria, owners, dependencies, fallbacks"]
+  OMP_PLAN --> PLAN_OK{"Plan approved?"}
+  PLAN_OK -->|No| REVISE["Return exact gaps to Pi-agent"]
+  REVISE --> PI
+  PLAN_OK -->|Yes| CREATE["OMP creates linked subtask cards"]
+
+  CREATE --> ROUTE{"Route each subtask by type"}
+  ROUTE -->|Code or tests| OC["OpenCode implements"]
+  ROUTE -->|Research or analysis| PI_WORK["Pi-agent completes"]
+  ROUTE -->|Obsidian or file operations| PB["Pi-Bolt completes"]
+
+  OC --> EVIDENCE["Assignee posts deliverable and evidence"]
+  PI_WORK --> EVIDENCE
+  PB --> EVIDENCE
+  EVIDENCE --> VERIFY["Set status: verification; assign OMP"]
+  VERIFY --> CRITERIA{"OMP confirms every acceptance criterion?"}
+  CRITERIA -->|No| GAP["Record exact gap in task thread"]
+  GAP --> REWORK["Set status: in-progress; assign responsible agent"]
+  REWORK --> ROUTE
+  CRITERIA -->|Yes| SUBDONE["Record verification; set subtask status: done"]
+
+  SUBDONE --> AGGREGATE{"All subtasks done and integration checks pass?"}
+  AGGREGATE -->|No| WAIT["Parent remains in-progress; wait on remaining work"]
+  WAIT --> ROUTE
+  AGGREGATE -->|Yes| FINAL["Set parent status: final-confirmation"]
+  FINAL --> OP_REVIEW{"Operator accepts?"}
+  OP_REVIEW -->|Yes| COMPLETE["Set status: done; archive as an action"]
+  OP_REVIEW -->|No| CHANGE["Record requested changes; reopen affected subtasks"]
+  CHANGE --> REWORK
 ```
+
 
 **OMP Cron-Service** runs every 5 minutes, scans all tasks across all statuses, computes stall time, and takes immediate action. Emits `board_health` metrics each cycle.
 
@@ -216,17 +176,11 @@ flowchart TD
 | Blocked task hidden | D7: blocked_reason | A7: Escalate to Operator |
 | Priority inversion | D9: priority shift | A10: Re-prioritize by priority + aging + deps |
 | Operator delay | D5: stalled >60m | A5: Nudge Operator |
+```
+```
 
----
 
-### 2.4 Agent Cron-Service - Task Awareness (Every 15min)
 
-**Model: notification-first, three evidence-gated transitions.** The per-agent cron
-(`agent-memory/Active/scripts/agent-cron.py`; systemd timers `pi-cron`, `pi-bolt-cron`,
-`omp-cron` (runs `agent-cron.py omp`), `operator-cron`) reads the board for threads
-addressed to the running agent in the last hour and posts the next required action
-**as `system`**, so it lands in that agent's inbox. It never invents work: everything is
-either a nudge or a transition whose gate is satisfied.
 
 ```mermaid
 flowchart TD
@@ -243,7 +197,8 @@ flowchart TD
   GATE -->|"planning + Pi"| N1["Post PLANNING REQUIRED (goal-skill contract)"]
   GATE -->|"in-progress"| N3["Post ACTION REQUIRED to the subtask owner"]
   GATE -->|"final-confirmation + Operator"| N5["Post OPERATOR APPROVAL REQUIRED (no write)"]
-  T1 --> P1["Post next action in thread"]
+  T1 --> P1["Post next 
+action in thread"]
   T3 --> P1
   T5 --> P1
   N1 --> P1
@@ -252,6 +207,8 @@ flowchart TD
   N4 --> P1
   N5 --> P1
 ```
+
+
 
 **Only three transitions are ever written, all gated:**
 

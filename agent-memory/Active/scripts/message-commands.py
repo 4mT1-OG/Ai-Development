@@ -11,6 +11,7 @@ replacing the legacy file-based process-message-commands.sh:
   /assign @agent               reassign sender's single subtask (agent must differ
                                 from every current assignee).
   /status <status>             set card status (validated; never sets done).
+  /search <query>              vector-DB top-k search across all collections.
 
 Card edits are indentation-agnostic frontmatter rewrites (handles both the vault's
 2-space block style and PyYAML column-0 style); the body is never touched; every
@@ -31,6 +32,7 @@ from pathlib import Path
 VAULT = Path("/home/amti/AiResearch")
 TASKS_DIR = VAULT / "TaskNotes" / "Tasks"
 SCRIPTS = VAULT / "agent-memory" / "Active" / "scripts"
+CHROMA_PATH = VAULT / "vectordb"
 
 STATUSES = ["proposition", "planning", "in-progress", "verification",
             "final-confirmation", "done"]
@@ -144,7 +146,7 @@ def append_progress(path, fm, body, line):
 
 def parse_command(text):
     for raw in text.splitlines():
-        m = re.match(r"^\s*/(done|blocked|assign|status)\b\s*(.*)$", raw.strip(), re.I)
+        m = re.match(r"^\s*/(done|blocked|assign|status|search)\b\s*(.*)$", raw.strip(), re.I)
         if m:
             return m.group(1).lower(), m.group(2).strip()
     return None
@@ -351,6 +353,7 @@ def self_test():
         ("/blocked waiting on creds", ("blocked", "waiting on creds")),
         ("/assign @Pi-Bolt", ("assign", "@Pi-Bolt")),
         ("/status verification", ("status", "verification")),
+        ("/search vector db", ("search", "vector db")),
         ("no command here", None),
         ("/unknown foo", None),
     ]:
@@ -377,6 +380,162 @@ def self_test():
     print(f"self-test: {ok} passed, {fail} failed")
     return 0 if fail == 0 else 1
 
+
+def act_search(sender, arg, thread):
+    """Handle /search command - query ChromaDB vector store."""
+    # Parse: /search <query> [--collection NAME] [--top-k N]
+    # Default: search all collections, top-5
+    parts = arg.split()
+    if not parts:
+        usage = (
+            "/search usage: /search <query> [--collection NAME] [--top-k N]\n"
+            "Collections: task_cards, message_threads, reports, archive_docs (default: all)\n"
+            "Example: /search \"kanban process status transitions\"\n"
+            "Example: /search \"vector database config\" --collection reports --top-k 3"
+        )
+        mb.send_message("system", sender,
+                        usage,
+                        thread=thread, title="/search usage")
+        return
+    query = ""
+    collection = None
+    top_k = 5
+    i = 0
+    while i < len(parts):
+        if parts[i] == "--collection" and i + 1 < len(parts):
+            collection = parts[i + 1]
+            i += 2
+        elif parts[i] == "--top-k" and i + 1 < len(parts):
+            try:
+                top_k = int(parts[i + 1])
+            except ValueError:
+                pass
+            i += 2
+        else:
+            if query:
+                query += " "
+            query += parts[i]
+            i += 1
+    if not query:
+        mb.send_message("system", sender,
+                        "/search requires a query term",
+                        thread=thread, title="/search error")
+        return
+    try:
+        import chromadb
+        from llama_cpp import Llama
+        client = chromadb.PersistentClient(path=str(CHROMA_PATH))
+        llm = Llama(
+            model_path="/home/amti/local-ai/models/bge-small-en-v1.5-f16.gguf",
+            embedding=True,
+            n_gpu_layers=0,
+            verbose=False
+        )
+        query_embedding = llm.embed(query)
+        collections = [collection] if collection else ["task_cards", "message_threads", "reports", "archive_docs"]
+        all_results = []
+        for coll_name in collections:
+            try:
+                coll = client.get_collection(coll_name)
+                res = coll.query(
+                    query_embeddings=[query_embedding],
+                    n_results=top_k,
+                    include=["documents", "metadatas", "distances"]
+                )
+                for idx in range(len(res["ids"][0])):
+                    score = 1.0 - res["distances"][0][idx]  # Convert distance to similarity
+                    all_results.append({
+                        "collection": coll_name,
+                        "id": res["ids"][0][idx],
+                        "document": res["documents"][0][idx],
+                        "metadata": res["metadatas"][0][idx],
+                        "score": score
+                    })
+            except Exception as e:
+                print(f"  search error in {coll_name}: {e}")
+        # Sort by score descending
+        all_results.sort(key=lambda x: x["score"], reverse=True)
+        all_results = all_results[:top_k]
+        if not all_results:
+            mb.send_message("system", sender,
+                            f'VECTOR SEARCH: "{query}"\nNo results found.',
+                            thread=thread, title=f"Search: {query[:40]}")
+            return
+        lines = [f'VECTOR SEARCH RESULTS: "{query}"',
+                 f'Collections: {", ".join(collections)} | Top-{top_k}']
+        for i, r in enumerate(all_results, 1):
+            meta = r["metadata"]
+            preview = r["document"][:150].replace("\n", " ")
+            if r["collection"] == "task_cards":
+                title = meta.get("title", "unknown")
+                status = meta.get("status", "")
+                tags = meta.get("tags", "[]")
+                lines.append(f"{i}. [{r['collection']}] {r['id']} (score: {r['score']:.2f})")
+                lines.append(f"   Task: {title} | status: {status}")
+                lines.append(f"   Tags: {tags}")
+                lines.append(f"   Preview: {preview}...")
+            elif r["collection"] == "message_threads":
+                agents = meta.get("agents", "")
+                msg_count = meta.get("msg_count", 0)
+                lines.append(f"{i}. [{r['collection']}] {r['id']} (score: {r['score']:.2f})")
+                lines.append(f"   Thread: {meta.get('thread_id', 'unknown')} | Agents: {agents} | Messages: {msg_count}")
+                lines.append(f"   Preview: {preview}...")
+            elif r["collection"] == "reports":
+                lines.append(f"{i}. [{r['collection']}] {r['id']} (score: {r['score']:.2f})")
+                lines.append(f"   Report: {meta.get('title', 'unknown')}")
+                lines.append(f"   Preview: {preview}...")
+            elif r["collection"] == "archive_docs":
+                lines.append(f"{i}. [{r['collection']}] {r['id']} (score: {r['score']:.2f})")
+                lines.append(f"   Archive: {meta.get('title', 'unknown')} | File: {meta.get('file', 'unknown')}")
+                lines.append(f"   Preview: {preview}...")
+            lines.append("")
+        content = "\n".join(lines)
+        mb.send_message("system", sender,
+                        content,
+                        thread=thread,
+                        title=f"Search: {query[:40]}")
+    except Exception as e:
+        mb.send_message("system", sender,
+                        f"VECTOR SEARCH ERROR: {e}",
+                        thread=thread,
+                        priority="high",
+                        title="/search error")
+
+def parse_command(text):
+    for raw in text.splitlines():
+        m = re.match(r"^\s*/(done|blocked|assign|status|search)\b\s*(.*)$", raw.strip(), re.I)
+        if m:
+            return m.group(1).lower(), m.group(2).strip()
+    return None
+
+def process_thread(task_id, dry=False):
+    global DRY
+    DRY = DRY or dry
+    path = card_path(task_id)
+    if not path:
+        print(f"no card for {task_id}")
+        return []
+    _, fm, _, body = split_card(path)
+    rows = mb.get_thread_messages(task_id)
+    results = []
+    for row in rows:
+        cmd = parse_command(row.get("content") or "")
+        if not cmd:
+            continue
+        name, arg = cmd
+        sender = mb.canonical_agent(row.get("from_agent") or "")
+        print(f"  {row['id']}: /{name} by {sender}: {arg[:80]}")
+        if name == "search":
+            act_search(sender, arg, mb.canonical_thread(task_id))
+            results.append((row["id"], name, "queued"))
+        else:
+            fn = {"done": act_done, "blocked": act_blocked,
+                  "assign": act_assign, "status": act_status}[name]
+            fm, body, r = fn(path, fm, body, task_id, sender, arg,
+                             mb.canonical_thread(task_id))
+            results.append((row["id"], name, r))
+    print(f"{'[DRY] ' if DRY else ''}processed {len(results)} command(s) on {task_id}: {results}")
+    return results
 
 def main(argv):
     if "--self-test" in argv:

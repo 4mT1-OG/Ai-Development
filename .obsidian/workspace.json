@@ -98,12 +98,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "local/stress-test-results.md",
+                "file": "agent-memory/References/processes/kanban-process.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "stress-test-results"
+              "title": "kanban-process"
             }
           }
         ],
@@ -323,6 +323,16 @@
   "active": "fdd1be5686e63447",
   "lastOpenFiles": [
     "vectordb/chroma.sqlite3-journal",
+    "TaskNotes/Tasks/E2E Vector Sync Test.md",
+    "TaskNotes/Tasks/test-vector-search.md",
+    "TaskNotes/Messages/msg-1796808657910-e5d4ddd2.md",
+    "agent-memory/Active/scripts/__pycache__/message-commands.cpython-313.pyc.140208382780752",
+    "agent-memory/References/processes/vectordb-process.md",
+    "agent-memory/Active/scripts/__pycache__/vector-sync.cpython-313.pyc",
+    "agent-memory/References/processes/drift-audit.md",
+    "agent-memory/References/processes/common-variables.md",
+    "agent-memory/References/processes/coding-agent.md",
+    "local/stress-test-results.md",
     "agent-memory/Active/scripts/vector-sync.py",
     "TaskNotes/Messages/msg-1796804699070-08e4296b.md",
     "TaskNotes/Messages/msg-1796804692058-3c583f87.md",
@@ -341,23 +351,12 @@
     "TaskNotes/Messages/msg-1796804436942-db327ca2.md",
     "TaskNotes/Messages/msg-1796804420112-65c80ba5.md",
     "TaskNotes/Messages/msg-1796804369859-760efb19.md",
-    "TaskNotes/Messages/msg-1796804369272-1406b1d9.md",
-    "TaskNotes/Messages/msg-1796804369261-f1e81ce5.md",
-    "TaskNotes/Messages/msg-1796804369249-a3740eb4.md",
-    "TaskNotes/Messages/msg-1796804369239-6855d937.md",
-    "TaskNotes/Messages/msg-1796804369229-8e61cf98.md",
-    "TaskNotes/Messages/msg-1796804369219-28cacd25.md",
-    "TaskNotes/Messages/msg-1796804369208-f3147e79.md",
-    "TaskNotes/Messages/msg-1796804369198-4774d4e9.md",
     "vectordb/b5d063de-3db8-45d9-8c82-55349a17caa2/link_lists.bin",
     "vectordb/b5d063de-3db8-45d9-8c82-55349a17caa2/length.bin",
     "vectordb/b5d063de-3db8-45d9-8c82-55349a17caa2/data_level0.bin",
     "vectordb/b5d063de-3db8-45d9-8c82-55349a17caa2/header.bin",
     "vectordb/b5d063de-3db8-45d9-8c82-55349a17caa2",
     "logs",
-    "scripts/pibolt-kanban-scanner.sh",
-    "vectordb/768273c6-c147-4e34-967a-5be5d5570483/link_lists.bin",
-    "vectordb/768273c6-c147-4e34-967a-5be5d5570483/length.bin",
     "agent-memory/Archive/skill-vendor-backups/archify/story/brand.svg",
     "agent-memory/References/skills/pi/archify/story/brand.svg",
     "agent-memory/Archive/Skill-Vendor-Backups/archify/story/brand.svg",

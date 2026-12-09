@@ -28,6 +28,20 @@ module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 
 DRY = os.environ.get('DRY_RUN') == '1' or '--dry-run' in sys.argv
+# Vector DB sync (task-4): keep the ChromaDB vector store in sync with
+# vault changes (new/changed task cards, message threads, reports, archive
+# docs) on every cron run.
+try:
+    import importlib.util as _ilu
+    _spec = _ilu.spec_from_file_location(
+        'vector_sync',
+        '/home/amti/AiResearch/agent-memory/Active/scripts/vector-sync.py'
+    )
+    _vs = _ilu.module_from_spec(_spec)
+    _spec.loader.exec_module(_vs)
+    _vs.sync(dry_run=DRY)
+except Exception as _e:
+    print(f'  vector-sync unavailable: {_e}')
 TASK_DIR = Path('/home/amti/AiResearch/TaskNotes/Tasks')
 DB_PATH = Path('/home/amti/AiResearch/TaskNotes/Messages/messages.db')
 SCRIPTS_DIR = Path('/home/amti/AiResearch/agent-memory/Active/scripts')
