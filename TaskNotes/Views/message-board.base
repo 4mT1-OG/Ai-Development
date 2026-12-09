@@ -4,44 +4,11 @@ filters:
     - file.hasTag("task")
     - file.hasTag("archived") != true
 views:
-  - type: tasknotesKanban
+  - type: tasknotesTaskList
     name: Message Board
-    groupBy:
-      property: status
-      direction: ASC
-    order:
-      - status
-      - from
-      - to
-      - thread
-      - priority
-      - due
-    columnWidth: 300
-    hideEmptyColumns: false
-    columnOrder: '{"note.status":["pending","in-progress","answered","archived"]}'
-    collapsedColumns: '{"note.status":["pending"]}'
-  - type: tasknotesKanban
+  - type: tasknotesTaskList
     name: By Thread
-    groupBy:
-      property: thread
-      direction: ASC
-    order:
-      - thread
-      - status
-      - from
-      - to
-      - priority
-    columnWidth: 300
-  - type: tasknotesKanban
+  - type: tasknotesTaskList
     name: By Agent
-    groupBy:
-      property: to
-      direction: ASC
-    order:
-      - to
-      - status
-      - thread
-      - priority
-    columnWidth: 300
   - type: tasknotesTaskList
     name: View

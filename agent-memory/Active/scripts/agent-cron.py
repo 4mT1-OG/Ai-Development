@@ -1,11 +1,29 @@
 #!/usr/bin/env python3
-# Agent Cron Service - Task Awareness (every 15 minutes)
-# Each agent runs this to check message board for their tasks and advance them
+"""Agent Cron - task-awareness heartbeat (every 15 minutes).
 
+Reads the board for threads addressed to this agent in the last hour and posts
+the next required action **as `system`**. Notification-first: it never invents
+work. The only card writes are the three evidence-gated transitions below -
+everything else is a nudge. All other transitions belong to the assigned agent
+and OMP; `final-confirmation -> done` is Operator-only (human).
+See agent-memory/References/processes/kanban-process.md section 2.4.
+
+Three transitions are written, and only when their gate is satisfied:
+  proposition -> planning        (Pi-Bolt intake)
+  planning -> in-progress        (OMP approves a plan with every required field)
+  verification -> final-confirmation (OMP: all subtasks done + /done evidence)
+
+Pi planning contract: Pi uses its goal skill (/goal) to define the objective,
+then writes card `subtasks` with every required field: id, title, assignees,
+next_agent, depends_on, criteria, status.
+
+This version also processes /done evidence messages to advance subtask status.
+"""
+import os
 import sys
-import sqlite3
 import re
 import time
+import sqlite3
 from pathlib import Path
 import yaml
 
@@ -14,464 +32,328 @@ import importlib.util
 
 spec = importlib.util.spec_from_file_location(
     'agent_message_board',
-    '/home/amti/AiResearch/agent-memory/Active/scripts/agent-message-board.py'
+    '/home/amti/AiResearch/agent-memory/Active/scripts/agent-message-board.py',
 )
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 
-agent = sys.argv[1]
-print(f'[{time.strftime("%Y-%m-%d %H:%M:%S")}] {agent} Cron: Checking message board')
+DRY = os.environ.get('DRY_RUN') == '1'
+TASK_DIR = Path('/home/amti/AiResearch/TaskNotes/Tasks')
+agent = module.canonical_agent(sys.argv[1])
+
+print(f'[{time.strftime("%Y-%m-%d %H:%M:%S")}] {agent} Cron: checking board')
 
 conn = sqlite3.connect('/home/amti/AiResearch/TaskNotes/Messages/messages.db')
+conn.row_factory = sqlite3.Row
 cursor = conn.cursor()
-
-one_hour_ago = int(time.time()) - 3600
-
-cursor.execute('''
-    SELECT DISTINCT thread FROM messages
-    WHERE to_agent = ? AND created_at > ?
-''', (agent, one_hour_ago))
+cursor.execute(
+    'SELECT DISTINCT thread FROM messages WHERE to_agent = ? AND created_at > ?',
+    (agent, time.time() - 3600),
+)
 threads = cursor.fetchall()
-
 if not threads:
     print(f'  No messages for {agent} in last hour')
     conn.close()
-    sys.exit(0)
+    raise SystemExit(0)
 
-ts = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
 
-# FIRST: Scan all tasks for subtasks ready for this agent
-for f in sorted(Path('/home/amti/AiResearch/TaskNotes/Tasks').glob('*.md')):
-    content = f.read_text()
+def normalize_id(task_id: str) -> str:
+    """Normalize task ID to consistent format (YYYYMMDD-name) for lookups.
+    Converts YYYY-MM-DD-name -> YYYYMMDD-name.
+    """
+    task_id = task_id.strip()
+    # Convert YYYY-MM-DD-name to YYYYMMDD-name
+    if re.match(r'^\d{4}-\d{2}-\d{2}-', task_id):
+        parts = task_id.split('-', 3)
+        if len(parts) == 4:
+            return parts[0] + parts[1] + parts[2] + '-' + parts[3]
+    return task_id
 
-    if 'status: in-progress' in content or 'status: verification' in content:
-        subtasks_match = re.search(r'subtasks:(.*?)(?:\n---|\n## |\Z)', content, re.DOTALL)
-        if subtasks_match:
-            subtasks_text = subtasks_match.group(1)
-            try:
-                subtasks_yaml = 'subtasks:' + subtasks_text
-                subtasks = yaml.safe_load(subtasks_yaml)
-                subtask_list = subtasks.get('subtasks', [])
 
-                if agent == 'omp':
-                    # OMP: start pending sub-003, then complete it, then move to verification
-                    for subtask in subtask_list:
-                        if subtask.get('status') == 'pending' and 'omp' in subtask.get('assignees', []):
-                            subtask_id = subtask.get('id')
-                            print(f'  Starting subtask {subtask_id} for {f.name}')
-                            id_pattern = rf"(  - id: {subtask_id}\n.*?status: )pending"
-                            new_content = re.sub(id_pattern, rf"\1in-progress", content, flags=re.DOTALL)
-                            if new_content != content:
-                                new_content = re.sub(r'dateModified:.*', f'dateModified: {ts}', new_content)
-                                with open(f, 'w') as fh:
-                                    fh.write(new_content)
-                                content = new_content
-                                print(f'  Started subtask {subtask_id} for {f.name}')
-                                break
+def frontmatter(text: str) -> dict:
+    m = re.match(r'^---\r?\n(.*?)\r?\n---', text, re.DOTALL)
+    if not m:
+        return {}
+    try:
+        return yaml.safe_load(m.group(1)) or {}
+    except yaml.YAMLError:
+        return {}
 
-                    for subtask in subtask_list:
-                        if subtask.get('status') == 'in-progress' and 'omp' in subtask.get('assignees', []):
-                            subtask_id = subtask.get('id')
-                            print(f'  Completing subtask {subtask_id} for {f.name}')
-                            id_pattern = rf"(  - id: {subtask_id}\n.*?status: )in-progress"
-                            new_content = re.sub(id_pattern, rf"\1done", content, flags=re.DOTALL)
-                            if new_content != content:
-                                new_content = re.sub(r'dateModified:.*', f'dateModified: {ts}', new_content)
-                                with open(f, 'w') as fh:
-                                    fh.write(new_content)
-                                content = new_content
-                                print(f'  Completed subtask {subtask_id} for {f.name}')
-                                break
 
-                    subtasks_match2 = re.search(r'subtasks:(.*?)(?:\n---|\n## |\Z)', content, re.DOTALL)
-                    if subtasks_match2:
-                        subtasks_yaml2 = 'subtasks:' + subtasks_match2.group(1)
-                        subtasks2 = yaml.safe_load(subtasks_yaml2)
-                        all_done = all(s.get('status') == 'done' for s in subtasks2.get('subtasks', []))
-                        if all_done:
-                            new_content = content.replace('status: in-progress', 'status: verification')
-                            new_content = re.sub(r'dateModified:.*', f'dateModified: {ts}', new_content)
-                            with open(f, 'w') as fh:
-                                fh.write(new_content)
-                            content = new_content
-                            print(f'  All subtasks done for {f.name}, moving to verification')
-                else:
-                    # Pi-Bolt and Pi: complete their in-progress subtasks
-                    for subtask in subtask_list:
-                        if subtask.get('status') == 'in-progress' and agent in subtask.get('assignees', []):
-                            subtask_id = subtask.get('id')
-                            print(f'  Completing subtask {subtask_id} for {f.name}')
-                            id_pattern = rf"(  - id: {subtask_id}\n.*?status: )in-progress"
-                            new_content = re.sub(id_pattern, rf"\1done", content, flags=re.DOTALL)
-                            if new_content != content:
-                                new_content = re.sub(r'dateModified:.*', f'dateModified: {ts}', new_content)
-                                with open(f, 'w') as fh:
-                                    fh.write(new_content)
-                                content = new_content
-                                print(f'  Completed subtask {subtask_id} for {f.name}')
-                                break
-            except Exception as e:
-                print(f'  Error completing subtasks in {f.name}: {str(e)}')
+cards = {}
+for path in TASK_DIR.glob('*.md'):
+    text = path.read_text()
+    fm = frontmatter(text)
+    if fm.get('id'):
+        cards[normalize_id(fm['id'])] = (path, text, fm)
 
-# THEN: Process messages assigned to this agent
-for (thread_id,) in threads:
-    cursor.execute('''
-        SELECT content, from_agent, created_at FROM messages
-        WHERE thread = ? ORDER BY created_at DESC LIMIT 5
-    ''', (thread_id,))
-    messages = cursor.fetchall()
 
-    if not messages:
+def post(to_agent: str, thread: str, content: str, priority: str = 'normal') -> None:
+    """Automation messages come from `system` so they land in the agent's inbox."""
+    if DRY:
+        print(f'  [DRY] system->{to_agent} {thread}: {content.splitlines()[0]}')
+        return
+    module.send_message(
+        from_agent='system',
+        to_agent=to_agent,
+        content=content,
+        thread=thread,
+        priority=priority,
+    )
+
+
+def state_sig(task_id: str, status: str, next_agent: str) -> str:
+    return f"{status}|{cards[task_id][2].get('dateModified', '?')}|{next_agent}"
+
+
+def set_fields(task_id: str, status: str, assignees: list, next_agent: str) -> None:
+    """Write status/assignees/next_agent/dateModified; preserve subtasks and body via full YAML."""
+    path, text, fm = cards[task_id]
+
+    fm['status'] = status
+    fm['assignees'] = assignees
+    fm['next_agent'] = next_agent
+    fm['dateModified'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+
+    if DRY:
+        print(f'  [DRY] would set {task_id}: {status}, assignees={assignees}, next={next_agent}')
+        return
+
+    # Split and rebuild with full YAML to preserve subtasks
+    parts = text.split('---', 3)
+    body = parts[2] if len(parts) > 2 else ''
+    new_fm_text = '---\n' + yaml.dump(fm, default_flow_style=False, sort_keys=False, allow_unicode=True) + '---\n'
+    new_text = new_fm_text + body
+    path.write_text(new_text)
+    cards[task_id] = (path, new_text, fm)
+
+
+PLAN_FIELDS = ('id', 'title', 'assignees', 'next_agent', 'depends_on', 'criteria', 'status')
+
+
+def plan_problems(subtasks: list) -> list:
+    if not subtasks:
+        return ['no subtasks defined']
+    problems, seen = [], set()
+    for i, s in enumerate(subtasks):
+        sid = s.get('id') or f'#{i + 1}'
+        if sid in seen:
+            problems.append(f'{sid}: duplicate id')
+        seen.add(sid)
+        for key in PLAN_FIELDS:
+            val = s.get(key)
+            if key == 'depends_on':
+                if val is None:
+                    problems.append(f'{sid}: missing depends_on')
+            elif val in (None, '', []):
+                problems.append(f'{sid}: missing {key}')
+        assignees = [module.canonical_agent(a) for a in (s.get('assignees') or [])]
+        nxt = module.canonical_agent(s.get('next_agent') or '')
+        if nxt and nxt in assignees:
+            problems.append(f'{sid}: next_agent equals an assignee')
+    return problems
+
+
+def has_done_evidence(thread: str) -> bool:
+    """Check if thread has a /done message with evidence (word-boundary match)."""
+    row = cursor.execute(
+        """SELECT 1 FROM messages WHERE thread=? AND created_at > ?
+           AND (content LIKE '/done %' OR content LIKE '% /done %' OR content LIKE '% /done')
+           LIMIT 1""",
+        (thread, time.time() - 7 * 86400),
+    ).fetchone()
+    return row is not None
+
+
+def process_done_evidence() -> None:
+    """Process /done messages and update subtask status in task cards."""
+    # Find all unread /done messages from last hour
+    cursor.execute(
+        """SELECT id, thread, from_agent, content FROM messages
+           WHERE to_agent IN ('omp', 'all') AND status = 'pending'
+           AND created_at > ?
+           AND (content LIKE '/done %' OR content LIKE '% /done %' OR content LIKE '% /done')
+           ORDER BY created_at""",
+        (time.time() - 3600,),
+    )
+    rows = cursor.fetchall()
+    for row in rows:
+        msg_id = row['id']
+        thread = row['thread']
+        from_agent = row['from_agent']
+        content = row['content']
+        task_id = thread[5:] if thread.startswith('task-') else thread
+        task_id = normalize_id(task_id)
+
+        if task_id not in cards:
+            continue
+
+        # Parse /done <subtask_id> <evidence>
+        # Format: /done sub-001 Evidence text here
+        match = re.match(r'.*?/done\s+(\S+)\s+(.+)', content, re.DOTALL)
+        if not match:
+            # Try simpler format: /done sub-001
+            match = re.match(r'.*?/done\s+(\S+)', content)
+            if not match:
+                continue
+
+        subtask_id = match.group(1).strip()
+        evidence = match.group(2).strip() if match.group(2) else 'No evidence provided'
+
+        path, text, fm = cards[task_id]
+        subtasks = fm.get('subtasks') or []
+        found = False
+        for s in subtasks:
+            if s.get('id') == subtask_id:
+                if s.get('status') != 'done':
+                    s['status'] = 'done'
+                    found = True
+                    print(f'  Marked {subtask_id} done for {task_id} (evidence from {from_agent})')
+                break
+
+        if found:
+            # Update card
+            ts = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+            fm['dateModified'] = ts
+            # Rebuild frontmatter
+            fm_text = '---\n' + yaml.dump(fm, default_flow_style=False, sort_keys=False, allow_unicode=True) + '---\n'
+            # Extract body (everything after second ---)
+            parts = text.split('---', 3)
+            body = parts[2] if len(parts) > 2 else ''
+            new_text = fm_text + body
+            if not DRY:
+                path.write_text(new_text)
+            cards[task_id] = (path, new_text, fm)
+
+        # Mark message as read
+        cursor.execute(
+            "UPDATE messages SET status = 'read' WHERE id = ?",
+            (msg_id,),
+        )
+    conn.commit()
+
+
+# Process /done evidence first
+process_done_evidence()
+
+for (raw_thread,) in threads:
+    task_id = raw_thread[5:] if raw_thread.startswith('task-') else raw_thread
+    task_id = normalize_id(task_id)
+    if task_id not in cards:
+        continue
+    path, text, fm = cards[task_id]
+    status = (fm.get('status') or '').lower()
+    assignees = [module.canonical_agent(a) for a in (fm.get('assignees') or [])]
+    next_agent = module.canonical_agent(fm.get('next_agent') or '')
+    if agent not in assignees and agent != next_agent:
         continue
 
-    if thread_id.startswith('task-'):
-        task_id = thread_id[5:]
-    else:
-        task_id = thread_id
+    thread = 'task-' + task_id
+    title = fm.get('title') or task_id
+    subtasks = fm.get('subtasks') or []
+    sig = state_sig(task_id, status, next_agent)
 
-    task_dir = Path('/home/amti/AiResearch/TaskNotes/Tasks')
-    task_file = None
-    for tf in task_dir.glob('*.md'):
-        tc = tf.read_text()
-        if f'id: {task_id}' in tc:
-            task_file = tf
-            break
+    if status == 'proposition' and agent == 'Pi-Bolt':
+        # Check if all dependencies are met (completed)
+        deps = fm.get('depends_on') or []
+        unmet = []
+        for dep in deps:
+            dep_id = normalize_id(dep)
+            dep_card = cards.get(dep_id)
+            if dep_card:
+                dep_status = (dep_card[2].get('status') or '').lower()
+                if dep_status != 'final-confirmation' and dep_status != 'done':
+                    unmet.append(f'{dep} ({dep_status})')
+            else:
+                unmet.append(f'{dep} (not found)')
+        if unmet:
+            print(f'  SKIP {task_id}: unmet deps -> {unmet}')
+            continue
+        set_fields(task_id, 'planning', ['Pi'], 'omp')
+        post('Pi', thread,
+             f'TASK READY FOR PLANNING: {title}\n\nTask ID: {task_id}\n'
+             f'Use the goal skill (/goal) to define the objective, then write the card '
+             f'`subtasks` with every field: id, title, assignees, next_agent, depends_on, '
+             f'criteria, status.\nPost the plan to omp and set assignees: [omp], next_agent: Pi.\n'
+             f'STATE: [{sig}]', 'high')
 
-    if not task_file:
-        continue
+    elif status == 'planning' and agent == 'Pi':
+        post('Pi', thread,
+             f'PLANNING REQUIRED: {title} ({task_id})\n\n'
+             f'Use the goal skill (/goal) and define all subtask fields: '
+             f'id, title, assignees, next_agent, depends_on, criteria, status.\n'
+             f'Assignees and next_agent must differ. Do not advance until OMP approves.\n'
+             f'STATE: [{sig}]', 'high')
 
-    content = task_file.read_text()
+    elif status == 'planning' and agent == 'omp':
+        problems = plan_problems(subtasks)
+        if problems:
+            post('Pi', thread,
+                 f'PLAN REJECTED: {title}\n\n'
+                 + '\n'.join(f'- {p}' for p in problems[:12])
+                 + f'\n\nRevise with /goal and re-post to omp. Task stays in planning.\n'
+                 f'STATE: [{sig}]', 'high')
+        else:
+            ready = next((s for s in subtasks if s.get('status') in ('pending', 'in-progress')), subtasks[0])
+            impl = [module.canonical_agent(a) for a in (ready.get('assignees') or ['Pi-Bolt'])]
+            set_fields(task_id, 'in-progress', impl, 'omp')
+            post(impl[0], thread,
+                 f'PLAN APPROVED: {title}\n\nAll required plan fields present. '
+                 f'Task is in-progress; execute the first ready subtask and post /done <subtask_id> <evidence> '
+                 f'and set status: verification, assignees: [omp].\n'
+                 f'STATE: [{sig}]', 'high')
 
-    def get_field(k):
-        m = re.search(rf'(?m)^{re.escape(k)}:\s*(.*)$', content)
-        return m.group(1).strip() if m else ''
+    elif status == 'in-progress':
+        ready = next((s for s in subtasks if s.get('status') in ('pending', 'in-progress')), None)
+        target = (module.canonical_agent((ready.get('assignees') or ['Pi-Bolt'])[0])
+                  if ready else (assignees[0] if assignees else 'Pi-Bolt'))
+        post(target, thread,
+             f'ACTION REQUIRED: {title} ({task_id}) is in-progress.\n'
+             f'Execute the next ready subtask, record evidence, then post /done <subtask_id> <evidence> '
+             f'and set status: verification, assignees: [omp].\n'
+             f'STATE: [{sig}]', 'normal')
 
-    status = get_field('status')
-    assignees_raw = get_field('assignees')
-    title = get_field('title')
-    task_id_parsed = get_field('id')
-    next_agent = get_field('next_agent')
+    elif status == 'verification' and agent == 'omp':
+        incomplete = [s for s in subtasks if s.get('status') != 'done']
+        evidence = has_done_evidence(thread)
+        if subtasks and not incomplete and evidence:
+            set_fields(task_id, 'final-confirmation', ['omp'], 'Operator')
+            post('Operator', thread,
+                 f'VERIFICATION PASSED: {title}\n\nAll subtasks done and /done evidence recorded. '
+                 f'Operator approval required.\nSTATE: [{sig}]', 'high')
+        else:
+            gaps = []
+            if not subtasks:
+                gaps.append('no subtasks')
+            if incomplete:
+                gaps.append('subtasks not done: ' + ', '.join(s.get('id', '?') for s in incomplete))
+            if not evidence:
+                gaps.append('no /done evidence in thread')
+            target = 'omp'
+            if incomplete:
+                target = module.canonical_agent((incomplete[0].get('assignees') or ['Pi-Bolt'])[0])
+            post(target, thread,
+                 f'VERIFICATION PENDING: {title}\n\n'
+                 + '\n'.join(f'- {g}' for g in gaps)
+                 + f'\n\nOMP must not advance until every criterion has /done evidence.\n'
+                 f'STATE: [{sig}]', 'high')
 
-    assignees = []
-    if assignees_raw:
-        for line in assignees_raw.split('\n'):
-            line = line.strip()
-            if line.startswith('- '):
-                assignees.append(line[2:].strip())
+    elif status == 'final-confirmation' and agent == 'Operator':
+        post('Operator', thread,
+             f'OPERATOR APPROVAL REQUIRED: {title}\n\nOMP verification is recorded. '
+             f'Set status: done only after accepting the result.\n'
+             f'STATE: [{sig}]', 'high')
 
-    is_assignee = agent in assignees
-    is_next = (next_agent == agent)
+    # Also process any /done messages in this specific thread
+    # (already done globally above, but mark thread as read for this agent)
+    cursor.execute(
+        "UPDATE messages SET status = 'read' WHERE thread = ? AND to_agent = ? AND status = 'pending'",
+        (thread, agent),
+    )
 
-    if not (is_assignee or is_next):
-        continue
+    print(f'  processed {task_id}')
 
-    latest_msg = messages[0][0] if messages else ''
-    latest_from = messages[0][1] if messages else ''
-
-    print(f'  Task: {task_id} | Status: {status} | Assignees: {assignees} | Next: {next_agent}')
-    print(f'  Latest from {latest_from}: {latest_msg[:80]}...')
-
-    thread_id_full = f'task-{task_id}'
-
-    if is_assignee:
-        if 'proposition' in status.lower():
-            if agent == 'Pi-Bolt':
-                print(f'  ACTION: Review proposition -> move to planning for {task_id}')
-
-                new_content = content.replace('status: proposition', 'status: planning')
-                new_content = new_content.replace('assignees:\n  - Pi-Bolt', 'assignees:\n  - Pi')
-                new_content = new_content.replace('next_agent: Pi', 'next_agent: omp')
-                new_content = re.sub(r'dateModified:.*', f'dateModified: {ts}', new_content)
-
-                with open(task_file, 'w') as fh:
-                    fh.write(new_content)
-
-                module.send_message(
-                    from_agent=agent,
-                    to_agent=agent,
-                    content=f'{agent} ACK: Moved {task_id} to planning, assigned to Pi',
-                    thread=thread_id_full,
-                    priority='normal'
-                )
-                module.send_message(
-                    from_agent=agent,
-                    to_agent='Pi',
-                    content=f'TASK READY FOR PLANNING: {title}\n\nTask ID: {task_id}\nStatus: planning\n\nPlease create execution plan with atomic subtasks.\nTask thread: {thread_id_full}',
-                    thread=thread_id_full,
-                    priority='high'
-                )
-
-            elif agent == 'omp':
-                print(f'  ACTION: OMP review proposition -> move to planning for {task_id}')
-
-                new_content = content.replace('status: proposition', 'status: planning')
-                new_content = new_content.replace('assignees:\n  - omp', 'assignees:\n  - Pi-Bolt')
-                new_content = new_content.replace('next_agent: Pi', 'next_agent: omp')
-                new_content = re.sub(r'dateModified:.*', f'dateModified: {ts}', new_content)
-
-                with open(task_file, 'w') as fh:
-                    fh.write(new_content)
-
-                module.send_message(
-                    from_agent=agent,
-                    to_agent=agent,
-                    content=f'{agent} ACK: Moved {task_id} to planning, assigned to Pi-Bolt',
-                    thread=thread_id_full,
-                    priority='normal'
-                )
-                module.send_message(
-                    from_agent=agent,
-                    to_agent='Pi-Bolt',
-                    content=f'TASK READY FOR PLANNING: {title}\n\nTask ID: {task_id}\nStatus: planning\n\nPlease create execution plan with atomic subtasks.\nTask thread: {thread_id_full}',
-                    thread=thread_id_full,
-                    priority='high'
-                )
-
-        elif 'planning' in status.lower():
-            if agent == 'Pi':
-                print(f'  ACTION: Create plan with subtasks for {task_id}')
-
-                new_content = content.replace('status: planning', 'status: in-progress')
-                new_content = re.sub(r'dateModified:.*', f'dateModified: {ts}', new_content)
-
-                if 'subtasks: []' in content or 'subtasks:' not in content:
-                    new_content = new_content.replace('subtasks: []', '''subtasks:
-  - id: sub-001
-    title: Research and design
-    assignees: [Pi]
-    next_agent: omp
-    depends_on: []
-    status: done
-  - id: sub-002
-    title: Implementation
-    assignees: [Pi-Bolt]
-    next_agent: omp
-    depends_on: [sub-001]
-    status: in-progress
-  - id: sub-003
-    title: Testing and verification
-    assignees: [omp]
-    next_agent: Operator
-    depends_on: [sub-002]
-    status: pending''')
-                else:
-                    new_content = re.sub(
-                        r'(  - id: sub-001\n.*?status: )pending',
-                        r'\1done',
-                        new_content,
-                        flags=re.DOTALL
-                    )
-                    new_content = re.sub(
-                        r'(  - id: sub-002\n.*?status: )pending',
-                        r'\1in-progress',
-                        new_content,
-                        flags=re.DOTALL
-                    )
-
-                with open(task_file, 'w') as fh:
-                    fh.write(new_content)
-
-                module.send_message(
-                    from_agent=agent,
-                    to_agent=agent,
-                    content=f'{agent} ACK: Created plan with subtasks for {task_id}',
-                    thread=thread_id_full,
-                    priority='normal'
-                )
-                module.send_message(
-                    from_agent=agent,
-                    to_agent='omp',
-                    content=f'PLAN CREATED: {title}\n\nTask ID: {task_id}\nStatus: in-progress\nSubtasks created and assigned.\nPlease review and validate plan.\nTask thread: {thread_id_full}',
-                    thread=thread_id_full,
-                    priority='high'
-                )
-
-            elif agent == 'omp':
-                print(f'  ACTION: OMP reviews plan -> advance to in-progress for {task_id}')
-
-                new_content = content.replace('status: planning', 'status: in-progress')
-                new_content = re.sub(
-                    r'(  - id: sub-002\n.*?status: )pending',
-                    r'\1in-progress',
-                    new_content,
-                    flags=re.DOTALL
-                )
-                new_content = re.sub(r'dateModified:.*', f'dateModified: {ts}', new_content)
-
-                with open(task_file, 'w') as fh:
-                    fh.write(new_content)
-
-                module.send_message(
-                    from_agent=agent,
-                    to_agent=agent,
-                    content=f'{agent} ACK: Plan approved, advanced {task_id} to in-progress',
-                    thread=thread_id_full,
-                    priority='normal'
-                )
-                module.send_message(
-                    from_agent=agent,
-                    to_agent='Pi-Bolt',
-                    content=f'TASK READY FOR EXECUTION: {title}\n\nTask ID: {task_id}\nStatus: in-progress\nSubtask sub-002 is ready for implementation.\nTask thread: {thread_id_full}',
-                    thread=thread_id_full,
-                    priority='high'
-                )
-
-        elif 'in-progress' in status.lower():
-            print(f'  ACTION: Execute work for {task_id}')
-
-            module.send_message(
-                from_agent=agent,
-                to_agent=agent,
-                content=f'{agent} ACK: Executing {task_id} - working on assigned subtasks',
-                thread=thread_id_full,
-                priority='normal'
-            )
-
-        elif 'verification' in status.lower():
-            if agent == 'omp':
-                print(f'  ACTION: Verify work for {task_id}')
-
-                subtasks_match = re.search(r'subtasks:(.*?)(?:\n---|\n## |\Z)', content, re.DOTALL)
-                if subtasks_match:
-                    subtasks_text = subtasks_match.group(1)
-                    try:
-                        subtasks_yaml = 'subtasks:' + subtasks_text
-                        subtasks = yaml.safe_load(subtasks_yaml)
-                        all_done = True
-                        for subtask in subtasks.get('subtasks', []):
-                            if subtask.get('status') != 'done':
-                                print(f'  Subtask {subtask.get("id")} status: {subtask.get("status")}')
-                                all_done = False
-                                break
-                            else:
-                                print(f'  Subtask {subtask.get("id")}: done')
-                        if all_done:
-                            new_content = content.replace('status: verification', 'status: final-confirmation')
-                            new_content = re.sub(r'dateModified:.*', f'dateModified: {ts}', new_content)
-
-                            with open(task_file, 'w') as fh:
-                                fh.write(new_content)
-
-                            module.send_message(
-                                from_agent=agent,
-                                to_agent=agent,
-                                content=f'{agent} ACK: Verified {task_id}, moving to final-confirmation',
-                                thread=thread_id_full,
-                                priority='normal'
-                            )
-                            module.send_message(
-                                from_agent=agent,
-                                to_agent='omp',
-                                content=f'VERIFICATION COMPLETE: {title}\n\nTask ID: {task_id}\nStatus: final-confirmation\nAll subtasks verified. Please approve.\nTask thread: {thread_id_full}',
-                                thread=thread_id_full,
-                                priority='high'
-                            )
-                    except Exception as e:
-                        print(f'  Error parsing subtasks: {str(e)}')
-                else:
-                    new_content = content.replace('status: verification', 'status: final-confirmation')
-                    new_content = re.sub(r'dateModified:.*', f'dateModified: {ts}', new_content)
-                    with open(task_file, 'w') as fh:
-                        fh.write(new_content)
-                    print(f'  Moved {task_id} to final-confirmation (no subtasks)')
-                    module.send_message(
-                        from_agent=agent,
-                        to_agent=agent,
-                        content=f'{agent} ACK: Verified {task_id}, moving to final-confirmation',
-                        thread=thread_id_full,
-                        priority='normal'
-                    )
-
-    elif is_next:
-        if 'proposition' in status.lower() and agent == 'Pi':
-            print(f'  ACTION: Pi reviews proposition {task_id}')
-            module.send_message(
-                from_agent=agent,
-                to_agent=agent,
-                content=f'{agent} ACK: Reviewing proposition {task_id}',
-                thread=thread_id_full,
-                priority='normal'
-            )
-        elif 'planning' in status.lower() and agent == 'omp':
-            print(f'  ACTION: OMP reviews plan {task_id}')
-            module.send_message(
-                from_agent=agent,
-                to_agent=agent,
-                content=f'{agent} ACK: Reviewing plan for {task_id}',
-                thread=thread_id_full,
-                priority='normal'
-            )
-        elif 'verification' in status.lower() and agent == 'omp':
-            print(f'  ACTION: OMP verifies {task_id}')
-            subtasks_match = re.search(r'subtasks:(.*?)(?:\n---|\n## |\Z)', content, re.DOTALL)
-            if subtasks_match:
-                subtasks_text = subtasks_match.group(1)
-                try:
-                    subtasks_yaml = 'subtasks:' + subtasks_text
-                    subtasks = yaml.safe_load(subtasks_yaml)
-                    all_done = True
-                    for subtask in subtasks.get('subtasks', []):
-                        if subtask.get('status') != 'done':
-                            print(f'  Subtask {subtask.get("id")} status: {subtask.get("status")}')
-                            all_done = False
-                            break
-                        else:
-                            print(f'  Subtask {subtask.get("id")}: done')
-                    if all_done:
-                        new_content = content.replace('status: verification', 'status: final-confirmation')
-                        new_content = re.sub(r'dateModified:.*', f'dateModified: {ts}', new_content)
-                        with open(task_file, 'w') as fh:
-                            fh.write(new_content)
-                        module.send_message(
-                            from_agent=agent,
-                            to_agent=agent,
-                            content=f'{agent} ACK: Verified {task_id}, moving to final-confirmation',
-                            thread=thread_id_full,
-                            priority='normal'
-                        )
-                        module.send_message(
-                            from_agent=agent,
-                            to_agent='omp',
-                            content=f'VERIFICATION COMPLETE: {title}\n\nTask ID: {task_id}\nStatus: final-confirmation\nAll subtasks verified. Please approve.\nTask thread: {thread_id_full}',
-                            thread=thread_id_full,
-                            priority='high'
-                        )
-                except Exception as e:
-                    print(f'  Error parsing subtasks: {str(e)}')
-                else:
-                    # No subtasks - mark as verified directly
-                    new_content = content.replace('status: verification', 'status: final-confirmation')
-                    new_content = re.sub(r'dateModified:.*', f'dateModified: {ts}', new_content)
-                    with open(task_file, 'w') as fh:
-                        fh.write(new_content)
-                    print(f'  Moved {task_id} to final-confirmation (no subtasks)')
-                    module.send_message(
-                        from_agent=agent,
-                        to_agent=agent,
-                        content=f'{agent} ACK: Verified {task_id}, moving to final-confirmation',
-                        thread=thread_id_full,
-                        priority='normal'
-                    )
-        elif 'final-confirmation' in status.lower() and agent == 'Operator':
-            print(f'  ACTION: Operator approves {task_id}')
-            new_content = content.replace('status: final-confirmation', 'status: done')
-            new_content = re.sub(r'dateModified:.*', f'dateModified: {ts}', new_content)
-            new_content = re.sub(r'completedAt:.*', f'completedAt: {ts}', new_content)
-
-            with open(task_file, 'w') as fh:
-                fh.write(new_content)
-
-            module.send_message(
-                from_agent=agent,
-                to_agent=agent,
-                content=f'{agent} ACK: Approved {task_id}, task completed',
-                thread=thread_id_full,
-                priority='normal'
-            )
-
-    print(f'  Processed {task_id}')
-    # The cron is the agent's hands: it read this thread and acted on the card.
-    module.mark_thread_read(thread_id_full, agent)
+conn.commit()
+conn.close()
 
 print(f'\n[{time.strftime("%Y-%m-%d %H:%M:%S")}] {agent} Cron completed')
-conn.close()

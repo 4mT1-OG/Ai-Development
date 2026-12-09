@@ -110,15 +110,9 @@ flowchart TD
   FINAL --> OP["Operator approves"]
   OP -->|Yes| ARCHIVE["done to archive"]
   OP -->|No| EXEC
-  
-  %% CRON MONITORS ALL (see 2.3)
-  CRON -.-> PROP
-  CRON -.-> PLAN
-  CRON -.-> SUBTASKS
-  CRON -.-> EXEC
-  CRON -.-> VERIFY
-  CRON -.-> FINAL
 ```
+
+*CRON monitoring across all states is covered in §2.3 (OMP) and §2.4 (per-agent).*
 
 **Agent Responsibility Chain:**
 
@@ -126,7 +120,7 @@ flowchart TD
 |---|---|---|---|---|
 | **Proposition** | Operator (only) | - | Business need | Proposition with project aim in `projects` field |
 | **Proposition Intake** | Pi-Bolt (cron 30min) | OMP | `agent-memory/Active/proposals/` | Kanban card + Message thread (assignees: Pi-Bolt, next_agent: Pi) |
-| **Planning & Research** | Pi (primary) | OMP / Pi-Bolt | Kanban proposition | Atomic subtasks with `assignees`, `next_agent`, `depends_on`, project link |
+| **Planning & Research** | Pi (primary) | OMP / Pi-Bolt | Kanban proposition | Atomic subtasks with `id`, `title`, `assignees`, `next_agent`, `depends_on`, `criteria`, `status` + project link |
 | **Plan Validation** | OMP (only) | - | Pi's plan | Approved plan or rejection with blockers |
 | **Subtask Creation** | OMP (only) | - | Approved plan | Subtask Kanban cards + Message threads |
 | **Execution** | Pi-Bolt (vault) / Pi (research) / OMP (coord) / OpenCode (code/tests) | Each other | Dispatched subtask | `done evidence` in message thread |
@@ -225,37 +219,54 @@ flowchart TD
 
 ### 2.4 Agent Cron-Service - Task Awareness (Every 15min)
 
+**Model: notification-first, three evidence-gated transitions.** The per-agent cron
+(`agent-memory/Active/scripts/agent-cron.py`; systemd timers `pi-cron`, `pi-bolt-cron`,
+`omp-cron`, `operator-cron`) reads the board for threads addressed to the running agent in
+the last hour and posts the next required action **as `system`**, so it lands in that
+agent's inbox. It never invents work: everything is either a nudge or a transition whose
+gate is satisfied.
+
 ```mermaid
 flowchart TD
-  CRON15["Agent Cron every 15min"] --> CHECK["Check Message Board"]
-  CHECK --> MY_TASKS{"Messages where to_agent = me?"}
-  MY_TASKS -->|Yes| NOTIFY["Process my tasks"]
-  MY_TASKS -->|No| END["Wait next cycle"]
-  
-  NOTIFY --> READ["Read message thread (thread_id = task_id)"]
-  READ --> TASK_INFO["Extract: task_id, assignees, next_agent, status, evidence"]
-  TASK_INFO --> ACTION{"ACTION?"}
-  ACTION -->|Execute| EXEC["Execute subtask done evidence"]
-  ACTION -->|Delegate| DELEGATE["Update assignees next_agent"]
-  ACTION -->|Block| BLOCK["Set blocked_reason blocked reason"]
-  ACTION -->|Verify| VERIFY["Verify evidence done"]
-  ACTION -->|Wait| WAIT["deps not met"]
-  
-  EXEC --> POST["Post done evidence in message thread"]
-  DELEGATE --> POST
-  VERIFY --> POST
-  POST --> NOTIFY_NEXT["Notify next_agent via message board"]
-  NOTIFY_NEXT --> END
+  CRON15["Agent Cron every 15min"] --> CHECK["Board: threads with to_agent = me (last 1h)"]
+  CHECK -->|none| END["Wait next cycle"]
+  CHECK --> GATE{"Which gate is satisfied?"}
+  GATE -->|"proposition + Pi-Bolt"| T1["WRITE: proposition -> planning, assignees [Pi], next_agent omp"]
+  GATE -->|"planning + omp"| T2{"Plan complete? (7 fields/subtask, next_agent != assignees)"}
+  T2 -->|"no"| N2["Post PLAN REJECTED with missing fields - task stays planning"]
+  T2 -->|"yes"| T3["WRITE: planning -> in-progress, assignees [subtask owner], next_agent omp"]
+  GATE -->|"verification + omp"| T4{"All subtasks done AND /done evidence in thread?"}
+  T4 -->|"no"| N4["Post VERIFICATION PENDING with exact gaps - task stays verification"]
+  T4 -->|"yes"| T5["WRITE: verification -> final-confirmation, assignees [omp], next_agent Operator"]
+  GATE -->|"planning + Pi"| N1["Post PLANNING REQUIRED (goal-skill contract)"]
+  GATE -->|"in-progress"| N3["Post ACTION REQUIRED to the subtask owner"]
+  GATE -->|"final-confirmation + Operator"| N5["Post OPERATOR APPROVAL REQUIRED (no write)"]
+  T1 --> P1["Post next action in thread"]
+  T3 --> P1
+  T5 --> P1
+  N1 --> P1
+  N2 --> P1
+  N3 --> P1
+  N4 --> P1
+  N5 --> P1
 ```
 
-**Agent Cron-Service (Every 15min):**
-- Each agent runs cron every 15 minutes
-- Scans message board for messages where `to_agent = me`
-- For each task where agent is in `assignees` or is `next_agent`
-- Reads full message thread (thread_id = task_id)
-- Takes action: Execute, Delegate, Block, Verify, or Wait
-- On completion/delegation: posts update to message thread
-- Notifies `next_agent` via message board
+**Only three transitions are ever written, all gated:**
+
+| From | To | Actor | Gate |
+|---|---|---|---|
+| `proposition` | `planning` | Pi-Bolt | intake: Pi-Bolt is assignee |
+| `planning` | `in-progress` | omp | plan complete: every subtask has `id`, `title`, `assignees`, `next_agent`, `depends_on`, `criteria`, `status`; no duplicate ids; `next_agent` never equals an assignee |
+| `verification` | `final-confirmation` | omp | every subtask `status: done` AND a `/done` + evidence message exists in the thread |
+
+Everything else is a nudge. `final-confirmation -> done` is **Operator-only and human** -
+automation never marks a task done.
+
+**Pi planning contract (goal skill):** Pi is the planning owner. Planning output is defined
+with Pi's goal skill (`/goal`): objective, success criteria, then the card's `subtasks`,
+each carrying `id`, `title`, `assignees`, `next_agent`, `depends_on`, `criteria`, `status`.
+The card's acceptance criteria carry into every subtask's `criteria` (they may be refined,
+never silently dropped). OMP's plan-review gate above rejects incomplete plans back to Pi.
 
 **Message Board Protocol - Universal Visibility:**
 - **1 taskid = 1 thread = 1 message board** (thread_id = task_id)
@@ -460,6 +471,7 @@ flowchart TD
 | Verify complex                  | Evidence  | Evidence  | Evidence  | **Owner** | -         |
 | Final approve                   | -         | -         | -         | Pack      | **Owner** |
 | Agent cron (15min) task check   | **Owner** | **Owner** | **Owner** | **Owner** | **Owner** |
+| Agent cron: gated transitions   | **Owner** | -         | -         | **Owner** | -         |
 
 **Key shift**: OMP is the only "always-on" agent via CRON. Others pull work when ready. OpenCode is sole assignee for code/test subtasks.
 
@@ -539,7 +551,7 @@ subtasks:
 8. **Proposition only by Operator** - defines project aim in `projects` field
 9. **Pi-Bolt cron (30min)** scans proposals creates Kanban + message thread
 10. **OMP Verification Framework** mandatory for complex evidence
-11. **Agent cron (15min)** checks message board for their tasks
+11. **Agent cron (15min)** checks message board for their tasks; notification-first with three evidence-gated transitions (proposition->planning, planning->in-progress, verification->final-confirmation); never marks done
 12. **On completion/delegation** - agent posts update notifies `next_agent`
 13. **Failed/partial verification** - subtask stays in `verification`; OMP records finding; rework assigned with status to `in-progress` new assignees different next_agent
 14. **After all criteria pass** - mark subtask `done`; store verification result evidence links reviewer in message thread
@@ -547,6 +559,7 @@ subtasks:
 16. **No silent goal/criteria changes** - OMP must approve any goal or criteria changes
 17. **OpenCode sole assignee** - for code/test subtasks; OpenCode cannot mark own work verified
 18. **Handover daemon (5min)** - notifies once per task state (`status|dateModified|next_agent`); notification-only, never changes status
+19. **Pi planning contract** - Pi plans with the goal skill (`/goal`); every subtask has `id`, `title`, `assignees`, `next_agent`, `depends_on`, `criteria`, `status`; OMP rejects incomplete plans
 
 ---
 

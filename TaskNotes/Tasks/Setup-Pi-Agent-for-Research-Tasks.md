@@ -1,54 +1,72 @@
 ---
 id: 20261208-setup-pi-agent
-title: 20261208-setup-pi-agent
+title: Setup Pi Agent for Research Tasks
 status: final-confirmation
 priority: high
 projects:
-  - [[Agent-Skill-Workflow-Program]]
+- - - Agent-Skill-Workflow-Program
 assignees:
-  - Pi
+- omp
 next_agent: Operator
 tags:
-  - task
-  - proposition
-dateCreated: 2026-12-08T18:05:25.209570Z
-dateModified: 2026-12-09T01:57:45Z
+- task
+- proposition
+dateCreated: 2026-12-09 02:39:47+00:00
+dateModified: '2026-12-09T02:48:19Z'
+depends_on:
+- 20261208-setup-cron-services
+blocks:
+- 20261208-pi
+- 20261208-setup-message-commands
 subtasks:
-  - id: sub-001
-    title: Research and design
-    assignees: [Pi]
-    next_agent: omp
-    depends_on: []
-    status: done
-  - id: sub-002
-    title: Implementation
-    assignees: [Pi-Bolt]
-    next_agent: omp
-    depends_on: [sub-001]
-    status: done
-  - id: sub-003
-    title: Testing and verification
-    assignees: [omp]
-    next_agent: Operator
-    depends_on: [sub-002]
-    status: done
+- id: sub-001
+  title: Research and design
+  assignees:
+  - Pi
+  next_agent: omp
+  depends_on:
+  - 20261208-setup-cron-services
+  criteria: Research completed and documented
+  status: done
+- id: sub-002
+  title: Implementation
+  assignees:
+  - Pi-Bolt
+  next_agent: omp
+  depends_on:
+  - 20261208-setup-cron-services
+  criteria: Implementation completed with artifacts
+  status: done
+- id: sub-003
+  title: Testing and verification
+  assignees:
+  - omp
+  next_agent: Operator
+  depends_on:
+  - 20261208-setup-cron-services
+  criteria: All tests pass, verification complete
+  status: done
 ---
-Configure Pi agent for research tasks: 1) Verify Pi agent skills (archify, archify-pr), 2. Set up research workflow, 3. Test with a sample research task.
 
-## Acceptance Criteria
-- [ ] Task completed with evidence
-- [ ] Progress logged in message board
-- [ ] Results documented
 
+
+
+# Setup Pi Agent for Research Tasks
 
 ## Objective
-Configure Pi agent for research tasks so it can perform goal clarification, research, and plan drafting as per kanban process.
+Setup Pi Agent for Research Tasks - automated task processing pipeline
 
 ## Plan
-1. Verify Pi agent skills (archify, archify-pr) are installed and functional
-2. Set up Pi research workflow: goal clarification → research → plan drafting
-3. Configure Pi to use local model (nemotron-3-ultra) for research tasks
-4. Test with sample research task: "Research ownership model for Obsidian vault"
-5. Verify Pi can produce plan with atomic subtasks, acceptance criteria, and dependencies
-## Progress
-- 2026-12-08T16:39:42.688932Z | omp | proposition | Task dispatched to omp via message board | next: omp
+3 atomic subtasks with dependencies:
+- sub-001 (Pi): Research and design
+- sub-002 (Pi-Bolt): Implementation  
+- sub-003 (OMP): Testing and verification
+
+## Dependencies
+Depends on: 20261208-setup-cron-services
+Blocks: 20261208-pi, 20261208-setup-message-commands
+
+## Acceptance Criteria
+- [ ] All subtasks completed
+- [ ] Dependencies satisfied
+- [ ] Evidence posted to thread

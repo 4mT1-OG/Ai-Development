@@ -54,9 +54,10 @@ pending ──ack──> read ──(normalize)──> archived?   (no archive s
 | `read` | recipient has picked it up | `ack <agent> <thread>` |
 | `duplicate` | exact repeat; kept for audit, hidden from the view | `normalize` |
 
-- **Ack is mandatory.** `agent-cron` acks a thread automatically after it processes that
-  card for the agent (the cron is that agent's hands). Manual sessions use
-  `inbox <Agent>`. Without an ack the message stays `pending` and unread counts overstate.
+- **Ack is the agent's job.** The per-agent cron posts the next required action **as
+  `system`** (nudge or gated transition) and does not ack on the agent's behalf; the agent
+  acks with `ack <agent> <thread>` (or `inbox <Agent> --ack`) once it has read and acted.
+  Without an ack the message stays `pending` and unread counts overstate.
 - **Unread** = `status='pending' AND to_agent=<me> AND from_agent<><me>`. List it with
   `inbox <Agent>`; `inbox <Agent> --ack` lists and acks in one step.
 - Statuses `proposition`, `planning`, `in-progress`, `verification`, `verified`,
@@ -82,7 +83,7 @@ What that means in practice:
 | Writer | Cadence | What it may post |
 |---|---|---|
 | `pibolt-kanban-scanner` | 30 min | new proposition assigned, execution handoff |
-| `agent-cron` (`Pi`, `Pi-Bolt`, `omp`, `Operator`) | 15 min | plan/dispatch/verification ACKs and handoffs |
+| `agent-cron` (`Pi`, `Pi-Bolt`, `omp`, `Operator`) | 15 min | posts as `system`: nudges (PLANNING REQUIRED / PLAN REJECTED / PLAN APPROVED / ACTION REQUIRED / VERIFICATION PENDING / OPERATOR APPROVAL REQUIRED) plus 3 gated transitions |
 | `task-handover-daemon` | 5 min | HANDOVER REQUEST / NOTIFICATION, TASK READY, COMPLETION, FINAL-CONFIRMATION — once per state signature |
 | `omp-cron` | 15 min | stalled-task fallback dispatch, coordination |
 | agents (manual) | on action | `/done [evidence]`, `/blocked [reason]`, `/assign @agent`, results |
