@@ -304,4 +304,4 @@ MESSAGE_DB = os.path.join(VAULT, "TaskNotes", "Messages", "messages.db")
 
 - Update this file when paths change
 - Keep in sync with `drift-audit.md` canonical topology
-- Run drift audit after changes: `bash agent-memory/References/processes/drift-audit.md`
+- Run drift audit after changes: `bash agent-memory/References/processes/drift-audit.md`---

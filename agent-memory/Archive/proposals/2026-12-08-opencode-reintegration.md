@@ -80,4 +80,4 @@ Integrate OpenCode as a specialized implementer agent within the kanban pipeline
 
 ---
 *Proposed by: Operator via message board*
-*Project: [[Agent-Skill-Workflow-Program]]*
+*Project: [[agent-memory/Archive/Agent-Skill-Workflow-Program]]*

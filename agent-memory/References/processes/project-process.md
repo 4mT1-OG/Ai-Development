@@ -22,6 +22,8 @@ The process has five goals:
 
 The project note is authoritative for the project's aim. A proposal or task card may add detail, but must not silently redefine or contradict that aim. The task card tracks work and status; its message thread records coordination. Neither replaces the project note.
 
+---
+
 ## 2. Information model and location
 
 | Record | Purpose | Location (canonical) |
@@ -33,6 +35,8 @@ The project note is authoritative for the project's aim. A proposal or task card
 | Message-board thread | Coordination and evidence record for one task | One thread per task ID |
 
 Use stable IDs and canonical project links. Every parent task and subtask must include the relevant project in `projects`. If work affects multiple projects, identify the primary project first and list other affected projects as additional links.
+
+---
 
 ## 3. Project note: required content
 
@@ -55,6 +59,8 @@ Each project note must include:
 
 The operator approves the project aim and any material change to it. Pi-Bolt may create or maintain links and file metadata, but must not change the aim on its own. OMP checks that plans and acceptance criteria remain aligned with the project note.
 
+---
+
 ## 4. Proposition intake and project association
 
 ### Step 1: Submit the proposition
@@ -76,6 +82,8 @@ Pi-Bolt does not decide a new project's aim. If no suitable project exists, it f
 
 Once intake checks pass and the project association is clear, Pi-Bolt creates or updates the parent task card in `proposition`, then moves it to `planning` and assigns Pi-agent.
 
+---
+
 ## 5. Planning, validation, and delegation
 
 1. Pi-agent plans: Using `/goal`, Pi-agent turns the project aim and proposal into an objective, acceptance criteria, and atomic subtasks. The plan must preserve the parent task's criteria; it may clarify them but must not silently omit or weaken them.
@@ -85,6 +93,8 @@ Once intake checks pass and the project association is clear, Pi-Bolt creates or
 5. Delegation: OMP assigns each subtask to one current owner and dispatches only work whose dependencies are satisfied. Independent, ready subtasks may proceed in parallel.
 
 If a proposal's aim or success criteria need to change, OMP requests an operator decision rather than changing them unilaterally.
+
+---
 
 ## 6. Project lifecycle stages
 
@@ -119,6 +129,8 @@ A failed verification returns affected work to `in-progress`; it does not count 
 
 After OMP verifies a subtask, archive its card and preserve its thread. Archive the parent only after the operator moves it to `done`. Update the project note's task links and, when appropriate, its outcomes or decisions.
 
+---
+
 ## 8. Confusion prevention rules
 
 1. **Every proposition MUST link to a project note**
@@ -138,6 +150,8 @@ After OMP verifies a subtask, archive its card and preserve its thread. Archive 
 5. **Task cards must reference the project via the `projects` field**
    - Format: `projects: ["<slug>"]`
    - Enables traceability from task → project → evidence
+
+---
 
 ## 9. Validation gates (checklists)
 
@@ -180,6 +194,8 @@ After OMP verifies a subtask, archive its card and preserve its thread. Archive 
 - [ ] Task cards closed
 - [ ] Status = `done`
 
+---
+
 ## 10. Overlap with the operational process (legacy)
 
 This section records the differences found between this canonical process and the legacy operational copy at `agent-memory/Active/projects/PROCESS.md`.
@@ -201,6 +217,8 @@ This section records the differences found between this canonical process and th
 - Canonical: subtask cards follow the task-card subtask schema (id, title, assignees, next_agent, depends_on, criteria, status).
 - Legacy: subtasks use a table schema (ID, Description, Assignee Role, Depends On, Status, Evidence Ref).
 - Overlap: the concepts "subtask", "assignee", "depends_on", "status", "evidence" appear in both; the field names differ.
+
+---
 
 ## 11. Completion criteria for this process
 

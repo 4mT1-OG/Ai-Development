@@ -12,6 +12,7 @@
 This document defines the operational process for the ChromaDB vector database with llama.cpp bge-small.en.v1.5 embeddings. It serves as the reference for the entire agentic network to understand, query, and maintain the vector store.
 
 The vector DB provides **semantic search** over all agent knowledge:
+
 - Task cards (TaskNotes/Tasks)
 - Message board threads (TaskNotes/Messages)
 - Reports (agent-memory/Reports)
@@ -30,16 +31,20 @@ The vector DB provides **semantic search** over all agent knowledge:
 | **Sync Script** | `agent-memory/Active/scripts/vector-sync.py` | Incremental indexing |
 | **Query API** | `/search` command via message board | Agent-facing search |
 
-### 2.2 Collections
+### 2.2 Data Sources
 
-| Collection | Source | Count | Description |
-|------------|--------|-------|-------------|
-| `task_cards` | TaskNotes/Tasks/*.md | 14 | Kanban task cards with frontmatter |
-| `message_threads` | TaskNotes/Messages/messages.db | 13 | Conversation threads grouped by task |
-| `reports` | agent-memory/Reports/*.md | 6 | Formal agent reports |
-| `archive_docs` | agent-memory/Archive/**/*.md | 64 | Archived documents (recursive) |
+The ChromaDB vector store is built from four vault sources. Archives are already indexed, while the Hesa memory store is a separate sqlite-vec store that can be imported as an additional collection.
 
-**Total: 97 vectors** across 4 collections.
+| Collection | Source | Count | Notes |
+|---|---|---|---|
+| `task_cards` | TaskNotes/Tasks/*.md | 14 | Needs frontmatter (id, title, status, assignees, next_agent). |
+| `message_threads` | TaskNotes/Messages/messages.db | 13 | One thread per task id (thread id = task id, bare). |
+| `reports` | agent-memory/Reports/*.md + process/project docs | 14 | Process docs without frontmatter are indexed from the body alone. |
+| `archive_docs` | agent-memory/Archive/**/*.md | 64 | Needs frontmatter; 122 archive files exist, 64 are indexable. |
+
+**Total: 105 vectors** across 4 collections.
+
+**Hesa memory store** (164 vectors) is not part of the Chroma vectordb; its source data (sessions.db: 161 memories, 1445 messages, 46 session files) can be imported as an extra collection (e.g., `memories`) using the same bge-small.en.v1.5 embeddings.
 
 ### 2.3 Embedding Details
 
@@ -93,6 +98,7 @@ python3 agent-memory/Active/scripts/vector-sync.py --collection task_cards
 ### 3.3 Incremental Logic
 
 For each source item:
+
 1. Compute stable ID (e.g., `task_<id>`, `thread_<name>`, `report_<filename>`)
 2. Compute document text (frontmatter + body, truncated)
 3. Check ChromaDB:
@@ -183,75 +189,53 @@ Collections: task_cards, message_threads, reports, archive_docs | Top-5
 
 ---
 
-## 6. Maintenance
+## 5. Data Sources (Absorbed from vectordb-data-sources.md)
 
-### 6.1 Health Checks
+The ChromaDB vector store is built from four vault sources:
 
-```bash
-# Collection counts
-python3 -c "
-import chromadb
-c = chromadb.PersistentClient(path='/home/amti/AiResearch/vectordb')
-for name in ['task_cards', 'message_threads', 'reports', 'archive_docs']:
-    print(f'{name}: {c.get_collection(name).count()}')
-"
+| Collection | Source | Count | Notes |
+|---|---|---|---|
+| `task_cards` | TaskNotes/Tasks/*.md | 14 | Needs frontmatter (id, title, status, assignees, next_agent). |
+| `message_threads` | TaskNotes/Messages/messages.db | 13 | One thread per task id (thread id = task id, bare). |
+| `reports` | agent-memory/Reports/*.md + process/project docs | 14 | Process docs without frontmatter are indexed from the body alone. |
+| `archive_docs` | agent-memory/Archive/**/*.md | 64 | Needs frontmatter; 122 archive files exist, 64 are indexable. |
 
-# Test embedding
-python3 -c "
-from llama_cpp import Llama
-llm = Llama(model_path='/home/amti/local-ai/models/bge-small-en-v1.5-f16.gguf', embedding=True, verbose=False)
-print('Embedding dim:', len(llm.embed('test')))
-"
-```
+**Total: 105 vectors** across 4 collections.
 
-### 6.2 Rebuild from Scratch
+### Hesa Memory Store (Optional)
 
-```bash
-# 1. Stop cron timers
-systemctl --user stop pi-cron.timer omp-cron.timer pi_bolt-cron.timer operator-cron.timer
+The Hesa memory store (164 vectors) is a separate sqlite-vec database (`/home/amti/AiResearch/.pi-memory/vectors.db`) with source data in `/home/amti/Documents/HHHH/AgentMemory/.pi-memory/sessions.db` (161 memories, 1445 messages, 46 session files). It **can be imported** into the Chroma vectordb as an additional collection (e.g., `memories`) using the same bge-small.en.v1.5 embeddings.
 
-# 2. Remove DB
-rm -rf /home/amti/AiResearch/vectordb
+### What Data Is Required
 
-# 3. Full sync
-python3 agent-memory/Active/scripts/vector-sync.py --force-full
+- **task_cards**: Semantic search over task cards (title, status, assignees, projects)
+- **message_threads**: Semantic search over conversation content, agents, and message counts
+- **reports**: Search over formal reports, process docs, and project docs
+- **archive_docs**: Search over archived proposals and documents (the knowledge base)
+- **memories** (if imported): Search over agent session memories
 
-# 4. Restart cron
-systemctl --user start pi-cron.timer omp-cron.timer pi_bolt-cron.timer operator-cron.timer
-```
+### How Data Flows
 
-### 6.3 Monitoring
-
-- **Sync failures** appear in cron logs (journalctl --user -u pi-cron)
-- **Embedding errors** logged to stdout (check `journalctl --user -u pi-cron -f`)
-- **Collection drift** detected by comparing file counts vs vector counts
+Sources → vector-sync.py (incremental) → ChromaDB at /home/amti/AiResearch/vectordb → /search query API (message-commands.py)
 
 ---
 
-## 7. Troubleshooting
-
-| Symptom | Cause | Fix |
-|---------|-------|-----|
-| "vector-sync unavailable" | Import path error | Check `agent-memory/Active/scripts/vector-sync.py` exists |
-| 0 results for known content | Sync hasn't run | Run `python3 vector-sync.py --force-full` |
-| Embedding dimension mismatch | Model changed | Rebuild DB (see 6.2) |
-| Out of memory | Model too large | bge-small is 67MB; verify no other llama.cpp processes |
-| Duplicate threads | Canonicalization bug | Verify `canonical_thread()` strips `task-` prefix |
-
----
-
-## 8. Version History
-
-| Version | Date | Changes |
-|---------|------|---------|
-| 1.0 | 2026-12-09 | Initial release: ChromaDB + bge-small.en.v1.5, 4 collections, 97 vectors, /search API, cron integration |
-
----
-
-## 9. Related Documents
+## 6. Related Documents
 
 - [kanban-process.md](kanban-process.md) — Task lifecycle and cron triggers
 - [message-board.md](message-board.md) — Message board and `/search` command
 - `agent-memory/Active/scripts/vector-sync.py` — Sync implementation
 - `agent-memory/Active/scripts/agent-cron.py` — Cron integration
 - `agent-memory/Active/scripts/message-commands.py` — `/search` command handler
+
+---
+
+## 7. Version History
+
+| Version | Date | Changes |
+|---------|------|---------|
+| 1.0 | 2026-12-09 | Initial release: ChromaDB + bge-small.en.v1.5, 4 collections, 105 vectors, /search API, cron integration |
+
+---
+
+*Previously defined in: `agent-memory/References/processes/vectordb-data-sources.md` (now absorbed into this document).*

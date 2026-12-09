@@ -1,4 +1,4 @@
----
+ ---
 title: Coding Agent Process
 date: 2026-12-09
 status: active

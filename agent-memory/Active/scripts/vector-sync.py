@@ -32,6 +32,7 @@ VAULT = Path("/home/amti/AiResearch")
 DB_PATH = VAULT / "TaskNotes" / "Messages" / "messages.db"
 TASKS_DIR = VAULT / "TaskNotes" / "Tasks"
 REPORTS_DIR = VAULT / "agent-memory" / "Reports"
+PROCESSES_DIR = VAULT / "agent-memory" / "References" / "processes"
 PROJECTS_DIR = VAULT / "agent-memory" / "Active" / "project"
 ARCHIVE_DIR = VAULT / "agent-memory" / "Archive"
 CHROMA_PATH = VAULT / "vectordb"
@@ -171,6 +172,27 @@ def build_report_items():
                 "lifecycle": fm.get("lifecycle", ""),
             }
             yield f"project_{f.stem}", doc_text, meta
+    
+    # Process docs from References/processes/ (kanban-process.md, message-board.md,
+    # project-process.md, vectordb-process.md, and any other process reference docs)
+    if PROCESSES_DIR.exists():
+        for f in file_items(PROCESSES_DIR):
+            text = f.read_text()
+            fm, body = parse_frontmatter(text)
+            if not fm:
+                # No frontmatter (e.g. PROCESS.md style) - still index the body
+                if not text.strip():
+                    continue
+                fm = {}
+                body = text
+            title = fm.get("title", f.name)
+            doc_text = f"Process Doc: {title}\n\n{body[:3000]}"
+            meta = {
+                "title": title,
+                "source": "process_doc",
+                "file": f.name,
+            }
+            yield f"process_{f.name}", doc_text, meta
 
 
 def build_archive_doc_items():

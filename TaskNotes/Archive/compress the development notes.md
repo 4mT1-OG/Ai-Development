@@ -15,7 +15,7 @@ next_action: Operator confirms the interpretation (which "development notes" and
 next_agent: none
 progress: Ownership taken 22:33Z; card was a bare capture with no objective — interpreting as vault compression per the vault-optimisation plan, not executing without confirmation.
 projects:
-  - "[[Agent-Skill-Workflow-Program]]"
+  - "[[agent-memory/Archive/Agent-Skill-Workflow-Program]]"
 tasknotes_manual_order: tngnaaaaaaac
 ---
 

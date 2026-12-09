@@ -6,7 +6,7 @@ priority: normal
 due: 2026-12-12
 scheduled: 2026-12-05
 projects:
-  - "[[Agent-Skill-Workflow-Program]]"
+  - "[[agent-memory/Archive/Agent-Skill-Workflow-Program]]"
 assignees:
   - OpenCode
   - Pi

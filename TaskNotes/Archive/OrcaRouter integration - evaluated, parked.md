@@ -4,7 +4,7 @@ title: OrcaRouter integration — evaluated, parked
 status: done
 priority: low
 projects:
-  - "[[Agent-Skill-Workflow-Program]]"
+  - "[[agent-memory/Archive/Agent-Skill-Workflow-Program]]"
 assignees:
   - omp
 tags:

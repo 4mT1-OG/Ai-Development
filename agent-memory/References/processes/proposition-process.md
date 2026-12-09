@@ -4,6 +4,8 @@ Purpose: Ensure every proposition is tied to a clearly defined project, and ever
 
 Proposed location: `agent-memory/Active/project/projects-process.md`
 
+**Canonical project process:** This document is a companion to the canonical [project-process.md](project-process.md), which supersedes it for the unified project lifecycle definition (stage sequence, gates, and locations).
+
 ## 1. Goals and governing rules
 
 The process has five goals:
@@ -14,7 +16,7 @@ The process has five goals:
 4. Controlled planning and delegation. Pi-agent prepares plans; OMP validates them, creates subtask cards, and coordinates delegation.
 5. Evidence-based completion. Agents submit evidence; OMP verifies it; only the operator approves final completion of a parent task.
 
-The project note is authoritative for the project’s aim. A proposal or task card may add detail, but must not silently redefine or contradict that aim. The task card tracks work and status; its message thread records coordination. Neither replaces the project note.
+The project note is authoritative for the project's aim. A proposal or task card may add detail, but must not silently redefine or contradict that aim. The task card tracks work and status; its message thread records coordination. Neither replaces the project note.
 
 ## 2. Information model and location
 
@@ -57,9 +59,9 @@ The proposer places the proposal in `agent-memory/Active/proposals/`. It should 
 
 ### Step 2: Pi-Bolt performs intake
 
-Pi-Bolt checks that the proposal is readable, identifies its intended outcome, searches for duplicates, and checks for an existing project whose aim matches the work. Pi-Bolt records the proposal’s source and the result of the duplicate check.
+Pi-Bolt checks that the proposal is readable, identifies its intended outcome, searches for duplicates, and checks for an existing project whose aim matches the work. Pi-Bolt records the proposal's source and the result of the duplicate check.
 
-Pi-Bolt does not decide a new project’s aim. If no suitable project exists, it flags the proposal for project definition and operator approval.
+Pi-Bolt does not decide a new project's aim. If no suitable project exists, it flags the proposal for project definition and operator approval.
 
 ### Step 3: Associate or establish the project
 
@@ -72,17 +74,17 @@ Once intake checks pass and the project association is clear, Pi-Bolt creates or
 
 ## 5. Planning, validation, and delegation
 
-1. Pi-agent plans: Using `/goal`, Pi-agent turns the project aim and proposal into an objective, acceptance criteria, and atomic subtasks. The plan must preserve the parent task’s criteria; it may clarify them but must not silently omit or weaken them.
+1. Pi-agent plans: Using `/goal`, Pi-agent turns the project aim and proposal into an objective, acceptance criteria, and atomic subtasks. The plan must preserve the parent task's criteria; it may clarify them but must not silently omit or weaken them.
 2. OMP validates: OMP checks alignment with the project note, completeness of the criteria, subtask boundaries, ownership, dependencies, and whether the work can be verified.
 3. Revision loop: If the plan is incomplete or misaligned, OMP identifies the specific gap and returns it to Pi-agent. The parent stays in `planning` until OMP confirms the plan.
 4. Subtask creation: After plan confirmation, OMP creates linked subtask cards, validates their required fields and IDs, and records dependencies.
 5. Delegation: OMP assigns each subtask to one current owner and dispatches only work whose dependencies are satisfied. Independent, ready subtasks may proceed in parallel.
 
-If a proposal’s aim or success criteria need to change, OMP requests an operator decision rather than changing them unilaterally.
+If a proposal's aim or success criteria need to change, OMP requests an operator decision rather than changing them unilaterally.
 
 ## 6. Execution, blockers, and verification
 
-The current subtask owner posts progress, questions, blockers, and handoffs in that task’s shared message-board thread. Agents may collaborate directly in the thread; OMP coordinates the work and resolves cross-agent dependencies.
+The current subtask owner posts progress, questions, blockers, and handoffs in that task's shared message-board thread. Agents may collaborate directly in the thread; OMP coordinates the work and resolves cross-agent dependencies.
 
 When blocked, the owner records what is unresolved, what they tried, what help or decision is needed, and a proposed next action. OMP may reclaim and reassign work if the owner cannot continue, misses an agreed checkpoint and does not respond to a follow-up, or the work remains blocked after the recovery loop. Reassignment must preserve existing work and evidence, maintain a non-empty `assignees` field, and keep `next_agent` different from all current assignees.
 
@@ -95,16 +97,16 @@ The parent-task gates are:
 - `proposition` → `planning`: Pi-Bolt, after intake and project-association checks.
 - `planning` → `in-progress`: OMP, after plan approval, subtask creation, and delegation.
 - `in-progress` → `verification`: OMP, when all subtasks have submitted completion claims and parent-level verification can begin.
-- `verification` → `final-confirmation`: OMP, only when all subtask evidence passes and the combined result meets the parent’s acceptance criteria.
+- `verification` → `final-confirmation`: OMP, only when all subtask evidence passes and the combined result meets the parent's acceptance criteria.
 - `final-confirmation` → `completed`: Operator approval only.
 
 A failed verification returns affected work to `in-progress`; it does not count as completion. Automation may report blockers or prompt agents, but it must not bypass these gates or approve parent completion.
 
-After OMP verifies a subtask, archive its card and preserve its thread. Archive the parent only after the operator moves it to `completed`. Update the project note’s task links and, when appropriate, its outcomes or decisions.
+After OMP verifies a subtask, archive its card and preserve its thread. Archive the parent only after the operator moves it to `completed`. Update the project note's task links and, when appropriate, its outcomes or decisions.
 
 ## 8. Project health and review
 
-Project health reporting should help people resolve issues, not create artificial “zero idle” guarantees. A report may identify:
+Project health reporting should help people resolve issues, not create artificial "zero idle" guarantees. A report may identify:
 
 - Propositions awaiting project association or intake decisions
 - Projects without a clear aim or success criteria
@@ -115,7 +117,7 @@ Project health reporting should help people resolve issues, not create artificia
 
 A health report does not change task status or assignment. A task is considered stalled when it has missed an agreed checkpoint or has no workable next action—not merely because a fixed number of minutes has passed.
 
-## 9. Completion criteria for this process
+## 10. Completion criteria for this process
 
 The process is working when:
 
@@ -125,3 +127,4 @@ The process is working when:
 - Each active task has an owner, a valid status, and a visible next action.
 - Completion decisions are supported by recorded evidence and review.
 - Project outcomes and decisions are reflected in the authoritative project note.
+

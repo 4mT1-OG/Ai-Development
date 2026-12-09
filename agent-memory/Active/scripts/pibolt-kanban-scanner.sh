@@ -76,6 +76,7 @@ def validate_projects(project_list, context, task_id):
             return False, f"REJECTED: {task_id} - project '{project}' not found in active registry"
         if active_projects[project] == 'archived':
             return False, f"REJECTED: {task_id} - project '{project}' is archived"
+    return True, None
 
 conn = sqlite3.connect('/home/amti/AiResearch/TaskNotes/Messages/messages.db')
 cursor = conn.cursor()

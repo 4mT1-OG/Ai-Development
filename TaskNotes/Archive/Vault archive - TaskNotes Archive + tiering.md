@@ -4,7 +4,7 @@ title: "Vault archive: TaskNotes/Archive + tiering"
 status: done
 priority: normal
 projects:
-  - "[[Agent-Skill-Workflow-Program]]"
+  - "[[agent-memory/Archive/Agent-Skill-Workflow-Program]]"
 assignees:
   - Pi-Bolt
   - OpenCode

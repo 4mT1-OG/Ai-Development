@@ -5,7 +5,7 @@ status: done
 priority: high
 scheduled: 2026-12-08
 projects:
-  - "[[Agent-Skill-Workflow-Program]]"
+  - "[[agent-memory/Archive/Agent-Skill-Workflow-Program]]"
 assignees:
   - omp
 tags:

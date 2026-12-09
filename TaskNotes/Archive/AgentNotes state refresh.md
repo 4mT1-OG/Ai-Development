@@ -4,7 +4,7 @@ title: AgentNotes state refresh (stale flags, prompts, blocked reasons)
 status: done
 priority: normal
 projects:
-  - "[[Agent-Skill-Workflow-Program]]"
+  - "[[agent-memory/Archive/Agent-Skill-Workflow-Program]]"
 assignees:
   - OpenCode
 tags:

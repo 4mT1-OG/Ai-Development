@@ -4,7 +4,7 @@ title: Pi Board Integration End-to-End Test
 status: done
 priority: high
 projects:
-  - "[[Agent-Skill-Workflow-Program]]"
+  - "[[agent-memory/Archive/Agent-Skill-Workflow-Program]]"
 assignees:
   - Pi
 next_agent: omp

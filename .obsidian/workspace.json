@@ -8,7 +8,7 @@
         "type": "tabs",
         "children": [
           {
-            "id": "45b725e49bced9eb",
+            "id": "b1bd157d5f8c7ae3",
             "type": "leaf",
             "pinned": true,
             "state": {
@@ -30,25 +30,11 @@
               "type": "bases",
               "state": {
                 "file": "TaskNotes/Views/message-board.base",
-                "viewName": "View"
+                "viewName": "Message Board"
               },
               "pinned": true,
               "icon": "tasknotes-simple",
               "title": "message-board"
-            }
-          },
-          {
-            "id": "8cc1ab6324e6bb63",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "agent-memory/References/processes/vectordb-process.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "vectordb-process"
             }
           },
           {
@@ -57,12 +43,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "agent-memory/Reports/2026-12-09-agent-communication-architecture.md",
+                "file": "agent-memory/References/processes/project-process.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-12-09-agent-communication-architecture"
+              "title": "project-process"
             }
           },
           {
@@ -292,44 +278,44 @@
       "new-3d-graph:Open 3d graph": false
     }
   },
-  "active": "8cc1ab6324e6bb63",
+  "active": "197a28132b15aa86",
   "lastOpenFiles": [
-    "agent-memory/Active/scripts/test-project-process-overlap.py",
-    "agent-memory/References/processes/projects-process.md",
-    "agent-memory/References/processes/project-process.md",
-    "agent-memory/References/processes/vectordb-process.md",
-    "agent-memory/Active/projects/PROCESS.md",
-    "agent-memory/Active/projects/kanban-process.md",
-    "vectordb/chroma.sqlite3-journal",
-    "agent-memory/Active/projects/Agent-Skill-Workflow-Program.md",
-    "TaskNotes/Tasks/2026-12-08-shared-loop-proposal.md",
-    "agent-memory/Active/projects/registry.md",
-    "agent-memory/Active/projects/TEMPLATE.md",
-    "agent-memory/Active/project/vectordb.md",
-    "agent-memory/Active/project/kanban-process.md",
-    "agent-memory/Active/project",
-    "TaskNotes/Tasks/Integrating-Kanban-Process.md",
-    "agent-memory/Active/projects/index.md",
-    "TaskNotes/Views/message-board.base",
-    "agent-memory/Active/projects 1/registry.md",
-    "agent-memory/Active/projects 1/index.md",
-    "agent-memory/Active/projects 1",
+    "agent-memory/References/processes/project-process 1.md",
     "agent-memory/References/processes/kanban-process.md",
-    "agent-memory/Reports/2026-12-09-agent-communication-architecture.md",
-    "TaskNotes/Views/cron-services.base",
-    "TaskNotes/Tasks/E2E Vector Sync Test.md",
-    "TaskNotes/Tasks/test-vector-search.md",
-    "TaskNotes/Messages/msg-1796808657910-e5d4ddd2.md",
-    "agent-memory/Active/scripts/__pycache__/message-commands.cpython-313.pyc.140208382780752",
-    "agent-memory/Active/scripts/__pycache__/vector-sync.cpython-313.pyc",
-    "agent-memory/References/processes/drift-audit.md",
-    "agent-memory/References/processes/common-variables.md",
-    "agent-memory/References/processes/coding-agent.md",
-    "local/stress-test-results.md",
-    "agent-memory/Active/scripts/vector-sync.py",
-    "TaskNotes/Messages/msg-1796804699070-08e4296b.md",
+    "agent-memory/References/processes/Kanban Process.md",
+    "agent-memory/References/processes/project-process.md",
+    "TaskNotes/Messages/msg-1796820898859-8dc40001.md",
+    "vectordb/chroma.sqlite3-journal",
     "vectordb/b5d063de-3db8-45d9-8c82-55349a17caa2/link_lists.bin",
     "vectordb/b5d063de-3db8-45d9-8c82-55349a17caa2/length.bin",
+    "vectordb/b5d063de-3db8-45d9-8c82-55349a17caa2/header.bin",
+    "vectordb/b5d063de-3db8-45d9-8c82-55349a17caa2/data_level0.bin",
+    "vectordb/b5d063de-3db8-45d9-8c82-55349a17caa2",
+    "TaskNotes/Views/message-board.base",
+    "TaskNotes/Views/kanban-default.base",
+    "agent-memory/References/processes/proposition-process.md",
+    "agent-memory/Archive/Agent-Skill-Workflow-Program.md",
+    "agent-memory/References/agent-remits.md",
+    "agent-memory/MEMORY.md",
+    "agent-memory/References/processes/common-variables.md",
+    "agent-memory/References/processes/coding-agent.md",
+    "agent-memory/References/processes/vectordb-process.md",
+    "agent-memory/References/processes/message-board.md",
+    "agent-memory/References/processes/drift-audit.md",
+    "TaskNotes/Messages/msg-1796819914422-1d395622.md",
+    "agent-memory/USER.md",
+    "agent-memory/Operation-Guide.md",
+    "agent-memory/References/operation-guide.md",
+    "agent-memory/References/processes/vectordb-data-sources.md",
+    "agent-memory/References/processes/projects-process.md",
+    "agent-memory/References/processes/Project Template.md",
+    "agent-memory/References/processes/kanban-process 1.md",
+    "TaskNotes/Messages/msg-1796819103676-f280dd81.md",
+    "agent-memory/Active/project/vectordb.md",
+    "agent-memory/Active/project/registry.md",
+    "agent-memory/Active/project/Agent-Skill-Workflow-Program.md",
+    "agent-memory/Active/scripts/__pycache__/test-project-process-overlap.cpython-313.pyc",
+    "agent-memory/Active/scripts/test-project-process-overlap.py",
     "agent-memory/Archive/skill-vendor-backups/archify/story/brand.svg",
     "agent-memory/References/skills/pi/archify/story/brand.svg",
     "agent-memory/Archive/Skill-Vendor-Backups/archify/story/brand.svg",

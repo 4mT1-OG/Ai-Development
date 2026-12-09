@@ -4,7 +4,7 @@ title: Re-verify Pi + Pi-Bolt after config changes
 status: done
 priority: high
 projects:
-  - "[[Agent-Skill-Workflow-Program]]"
+  - "[[agent-memory/Archive/Agent-Skill-Workflow-Program]]"
 assignees:
   - omp
 tags:

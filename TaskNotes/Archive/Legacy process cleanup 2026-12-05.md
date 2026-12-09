@@ -1,10 +1,10 @@
 ---
 id: 20261205-legacy-process-cleanup
-title: "Legacy process + catalog cleanup"
+title: Legacy process + catalog cleanup
 status: done
 priority: normal
 projects:
-  - "[[Agent-Skill-Workflow-Program]]"
+  - "[[agent-memory/Archive/Agent-Skill-Workflow-Program]]"
 owner: opencode
 next_agent: none
 progress: "Done: stale spawn paths repaired, orphaned opencode service removed, live agents and cron services untouched."
