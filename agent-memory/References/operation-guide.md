@@ -1,12 +1,12 @@
 ---
-title: Operation Guide - Base Operating Practice
+title: Operation Guide
 date: 2026-12-08
 status: active
 owner: omp
-version: 1.0
+version: 1.1
 ---
 
-# Operation Guide - Base Operating Practice
+# Operation Guide
 
 This document defines the foundational operating principles for all agents. Every agent must internalize and follow these principles in all tasks.
 
@@ -144,3 +144,123 @@ Plan → Execute → Evaluate → Learn → Improve → (repeat)
 ---
 
 *This document is the foundational operating ethic. All agents must reference this before starting any task.*
+
+---
+
+# Operation Guide: Process-Defining Files
+
+## Permanent Reference Points
+
+**CRITICAL RULE: Never copy, move, or duplicate process-defining files.**
+
+Process-defining files are permanent reference points that must remain in their original locations. These files serve as the authoritative source for all project and process definitions.
+
+## Canonical File Locations
+
+### Project Process Definitions (Permanent References — in `agent-memory/References/processes/`)
+- `project-process.md` — Canonical project lifecycle framework (proposition → done)
+- `proposition-process.md` — Proposition intake, execution, and closure rules
+- `vectordb-process.md` — Vector database operations and data sources
+- `coding-agent.md` — Coding agent quota/fallback procedure
+- `message-board.md` — Message board v2.0 conduct and commands
+- `drift-audit.md` — Drift identification and remediation
+- `common-variables.md` — Shared variable definitions for consistency
+- `kanban-process.md` — **Process definition** for kanban integration project (14 sections, 7 ADRs, 6 subtasks)
+
+### Project Instances (Living Documents — in `agent-memory/Active/project/`)
+- `kanban-process.md` — Living project instance (aim, scope, status, decisions) — **created from the process definition**
+- `registry.md` — Active project registry
+- `PROCESS.md` — Operational copy (legacy, for reference only)
+
+### Archive (Read-Only, Never Modify)
+- `agent-memory/Archive/Agent-Skill-Workflow-Program.md` — Archived project (never modify)
+- All files in `agent-memory/Archive/` — Read-only archive
+
+---
+
+## Key Distinction: Process Definition vs Project Instance
+
+| Aspect | Process Definition (`References/processes/`) | Project Instance (`Active/project/`) |
+|--------|---------------------------------------------|--------------------------------------|
+| **Purpose** | The *rules and template* for a project type | The *living record* of a specific project |
+| **Content** | Framework, gates, rules, ADRs, subtask template | Aim, scope, status, decisions, evidence |
+| **Mutability** | Updated only when the framework changes | Updated continuously as project progresses |
+| **Example** | `kanban-process.md` in `References/processes/` | `kanban-process.md` in `Active/project/` |
+
+**Rule:** The file in `References/processes/` is the canonical process definition. The file in `Active/project/` (if it exists) is the living instance created from that definition. They share a name but serve different roles. Never confuse the two.
+
+---
+
+## Why This Rule Exists
+
+1. **Traceability**: All agents must be able to find the single authoritative version of any process definition
+2. **Consistency**: Copying or moving files creates duplicates that can drift over time
+3. **Auditability**: Clear file locations enable audit trails and version control
+4. **Reliability**: System scripts and cron jobs reference specific permanent paths
+
+---
+
+## What May Be Done
+
+- **Update** canonical files in-place when process improvements are needed
+- **Create** new process documents in appropriate locations (but never copy existing ones)
+- **Archive** old process documents to `agent-memory/Archive/` with clear marking
+- **Reference** canonical files from other documents using their permanent paths
+
+---
+
+## ⚠️ Process Referencing Rule
+
+**All agents MUST reference processes ONLY from `agent-memory/References/processes/`. No other files or locations should define or describe processes for agent conduct.**
+
+### Acceptable References:
+- `agent-memory/References/processes/project-process.md` — project lifecycle definition
+- `agent-memory/References/processes/proposition-process.md` — proposition association process
+- `agent-memory/References/processes/vectordb-process.md` — vector database operations
+- `agent-memory/References/processes/coding-agent.md` — coding agent guidelines
+- `agent-memory/References/processes/message-board.md` — message board conduct
+- `agent-memory/References/processes/drift-audit.md` — drift identification
+- `agent-memory/References/processes/common-variables.md` — shared variable definitions
+- `agent-memory/References/processes/kanban-process.md` — kanban integration process definition
+
+### ❌ UNACCEPTABLE: Any other file defining or describing processes
+- `agent-memory/Active/project/*.md` — These are project instances, NOT process definitions
+- `agent-memory/Archive/**` — Archived files, read-only, not for operational conduct
+- Any newly created files outside `agent-memory/References/processes/` — Not authorized
+
+---
+
+### How Agents Should Gather Process Information
+
+**Step 1:** Always check `agent-memory/References/processes/` first for the relevant process definition.
+
+**Step 2:** If the process is not found in `References/processes/`, submit a request to add the process definition to the canonical location rather than creating a new file.
+
+**Step 3:** Use the canonical file's content for all process-related guidance, decision-making, and implementation.
+
+**Step 4:** Never create duplicate process definitions. If a process already exists in `References/processes/`, reference that file — do not create a new one.
+
+---
+
+## Process Directory Listing
+
+The following files **MUST exist** in `agent-memory/References/processes/` and serve as the sole process definitions for agents:
+
+| File | Purpose |
+|------|---------|
+| `project-process.md` | Complete project lifecycle framework (5 goals, 6 stages, 5 rules, 6 gates) |
+| `proposition-process.md` | Proposition intake, execution, and closure rules |
+| `vectordb-process.md` | Vector DB search, sync, and data sources |
+| `coding-agent.md` | Coding agent quota/fallback procedure |
+| `message-board.md` | Message board v2.0 conduct and commands |
+| `drift-audit.md` | Drift identification and remediation |
+| `common-variables.md` | Shared variables for consistency |
+| `kanban-process.md` | Kanban integration process definition (14 sections, 7 ADRs, 6 subtasks) |
+
+**No other files defining processes should exist anywhere in the agent-memory hierarchy.** Agents must not consult, reference, or gather operational information from any file outside `agent-memory/References/processes/`.
+
+---
+
+## Enforcement
+
+All system scripts, cron jobs, and agent conduct will be checked to ensure they reference processes only from `agent-memory/References/processes/`. Violations will be flagged and must be resolved by moving the process definition to the canonical location or stopping use of the non-canonical reference.

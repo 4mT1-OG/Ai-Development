@@ -1,18 +1,8 @@
----
-name: cron-services
-description: Cron services and automated tasks management
----
-
-# Cron Services Management
-
-Manage and monitor automated cron services and scheduled tasks.
-
 filters:
   and:
     - file.inFolder("TaskNotes/Tasks")
     - file.hasTag("cron-service")
     - file.hasTag("archived") != true
-
 views:
   - type: tasknotesKanban
     name: Cron Services Overview
@@ -27,7 +17,6 @@ views:
     columnWidth: 300
     hideEmptyColumns: false
     columnOrder: '{"note.status":["proposition","planning","in-progress","verification","final-confirmation","done"]}'
-
   - type: tasknotesKanban
     name: By Schedule
     groupBy:
@@ -38,7 +27,6 @@ views:
       - status
       - service_name
     columnWidth: 300
-
   - type: tasknotesKanban
     name: By Service
     groupBy:
@@ -50,7 +38,6 @@ views:
       - next_run
       - schedule
     columnWidth: 300
-
   - type: tasknotesKanban
     name: By Schedule Type
     groupBy:

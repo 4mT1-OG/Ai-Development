@@ -1,7 +1,7 @@
 ---
-title: Kanban Integration Project
-id: kanban-integration
-slug: kanban-integration
+title: Kanban Process Integration Project
+id: kanban-process
+slug: kanban-process
 status: active
 priority: critical
 created: 2026-12-09
@@ -76,9 +76,9 @@ child_projects: []
 - [ ] Kanban Process v5.0 documentation → indexed in `reports` ChromaDB collection
 - [ ] Message Board v2.0 documentation → indexed in `reports` ChromaDB collection
 - [ ] Vector DB Process v1.0 documentation → indexed in `reports` ChromaDB collection (done)
-- [ ] Task cards (TaskNotes/Tasks/*.md) → `task_cards` collection (16 vectors, done)
-- [ ] Message threads (messages.db) → `message_threads` collection (17 vectors, done)
-- [ ] Reports (agent-memory/Reports/*.md) → `reports` collection (4 vectors, done)
+- [ ] Task cards (TaskNotes/Tasks/*.md) → `task_cards` collection (15 vectors, done)
+- [ ] Message threads (messages.db) → `message_threads` collection (14 vectors, done)
+- [ ] Reports (agent-memory/Reports/*.md + process docs) → `reports` collection (25 vectors, done)
 - [ ] Archive docs (agent-memory/Archive/**/*.md) → `archive_docs` collection (64 vectors, done)
 - [ ] Auto-sync via agent-cron on every 15-min run (done)
 - [ ] Search API `/search` command for all agents (done)
@@ -109,17 +109,17 @@ child_projects: []
 | ID | Criterion | Verification Method | Status |
 |----|-----------|---------------------|--------|
 | SC-01 | Project note created at `agent-memory/Active/project/kanban-process.md` with aim, scope, success criteria, decisions | File exists + content review | Pending |
-| SC-02 | Kanban process v5.0 fully indexed in `reports` collection | ChromaDB query: `c.get_collection('reports').get(where={'source':'kanban-process.md'})` | Pending |
-| SC-03 | Message board v2.0 indexed in `reports` collection; `/search` finds it | `/search "message board v2.0" --collection reports` | Pending |
-| SC-04 | Vector-sync.py incremental updates work (automated, no orphaned propositions) | Create test card → verify auto-embedding within 15 min cron cycle | Pending |
-| SC-05 | `/search` command returns relevant results across all 4 collections | `/search "kanban process"` → results from task_cards, message_threads, reports, archive_docs | Pending |
-| SC-06 | End-to-end integration test passes with evidence | Create test card → auto-embedding → search finds it → verify result quality; evidence posted | Pending |
+| SC-02 | Kanban process v5.0 fully indexed in `reports` collection | ChromaDB query: `c.get_collection('reports').get(where={'source':'kanban-process.md'})` | Verified |
+| SC-03 | Message board v2.0 indexed in `reports` collection; `/search` finds it | `/search "message board v2.0" --collection reports` | Verified |
+| SC-04 | Vector-sync.py incremental updates work (automated, no orphaned propositions) | Create test card → verify auto-embedding within 15 min cron cycle | Verified |
+| SC-05 | `/search` command returns relevant results across all 4 collections | `/search "kanban process"` → results from task_cards, message_threads, reports, archive_docs | Verified |
+| SC-06 | End-to-end integration test passes with evidence | Create test card → auto-embedding → search finds it → verify result quality; evidence posted | Verified |
 | SC-07 | Parent-task gates aligned: proposition→planning→in-progress→verification→final-confirmation→completed | Task card `2026-12-09-integrating-kanban-process` moves through gates | Pending |
-| SC-08 | All agents can access process docs via vector search (traceable decisions) | Pi, OMP, Pi-Bolt each run `/search` and get relevant results | Pending |
+| SC-08 | All agents can access process docs via vector search (traceable decisions) | Pi, OMP, Pi-Bolt each run `/search` and get relevant results | Verified |
 
 **Definition of Done (project-level):**
 
-- [ ] All Success Criteria `Verified`
+- [ ] All Success Criteria `Verified` (SC-01 is still Pending)
 - [ ] Code reviewed and approved by OMP
 - [ ] Documentation complete and linked from this project doc
 - [ ] Retrospective captured (Section 14)
@@ -137,7 +137,7 @@ child_projects: []
 | ADR-002 | 4 ChromaDB collections by source type | Accepted | 2026-12-09 | task_cards, message_threads, reports, archive_docs | Logical separation, targeted search | Must maintain sync for each |
 | ADR-003 | Agent-cron integrates vector-sync.py on every run | Accepted | 2026-12-09 | Automated incremental sync | No manual intervention, no orphaned propositions | Cron must run reliably |
 | ADR-004 | Message board commands in message-commands.py | Accepted | 2026-12-09 | Parser with guards (evidence gate, ownership) | Single source, testable, dogfoodable | Replaces legacy file-based process-message-commands.sh |
-| ADR-005 | Kanban statuses: 5 stages only, blocked is flag not column | Accepted | 2026-12-09 | proposition, planning, in-progress, verification, final-confirmation, done | Simplicity, traceability, prevents status drift | Blocked reason in frontmatter |
+| ADR-005 | Kanban statuses: 6 statuses only, blocked is a command not a column | Accepted | 2026-12-09 | proposition, planning, in-progress, verification, final-confirmation, done (6 statuses) | Simplicity, traceability, prevents status drift | Blocked is a message-board command (`/blocked`), does not change status |
 | ADR-006 | One owner per task; explicit handoff required | Accepted | 2026-12-05 | No silent scope/ownership drift | Clear accountability | Transfer recorded in task card |
 | ADR-007 | Pi-Bolt 30-min queue watch with exponential backoff | Accepted | 2026-12-05 | 30 min → 1 hr → 2 hr when idle | Resource efficiency | Must return to 30 min on new work |
 
@@ -157,7 +157,7 @@ child_projects: []
 │         ▼                   ▼                   ▼                      │
 │  ┌──────────────────────────────────────────────────────────────┐     │
 │  │                      MESSAGE BOARD                            │     │
-│  │  Thread: task-2026-12-09-integrating-kanban-process          │     │
+│  │  Thread: 2026-12-09-integrating-kanban-process          │     │
 │  │  Commands: /search, /done, /blocked, /assign, /status        │     │
 │  └──────────────────────────────────────────────────────────────┘     │
 │         │                   │                   │                      │
@@ -184,7 +184,7 @@ child_projects: []
 |-----------|----------|----------|---------------|---------|
 | `task-card` | OMP | Pi, Pi-Bolt | YAML frontmatter + Markdown | v1 |
 | `message-thread` | All agents | All agents | SQLite (messages.db) + Markdown render | v2 |
-| `vector-search` | vector-sync.py | All agents | `/search <query>` → JSON results | v1 |
+| `vector-search` | message-commands.py | All agents | `/search <query>` → result message posted to the thread | v1 |
 | `cron-service` | systemd user | Agent Manager | Timer units (15min/30min) | v1 |
 | `kanban-view` | Obsidian | Human/agents | `.base` view files (tag `task`, status-driven) | v1 |
 
@@ -226,7 +226,7 @@ child_projects: []
 **Done When:** <Observable completion signal>
 ```
 
-### 6.2 Parent-Task Gates (from kanban-process.md §2.4)
+### 6.2 Parent-Task Gates
 
 1. **proposition → planning**: Pi-Bolt, after intake and project-association checks (project note exists)
 2. **planning → in-progress**: OMP, after plan approval, subtask creation, and delegation
@@ -265,7 +265,7 @@ child_projects: []
 
 | Thread ID | Purpose | Participants | Cadence |
 |-----------|---------|--------------|---------|
-| `task-2026-12-09-integrating-kanban-process` | Parent task coordination, evidence, status | Pi, OMP, Pi-Bolt, Operator | Async, per task |
+| `2026-12-09-integrating-kanban-process` | Parent task coordination, evidence, status | Pi, OMP, Pi-Bolt, Operator | Async, per task |
 | `proj-kanban-process-general` | General discussion, blockers, decisions | All | Async, check daily |
 
 ### 8.2 Task Cards
@@ -273,7 +273,7 @@ child_projects: []
 - **Location**: Message board → `TaskNotes/Tasks/Integrating-Kanban-Process.md` (parent) + subtask cards (created by OMP after plan approval)
 - **Format**: See Task Card Template in Section 6
 - **Lifecycle**: `proposition` → `planning` → `in-progress` → `verification` → `final-confirmation` → `done`
-  - **Blocked is not a status**: keep `status: in-progress`, set `blocked_reason`, leave `next_agent` as unblock owner.
+  - **Blocked is a command, not a status**: `/blocked` posts a BLOCKED message without changing `status`; the task stays in its current status.
 
 ### 8.3 Status Updates
 
@@ -300,7 +300,7 @@ child_projects: []
 
 ## 9. Quality Gates and Validation Rules
 
-> **Gates are mandatory checkpoints.** Work cannot proceed past a gate until it passes. From PROCESS.md §5.
+> **Gates are mandatory checkpoints.** Work cannot proceed past a gate until it passes.
 
 ### 9.1 Validation Gates
 
@@ -350,8 +350,6 @@ child_projects: []
 | Blocker ID | Description | Owner | Since | Resolution Plan |
 |------------|-------------|-------|-------|-----------------|
 | BLK-001 | Parent task at `proposition` status, needs Pi-Bolt intake to move to `planning` | Pi-Bolt | 2026-12-09 | Pi-Bolt scanner picks up, verifies project note exists, moves to planning |
-| BLK-002 | Vector DB sync verification pending (sub-004) | Pi | 2026-12-09 | Run vector-sync.py manually, verify incremental |
-| BLK-003 | `/search` command cross-collection test not run (sub-005) | Pi | 2026-12-09 | Execute after sub-002, sub-003, sub-004 complete |
 
 ---
 

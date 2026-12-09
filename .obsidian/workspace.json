@@ -41,31 +41,18 @@
             "id": "197a28132b15aa86",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "agent-memory/USER.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "USER"
-            }
-          },
-          {
-            "id": "fdd1be5686e63447",
-            "type": "leaf",
-            "state": {
               "type": "bases",
               "state": {
-                "file": "TaskNotes/Views/cron-services.base",
-                "viewName": ""
+                "file": "TaskNotes/Views/kanban-default.base",
+                "viewName": "Kanban Board"
               },
-              "icon": "lucide-layout-list",
-              "title": "cron-services"
+              "icon": "tasknotes-simple",
+              "title": "kanban-default"
             }
           }
         ],
-        "currentTab": 2
+        "currentTab": 2,
+        "stacked": true
       }
     ],
     "direction": "vertical"
@@ -122,30 +109,6 @@
               "icon": "lucide-bookmark",
               "title": "Bookmarks"
             }
-          },
-          {
-            "id": "066e269a96d58925",
-            "type": "leaf",
-            "state": {
-              "type": "claudian-view",
-              "state": {
-                "tabWorkspace": {
-                  "version": 1,
-                  "openTabs": [
-                    {
-                      "tabId": "tab-1796445497033-xj8n4ok",
-                      "conversationId": "conv-1796446634510-2jbyz58wu"
-                    }
-                  ],
-                  "activeTabId": "tab-1796445497033-xj8n4ok",
-                  "expandedTitleTabIds": [
-                    "tab-1796445497033-xj8n4ok"
-                  ]
-                }
-              },
-              "icon": "bot",
-              "title": "Claudian"
-            }
           }
         ]
       }
@@ -173,8 +136,8 @@
                 "sortOrder": "alphabetical",
                 "showSearch": false,
                 "searchQuery": "",
-                "backlinkCollapsed": true,
-                "unlinkedCollapsed": true
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": false
               },
               "icon": "links-coming-in",
               "title": "Backlinks"
@@ -225,16 +188,6 @@
             }
           },
           {
-            "id": "e73e69f3022bc076",
-            "type": "leaf",
-            "state": {
-              "type": "copilot-agent-chat-view",
-              "state": {},
-              "icon": "copilot-agent",
-              "title": "Copilot Chat"
-            }
-          },
-          {
             "id": "c455bf60f1ed4345",
             "type": "leaf",
             "state": {
@@ -249,7 +202,7 @@
             }
           }
         ],
-        "currentTab": 4
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
@@ -278,43 +231,43 @@
       "new-3d-graph:Open 3d graph": false
     }
   },
-  "active": "28d4f1a07a40c7a4",
+  "active": "197a28132b15aa86",
   "lastOpenFiles": [
-    "vectordb/chroma.sqlite3-journal",
-    "TaskNotes/Messages/msg-1796824633087-021c552a.md",
-    "TaskNotes/Messages/msg-1796823704001-8098cee1.md",
-    "TaskNotes/Messages/msg-1796822786870-dfc85c42.md",
-    "agent-memory/References/processes/memory-process.md",
-    "agent-memory/Operation-Guide.md",
-    "agent-memory/References/processes/project-process.md",
-    "TaskNotes/Messages/msg-1796821833662-2eb99e80.md",
-    "agent-memory/References/processes/project-process 1.md",
-    "agent-memory/References/processes/kanban-process.md",
-    "agent-memory/References/processes/Kanban Process.md",
-    "TaskNotes/Messages/msg-1796820898859-8dc40001.md",
-    "vectordb/b5d063de-3db8-45d9-8c82-55349a17caa2/link_lists.bin",
-    "vectordb/b5d063de-3db8-45d9-8c82-55349a17caa2/length.bin",
-    "vectordb/b5d063de-3db8-45d9-8c82-55349a17caa2/header.bin",
-    "vectordb/b5d063de-3db8-45d9-8c82-55349a17caa2/data_level0.bin",
-    "vectordb/b5d063de-3db8-45d9-8c82-55349a17caa2",
-    "TaskNotes/Views/message-board.base",
+    "Re-verify Pi + Pi-Bolt after config changes.md",
+    "OMP handover and omp reintegration.md",
     "TaskNotes/Views/kanban-default.base",
+    "TaskNotes/Views/message-board.base",
     "agent-memory/References/processes/proposition-process.md",
-    "agent-memory/Archive/Agent-Skill-Workflow-Program.md",
-    "agent-memory/References/agent-remits.md",
-    "agent-memory/MEMORY.md",
-    "agent-memory/References/processes/common-variables.md",
-    "agent-memory/References/processes/coding-agent.md",
-    "agent-memory/References/processes/vectordb-process.md",
-    "agent-memory/References/processes/message-board.md",
-    "agent-memory/References/processes/drift-audit.md",
-    "TaskNotes/Messages/msg-1796819914422-1d395622.md",
-    "agent-memory/USER.md",
+    "local/stress-test-results.md",
+    "TaskNotes/Views/cron-services.base",
+    "vectordb/chroma.sqlite3-journal",
+    "agent-memory/Operation-Guide.md",
+    "agent-memory/Reports/2026-12-09-vectordb-agent-teamwork-setup-plan.md",
+    "agent-memory/Active/scripts/stress-test-harness.py",
+    "agent-memory/Active/scripts/stress-task-factory.py",
+    "agent-memory/Active/scripts/stress-handoff-orchestrator.py",
+    "agent-memory/Active/scripts/freebuff-anchor-test.sh",
+    "agent-memory/Active/scripts/freebuff-pane-probe.sh",
+    "agent-memory/Active/scripts/consolidate_threads.py",
+    "TaskNotes/Messages/msg-1796827438059-7cfcd8ce.md",
+    "local/freebuff-logseq-blocks.md",
+    "agent-memory/References/Operation-Guide 1.md",
+    "TaskNotes/Messages/msg-1796826505162-7b8c2a5d.md",
     "agent-memory/References/operation-guide.md",
-    "agent-memory/References/processes/vectordb-data-sources.md",
-    "agent-memory/References/processes/projects-process.md",
-    "agent-memory/Active/scripts/__pycache__/test-project-process-overlap.cpython-313.pyc",
-    "agent-memory/Active/scripts/test-project-process-overlap.py",
+    "agent-memory/MEMORY.md",
+    "agent-memory/Active/project/REGISTRY.md",
+    "agent-memory/Active/project/agent-teamwork.md",
+    "agent-memory/Active/project/vectordb-integration.md",
+    "TaskNotes/Tasks/Test Proposal with Valid Projects.md",
+    "TaskNotes/Messages/msg-1796825577660-3c24251d.md",
+    "agent-memory/References/processes/vectordb-process.md",
+    "agent-memory/References/processes/coding-agent.md",
+    "agent-memory/References/processes/common-variables.md",
+    "agent-memory/References/processes/drift-audit.md",
+    "agent-memory/References/processes/kanban-process.md",
+    "agent-memory/References/processes/memory-process.md",
+    "agent-memory/References/processes/project-process.md",
+    "agent-memory/USER.md",
     "agent-memory/Archive/skill-vendor-backups/archify/story/brand.svg",
     "agent-memory/References/skills/pi/archify/story/brand.svg",
     "agent-memory/Archive/Skill-Vendor-Backups/archify/story/brand.svg",

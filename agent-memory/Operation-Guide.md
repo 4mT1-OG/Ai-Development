@@ -20,12 +20,45 @@ Process-defining files are permanent reference points that must remain in their 
 
 ### Project Instances (Living Documents — in `agent-memory/Active/project/`)
 - `kanban-process.md` — Living project instance (aim, scope, status, decisions) — **created from the process definition**
+- `vectordb-integration.md` — Living project instance (aim, scope, status, decisions) — **created from the process definition**
+- `agent-teamwork.md` — Living project instance (aim, scope, status, decisions) — **created from the process definition**
 - `registry.md` — Active project registry
 - `PROCESS.md` — Operational copy (legacy, for reference only)
+
+### Reports (Completed Work — in `agent-memory/Reports/`)
+- `YYYY-MM-DD-*.md` — Dated reports: drift audits, setup plans, integration tests, retrospectives
+- **Never create** a `local/` folder or any other ad-hoc folder for reports
+- All reports, plans, test results, and retrospectives go in `agent-memory/Reports/`
 
 ### Archive (Read-Only, Never Modify)
 - `agent-memory/Archive/Agent-Skill-Workflow-Program.md` — Archived project (never modify)
 - All files in `agent-memory/Archive/` — Read-only archive
+
+---
+
+## Key Distinction: Process Definition vs Project Instance
+
+| Aspect | Process Definition (`References/processes/`) | Project Instance (`Active/project/`) |
+|--------|---------------------------------------------|--------------------------------------|
+| **Purpose** | The *rules and template* for a project type | The *living record* of a specific project |
+| **Content** | Framework, gates, rules, ADRs, subtask template | Aim, scope, status, decisions, evidence |
+| **Mutability** | Updated only when the framework changes | Updated continuously as project progresses |
+| **Example** | `kanban-process.md` in `References/processes/` | `kanban-process.md` in `Active/project/` |
+
+**Rule:** The file in `References/processes/` is the canonical process definition. The file in `Active/project/` (if it exists) is the living instance created from that definition. They share a name but serve different roles. Never confuse the two.
+
+---
+
+## Reports Directory Rule
+
+**All reports, plans, test results, and retrospectives go in `agent-memory/Reports/`.**
+
+- **Naming:** `YYYY-MM-DD-descriptive-name.md` (e.g., `2026-12-09-vectordb-agent-teamwork-setup-plan.md`)
+- **Contents:** Setup plans, integration test results, drift audit reports, retrospectives, research reports
+- **Prohibited:** No `local/` folder, no ad-hoc folders, no scattering reports across the hierarchy
+- **Indexing:** Reports are indexed in the `reports` ChromaDB collection via `vector-sync.py`
+
+**Rule:** If it's a dated report of completed work, it goes in `agent-memory/Reports/`. No exceptions.
 
 ---
 
@@ -57,6 +90,7 @@ Process-defining files are permanent reference points that must remain in their 
 - **Create** new process documents in appropriate locations (but never copy existing ones)
 - **Archive** old process documents to `agent-memory/Archive/` with clear marking
 - **Reference** canonical files from other documents using their permanent paths
+- **Write reports** to `agent-memory/Reports/` with dated filenames
 
 ---
 
@@ -77,6 +111,7 @@ Process-defining files are permanent reference points that must remain in their 
 ### ❌ UNACCEPTABLE: Any other file defining or describing processes
 - `agent-memory/Active/project/*.md` — These are project instances, NOT process definitions
 - `agent-memory/Archive/**` — Archived files, read-only, not for operational conduct
+- `agent-memory/Reports/**` — These are completed work reports, NOT process definitions
 - Any newly created files outside `agent-memory/References/processes/` — Not authorized
 
 ---
