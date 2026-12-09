@@ -32,6 +32,7 @@ VAULT = Path("/home/amti/AiResearch")
 DB_PATH = VAULT / "TaskNotes" / "Messages" / "messages.db"
 TASKS_DIR = VAULT / "TaskNotes" / "Tasks"
 REPORTS_DIR = VAULT / "agent-memory" / "Reports"
+PROJECTS_DIR = VAULT / "agent-memory" / "Active" / "project"
 ARCHIVE_DIR = VAULT / "agent-memory" / "Archive"
 CHROMA_PATH = VAULT / "vectordb"
 EMBEDDING_MODEL = "/home/amti/local-ai/models/bge-small-en-v1.5-f16.gguf"
@@ -136,6 +137,7 @@ def build_message_thread_items():
 
 
 def build_report_items():
+    # Index both Reports/ and Active/project/ (project notes per projects-process.md)
     for f in file_items(REPORTS_DIR):
         text = f.read_text()
         fm, body = parse_frontmatter(text)
@@ -149,6 +151,26 @@ def build_report_items():
             "file": f.name,
         }
         yield f"report_{f.name}", doc_text, meta
+    
+    # Project notes from Active/project/
+    if PROJECTS_DIR.exists():
+        for f in file_items(PROJECTS_DIR):
+            text = f.read_text()
+            fm, body = parse_frontmatter(text)
+            if not fm:
+                continue
+            title = fm.get("title", f.name)
+            doc_text = f"Project Note: {title}\n\n{body[:3000]}"
+            meta = {
+                "title": title,
+                "source": "project_note",
+                "file": f.name,
+                "project_id": fm.get("id", f.stem),
+                "status": fm.get("status", ""),
+                "owner": fm.get("owner", ""),
+                "lifecycle": fm.get("lifecycle", ""),
+            }
+            yield f"project_{f.stem}", doc_text, meta
 
 
 def build_archive_doc_items():

@@ -38,44 +38,17 @@
             }
           },
           {
-            "id": "e05e9ebfb536d5f1",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "agent-memory/Active/projects/registry.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "registry"
-            }
-          },
-          {
-            "id": "6850bd581cac24a4",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "agent-memory/References/processes/kanban-process.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "kanban-process"
-            }
-          },
-          {
             "id": "8cc1ab6324e6bb63",
             "type": "leaf",
             "state": {
-              "type": "bases",
+              "type": "markdown",
               "state": {
-                "file": "TaskNotes/Views/message-board.base",
-                "viewName": "Message Board"
+                "file": "agent-memory/References/processes/vectordb-process.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "tasknotes-simple",
-              "title": "message-board"
+              "icon": "lucide-file",
+              "title": "vectordb-process"
             }
           },
           {
@@ -106,7 +79,7 @@
             }
           }
         ],
-        "currentTab": 3
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -140,7 +113,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "agent-comm",
+                "query": "",
                 "matchingCase": true,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -319,19 +292,35 @@
       "new-3d-graph:Open 3d graph": false
     }
   },
-  "active": "6850bd581cac24a4",
+  "active": "8cc1ab6324e6bb63",
   "lastOpenFiles": [
+    "agent-memory/Active/scripts/test-project-process-overlap.py",
+    "agent-memory/References/processes/projects-process.md",
+    "agent-memory/References/processes/project-process.md",
+    "agent-memory/References/processes/vectordb-process.md",
+    "agent-memory/Active/projects/PROCESS.md",
+    "agent-memory/Active/projects/kanban-process.md",
+    "vectordb/chroma.sqlite3-journal",
+    "agent-memory/Active/projects/Agent-Skill-Workflow-Program.md",
+    "TaskNotes/Tasks/2026-12-08-shared-loop-proposal.md",
+    "agent-memory/Active/projects/registry.md",
+    "agent-memory/Active/projects/TEMPLATE.md",
+    "agent-memory/Active/project/vectordb.md",
+    "agent-memory/Active/project/kanban-process.md",
+    "agent-memory/Active/project",
+    "TaskNotes/Tasks/Integrating-Kanban-Process.md",
     "agent-memory/Active/projects/index.md",
     "TaskNotes/Views/message-board.base",
+    "agent-memory/Active/projects 1/registry.md",
+    "agent-memory/Active/projects 1/index.md",
+    "agent-memory/Active/projects 1",
+    "agent-memory/References/processes/kanban-process.md",
     "agent-memory/Reports/2026-12-09-agent-communication-architecture.md",
     "TaskNotes/Views/cron-services.base",
-    "agent-memory/References/processes/kanban-process.md",
-    "vectordb/chroma.sqlite3-journal",
     "TaskNotes/Tasks/E2E Vector Sync Test.md",
     "TaskNotes/Tasks/test-vector-search.md",
     "TaskNotes/Messages/msg-1796808657910-e5d4ddd2.md",
     "agent-memory/Active/scripts/__pycache__/message-commands.cpython-313.pyc.140208382780752",
-    "agent-memory/References/processes/vectordb-process.md",
     "agent-memory/Active/scripts/__pycache__/vector-sync.cpython-313.pyc",
     "agent-memory/References/processes/drift-audit.md",
     "agent-memory/References/processes/common-variables.md",
@@ -339,24 +328,8 @@
     "local/stress-test-results.md",
     "agent-memory/Active/scripts/vector-sync.py",
     "TaskNotes/Messages/msg-1796804699070-08e4296b.md",
-    "TaskNotes/Messages/msg-1796804692058-3c583f87.md",
-    "TaskNotes/Messages/msg-1796804692047-04fc30d0.md",
-    "TaskNotes/Messages/msg-1796804692036-6da33064.md",
-    "TaskNotes/Messages/msg-1796804692026-6de0550a.md",
-    "TaskNotes/Messages/msg-1796804692015-5d9715e4.md",
-    "TaskNotes/Messages/msg-1796804692004-8068b19e.md",
-    "TaskNotes/Messages/msg-1796804691993-598cd856.md",
-    "TaskNotes/Messages/msg-1796804691983-87b015d3.md",
-    "TaskNotes/Messages/msg-1796804691972-c314fd6c.md",
-    "TaskNotes/Messages/msg-1796804691957-106438bb.md",
-    "TaskNotes/Messages/msg-1796804685285-7fa45994.md",
-    "TaskNotes/Messages/msg-1796804440307-15159039.md",
-    "TaskNotes/Messages/msg-1796804437047-832dd10f.md",
-    "TaskNotes/Messages/msg-1796804436942-db327ca2.md",
     "vectordb/b5d063de-3db8-45d9-8c82-55349a17caa2/link_lists.bin",
     "vectordb/b5d063de-3db8-45d9-8c82-55349a17caa2/length.bin",
-    "vectordb/b5d063de-3db8-45d9-8c82-55349a17caa2/data_level0.bin",
-    "vectordb/b5d063de-3db8-45d9-8c82-55349a17caa2/header.bin",
     "agent-memory/Archive/skill-vendor-backups/archify/story/brand.svg",
     "agent-memory/References/skills/pi/archify/story/brand.svg",
     "agent-memory/Archive/Skill-Vendor-Backups/archify/story/brand.svg",

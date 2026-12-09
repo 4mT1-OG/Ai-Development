@@ -34,12 +34,12 @@ The vector DB provides **semantic search** over all agent knowledge:
 
 | Collection | Source | Count | Description |
 |------------|--------|-------|-------------|
-| `task_cards` | TaskNotes/Tasks/*.md | 17 | Kanban task cards with frontmatter |
-| `message_threads` | TaskNotes/Messages/messages.db | 17 | Conversation threads grouped by task |
-| `reports` | agent-memory/Reports/*.md | 4 | Formal agent reports |
+| `task_cards` | TaskNotes/Tasks/*.md | 14 | Kanban task cards with frontmatter |
+| `message_threads` | TaskNotes/Messages/messages.db | 13 | Conversation threads grouped by task |
+| `reports` | agent-memory/Reports/*.md | 6 | Formal agent reports |
 | `archive_docs` | agent-memory/Archive/**/*.md | 64 | Archived documents (recursive) |
 
-**Total: 102 vectors** across 4 collections.
+**Total: 97 vectors** across 4 collections.
 
 ### 2.3 Embedding Details
 
@@ -244,7 +244,7 @@ systemctl --user start pi-cron.timer omp-cron.timer pi_bolt-cron.timer operator-
 
 | Version | Date | Changes |
 |---------|------|---------|
-| 1.0 | 2026-12-09 | Initial release: ChromaDB + bge-small.en.v1.5, 4 collections, 102 vectors, /search API, cron integration |
+| 1.0 | 2026-12-09 | Initial release: ChromaDB + bge-small.en.v1.5, 4 collections, 97 vectors, /search API, cron integration |
 
 ---
 

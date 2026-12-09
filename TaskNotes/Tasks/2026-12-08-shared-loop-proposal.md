@@ -4,7 +4,7 @@ title: 2026-12-08-shared-loop-proposal
 status: done
 priority: high
 projects:
-  - - - Agent-Skill-Workflow-Program
+  - [[Agent-Skill-Workflow-Program]]
 assignees:
   - omp
 next_agent: Operator

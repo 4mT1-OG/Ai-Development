@@ -288,103 +288,109 @@ OMP coordinates recovery and keeps ownership clear. It may reclaim and reassign 
 Reclaiming work does not mean marking it complete or bypassing a gate. OMP records the handoff in the task thread; the responsible agent updates the task card as appropriate. A subtask is complete only when its owner posts `/done` with evidence and OMP verifies it. The operator alone approves a parent task’s transition from `final-confirmation` to `completed`.
 
 -----
+### 5. Task Schema
 
-## 5.1 Task Schema (Essential Fields Only)
+Each parent and subtask is a task card. The parent’s `subtasks` field contains the IDs of its subtask cards. Use only the defined statuses: `proposition`, `planning`, `in-progress`, `verification`, `final-confirmation`, `done` for subtasks, and `completed` for parent tasks.
 
-```yaml
+yaml
+
+```
+# Parent card
 id: "20261209-fix-message-board"
 title: "Fix Message Board Visibility"
 status: "in-progress"
 priority: "high"
 projects: ["[[Agent-Skill-Workflow-Program]]"]
-assignees: ["Pi-Bolt"]          # current worker
-next_agent: "omp"               # different agent for handoff
-subtasks:
-  - id: "sub-001"
-    title: "Add command parser"
-    assignees: ["OpenCode"]       # code implementation
-    next_agent: "omp"
-    depends_on: []              # no deps = dispatch immediately
-    status: "dispatched"
-  - id: "sub-002"
-    title: "Integrate with board"
-    assignees: ["Pi-Bolt"]
-    next_agent: "omp"
-    depends_on: ["sub-001"]     # waits for sub-001 verified
-    status: "pending"
+assignees: ["OMP"]
+next_agent: "Pi-Bolt"
+tags: ["task"]
+subtasks: ["sub-001", "sub-002"]
+dateCreated: "2026-12-09"
+dateModified: "2026-12-09"
+startedAt: "2026-12-09T10:00:00Z"
+
+# Separate subtask card
+id: "sub-001"
+title: "Add command parser"
+status: "in-progress"
+priority: "high"
+projects: ["[[Agent-Skill-Workflow-Program]]"]
+assignees: ["Implementation-Agent"]
+next_agent: "OMP"
+tags: ["task"]
+subtasks: []
+depends_on: []
+dateCreated: "2026-12-09"
+dateModified: "2026-12-09"
+
 ```
+ 
+ A subtask waiting on dependencies stays in `planning`; `in-progress` means it has been dispatched. A dependency is ready only after the referenced subtask is `done` and its evidence passes OMP verification. `depends_on` enables parallel work when dependencies permit it. `assignees` identifies the current owner; `next_agent` identifies a different handoff recipient. `startedAt` and `dateModified` are useful timestamps, but they do not by themselves establish that work is stalled. Use agreed checkpoints and task-thread updates to identify blockers rather than promising “zero idle.”
+---
 
-**Critical fields for zero-idle:**
-- `depends_on` enables parallel dispatch when deps met
-- `assignees` + `next_agent` (always different) enforced handoff
-- `startedAt` / `completedAt` CRON computes stall time
+## 6. Message Board Protocol: Universal Visibility
+
+The full lifecycle, deduplication, and maintenance procedures are in `References/processes/message-board.md`. The rules below govern message-board use; the shared loop is described in §10 of that document.
+
+- One task, one thread: `thread_id` equals the task ID.
+- Universal visibility: All agents can read every task thread. Agents use `to_agent = me` and task `assignees` to identify work requiring their attention; these filters do not restrict visibility.
+- Shared record: Keep task-related coordination in its thread; do not rely on hidden or private context.
+- Required tags: `task` and `agent-comm`.
+- Commands: `/done [evidence]`, `/blocked [reason]`, and `/assign @agent`.
+- Handoffs: Post an update when completing or delegating work, and direct it to `next_agent` when applicable.
+---
+### 6.1 Archive on Completion
+
+- Subtasks: After an agent sets a subtask to `done` and OMP verifies its evidence, move its card from `TaskNotes/Tasks/` to `TaskNotes/Archive/` and remove it from the active Kanban view.
+- Parent tasks: Archive only after the operator moves the parent from `final-confirmation` to `completed`. Remove it from the active Kanban view at the same time.
+- Message threads: Preserve the thread as the task’s coordination record. Do not mark it globally `read`; use per-agent read state if available. Keep archived threads accessible for reference.
+
+---
+## 7. Operating Rules
+
+1. Proposal and project aim: The operator owns the project aim in the authoritative project note. Pi-Bolt retrieves proposals from `agent-memory/Active/proposals`, checks for duplicates, and moves accepted tasks from `proposition` to `planning`.
+    
+2. Plan and delegation: Pi-agent uses `/goal` to prepare the plan, acceptance criteria, and atomic subtasks. OMP validates the plan and requests revisions as needed. After approval, OMP creates the subtask cards and dispatches those whose dependencies are satisfied. Independent, ready subtasks may proceed in parallel.
+    
+3. Ownership and dependencies: Every task has a current assignee, and `next_agent` must differ from every current assignee. Each subtask has one current owner, unique ID, title, criteria, and allowed status. `depends_on` is optional; when present, it must reference valid task IDs without cycles.
+    
+4. Communication and recovery: Owners post progress, blockers, and requests for help in the shared task thread. Agents collaborate to resolve blockers. After two unsuccessful self-revisions, the owner involves OMP; after three total handoff passes without a workable path, OMP escalates to the operator. OMP may reclaim and reassign work when the owner cannot continue, misses an agreed checkpoint and does not respond to a follow-up, or the work remains blocked. Reassignment preserves existing work and evidence.
+    
+5. Completion and verification: The subtask owner sets the subtask to `done` and posts `/done [evidence]`. OMP independently records criterion, evidence, result, and reviewer. If evidence is missing or fails, OMP records the gap and returns the subtask—and parent, when needed—to `in-progress`. An agent does not verify its own work.
+    
+6. Parent transitions and approval: Pi-Bolt moves `proposition` → `planning` after intake checks. OMP moves `planning` → `in-progress` after plan approval, subtask creation, and delegation. Once submitted subtasks are ready for review, OMP moves the parent to `verification`. OMP moves `verification` → `final-confirmation` only after all subtask evidence passes and parent criteria are met. The operator alone moves the parent to `completed`.
+    
+7. Automation and archiving: Automation may surface blockers or prompt agents, but it does not mark work done or approve a parent task. Archive a subtask only after OMP verifies its completion; archive a parent only after operator approval moves it to `completed`. Preserve the task thread.
+    
+
+Debugging tip: Validate every new card against the allowed statuses, required fields, and `assignees`/`next_agent` rule before dispatch.
 
 ---
 
-## 6. Message Board Protocol (Universal Visibility)
+## 8. Board Health Snapshot
 
-> Canonical detail, lifecycle, dedupe and maintenance commands:
-> `References/processes/message-board.md`. Summary below stays authoritative for the rules.
+A snapshot may be emitted every five minutes for monitoring. It reports board conditions; it does not assign work or change task status. `done` counts subtasks, while `completed` counts parent tasks.
 
-- **1 taskid = 1 thread = 1 message board** (thread_id = task_id)
-- **All agents see ALL messages** on each task thread
-- Each agent filters for their tasks (`to_agent = me` or `assignees` contains me)
-- Single source of truth - no hidden context
-- Required tags: `task`, `agent-comm`
-- Commands: `/done [evidence]`, `/blocked [reason]`, `/assign @agent`
-- On completion/delegation: agent posts update, notifies `next_agent`
-- **Shared loop** (A1/A2/B1/B2/C1/D1): see `References/processes/message-board.md` §10
-
----
-
-## 6.1 Archive on Completion
-
-When a task reaches `done`:
-1. Card is moved from `TaskNotes/Tasks/` to `TaskNotes/Archive/`
-2. Message board thread is marked `read` in DB
-2. Card removed from active Kanban view
-
----
-
-## 7. Critical Rules (CRON-Enforced)
-
-1. **Zero idle** - Every task has assignees or auto-assigned within 5min
-2. **Parallel by default** - All ready subtasks dispatched simultaneously
-3. **assignees not next_agent** - Always different agents
-4. **Subtasks have `depends_on`** - Enables dependency-gated parallelism
-5. **Auto-verify simple** - OMP only handles complex
-6. **CRON heartbeat 5min** - Scans all states acts on anomalies
-7. **Pull queue** - Agents self-dispatch when deps met (not push-only)
-8. **Proposition only by Operator** - defines project aim in `projects` field
-9. **Pi-Bolt cron (30min)** scans proposals creates Kanban + message thread
-10. **OMP Verification Framework** mandatory for complex evidence
-11. **Agent cron (15min)** checks message board for their tasks; notification-first with three evidence-gated transitions (proposition→planning, planning→in-progress, verification→final-confirmation); never marks done
-12. **On completion/delegation** - agent posts update notifies `next_agent`
-13. **Failed/partial verification** - subtask stays in `verification`; OMP records finding; rework assigned with status to `in-progress` new assignees different next_agent
-14. **After all criteria pass** - mark subtask `done`; store verification result evidence links reviewer in message thread
-15. **Revision limit: 2 passes** - agents self-revise at most twice before escalating
-16. **No silent goal/criteria changes** - OMP must approve any goal or criteria changes
-17. **OpenCode sole assignee** - for code/test subtasks; OpenCode cannot mark own work verified
-18. **Handover daemon (5min)** - notifies once per task state (`status|dateModified|next_agent`); notification-only, never changes status
-19. **Pi planning contract** - Pi plans with the goal skill (`/goal`); every subtask has `id`, `title`, `assignees`, `next_agent`, `depends_on`, `criteria`, `status`; OMP rejects incomplete plans
-20. **Archive on completion** - done tasks auto-moved to `TaskNotes/Archive/`
-
----
-
-## 8. Board Health Metrics (Emitted Every 5min)
-
-```yaml
 board_health:
-  timestamp: "2026-12-08T18:30:00Z"
-  counts: {proposition: 2, planning: 1, in_progress: 3, verification: 1}
-  stalled: []
-  unassigned: []
-  blocked: []
-  utilization: {Pi-Bolt: 80%, Pi: 40%, OpenCode: 60%, OMP: 60%}
-  aging: {oldest_prop: "5m", oldest_plan: "12m"}
+  timestamp: "2026-12-09T18:30:00Z"
+  task_counts:
+    proposition: 2
+    planning: 1
+    in-progress: 3
+    verification: 1
+    final-confirmation: 1
+    done: 2
+    completed: 4
+  overdue_checkpoints: []
+  blocked_tasks: []
+  assignment_or_schema_errors: []
+  open_tasks_by_assignee:
+    Pi-Bolt: 2
+    Pi-agent: 1
+    OMP: 2
   alerts: []
-```
-
+  Each blocked-task entry should identify the task, current owner, blocker, and what is needed to proceed. An overdue checkpoint is a missed checkpoint agreed for that task—not a universal idle-time threshold.
+  
 ---
 
 *Canonical process v5.0. OMP Cron-Service (5min) + Task Handover Daemon (5min) + Pi-Bolt Proposal Cron (30min) + Agent Task Cron (15min) are the heartbeats ensuring zero idle time. OpenCode config lives at ~/.config/opencode/ and Antigravity config at ~/.gemini/antigravity-cli/ and ~/.gemini/config/.*

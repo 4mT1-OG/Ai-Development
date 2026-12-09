@@ -1,0 +1,163 @@
+---
+id: 2026-12-09-integrating-kanban-process
+title: Integrating Kanban-Process
+status: proposition
+assignees:
+  - Pi
+next_agent: Pi-Bolt
+tags:
+  - kanban
+  - process
+  - integration
+  - vectordb
+  - message-board
+projects:
+  - kanban-process
+  - vectordb
+criteria:
+  - Project note created at agent-memory/Active/project/kanban-process.md with aim, scope, success criteria
+  - Kanban process v5.0 fully documented and versioned in project note
+  - Message board v2.0 integrated with vector search
+  - Vector DB sync automated via agent-cron (no orphaned propositions)
+  - /search command operational for all agents (traceable decisions)
+  - End-to-end test: new card → auto-embedding → queryable (evidence-based)
+  - All agents can access process docs via vector search (traceable decisions)
+  - Parent-task gates aligned: proposition→planning→in-progress→verification→final-confirmation→completed
+subtasks:
+  - id: sub-001
+    title: Create project note for kanban-process integration
+    assignees:
+      - Pi
+    next_agent: omp
+    depends_on: []
+    criteria: Project note at agent-memory/Active/project/kanban-process.md with aim, scope, success criteria, decisions
+    status: pending
+  - id: sub-002
+    title: Document kanban-process v5.0 in vector DB (reports collection)
+    assignees:
+      - Pi
+    next_agent: omp
+    depends_on: [sub-001]
+    criteria: kanban-process.md v5.0 indexed in reports collection; linked from project note
+    status: pending
+  - id: sub-003
+    title: Integrate message-board.md v2.0 with vector search
+    assignees:
+      - Pi
+    next_agent: omp
+    depends_on: [sub-001]
+    criteria: message-board.md indexed, /search finds it; linked from project note
+    status: pending
+  - id: sub-004
+    title: Verify vector-sync.py incremental updates work (automated, no orphaned propositions)
+    assignees:
+      - Pi
+    next_agent: omp
+    depends_on: []
+    criteria: New cards auto-embedded within 15 min cron cycle; sync runs on every agent-cron
+    status: pending
+  - id: sub-005
+    title: Test /search command across all collections (traceable decisions)
+    assignees:
+      - Pi
+    next_agent: omp
+    depends_on: [sub-002, sub-003, sub-004]
+    criteria: Queries return relevant results from task_cards, message_threads, reports, archive_docs
+    status: pending
+  - id: sub-006
+    title: End-to-end integration test (evidence-based completion)
+    assignees:
+      - Pi
+    next_agent: Operator
+    depends_on: [sub-005]
+    criteria: Create test card → verify auto-embedding → search finds it → verify result quality; evidence posted
+    status: pending
+---
+
+# Integrating Kanban-Process
+
+## Objective
+Complete the integration of the Kanban Process v5.0 with the vector database and message board system, enabling all agents to semantically search process documentation, task cards, message threads, reports, and archive documents. Following projects-process.md: every proposition tied to a project, clear project aim, traceable decisions, controlled planning/delegation, evidence-based completion.
+
+## Project Note
+**Location**: `agent-memory/Active/project/kanban-process.md` (to be created)
+
+**Aim**: Provide a unified, searchable knowledge base for all agent processes (kanban, message board, vector DB) so agents can self-serve context without human handoffs.
+
+**Problem/Opportunity**: Agents currently lack semantic search over process docs, task history, and message threads. New agents must be manually briefed. Vector DB + /search solves this.
+
+**Success Criteria** (from projects-process.md §9):
+- Every accepted proposition links to this project note
+- Project note states clear aim, scope, success criteria
+- Plans and subtasks trace back to aim and preserve acceptance criteria
+- Each active task has owner, valid status, visible next action
+- Completion decisions supported by recorded evidence and review
+- Project outcomes and decisions reflected in project note
+
+**Scope**:
+- Kanban Process v5.0 documentation → vector DB
+- Message Board v2.0 documentation → vector DB
+- Vector DB Process v1.0 documentation → vector DB (done)
+- Task cards, message threads, reports, archive → vector DB (done)
+- Auto-sync via agent-cron (done)
+- /search command for all agents (done)
+
+**Out of Scope**:
+- Changing frozen kanban statuses or message board DB schema
+- Modifying Pi/Pi-Bolt/OMP core code
+- Adding new statuses/fields without operator approval
+
+**Constraints & Assumptions**:
+- Local-only: ChromaDB + llama.cpp bge-small.en.v1.5 (384-dim, GGUF)
+- One owner per task; evidence before done; no sudo
+- Risky actions need approval (Action | Why | Risk/rollback | Approve?)
+- Workflow frozen for current ops
+
+**Operator/Decision Owner**: Operator
+
+**Current Priorities**:
+1. Create project note (sub-001)
+2. Index process docs to reports collection (sub-002, sub-003)
+3. Verify auto-sync (sub-004)
+4. Test search across collections (sub-005)
+5. E2E test with evidence (sub-006)
+
+**Decisions and Changes**:
+- 2026-12-09: ChromaDB + bge-small.en.v1.5 chosen for local embeddings
+- 2026-12-09: 4 collections defined (task_cards, message_threads, reports, archive_docs)
+- 2026-12-09: agent-cron integrates vector-sync.py on every run
+- 2026-12-09: /search command implemented in message-commands.py
+
+**Related Proposals and Tasks**:
+- Implement-Message-Board-Commands.md (task_20261208-setup-message-commands)
+- Pi-Bolt Task Queue Watch (task_20261205-pibolt-queue-watch)
+- vectordb-process.md (agent-memory/References/processes/)
+
+**Project Lifecycle**: Proposed → Active (this task moves to planning)
+
+## Integration Points (aligned with projects-process.md §2)
+
+| Record | Purpose | Location |
+|--------|---------|----------|
+| Project note | Authoritative aim, scope, success criteria, decisions, links | `agent-memory/Active/project/kanban-process.md` |
+| Parent task card | This card: accepted work with project link, plan, status, subtasks | `TaskNotes/Tasks/Integrating-Kanban-Process.md` |
+| Subtask cards | Separately assigned units with status, owner, deps, evidence | `TaskNotes/Tasks/` (created by OMP after plan approval) |
+| Message-board thread | Coordination and evidence for this task | `task-2026-12-09-integrating-kanban-process` |
+| Process docs (reports) | Kanban, message board, vectordb process docs | `reports` collection in ChromaDB |
+| Task cards | All TaskNotes/Tasks/*.md | `task_cards` collection |
+| Message threads | All threads from messages.db | `message_threads` collection |
+| Archive docs | All agent-memory/Archive/**/*.md | `archive_docs` collection |
+
+## Parent-Task Gates (projects-process.md §7)
+
+1. **proposition → planning**: Pi-Bolt, after intake and project-association checks (project note exists)
+2. **planning → in-progress**: OMP, after plan approval, subtask creation, and delegation
+3. **in-progress → verification**: OMP, when all subtasks submitted completion claims with evidence
+4. **verification → final-confirmation**: OMP, only when all subtask evidence passes and combined result meets parent criteria
+5. **final-confirmation → completed**: Operator approval only
+
+## Next Steps (per gates)
+1. **Pi-Bolt**: Review proposition, verify project note will be created, move to planning
+2. **OMP**: Approve plan, create subtask cards, validate fields/IDs, delegate
+3. **Execute**: Subtasks in dependency order with /done + evidence
+4. **Operator**: Final approval on completed parent task

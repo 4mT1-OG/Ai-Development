@@ -14,11 +14,68 @@ from pathlib import Path
 import time
 import sqlite3
 import yaml
+from ruamel.yaml import YAML
+from io import StringIO
+
 spec = importlib.util.spec_from_file_location('agent_message_board', '/home/amti/AiResearch/agent-memory/Active/scripts/agent-message-board.py')
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 
 print(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] Pi-Bolt Kanban Scanner started")
+
+# --- Project Registry Validation ---
+def load_active_projects():
+    """Parse registry.md and return dict of project_id -> status (active/archived)"""
+    registry_path = Path('/home/amti/AiResearch/agent-memory/Active/projects/registry.md')
+    if not registry_path.exists():
+        print(f"  WARNING: Registry not found at {registry_path}")
+        return {}
+    
+    content = registry_path.read_text()
+    # Find all project entries with ID and Status
+    projects = {}
+    # Match project sections: ### name followed by - **ID**: `...` and - **Status**: ...
+    # Pattern: ### <name>\n...\n- **ID**: \`<id>\`\n...\n- **Status**: <status>
+    for match in re.finditer(r'###\s+([^\n]+)\n(?:.*?\n)*?- \*\*ID\*\*: `([^`]+)`\n(?:.*?\n)*?- \*\*Status\*\*: (\w+)', content):
+        name = match.group(1).strip()
+        pid = match.group(2).strip()
+        status = match.group(3).strip().lower()
+        projects[pid] = status
+    return projects
+
+active_projects = load_active_projects()
+print(f"Loaded {len(active_projects)} projects from registry: {list(active_projects.keys())}")
+
+def validate_projects(project_list, context, task_id):
+    """Validate that all projects exist and are active. Returns (valid, error_msg)"""
+    if not active_projects:
+        print(f"  WARNING: No active projects loaded from registry, skipping validation for {context}")
+        return True, None
+    
+    # Handle ruamel.yaml CommentedSeq and other types, including nested structures
+    def flatten_projects(obj):
+        """Recursively flatten nested sequences to extract strings"""
+        result = []
+        if obj is None:
+            return result
+        if isinstance(obj, str):
+            return [obj]
+        if isinstance(obj, dict):
+            return result
+        try:
+            for item in obj:
+                result.extend(flatten_projects(item))
+        except (TypeError, ValueError):
+            pass
+        return result
+    
+    flat_projects = flatten_projects(project_list)
+    
+    for project in flat_projects:
+        if project not in active_projects:
+            return False, f"REJECTED: {task_id} - project '{project}' not found in active registry"
+        if active_projects[project] == 'archived':
+            return False, f"REJECTED: {task_id} - project '{project}' is archived"
 
 conn = sqlite3.connect('/home/amti/AiResearch/TaskNotes/Messages/messages.db')
 cursor = conn.cursor()
@@ -46,6 +103,16 @@ for prop_file in sorted(proposals_dir.glob('*.md')):
     
     if not projects:
         print(f"  REJECTED: {task_id} - no projects field")
+        archive_dir = Path('/home/amti/AiResearch/agent-memory/Archive/proposals/rejected')
+        archive_dir.mkdir(parents=True, exist_ok=True)
+        archive_file = archive_dir / prop_file.name
+        prop_file.rename(archive_file)
+        continue
+    
+    # Validate projects against registry
+    valid, error_msg = validate_projects(projects, 'proposal', task_id)
+    if not valid:
+        print(f"  {error_msg}")
         archive_dir = Path('/home/amti/AiResearch/agent-memory/Archive/proposals/rejected')
         archive_dir.mkdir(parents=True, exist_ok=True)
         archive_file = archive_dir / prop_file.name
@@ -122,9 +189,17 @@ for f in sorted(Path('/home/amti/AiResearch/TaskNotes/Tasks').glob('*.md')):
     assignees = fm.get('assignees', [])
     title = fm.get('title', '')
     task_id = fm.get('id', '')
+    task_projects = fm.get('projects', [])
     
     if not isinstance(assignees, list):
         assignees = []
+    if not isinstance(task_projects, list):
+        task_projects = []
+    
+    # Validate task projects against registry
+    valid, error_msg = validate_projects(task_projects, 'task', task_id)
+    if not valid:
+        print(f"  WARNING: {error_msg}")
     
     # Auto-assign unassigned tasks
     if status in {'proposition', 'planning', 'in-progress', 'verification'} and not assignees:
@@ -146,8 +221,8 @@ for f in sorted(Path('/home/amti/AiResearch/TaskNotes/Tasks').glob('*.md')):
         yaml.dump(fm, stream)
         new_fm = stream.getvalue()
         s = f"---\n{new_fm}---{s[fm_match.end():]}"
-        with open(task_file, 'w') as f:
-            f.write(s)
+        with open(f, 'w') as f_handle:
+            f_handle.write(s)
         assignees = [new_assignee]
         print(f"  Auto-assigned {task_id} to {new_assignee}")
     
