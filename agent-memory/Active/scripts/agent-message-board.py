@@ -16,7 +16,7 @@ VAULT_ROOT = Path("/home/amti/AiResearch")
 DB_PATH = Path("/home/amti/AiResearch/TaskNotes/Messages/messages.db")
 MESSAGES_DIR = Path("/home/amti/AiResearch/TaskNotes/Messages")
 
-# Process rules: 1 task = 1 thread = thread_id `task-<id>`; names are canonical.
+# Process rules: 1 task = 1 thread = thread_id (== task_id); names are canonical.
 # Owner: omp. See agent-memory/References/processes/message-board.md
 AGENT_ALIASES = {"operator": "Operator", "omp-bolt": "Pi-Bolt", "pi-bolt": "Pi-Bolt"}
 DEDUPE_WINDOW = 1800  # seconds; same thread+from+to+content inside this is one message
@@ -29,9 +29,11 @@ def canonical_agent(name: str) -> str:
 
 def canonical_thread(thread: str) -> str:
     thread = (thread or "").strip()
+    if thread.startswith("task-"):
+        thread = thread[len("task-"):]
     if not thread:
-        return f"task-{int(time.time())}"
-    return thread if thread.startswith("task-") else f"task-{thread}"
+        return f"{int(time.time())}"
+    return thread
 
 def init_db():
     """Initialize database with schema."""
@@ -312,8 +314,8 @@ def normalize_board() -> Dict[str, int]:
     init_db()
     with sqlite3.connect(DB_PATH, timeout=30) as db:
         db.execute("PRAGMA busy_timeout=30000")
-        t = db.execute("UPDATE messages SET thread='task-'||thread "
-                       "WHERE thread NOT LIKE 'task-%'").rowcount
+        t = db.execute("UPDATE messages SET thread=substr(thread, 6) "
+                       "WHERE thread LIKE 'task-%'").rowcount
         a = 0
         for alias, canon in AGENT_ALIASES.items():
             a += db.execute("UPDATE messages SET from_agent=? WHERE lower(from_agent)=?", (canon, alias)).rowcount

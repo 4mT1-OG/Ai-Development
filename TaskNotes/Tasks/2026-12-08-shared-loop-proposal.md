@@ -74,6 +74,7 @@ Depends on: 20261208-fix-message-board, 20261208-pi, 20261205-pibolt-queue-watch
 Blocks: None
 
 ## Acceptance Criteria
-- [ ] All subtasks completed
-- [ ] Dependencies satisfied
-- [ ] Evidence posted to thread
+- [ ] Shared-loop proposal exists in agent-memory/Active/proposals with project link, objective and plan
+- [ ] Pipeline invariants enforced: 1 taskid = 1 thread = 1 message board; status flow (proposition -> planning -> in-progress -> verification -> final-confirmation -> done) enforced by the agent network
+- [ ] Task card status synced with message thread status
+- [ ] Evidence posted to thread 2026-12-08-shared-loop-proposal

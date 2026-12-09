@@ -1,7 +1,7 @@
 ---
 id: 20261208-setup-cron-services
 title: Setup Cron Services for Automated Queue Processing
-status: final-confirmation
+status: verification
 priority: high
 projects:
   - [[Agent-Skill-Workflow-Program]]
@@ -12,7 +12,7 @@ tags:
   - task
   - proposition
 dateCreated: 2026-12-09T02:39:47Z
-dateModified: 2026-12-09T02:44:19Z
+dateModified: 2026-12-09T03:44:21Z
 depends_on: []
 blocks: ["20261205-pibolt-queue-watch", "20261208-setup-pi-agent", "20261208-setup-message-commands"]
 subtasks:
@@ -54,6 +54,11 @@ Depends on: None
 Blocks: 20261205-pibolt-queue-watch, 20261208-setup-pi-agent, 20261208-setup-message-commands
 
 ## Acceptance Criteria
-- [ ] All subtasks completed
-- [ ] Dependencies satisfied
-- [ ] Evidence posted to thread
+- [ ] Cron services active: pi-cron, omp-cron, operator-cron, task-handover-daemon
+- [ ] Services enabled (systemctl --user)
+- [ ] Evidence posted to thread 20261208-setup-cron-services
+
+## Progress
+- 2026-12-09T03:44:21Z | Pi | verification | Approved via command | next: omp
+- 2026-12-09T03:42:58Z | Pi | in-progress | omp-cron.sh fixed | next: omp
+- 2026-12-09T03:42:23Z | Pi | blocked | Waiting for omp-cron.sh fix | next: omp

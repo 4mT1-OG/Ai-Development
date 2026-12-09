@@ -43,7 +43,9 @@ agent = module.canonical_agent(sys.argv[1])
 
 print(f'[{time.strftime("%Y-%m-%d %H:%M:%S")}] {agent} Cron: checking board')
 
-conn = sqlite3.connect('/home/amti/AiResearch/TaskNotes/Messages/messages.db')
+conn = sqlite3.connect('/home/amti/AiResearch/TaskNotes/Messages/messages.db', timeout=30)
+conn.execute("PRAGMA journal_mode=WAL")
+conn.execute("PRAGMA busy_timeout=30000")
 conn.row_factory = sqlite3.Row
 cursor = conn.cursor()
 cursor.execute(
@@ -248,7 +250,7 @@ for (raw_thread,) in threads:
     if agent not in assignees and agent != next_agent:
         continue
 
-    thread = 'task-' + task_id
+    thread = task_id
     title = fm.get('title') or task_id
     subtasks = fm.get('subtasks') or []
     sig = state_sig(task_id, status, next_agent)
@@ -304,14 +306,23 @@ for (raw_thread,) in threads:
                  f'STATE: [{sig}]', 'high')
 
     elif status == 'in-progress':
-        ready = next((s for s in subtasks if s.get('status') in ('pending', 'in-progress')), None)
-        target = (module.canonical_agent((ready.get('assignees') or ['Pi-Bolt'])[0])
-                  if ready else (assignees[0] if assignees else 'Pi-Bolt'))
-        post(target, thread,
-             f'ACTION REQUIRED: {title} ({task_id}) is in-progress.\n'
-             f'Execute the next ready subtask, record evidence, then post /done <subtask_id> <evidence> '
-             f'and set status: verification, assignees: [omp].\n'
-             f'STATE: [{sig}]', 'normal')
+        # Check if all subtasks are done - advance to verification
+        incomplete = [s for s in subtasks if s.get('status') != 'done']
+        evidence = has_done_evidence(thread)
+        if subtasks and not incomplete and evidence:
+            set_fields(task_id, 'verification', ['omp'], 'Operator')
+            post('omp', thread,
+                 f'ALL SUBTASKS DONE: {title}\n\nAll subtasks completed with /done evidence. '
+                 f'Moving to verification for OMP review.\nSTATE: [{sig}]', 'high')
+        else:
+            ready = next((s for s in subtasks if s.get('status') in ('pending', 'in-progress')), None)
+            target = (module.canonical_agent((ready.get('assignees') or ['Pi-Bolt'])[0])
+                      if ready else (assignees[0] if assignees else 'Pi-Bolt'))
+            post(target, thread,
+                 f'ACTION REQUIRED: {title} ({task_id}) is in-progress.\n'
+                 f'Execute the next ready subtask, record evidence, then post /done <subtask_id> <evidence> '
+                 f'and set status: verification, assignees: [omp].\n'
+                 f'STATE: [{sig}]', 'normal')
 
     elif status == 'verification' and agent == 'omp':
         incomplete = [s for s in subtasks if s.get('status') != 'done']

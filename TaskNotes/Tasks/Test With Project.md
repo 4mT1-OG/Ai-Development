@@ -65,6 +65,6 @@ Depends on: 20261205-pibolt-queue-watch
 Blocks: None
 
 ## Acceptance Criteria
-- [ ] All subtasks completed
-- [ ] Dependencies satisfied
-- [ ] Evidence posted to thread
+- [ ] Test fixture identified for archive; project link present
+- [ ] Test data preserved
+- [ ] Evidence posted to thread test-with-project

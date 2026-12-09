@@ -70,6 +70,6 @@ Depends on: 20261208-fix-message-board, 20261208-pi
 Blocks: 20261208-skill
 
 ## Acceptance Criteria
-- [ ] All subtasks completed
-- [ ] Dependencies satisfied
-- [ ] Evidence posted to thread
+- [ ] Ownership defined for vault areas (TaskNotes, agent-memory, scripts, projects)
+- [ ] Vault structure, plugins and cross-links documented
+- [ ] Evidence posted to thread 20261208-obsidian

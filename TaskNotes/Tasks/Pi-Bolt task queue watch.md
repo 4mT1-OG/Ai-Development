@@ -74,6 +74,6 @@ Depends on: 20261208-setup-cron-services
 Blocks: 2026-12-08-shared-loop-proposal, 20261208-agent, 20261208-fix-message-board, 20261208-obsidian, 20261208-pi, 20261208-skill, test-archive, test-with-project, 2026-12-08-opencode-reintegration
 
 ## Acceptance Criteria
-- [ ] All subtasks completed
-- [ ] Dependencies satisfied
-- [ ] Evidence posted to thread
+- [ ] Scanner service timer active (pibolt-kanban-scanner.timer, every 30 min)
+- [ ] Scanner loop terminates (no infinite loop)
+- [ ] Evidence posted to thread 20261205-pibolt-queue-watch

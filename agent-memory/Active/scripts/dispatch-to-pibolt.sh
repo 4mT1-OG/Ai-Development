@@ -25,7 +25,7 @@ msg_id = module.send_message(
     from_agent='omp',
     to_agent='Pi-Bolt',
     content=f'TASK ASSIGNMENT: {TASK_TITLE}\n\nDescription: {TASK_DESCRIPTION}\n\nTask ID: {TASK_ID}\nPriority: {PRIORITY}\n\nPlease execute this task and report progress via message board.',
-    thread=f'task-{TASK_ID}',
+    thread=TASK_ID,
     priority='high'
 )
 print(f'Dispatched task {TASK_ID}: {msg_id}')

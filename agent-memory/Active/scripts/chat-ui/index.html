@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Message Channels</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0; padding: 20px; background: #1a1a2e; color: #eee;
+            min-height: 100vh;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        h1 { color: #00d9ff; margin-bottom: 20px; }
+        
+        .channel-selector {
+            background: #16213e; padding: 15px; border-radius: 8px; margin-bottom: 20px;
+            display: flex; gap: 15px; align-items: center; flex-wrap: wrap;
+        }
+        .channel-selector select {
+            background: #0f3460; color: #eee; border: 1px solid #00d9ff;
+            padding: 8px 12px; border-radius: 4px; font-size: 14px;
+        }
+        .channel-selector input {
+            background: #0f3460; color: #eee; border: 1px solid #00d9ff;
+            padding: 8px 12px; border-radius: 4px; font-size: 14px;
+        }
+        .channel-selector button {
+            background: #00d9ff; color: #1a1a2e; border: none;
+            padding: 8px 16px; border-radius: 4px; cursor: pointer; font-weight: bold;
+        }
+        .channel-selector button:hover { background: #00b8d9; }
+        
+        .chat-layout {
+            display: grid; grid-template-columns: 1fr 280px; gap: 20px;
+        }
+        @media (max-width: 900px) {
+            .chat-layout { grid-template-columns: 1fr; }
+        }
+        
+        .main-chat { background: #16213e; border-radius: 8px; display: flex; flex-direction: column; height: 600px; }
+        .chat-header {
+            background: #0f3460; padding: 15px; border-radius: 8px 8px 0 0;
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid #00d9ff33;
+        }
+        .chat-header h2 { margin: 0; color: #00d9ff; }
+        .agents-present { display: flex; gap: 8px; }
+        .agent-badge {
+            background: #00d9ff; color: #1a1a2e; padding: 4px 10px;
+            border-radius: 12px; font-size: 12px; font-weight: bold;
+        }
+        .agent-badge.me { background: #ffd700; }
+        
+        .messages-area { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+        .message {
+            background: #0f3460; border-radius: 8px; padding: 12px 16px;
+            border-left: 3px solid #00d9ff; animation: slideIn 0.2s ease;
+        }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .message.system { border-left-color: #ff6b6b; background: #2d1b1b; }
+        .message.command { border-left-color: #ffd700; background: #2d2d1b; }
+        .message.join { border-left-color: #4ecdc4; }
+        .message.leave { border-left-color: #ff6b6b; }
+        .msg-header { display: flex; gap: 10px; margin-bottom: 6px; font-size: 13px; }
+        .msg-from { font-weight: bold; color: #00d9ff; }
+        .msg-from.system { color: #ff6b6b; }
+        .msg-from.Pi { color: #4ecdc4; }
+        .msg-from.Pi-Bolt { color: #ffd700; }
+        .msg-from.omp { color: #ff6b6b; }
+        .msg-from.Operator { color: #c084fc; }
+        .msg-time { color: #888; font-size: 11px; }
+        .msg-content { white-space: pre-wrap; word-wrap: break-word; line-height: 1.5; }
+        .msg-content .cmd { color: #ffd700; font-family: monospace; }
+        
+        .input-area {
+            background: #0f3460; padding: 15px; border-radius: 0 0 8px 8px;
+            border-top: 1px solid #00d9ff33;
+        }
+        .input-row { display: flex; gap: 10px; }
+        .input-area input {
+            flex: 1; background: #1a1a2e; color: #eee; border: 1px solid #00d9ff;
+            padding: 12px 16px; border-radius: 24px; font-size: 14px; outline: none;
+        }
+        .input-area input:focus { border-color: #00d9ff; box-shadow: 0 0 0 2px #00d9ff33; }
+        .input-area button {
+            background: #00d9ff; color: #1a1a2e; border: none;
+            padding: 12px 24px; border-radius: 24px; cursor: pointer; font-weight: bold;
+        }
+        .input-area button:hover { background: #00b8d9; }
+        .input-area button:disabled { opacity: 0.5; cursor: not-allowed; }
+        
+        .sidebar {
+            background: #16213e; border-radius: 8px; padding: 15px; height: 600px; overflow-y: auto;
+        }
+        .sidebar h3 { color: #00d9ff; margin-top: 0; border-bottom: 1px solid #00d9ff33; padding-bottom: 10px; }
+        .channel-list { list-style: none; padding: 0; margin: 0; }
+        .channel-item {
+            background: #0f3460; border-radius: 6px; padding: 10px 12px; margin-bottom: 8px;
+            cursor: pointer; transition: background 0.2s; border: 1px solid transparent;
+        }
+        .channel-item:hover, .channel-item.active { background: #00d9ff22; border-color: #00d9ff; }
+        .channel-name { font-weight: bold; color: #eee; }
+        .channel-meta { font-size: 11px; color: #888; margin-top: 4px; }
+        
+        .status { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; }
+        .status.online { background: #4ecdc4; }
+        .status.offline { background: #888; }
+        
+        .toast { position: fixed; bottom: 20px; right: 20px; background: #0f3460; border: 1px solid #00d9ff; padding: 12px 20px; border-radius: 8px; z-index: 1000; display: none; }
+        .toast.show { display: block; animation: slideIn 0.3s; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 Agent Message Channels</h1>
+        
+        <div class="channel-selector">
+            <label>Channel: </label>
+            <select id="channelSelect">
+                <option value="">-- Select a task channel --</option>
+            </select>
+            <input type="text" id="agentName" placeholder="Your agent name (Pi, Pi-Bolt, omp, Operator...)" value="Operator">
+            <button id="joinBtn">Join Channel</button>
+            <button id="refreshChannels" style="background: #4ecdc4;">🔄 Refresh</button>
+        </div>
+        
+        <div class="chat-layout">
+            <div class="main-chat">
+                <div class="chat-header">
+                    <h2 id="currentChannel">No channel joined</h2>
+                    <div class="agents-present" id="agentsPresent"></div>
+                </div>
+                <div class="messages-area" id="messagesArea"></div>
+                <div class="input-area">
+                    <div class="input-row">
+                        <input type="text" id="msgInput" placeholder="Type a message or /command (e.g., /done sub-001 Evidence...)" disabled>
+                        <button id="sendBtn" disabled>Send</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar">
+                <h3>📋 Active Channels</h3>
+                <ul class="channel-list" id="channelList"></ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="toast" id="toast"></div>
+    
+    <script>
+        const WS_URL = 'ws://127.0.0.1:8765/ws';
+        const HTTP_BASE = 'http://127.0.0.1:8765';
+        
+        let ws = null;
+        let currentChannel = null;
+        let currentAgent = 'Operator';
+        let channels = [];
+        
+        // DOM elements
+        const channelSelect = document.getElementById('channelSelect');
+        const agentName = document.getElementById('agentName');
+        const joinBtn = document.getElementById('joinBtn');
+        const refreshBtn = document.getElementById('refreshChannels');
+        const currentChannelEl = document.getElementById('currentChannel');
+        const agentsPresentEl = document.getElementById('agentsPresent');
+        const messagesArea = document.getElementById('messagesArea');
+        const channelList = document.getElementById('channelList');
+        const msgInput = document.getElementById('msgInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const toast = document.getElementById('toast');
+        
+        // ─── Helpers ──────────────────────────────────────────────
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+        
+        function formatTime(ts) {
+            const d = new Date(ts * 1000);
+            return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        }
+        
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        function renderMessage(msg) {
+            const div = document.createElement('div');
+            div.className = `message ${msg.type || 'message'}`;
+            
+            const fromClass = msg.from ? msg.from.toLowerCase().replace(/[^a-z]/g, '') : '';
+            const fromLabel = msg.from === 'system' ? '🔔 System' : 
+                             msg.from === 'Pi' ? '🧠 Pi' :
+                             msg.from === 'Pi-Bolt' ? '⚡ Pi-Bolt' :
+                             msg.from === 'omp' ? '🎯 OMP' :
+                             msg.from === 'Operator' ? '👤 Operator' : msg.from;
+            
+            let content = escapeHtml(msg.content || '');
+            // Highlight commands
+            content = content.replace(/(^\/done\s+\S+\s+.+)/gm, '<span class="cmd">$1</span>');
+            content = content.replace(/(^\/[a-z]+\s+.+)/gm, '<span class="cmd">$1</span>');
+            
+            div.innerHTML = `
+                <div class="msg-header">
+                    <span class="msg-from ${msg.from?.toLowerCase() || ''}">${fromLabel}</span>
+                    <span class="msg-time">${formatTime(msg.ts)}</span>
+                    ${msg.type && msg.type !== 'message' ? `<span style="color:#888;font-size:11px;">[${msg.type}]</span>` : ''}
+                </div>
+                <div class="msg-content">${content}</div>
+            `;
+            return div;
+        }
+        
+        function addMessage(msg) {
+            const el = renderMessage(msg);
+            messagesArea.appendChild(el);
+            messagesArea.scrollTop = messagesArea.scrollHeight;
+        }
+        
+        function renderAgents(agents) {
+            agentsPresentEl.innerHTML = '';
+            agents.forEach(a => {
+                const span = document.createElement('span');
+                span.className = `agent-badge ${a === currentAgent ? 'me' : ''}`;
+                span.textContent = a;
+                agentsPresentEl.appendChild(span);
+            });
+        }
+        
+        function renderChannels() {
+            channelList.innerHTML = '';
+            channels.forEach(c => {
+                const li = document.createElement('li');
+                li.className = `channel-item ${c.name === currentChannel ? 'active' : ''}`;
+                li.innerHTML = `
+                    <div class="channel-name">${c.name}</div>
+                    <div class="channel-meta">
+                        Task: ${c.task_id} | ${c.message_count} msgs | Agents: ${c.agents_present?.join(', ') || 'none'}
+                    </div>
+                `;
+                li.onclick = () => joinChannel(c.name.replace('task-', ''));
+                channelList.appendChild(li);
+            });
+        }
+        
+        // ─── WebSocket ────────────────────────────────────────────
+        function connectWS() {
+            if (ws && ws.readyState === WebSocket.OPEN) return;
+            
+            ws = new WebSocket(`ws://127.0.0.1:8765/ws?channel=${currentChannel}&agent=${currentAgent}`);
+            
+            ws.onopen = () => console.log('WS connected');
+            ws.onmessage = (event) => {
+                const data = JSON.parse(event.data);
+                if (data.type === 'history') {
+                    messagesArea.innerHTML = '';
+                    data.messages.forEach(addMessage);
+                    renderAgents(data.agents_present);
+                } else {
+                    addMessage(data);
+                }
+            };
+            ws.onclose = () => {
+                console.log('WS closed, reconnecting in 3s...');
+                setTimeout(connectWS, 3000);
+            };
+            ws.onerror = (e) => console.error('WS error:', e);
+        }
+        
+        // ─── Channel Management ───────────────────────────────────
+        async function loadChannels() {
+            try {
+                const res = await fetch(`${HTTP_BASE}/channels`);
+                const data = await res.json();
+                channels = data.channels || [];
+                renderChannels();
+                updateChannelSelect();
+            } catch (e) {
+                console.error('Failed to load channels:', e);
+            }
+        }
+        
+        function updateChannelSelect() {
+            channelSelect.innerHTML = '<option value="">-- Select a task channel --</option>';
+            channels.forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c.task_id;
+                opt.textContent = `${c.name} (${c.message_count} msgs)`;
+                channelSelect.appendChild(opt);
+            });
+        }
+        
+        async function joinChannel(taskId) {
+            if (!taskId) return;
+            currentChannel = taskId;
+            currentAgent = agentName.value.trim() || 'anonymous';
+            
+            // Update UI
+            const channel = channels.find(c => c.task_id === taskId);
+            currentChannelEl.textContent = channel ? `# ${channel.name}` : taskId;
+            channelSelect.value = taskId;
+            
+            // Enable input
+            msgInput.disabled = false;
+            sendBtn.disabled = false;
+            
+            // Connect WS
+            if (ws) ws.close();
+            connectWS();
+            
+            // Update channel list highlight
+            renderChannels();
+        }
+        
+        // ─── Events ───────────────────────────────────────────────
+        joinBtn.onclick = () => {
+            const taskId = channelSelect.value;
+            if (taskId) joinChannel(taskId);
+        };
+        
+        refreshBtn.onclick = loadChannels;
+        
+        sendBtn.onclick = () => {
+            const content = msgInput.value.trim();
+            if (!content || !ws || ws.readyState !== WebSocket.OPEN) return;
+            
+            ws.send(JSON.stringify({ type: 'message', content }));
+            msgInput.value = '';
+        };
+        
+        msgInput.onkeydown = (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendBtn.click();
+            }
+        };
+        
+        agentName.onchange = () => {
+            currentAgent = agentName.value.trim() || 'anonymous';
+            if (ws && ws.readyState === WebSocket.OPEN) {
+                // Reconnect with new name
+                ws.close();
+            }
+        };
+        
+        // ─── Init ──────────────────────────────────────────────────
+        loadChannels();
+        setInterval(loadChannels, 30000);
+    </script>
+</body>
+</html>

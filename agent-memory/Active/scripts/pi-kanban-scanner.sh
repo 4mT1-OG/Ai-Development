@@ -127,8 +127,7 @@ def scan_threads():
         db.close()
     threads = {}
     for mid, thread, fa, ta, st, title, ts in rows:
-        # Normalize thread spelling: omp automation uses 'task-<id>' while
-        # cards/older messages use '<id>' (process v4.2 says thread_id=task_id).
+        # Normalize legacy 'task-<id>' spelling to bare '<id>' (thread_id == task_id).
         key = thread[len("task-"):] if thread.startswith("task-") else thread
         th = threads.setdefault(key, {"messages": [], "to_pi": 0, "pi_replies": 0,
                                      "aliases": set()})

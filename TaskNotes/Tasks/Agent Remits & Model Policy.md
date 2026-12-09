@@ -65,6 +65,6 @@ Depends on: 20261208-pi
 Blocks: None
 
 ## Acceptance Criteria
-- [ ] All subtasks completed
-- [ ] Dependencies satisfied
-- [ ] Evidence posted to thread
+- [ ] Agent remits documented (agent-memory/References/agent-remits.md)
+- [ ] Model policy defined for each agent (omp, Pi, Pi-Bolt, OpenCode)
+- [ ] Evidence posted to thread 20261208-agent

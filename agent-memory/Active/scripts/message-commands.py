@@ -1,0 +1,392 @@
+#!/usr/bin/env python3
+"""message-commands - message-board command processor (DB-native).
+
+Implements the commands card 20261208-setup-message-commands exists for,
+replacing the legacy file-based process-message-commands.sh:
+  /done [sub-xxx] [evidence]   mark sender's subtask done; evidence REQUIRED
+                                (frozen rule: never mark done without evidence).
+                                When all subtasks are done the card moves to
+                                verification, assignees [omp], next_agent differs.
+  /blocked [reason]            record blocker in thread + notify omp; status unchanged.
+  /assign @agent               reassign sender's single subtask (agent must differ
+                                from every current assignee).
+  /status <status>             set card status (validated; never sets done).
+
+Card edits are indentation-agnostic frontmatter rewrites (handles both the vault's
+2-space block style and PyYAML column-0 style); the body is never touched; every
+action appends a ## Progress entry and posts the outcome to thread_id = task_id.
+Never marks a card done: final-confirmation/done is Operator-only (kanban-process 2.4).
+
+Usage:
+  message-commands.py --thread <task_id> [--dry-run]
+  message-commands.py --self-test
+"""
+
+import os
+import re
+import sys
+import time
+from pathlib import Path
+
+VAULT = Path("/home/amti/AiResearch")
+TASKS_DIR = VAULT / "TaskNotes" / "Tasks"
+SCRIPTS = VAULT / "agent-memory" / "Active" / "scripts"
+
+STATUSES = ["proposition", "planning", "in-progress", "verification",
+            "final-confirmation", "done"]
+DRY = os.environ.get("DRY_RUN") == "1" or "--dry-run" in sys.argv
+
+
+def load_module():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "agent_message_board", SCRIPTS / "agent-message-board.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+mb = load_module()
+
+# ------------------------------------------------------------------ card IO
+
+def card_path(task_id):
+    for p in sorted(TASKS_DIR.glob("*.md")):
+        m = re.match(r"^---\s*\n(.*?)\n---", p.read_text(), re.DOTALL)
+        if m and re.search(rf"(?m)^id:\s*{re.escape(task_id)}\s*$", m.group(1)):
+            return p
+    return None
+
+
+def split_card(path):
+    text = path.read_text()
+    m = re.match(r"^(---[ \t]*\n)(.*?)(\n---[ \t]*\n)(.*)$", text, re.DOTALL)
+    assert m, f"no frontmatter: {path}"
+    return m.group(1), m.group(2), m.group(3), m.group(4)
+
+
+def fget(fm, key):
+    m = re.search(rf"(?m)^{re.escape(key)}:\s*(.*)$", fm)
+    return m.group(1).strip() if m else None
+
+
+def subtask_span(fm, sub_id):
+    """(start, end, indent) of one subtask block; end = next '  - id:' or a
+    top-level key (column-0 word) or end of frontmatter."""
+    start = re.search(rf"(?m)^([ \t]*)- id:\s*{re.escape(sub_id)}\s*$", fm)
+    if not start:
+        return None, None, None
+    indent = start.group(1)
+    nxt = re.search(r"(?m)^[ \t]*- id:", fm[start.end():])
+    top = re.search(r"(?m)^[A-Za-z_][\w-]*:", fm[start.end():])
+    cands = [x for x in (nxt, top) if x]
+    end = start.end() + min(x.start() for x in cands) if cands else len(fm)
+    return start.start(), end, indent
+
+
+def subtask_block(fm, sub_id):
+    s, e, _ = subtask_span(fm, sub_id)
+    return (None, None, None) if s is None else (s, e, fm[s:e])
+
+
+def set_line(block, key, value):
+    """Set 'key: value' inside a block, preserving the key's existing indent."""
+    if re.search(rf"(?m)^[ \t]*{re.escape(key)}:", block):
+        return re.sub(rf"(?m)^([ \t]*){re.escape(key)}:.*$",
+                      lambda m: f"{m.group(1)}{key}: {value}", block, count=1)
+    indent = re.match(r"^([ \t]*)", block).group(1) + "  "
+    return block.rstrip("\n") + f"\n{indent}{key}: {value}\n"
+
+
+def list_items(block, key):
+    m = re.search(rf"(?m)^[ \t]*{re.escape(key)}:\s*\n((?:[ \t]*-[ \t]*.*\n?)+)", block)
+    if not m:
+        m2 = re.search(rf"(?m)^[ \t]*{re.escape(key)}:\s*\[(.*)\]", block)
+        if m2:
+            return [x.strip().strip("'\"") for x in m2.group(1).split(",") if x.strip()]
+        return []
+    return [re.sub(r"^[ \t]*-[ \t]*", "", ln).strip().strip("'\"")
+            for ln in m.group(1).splitlines() if ln.strip()]
+
+
+def replace_list(fm, key, items, indent="  "):
+    """Replace a block or inline list under key with a block list at indent."""
+    block_pat = rf"(?ms)^([ \t]*){re.escape(key)}:\s*\n(?:[ \t]*-[ \t]*.*\n?)+"
+    inline_pat = rf"(?m)^([ \t]*){re.escape(key)}:\s*\[.*\]"
+    new = "".join(f"{indent}- {it}\n" for it in items)
+    if re.search(block_pat, fm):
+        return re.sub(block_pat, lambda m: f"{m.group(1)}{key}:\n{new}", fm, count=1)
+    return re.sub(inline_pat, lambda m: f"{m.group(1)}{key}:\n{new}", fm, count=1)
+
+
+def iso_now():
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+
+def touch(path, fm, body):
+    fm = re.sub(r"(?m)^dateModified:.*$", f"dateModified: {iso_now()}", fm, count=1)
+    if not DRY:
+        path.write_text(f"---{fm}\n---\n{body}")
+    return fm
+
+
+def append_progress(path, fm, body, line):
+    entry = f"- {iso_now()} | {line}"
+    if "## Progress" in body:
+        body = body.replace("## Progress", f"## Progress\n{entry}", 1)
+    else:
+        body = body.rstrip() + f"\n\n## Progress\n{entry}\n"
+    if not DRY:
+        path.write_text(f"---{fm}\n---\n{body}")
+    return body
+
+# ------------------------------------------------------------------ parsing
+
+def parse_command(text):
+    for raw in text.splitlines():
+        m = re.match(r"^\s*/(done|blocked|assign|status)\b\s*(.*)$", raw.strip(), re.I)
+        if m:
+            return m.group(1).lower(), m.group(2).strip()
+    return None
+
+
+def all_subtask_ids(fm):
+    return re.findall(r"(?m)^[ \t]*- id:\s*(\S+)\s*$", fm)
+
+
+def subtask_owner_of(fm, sub_id):
+    _, _, block = subtask_block(fm, sub_id)
+    return list_items(block, "assignees") if block else []
+
+
+def subtask_status_of(fm, sub_id):
+    _, _, block = subtask_block(fm, sub_id)
+    if not block:
+        return None
+    m = re.search(r"(?m)^[ \t]*status:\s*(\S+)", block)
+    return m.group(1) if m else None
+
+# ------------------------------------------------------------------ actions
+
+def act_done(path, fm, body, task_id, sender, arg, thread):
+    sub_id = None
+    m = re.search(r"\b(sub-\d+)\b", arg)
+    if m:
+        sub_id = m.group(1)
+        arg = (arg[:m.start()] + arg[m.end():]).strip()
+    evidence = arg.strip()
+    if not evidence:
+        mb.send_message("system", sender,
+                        f"/done on {task_id} rejected: evidence required (frozen rule: "
+                        f"never mark done without evidence). Re-post as "
+                        f"`/done [sub-xxx] <evidence: paths/results>`.",
+                        thread=thread, priority="high",
+                        title=f"/done rejected: {task_id}")
+        return fm, body, "rejected-no-evidence"
+    if sub_id is None:
+        subs = [s for s in all_subtask_ids(fm) if sender in subtask_owner_of(fm, s)]
+        if len(subs) != 1:
+            mb.send_message("system", sender,
+                            f"/done on {task_id} needs an explicit subtask id: "
+                            f"your subtasks here are {subs or 'none'}.",
+                            thread=thread, title=f"/done ambiguous: {task_id}")
+            return fm, body, "rejected-ambiguous"
+        sub_id = subs[0]
+    owners = subtask_owner_of(fm, sub_id)
+    if sender not in owners:
+        mb.send_message("system", sender,
+                        f"/done on {task_id} rejected: {sender} is not an assignee of "
+                        f"{sub_id} (assignees: {owners}).",
+                        thread=thread, title=f"/done not-owner: {task_id}")
+        return fm, body, "rejected-not-owner"
+    if subtask_status_of(fm, sub_id) == "done":
+        return fm, body, "already-done"
+    s, e, block = subtask_block(fm, sub_id)
+    fm = fm[:s] + set_line(block, "status", "done") + fm[e:]
+    fm = touch(path, fm, body)
+    body = append_progress(path, fm, body,
+                           f"message-commands | {sub_id} done | /done by {sender} "
+                           f"evidence: {evidence[:170]}")
+    subs = all_subtask_ids(fm)
+    if subs and all(subtask_status_of(fm, x) == "done" for x in subs):
+        fm = re.sub(r"(?m)^status:.*$", "status: verification", fm, count=1)
+        fm = replace_list(fm, "assignees", ["omp"])
+        if mb.canonical_agent(fget(fm, "next_agent") or "") == "omp":
+            fm = re.sub(r"(?m)^next_agent:.*$", "next_agent: Operator", fm, count=1)
+        fm = touch(path, fm, body)
+        body = append_progress(path, fm, body,
+                               "message-commands | all subtasks done -> card verification, "
+                               "assignees [omp] (verify) | next: Operator")
+        mb.send_message("system", "omp",
+                        f"ALL SUBTASKS DONE: {task_id} moved to verification with evidence "
+                        f"({evidence[:120]}). OMP to verify against acceptance criteria.",
+                        thread=thread, priority="high", title=f"VERIFY: {task_id}")
+        return fm, body, "done+verification"
+    mb.send_message("system", "omp",
+                    f"/done accepted: {task_id} {sub_id} by {sender}. Evidence: {evidence[:170]}",
+                    thread=thread, priority="normal", title=f"/done: {task_id} {sub_id}")
+    return fm, body, "done"
+
+
+def act_blocked(path, fm, body, task_id, sender, arg, thread):
+    body = append_progress(path, fm, body,
+                           f"message-commands | blocked | /blocked by {sender}: "
+                           f"{arg[:200] or 'no reason given'}")
+    fm = touch(path, fm, body)
+    mb.send_message("system", "omp",
+                    f"BLOCKED: {task_id} by {sender}: {arg or 'no reason given'}. "
+                    f"Status unchanged; OMP to decide next action.",
+                    thread=thread, priority="high", title=f"BLOCKED: {task_id}")
+    return fm, body, "blocked"
+
+
+def act_assign(path, fm, body, task_id, sender, arg, thread):
+    m = re.search(r"@?(\S+)", arg)
+    if not m:
+        mb.send_message("system", sender, "/assign needs an agent name.",
+                        thread=thread, title=f"/assign invalid: {task_id}")
+        return fm, body, "rejected-no-agent"
+    target = mb.canonical_agent(m.group(1))
+    subs = [s for s in all_subtask_ids(fm) if sender in subtask_owner_of(fm, s)]
+    if len(subs) != 1:
+        mb.send_message("system", sender,
+                        f"/assign needs exactly one of your subtasks here; found {subs or 'none'}.",
+                        thread=thread, title=f"/assign ambiguous: {task_id}")
+        return fm, body, "rejected-ambiguous"
+    sub_id = subs[0]
+    owners = subtask_owner_of(fm, sub_id)
+    if target in owners:
+        return fm, body, "rejected-same-assignee"
+    s, e, block = subtask_block(fm, sub_id)
+    nb = replace_list(block, "assignees", [target])
+    nxt = re.search(r"(?m)^[ \t]*next_agent:\s*(\S+)", nb)
+    if nxt and mb.canonical_agent(nxt.group(1)) == target:
+        nb = re.sub(r"(?m)^([ \t]*)next_agent:.*$",
+                    lambda mm: f"{mm.group(1)}next_agent: {sender}", nb, count=1)
+    fm = fm[:s] + nb + fm[e:]
+    fm = touch(path, fm, body)
+    body = append_progress(path, fm, body,
+                           f"message-commands | {sub_id} reassigned {owners} -> [{target}] "
+                           f"(/assign by {sender}); next_agent differs from assignees")
+    mb.send_message("system", target,
+                    f"ASSIGNED: {task_id} {sub_id} -> {target} (was {owners}). "
+                    f"Execute, then post /done with evidence in this thread.",
+                    thread=thread, priority="high", title=f"ASSIGN: {task_id} {sub_id}")
+    return fm, body, "assigned"
+
+
+def act_status(path, fm, body, task_id, sender, arg, thread):
+    new = arg.strip().lower()
+    if new not in STATUSES:
+        mb.send_message("system", sender,
+                        f"/status rejected: '{new}' not in {STATUSES}.",
+                        thread=thread, title=f"/status invalid: {task_id}")
+        return fm, body, "rejected-invalid"
+    if new == "done":
+        mb.send_message("system", sender,
+                        "/status rejected: 'done' is Operator-only (kanban-process 2.4).",
+                        thread=thread, title=f"/status rejected: {task_id}")
+        return fm, body, "rejected-done-forbidden"
+    old = fget(fm, "status")
+    fm = re.sub(r"(?m)^status:.*$", f"status: {new}", fm, count=1)
+    fm = touch(path, fm, body)
+    body = append_progress(path, fm, body,
+                           f"message-commands | card status {old} -> {new} (/status by {sender})")
+    return fm, body, f"status->{new}"
+
+# ------------------------------------------------------------------ driver
+
+def process_thread(task_id, dry=False):
+    global DRY
+    DRY = DRY or dry
+    path = card_path(task_id)
+    if not path:
+        print(f"no card for {task_id}")
+        return []
+    _, fm, _, body = split_card(path)
+    rows = mb.get_thread_messages(task_id)
+    results = []
+    for row in rows:
+        cmd = parse_command(row.get("content") or "")
+        if not cmd:
+            continue
+        name, arg = cmd
+        sender = mb.canonical_agent(row.get("from_agent") or "")
+        print(f"  {row['id']}: /{name} by {sender}: {arg[:80]}")
+        fn = {"done": act_done, "blocked": act_blocked,
+              "assign": act_assign, "status": act_status}[name]
+        fm, body, r = fn(path, fm, body, task_id, sender, arg,
+                         mb.canonical_thread(task_id))
+        results.append((row["id"], name, r))
+    print(f"{'[DRY] ' if DRY else ''}processed {len(results)} command(s) on {task_id}: {results}")
+    return results
+
+
+FM_BLOCK = ("id: t1\nstatus: in-progress\nassignees:\n  - Pi\nnext_agent: omp\n"
+            "subtasks:\n  - id: sub-001\n    title: R\n    assignees:\n      - Pi\n"
+            "    next_agent: omp\n    depends_on: []\n    criteria: c\n    status: pending\n"
+            "  - id: sub-002\n    title: I\n    assignees:\n      - Pi-Bolt\n"
+            "    next_agent: omp\n    depends_on: []\n    criteria: c\n    status: pending\n")
+FM_PLAIN = ("id: t1\nstatus: final-confirmation\nassignees:\n- omp\nnext_agent: Operator\n"
+            "subtasks:\n- id: sub-001\n  title: R\n  assignees:\n  - Pi\n"
+            "  next_agent: omp\n  depends_on:\n  - x\n  criteria: c\n  status: done\n"
+            "- id: sub-002\n  title: I\n  assignees:\n  - Pi-Bolt\n"
+            "  next_agent: omp\n  depends_on: []\n  criteria: c\n  status: done\n")
+
+
+def self_test():
+    ok = fail = 0
+
+    def check(got, want, label):
+        nonlocal ok, fail
+        if got == want:
+            ok += 1
+        else:
+            fail += 1
+            print(f"FAIL {label}: got {got!r} want {want!r}")
+
+    for text, want in [
+        ("/done evidence: path/a.md", ("done", "evidence: path/a.md")),
+        ("blah\n/done sub-002 EVIDENCE: x.md\nmore", ("done", "sub-002 EVIDENCE: x.md")),
+        ("/blocked waiting on creds", ("blocked", "waiting on creds")),
+        ("/assign @Pi-Bolt", ("assign", "@Pi-Bolt")),
+        ("/status verification", ("status", "verification")),
+        ("no command here", None),
+        ("/unknown foo", None),
+    ]:
+        check(parse_command(text), want, f"parse {text!r}")
+    for label, fm in (("block-style", FM_BLOCK), ("column0-style", FM_PLAIN)):
+        check(all_subtask_ids(fm), ["sub-001", "sub-002"], f"{label} ids")
+        check(subtask_owner_of(fm, "sub-001"), ["Pi"], f"{label} owner sub-001")
+        check(subtask_owner_of(fm, "sub-002"), ["Pi-Bolt"], f"{label} owner sub-002")
+        check(subtask_status_of(fm, "sub-002"), "pending" if label == "block-style" else "done",
+              f"{label} status sub-002")
+        s, e, blk = subtask_block(fm, "sub-001")
+        check(bool(re.search(r"(?m)^[ \t]*status: done$", set_line(blk, "status", "done"))),
+              True, f"{label} set_line")
+        check(subtask_block(fm, "sub-009"), (None, None, None), f"{label} missing block")
+        indented = re.match(r"^([ \t]*)", blk).group(1)
+        check(set_line(blk, "status", "done").splitlines()[-1].startswith(indented) or
+              bool(re.search(r"(?m)^" + re.escape(indented) + r"status: done", set_line(blk, "status", "done"))),
+              True, f"{label} indent preserved")
+    fm2 = replace_list(FM_PLAIN, "assignees", ["omp"])
+    check(list_items(fm2, "assignees"), ["omp"], "replace_list column0")
+    fm3 = replace_list(FM_BLOCK, "assignees", ["omp"])
+    check(list_items(fm3, "assignees"), ["omp"], "replace_list block")
+    check(list_items(FM_BLOCK, "depends_on"), [], "empty inline list")
+    print(f"self-test: {ok} passed, {fail} failed")
+    return 0 if fail == 0 else 1
+
+
+def main(argv):
+    if "--self-test" in argv:
+        return self_test()
+    if "--thread" in argv:
+        process_thread(argv[argv.index("--thread") + 1])
+        return 0
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

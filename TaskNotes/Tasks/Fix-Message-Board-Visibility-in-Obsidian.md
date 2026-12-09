@@ -67,6 +67,7 @@ Depends on: 20261208-setup-message-commands
 Blocks: 20261208-obsidian, 2026-12-08-shared-loop-proposal
 
 ## Acceptance Criteria
-- [ ] All subtasks completed
-- [ ] Dependencies satisfied
-- [ ] Evidence posted to thread
+- [ ] Message board views use task list (sorted by thread, then dateCreated) in TaskNotes/Views/message-board.base
+- [ ] Message board filter uses tags task and excludes archived messages
+- [ ] Live message exchange visible per task without clicking into individual messages
+- [ ] Evidence posted to thread 20261208-fix-message-board

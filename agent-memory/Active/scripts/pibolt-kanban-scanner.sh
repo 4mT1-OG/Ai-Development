@@ -53,7 +53,7 @@ for prop_file in sorted(proposals_dir.glob('*.md')):
         continue
     
     # Check if already ingested
-    thread_id = f'task-{task_id}'
+    thread_id = task_id
     cursor.execute('SELECT COUNT(*) FROM messages WHERE thread = ?', (thread_id,))
     if cursor.fetchone()[0] > 0:
         print(f"  Already ingested: {task_id}")
@@ -96,7 +96,7 @@ subtasks: []
     msg_id = module.send_message(
         from_agent='omp',
         to_agent='Pi-Bolt',
-        content=f'NEW PROPOSITION ASSIGNED: {title}\n\nTask ID: {task_id}\nStatus: proposition\n\nPlease review this proposition and move to planning phase.\nYour responsibilities:\n1. Review the proposal\n2. Create execution plan with atomic subtasks\n3. Move task to "planning" status\n4. Coordinate with Pi for implementation if needed\n\nTask thread: task-{task_id}',
+        content=f'NEW PROPOSITION ASSIGNED: {title}\n\nTask ID: {task_id}\nStatus: proposition\n\nPlease review this proposition and move to planning phase.\nYour responsibilities:\n1. Review the proposal\n2. Create execution plan with atomic subtasks\n3. Move task to "planning" status\n4. Coordinate with Pi for implementation if needed\n\nTask thread: {task_id}',
         thread=thread_id,
         priority='high'
     )
@@ -175,7 +175,7 @@ for task in actionable:
     
     print(f"Processing: {task['title']} ({task['task_id']})")
     
-    thread_id = f'task-{task["task_id"]}'
+    thread_id = task["task_id"]
     
     # Check recent messages to avoid spam
     cursor.execute('''
@@ -195,7 +195,7 @@ for task in actionable:
         msg_id = module.send_message(
             from_agent='omp',
             to_agent='Pi-Bolt',
-            content=f'NEW PROPOSITION ASSIGNED: {task["title"]}\n\nTask ID: {task["task_id"]}\nStatus: proposition\n\nPlease review this proposition and move to planning phase.\nYour responsibilities:\n1. Review the proposal\n2. Create execution plan with atomic subtasks\n3. Move task to "planning" status\n4. Coordinate with Pi for implementation if needed\n\nTask thread: task-{task["task_id"]}',
+            content=f'NEW PROPOSITION ASSIGNED: {task["title"]}\n\nTask ID: {task["task_id"]}\nStatus: proposition\n\nPlease review this proposition and move to planning phase.\nYour responsibilities:\n1. Review the proposal\n2. Create execution plan with atomic subtasks\n3. Move task to "planning" status\n4. Coordinate with Pi for implementation if needed\n\nTask thread: {task["task_id"]}',
             thread=thread_id,
             priority='high'
         )

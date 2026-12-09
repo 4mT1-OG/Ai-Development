@@ -69,6 +69,6 @@ Depends on: 20261205-pibolt-queue-watch, 20261208-pi
 Blocks: None
 
 ## Acceptance Criteria
-- [ ] All subtasks completed
-- [ ] Dependencies satisfied
-- [ ] Evidence posted to thread
+- [ ] OpenCode reintegration implemented (agent network communication with OpenCode)
+- [ ] Project link, objective and plan present
+- [ ] Evidence posted to thread 2026-12-08-opencode-reintegration

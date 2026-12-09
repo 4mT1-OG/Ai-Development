@@ -67,6 +67,6 @@ Depends on: 20261208-setup-cron-services
 Blocks: 20261208-pi, 20261208-setup-message-commands
 
 ## Acceptance Criteria
-- [ ] All subtasks completed
-- [ ] Dependencies satisfied
-- [ ] Evidence posted to thread
+- [ ] Pi agent configured (settings, skills, extensions) for research tasks
+- [ ] Research tasks assignable to Pi
+- [ ] Evidence posted to thread 20261208-setup-pi-agent

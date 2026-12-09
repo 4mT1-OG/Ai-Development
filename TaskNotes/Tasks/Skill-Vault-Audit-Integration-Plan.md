@@ -69,6 +69,6 @@ Depends on: 20261208-obsidian, 20261208-pi
 Blocks: None
 
 ## Acceptance Criteria
-- [ ] All subtasks completed
-- [ ] Dependencies satisfied
-- [ ] Evidence posted to thread
+- [ ] Audit plan with proof tests (TST-...) defined for skills
+- [ ] Vault skill library indexed
+- [ ] Evidence posted to thread 20261208-skill

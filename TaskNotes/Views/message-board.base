@@ -6,9 +6,29 @@ filters:
 views:
   - type: tasknotesTaskList
     name: Message Board
+    sort:
+      - property: thread
+        direction: ASC
+      - property: dateCreated
+        direction: ASC
   - type: tasknotesTaskList
     name: By Thread
+    sort:
+      - property: thread
+        direction: ASC
+      - property: dateCreated
+        direction: ASC
   - type: tasknotesTaskList
     name: By Agent
+    sort:
+      - property: thread
+        direction: ASC
+      - property: dateCreated
+        direction: ASC
   - type: tasknotesTaskList
     name: View
+    sort:
+      - property: thread
+        direction: ASC
+      - property: dateCreated
+        direction: ASC

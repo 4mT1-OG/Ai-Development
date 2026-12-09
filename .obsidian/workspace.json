@@ -30,7 +30,7 @@
               "type": "bases",
               "state": {
                 "file": "TaskNotes/Views/message-board.base",
-                "viewName": "By Thread"
+                "viewName": "View"
               },
               "pinned": true,
               "icon": "tasknotes-simple",
@@ -105,8 +105,7 @@
               "title": "kanban-process"
             }
           }
-        ],
-        "currentTab": 6
+        ]
       }
     ],
     "direction": "vertical"
@@ -208,7 +207,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "agent-memory/References/processes/kanban-process.md",
+                "file": "TaskNotes/Views/kanban-default.base",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -256,7 +255,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "agent-memory/References/processes/kanban-process.md",
+                "file": "TaskNotes/Views/kanban-default.base",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -281,7 +280,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "agent-memory/References/processes/kanban-process.md",
+                "file": "TaskNotes/Views/kanban-default.base",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -319,43 +318,44 @@
       "new-3d-graph:Open 3d graph": false
     }
   },
-  "active": "197a28132b15aa86",
+  "active": "45b725e49bced9eb",
   "lastOpenFiles": [
+    "agent-memory/Active/scripts/__pycache__/message-channel-server.cpython-313.pyc",
+    "agent-memory/Active/scripts/__pycache__/agent-cron.cpython-313.pyc.140608534154128",
+    "scripts/stress-handoff-orchestrator.py",
+    "scripts/stress-task-factory.py",
+    "scripts/stress-test-harness.py",
+    "TaskNotes/Messages/msg-1796788364488-b2668696.md",
+    "TaskNotes/Messages/msg-1796788364442-f6dcd57f.md",
     "TaskNotes/Messages/messages.db-shm",
     "TaskNotes/Messages/messages.db-wal",
-    "TaskNotes/Messages/msg-1796785067530-00fbca50.md",
-    "TaskNotes/Messages/msg-1796785067497-48a90276.md",
-    "agent-memory/Active/scripts/process-message-commands.py",
-    "TaskNotes/Views/kanban-default.base",
     "TaskNotes/Views/message-board.base",
-    "agent-memory/Active/scripts/complete_subtask.py",
-    "agent-memory/Active/scripts/advance_pipeline.py",
-    "TaskNotes/Messages/msg-1796784259464-49bac942.md",
-    "TaskNotes/Messages/msg-1796784202281-f51c462e.md",
-    "TaskNotes/Messages/msg-1796784172388-98c3a5d3.md",
-    "TaskNotes/Tasks/2026-12-08-shared-loop-proposal.md",
+    "TaskNotes/Views/kanban-default.base",
+    "TaskNotes/Messages/msg-1796787669088-7ac22f08.md",
+    "TaskNotes/Messages/msg-1796787549795-b6c55340.md",
+    "scripts/__pycache__/agent-message-board.cpython-313.pyc",
+    "scripts/__pycache__",
+    "TaskNotes/Messages/msg-1796787499479-f5754a35.md",
+    "TaskNotes/Messages/msg-1796787465772-e5a75308.md",
+    "TaskNotes/Messages/msg-1796787459345-e66420cf.md",
+    "TaskNotes/Messages/msg-1796782003041-067a2b24.md",
+    "TaskNotes/Messages/msg-1796772050924-eefb62bd.md",
+    "TaskNotes/Messages/msg-1796779968389-c425e622.md",
+    "TaskNotes/Messages/msg-1796770321672-fcefa6f7.md",
+    "TaskNotes/Messages/msg-1796766314164-91156522.md",
+    "TaskNotes/Messages/msg-1796774205377-3ce07245.md",
+    "TaskNotes/Messages/msg-1796776147831-77672536.md",
+    "TaskNotes/Messages/msg-1796774083059-188ce412.md",
+    "TaskNotes/Messages/msg-1796752106081-ad188364.md",
+    "TaskNotes/Messages/msg-1796770746156-bebbc54e.md",
+    "TaskNotes/Messages/msg-1796781359136-be4df881.md",
     "TaskNotes/Messages/msg-1796784036706-2564c3b2.md",
-    "TaskNotes/Messages/msg-1796784012545-d732845d.md",
-    "TaskNotes/Messages/msg-1796783996048-b861b106.md",
-    "TaskNotes/Messages/msg-1796783993145-6065b7be.md",
-    "agent-memory/Active/projects/index.md",
-    "TaskNotes/Messages/msg-1796783989325-330962e1.md",
-    "TaskNotes/Messages/msg-1796783863981-88581f69.md",
-    "TaskNotes/Messages/msg-1796783852681-7431a035.md",
-    "TaskNotes/Messages/msg-1796783849018-99ec9e05.md",
-    "agent-memory/Active/scripts/__pycache__/agent-cron.cpython-313.pyc",
-    "TaskNotes/Messages/msg-1796783790718-1856b75b.md",
-    "TaskNotes/Messages/msg-1796783772030-2d5ae66c.md",
-    "TaskNotes/Messages/msg-1796783767043-4e79ae56.md",
-    "agent-memory/Active/scripts/fix_all_yaml.py",
-    "TaskNotes/Messages/msg-1796783670583-217046f1.md",
-    "agent-memory/Active/scripts/agent-message-board.py",
-    "agent-memory/References/agent-remits.md",
-    "TaskNotes/Messages/msg-1796783577564-827a7111.md",
-    "agent-memory/References/operation-guide.md",
-    "agent-memory/References/processes/kanban-process.md",
-    "TaskNotes/Messages/msg-1796783386649-d85ff86e.md",
-    "TaskNotes/Messages/msg-1796783386639-0586146b.md",
+    "TaskNotes/Messages/msg-1796765281184-0945f82b.md",
+    "TaskNotes/Messages/msg-1796771706740-ddcf745d.md",
+    "TaskNotes/Messages/msg-1796769209569-ddaddb52.md",
+    "TaskNotes/Messages/msg-1796781465536-5bcbf177.md",
+    "TaskNotes/Messages/msg-1796764860848-208e0f4e.md",
+    "TaskNotes/Messages/msg-1796770321676-9235547a.md",
     "agent-memory/Archive/skill-vendor-backups/archify/story/brand.svg",
     "agent-memory/References/skills/pi/archify/story/brand.svg",
     "agent-memory/Archive/Skill-Vendor-Backups/archify/story/brand.svg",

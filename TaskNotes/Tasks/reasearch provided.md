@@ -65,6 +65,5 @@ Depends on: 2026-12-08-shared-loop-proposal
 Blocks: None
 
 ## Acceptance Criteria
-- [ ] All subtasks completed
-- [ ] Dependencies satisfied
-- [ ] Evidence posted to thread
+- [ ] Research executed for the provided objective
+- [ ] Evidence posted to thread reasearch-provided

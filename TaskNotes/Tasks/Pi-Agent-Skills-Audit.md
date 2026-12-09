@@ -70,6 +70,6 @@ Depends on: 20261208-setup-pi-agent
 Blocks: 2026-12-08-shared-loop-proposal, 20261208-agent, 20261208-obsidian, 20261208-skill, 2026-12-08-opencode-reintegration
 
 ## Acceptance Criteria
-- [ ] All subtasks completed
-- [ ] Dependencies satisfied
-- [ ] Evidence posted to thread
+- [ ] Skills audited: archify, archify-pr available and functional
+- [ ] Audit findings recorded
+- [ ] Evidence posted to thread 20261208-pi
