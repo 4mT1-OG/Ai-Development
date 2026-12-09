@@ -5,7 +5,7 @@ description: Execution-support checklist for an assigned agent (not orchestrator
 
 # Team Utilisation (execution support; NOT orchestrator)
 
-**Role boundary (2026-12-09): OMP is the orchestrator/leader.** Antigravity (`agy`) is an execution/review sub-agent only. Antigravity MUST NOT dispatch, assign, prioritize, start/stop agent jobs, or change task ownership/status except the single task card it was explicitly assigned by OMP/Operator. If asked to orchestrate, defer to OMP.
+**Role boundary (2026-12-08): OMP is the orchestrator/leader.** OpenCode is an execution/review sub-agent only. OpenCode MUST NOT dispatch, assign, prioritize, start/stop agent jobs, or change task ownership/status except the single task card it was explicitly assigned by OMP/Operator. If asked to orchestrate, defer to OMP.
 
 ## When invoked by OMP/Operator (bounded execution)
 1. Read the assigned card under `AiResearch/TaskNotes/Tasks/` and recent messages (`AiResearch/TaskNotes/Messages/messages.db`) for read-only context.
@@ -17,7 +17,7 @@ description: Execution-support checklist for an assigned agent (not orchestrator
 ## Reference rules (for OMP)
 - One owner per task. No dispatch/re-dispatch when owner is running.
 - Priority: unblock (`in-progress` + `blocked_reason`) > `verification` > `ready-to-dispatch` > `planning` > `proposition`.
-- Pi = planning/research (read-only drafts). Pi-Bolt = execution. Antigravity (`agy`) = code/test execution and verification when assigned. OMP = orchestrate/dispatch/verify routing.
+- Pi = planning/research (read-only drafts). Pi-Bolt = execution. OpenCode = verify/integrate only when assigned. OMP = orchestrate/dispatch/verify routing.
 - Max **one** running job per agent type unless explicitly approved.
 - **Blocked is a flag inside `in-progress`**, not a status. Keep `status: in-progress`, set `blocked_reason`, and name the unblock owner in `next_agent`.
 - Update the card; do not create a new note.

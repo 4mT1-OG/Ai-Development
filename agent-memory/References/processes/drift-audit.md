@@ -2,7 +2,7 @@
 title: Drift Audit Process
 date: 2026-12-09
 status: active
-owner: antigravity
+owner: omp
 version: 2.1
 supersedes: Drift Audit Checklist v1 (archived 2026-12-09)
 ---
@@ -31,7 +31,8 @@ VAULT=/home/amti/AiResearch
 | Message board | `$VAULT/TaskNotes/Messages/messages.db` |
 | Pi config | `~/.pi/agent/settings.json` (`extensions`, `packages`) |
 | Pi-Bolt config | `~/.pi-bolt/agent/settings.json` (`skills[]` -> `References/skills/pi-bolt`) |
-| Antigravity config | `~/.gemini/antigravity-cli/settings.json`, `~/.gemini/config/` (`AGENTS.md`, `skills.json`, `mcp_config.json`) |
+| OpenCode config | `~/.config/opencode/` (`cli.json`, `opencode.json`, `service.json`, `skills/`) |
+| Antigravity config (optional) | `~/.gemini/antigravity-cli/settings.json`, `~/.gemini/config/` (`AGENTS.md`, `skills.json`, `mcp_config.json`) |
 | OMP config | `~/.omp/AGENTS.md` |
 | llama router | `127.0.0.1:9931` (on-demand) |
 | Backup | obsidian-git, hourly **while Obsidian is open** |
@@ -62,7 +63,8 @@ git -C "$VAULT" rev-parse --is-inside-work-tree
 test -d /home/amti/Hesa && echo "Hesa present (expected)"
 
 # live config targets only (skip ~/.pi/agent/{sessions,git,cache,*-bak})
-CONF="$HOME/.gemini/config/AGENTS.md $HOME/.gemini/config/skills.json $HOME/.gemini/antigravity-cli/settings.json \
+CONF="$HOME/.config/opencode/cli.json $HOME/.config/opencode/opencode.json $HOME/.config/opencode/service.json \
+$HOME/.gemini/config/AGENTS.md $HOME/.gemini/config/skills.json $HOME/.gemini/antigravity-cli/settings.json \
 $HOME/.pi/agent/settings.json $HOME/.omp/AGENTS.md $HOME/.omp/agent/skills \
 $HOME/.pi-bolt/agent/settings.json $HOME/.pi-bolt/agent/extensions"
 
@@ -104,6 +106,11 @@ for am in ~/.gemini/config/AGENTS.md ~/.omp/AGENTS.md; do
     | while read -r p; do test -e "$p" || echo "MISSING ($am) $p"; done
 done
 
+# OpenCode config files must exist
+for f in ~/.config/opencode/cli.json ~/.config/opencode/opencode.json ~/.config/opencode/service.json; do
+  test -f "$f" || echo "MISSING OpenCode config: $f"
+done
+
 # Antigravity skills.json entries must exist
 jq -r '.entries[].path' ~/.gemini/config/skills.json \
   | while read -r d; do test -d "$d" || echo "MISSING skills dir: $d"; done
@@ -111,7 +118,6 @@ jq -r '.entries[].path' ~/.gemini/config/skills.json \
 # every Pi-Bolt skill file must exist
 jq -r '.skills[]' ~/.pi-bolt/agent/settings.json \
   | while read -r f; do test -f "$f" || echo "MISSING $f"; done
-```
 
 Expected: no `MISSING` lines. (Ignore `Hesa` if the entry is explicitly marked legacy.)
 
@@ -122,7 +128,10 @@ S="$VAULT/agent-memory/References/skills"
 
 # every skill folder must have SKILL.md
 for d in "$S"/*/*/; do test -f "$d/SKILL.md" || echo "NO SKILL.md: $d"; done
-
+# OpenCode skills must have SKILL.md
+for d in ~/.config/opencode/skills/*/; do
+  test -f "$d/SKILL.md" || echo "NO SKILL.md: $d"
+done
 # Antigravity skills.json must resolve to the vault OMP skills
 for d in "$S"/OMP/*/; do n=$(basename "$d")
   test -f "$d/SKILL.md" || echo "MISSING vault OMP skill: $n"
@@ -131,7 +140,8 @@ grep -q "$S/OMP" ~/.gemini/config/skills.json \
   || echo "MISSING Antigravity skills.json pointer to $S/OMP"
 
 # loaded copies (OMP) and Antigravity skill sources must not carry stale paths
-for ld in "$S"/OMP ~/.omp/agent/skills; do
+# loaded copies (OMP) and Antigravity skill sources must not carry stale paths
+for ld in "$S"/OMP ~/.omp/agent/skills ~/.config/opencode/skills; do
   grep -RIn 'AgentMemory/\|\.pi-memory\|team-status\.sh' "$ld" --include='*.md' \
     --exclude='*bak*' || echo "PASS: no stale paths in $ld"
 done
@@ -142,7 +152,7 @@ echo "pi-bolt configured: $(jq '.skills | length' ~/.pi-bolt/agent/settings.json
 pi_bolt_skills=$(find "$S/pi-bolt" -mindepth 1 -maxdepth 1 -type d | wc -l)
 echo "pi-bolt registered: $pi_bolt_skills"
 
-Expected: all folders have `SKILL.md`; Antigravity `skills.json` points at `References/skills/OMP`; configured Pi-Bolt count = registry count; no skill exists only outside the registry.
+Expected: all folders have SKILL.md; Antigravity skills.json points at References/skills/OMP; OpenCode skills in ~/.config/opencode/skills/; configured Pi-Bolt count = registry count; no skill exists only outside the registry.
 
 ## E. Services & timers
 

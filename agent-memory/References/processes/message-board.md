@@ -34,9 +34,9 @@ Rules:
 
 ## 2. Identity
 
-- Canonical names: `omp`, `Pi`, `Pi-Bolt`, `Antigravity`, `Operator`, `system`, `agent-manager`.
+- Canonical names: `omp`, `Pi`, `Pi-Bolt`, `OpenCode`, `Operator`, `system`, `agent-manager`.
 - `canonical_agent()` fixes case and known typos on write (`operator` → `Operator`,
-  `omp-Bolt`/`pi-bolt` → `Pi-Bolt`, `antigravity`/`agy` → `Antigravity`). Do not add new spellings; fix the caller.
+  `omp-Bolt`/`pi-bolt` → `Pi-Bolt`, `opencode`/`open-code` → `OpenCode`). Do not add new spellings; fix the caller.
 - `to_agent` is the recipient who must act. It is not a CC list.
 
 ## 3. Message lifecycle

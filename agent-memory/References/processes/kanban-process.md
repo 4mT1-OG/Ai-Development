@@ -91,7 +91,7 @@ flowchart TD
   EXEC -->|Pi-Bolt: vault/file ops| EXEC_PB["Pi-Bolt executes"]
   EXEC -->|Pi: research/analysis| EXEC_PI["Pi executes"]
   EXEC -->|OMP: coordination| EXEC_OMP["OMP executes"]
-  EXEC -->|Antigravity: code implementation/tests| EXEC_AGY["Antigravity executes"]
+  EXEC -->|OpenCode: code implementation/tests| EXEC_OC["OpenCode executes"]
   EXEC_PB --> DONE1["done evidence"]
   EXEC_PI --> DONE1
   EXEC_OMP --> DONE1
@@ -123,7 +123,7 @@ flowchart TD
 | **Planning & Research** | Pi (primary) | OMP / Pi-Bolt | Kanban proposition | Atomic subtasks with `id`, `title`, `assignees`, `next_agent`, `depends_on`, `criteria`, `status` + project link |
 | **Plan Validation** | OMP (only) | - | Pi's plan | Approved plan or rejection with blockers |
 | **Subtask Creation** | OMP (only) | - | Approved plan | Subtask Kanban cards + Message threads |
-| **Execution** | Pi-Bolt (vault) / Pi (research) / OMP (coord) / Antigravity (code/tests) | Each other | Dispatched subtask | `done evidence` in message thread |
+| **Execution** | Pi-Bolt (vault) / Pi (research) / OMP (coord) / OpenCode (code/tests) | Each other | Dispatched subtask | `done evidence` in message thread |
 | **Verification** | OMP (framework) / Auto (simple) | - | Evidence + acceptance criteria | `verified` or rejection with gap |
 | **Final Confirmation** | Operator (only) | - | OMP verification pack | `done` to archive |
 
@@ -133,7 +133,7 @@ flowchart TD
 - **Pi-Agent** does planning & research; produces atomic subtasks with `depends_on`
 - **OMP validates plan**, creates subtasks, delegates to agents (parallel dispatch)
 - **Agents pull from queue** when `depends_on` met; log `done evidence` in message thread
-- **Antigravity (`agy`) handles code implementation and test subtasks** - sole assignee while working
+- **OpenCode (`opencode`) handles code implementation and test subtasks** - sole assignee while working
 - **OMP Verification Framework** (detailed below) validates evidence against acceptance criteria
 - **Parallel by default** - all ready subtasks dispatched simultaneously
 - **Message board** - single thread per task (thread_id = task_id), all communication logged
@@ -309,7 +309,7 @@ flowchart TD
 | **Pi-Bolt - proposition intake** | Confirm proposal is operator-created has clear aim and project link not already ingested. Check required task fields; create/reuse task/thread idempotently. Flag missing info rather than inventing it. | Set status to `planning`; assign Pi-agent; set different `next_agent`. Include proposal source and unanswered questions in thread. |
 | **Pi-agent - research and plan** | Check research supports plan; state assumptions and risks; split into atomic subtasks with owners distinct next_agents acceptance criteria and valid dependencies. Check for missing criteria and dependency cycles. Revise within limit. | Send plan to OMP for review. Keep in `planning`; assign OMP; set different `next_agent`. Include plan version and evidence or references in thread. |
 | **Implementing agent - subtask work** | Confirm task assigned to you and dependencies met. Implement only scoped subtask; run acceptance checks; inspect result; attach evidence. Fix failures within revision limit. | Set status to `verification`; assign OMP; set different `next_agent`. Post what changed checks run results and known limitations. |
-| **Antigravity (`agy`) - code implementation** | Confirm subtask is code/test implementation. Keep Antigravity as sole assignee while working. Implement changes; run tests; attach evidence (test output, diffs). Do not change acceptance criteria. | Set status to `verification`; assign OMP; set different `next_agent`. Post diffs, test results, known limitations in thread. |
+| **OpenCode (`opencode`) - code implementation** | Confirm subtask is code/test implementation. Keep OpenCode as sole assignee while working. Implement changes; run tests; attach evidence (test output, diffs). Do not change acceptance criteria. | Set status to `verification`; assign OMP; set different `next_agent`. Post diffs, test results, known limitations in thread. |
 | **OMP - plan review / verification** | For plan: check scope task breakdown ownership dependencies risks testability before approving. For implementation: independently compare evidence with every acceptance criterion; do not rely on implementer's self-check. | If passed: record verification move subtask to `done`. If not: record exact gaps set to `in-progress` assign implementer set different `next_agent`. |
 
 ---
@@ -437,7 +437,7 @@ flowchart TD
 
 **Known limitations (pre-existing):**
 - Only the first item of a block-style `assignees:` list is parsed, so multi-assignee cards route only to the first.
-- Agents are evaluated in order `Pi-Bolt -> Pi -> omp -> Operator -> Antigravity`; the first agent to post resets the thread idle timer, so later agents may skip the task in that cycle.
+- Agents are evaluated in order `Pi-Bolt -> Pi -> omp -> Operator -> OpenCode`; the first agent to post resets the thread idle timer, so later agents may skip the task in that cycle.
 - `Operator` is skipped until it has sent at least one message.
 - Handover messages are written `pending`; no process marks them read, so the board accrues rows at task-edit cadence.
 
@@ -459,7 +459,7 @@ flowchart TD
 
 ## 4. Simplified Agent RACI (CRON-Centric)
 
-| Action                          | Pi-Bolt   | Pi        | Antigravity | OMP       | Operator  |
+| Action                          | Pi-Bolt   | Pi        | OpenCode | OMP       | Operator  |
 | ------------------------------- | --------- | --------- | --------- | --------- | --------- |
 | CRON: Scan + detect + act       | -         | -         | -         | **Owner** | -         |
 | CRON: Auto-assign / re-dispatch | -         | -         | -         | **Owner** | -         |
@@ -475,7 +475,7 @@ flowchart TD
 | Agent cron (15min) task check   | **Owner** | **Owner** | **Owner** | **Owner** | **Owner** |
 | Agent cron: gated transitions   | **Owner** | -         | -         | **Owner** | -         |
 
-**Key shift**: OMP is the only "always-on" agent via CRON. Others pull work when ready. Antigravity (`agy`) is sole assignee for code/test subtasks.
+**Key shift**: OMP is the only "always-on" agent via CRON. Others pull work when ready. OpenCode (`opencode`) is sole assignee for code/test subtasks.
 
 **Handover daemon**: systemd-owned automation, not an agent. It posts once-per-state idle and completion notifications (`HANDOVER REQUEST`, `TASK READY FOR HANDOVER`, `COMPLETION HANDOVER`, `FINAL-CONFIRMATION READY`) and never changes task status. See §2.8.
 
@@ -507,7 +507,7 @@ next_agent: "omp"               # different agent for handoff
 subtasks:
   - id: "sub-001"
     title: "Add command parser"
-    assignees: ["Antigravity"]       # code implementation
+    assignees: ["OpenCode"]       # code implementation
     next_agent: "omp"
     depends_on: []              # no deps = dispatch immediately
     status: "dispatched"
@@ -560,7 +560,7 @@ subtasks:
 14. **After all criteria pass** - mark subtask `done`; store verification result evidence links reviewer in message thread
 15. **Revision limit: 2 passes** - agents self-revise at most twice before escalating
 16. **No silent goal/criteria changes** - OMP must approve any goal or criteria changes
-17. **Antigravity sole assignee** - for code/test subtasks; Antigravity cannot mark own work verified
+17. **OpenCode sole assignee** - for code/test subtasks; OpenCode cannot mark own work verified
 18. **Handover daemon (5min)** - notifies once per task state (`status|dateModified|next_agent`); notification-only, never changes status
 19. **Pi planning contract** - Pi plans with the goal skill (`/goal`); every subtask has `id`, `title`, `assignees`, `next_agent`, `depends_on`, `criteria`, `status`; OMP rejects incomplete plans
 
@@ -575,11 +575,11 @@ board_health:
   stalled: []
   unassigned: []
   blocked: []
-  utilization: {Pi-Bolt: 80%, Pi: 40%, Antigravity: 60%, OMP: 60%}
+  utilization: {Pi-Bolt: 80%, Pi: 40%, OpenCode: 60%, OMP: 60%}
   aging: {oldest_prop: "5m", oldest_plan: "12m"}
   alerts: []
 ```
 
 ---
 
-*Canonical process v4.17. OMP Cron-Service (5min) + Task Handover Daemon (5min) + Pi-Bolt Proposal Cron (30min) + Agent Task Cron (15min) are the heartbeats ensuring zero idle time. Antigravity config lives at ~/.gemini/antigravity-cli/ and ~/.gemini/config/.*
+*Canonical process v4.18. OMP Cron-Service (5min) + Task Handover Daemon (5min) + Pi-Bolt Proposal Cron (30min) + Agent Task Cron (15min) are the heartbeats ensuring zero idle time. OpenCode config lives at ~/.config/opencode/ and Antigravity config at ~/.gemini/antigravity-cli/ and ~/.gemini/config/.*

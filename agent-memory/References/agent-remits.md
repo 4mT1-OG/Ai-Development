@@ -16,7 +16,7 @@ source: TaskNotes/Tasks/Agent Remits & Model Policy.md
 | **Pi-Bolt**  | Vault Executor    | Execute vault/file operations, message board commands, subtasks                                                              |
 | **Pi**       | Research/Planning | Clarify goals, research, draft plans with atomic subtasks                                                                    |
 | **Operator** | Final Authority   | Approve/reject, canonical decisions, define projects                                                                         |
-| **Antigravity** | Implementation  | Primary coding agent (`agy`) for bounded code implementation, multistep development, and test subtasks assigned by OMP/Operator |
+| **OpenCode** | Implementation | Primary coding agent (`opencode`) for bounded code implementation, multistep development, and test subtasks assigned by OMP/Operator |
 
 ## Model Policy
 
@@ -27,7 +27,7 @@ source: TaskNotes/Tasks/Agent Remits & Model Policy.md
 ## Skill Ownership
 
 Each agent owns specific skills (see `References/skills/index.md`):
-- **OMP / Antigravity**: `team-utilisation`, `vault-review-extraction`, `work-handoff` (canonical source `References/skills/OMP/`; loaded by OMP at `~/.omp/agent/skills/` and by Antigravity via `~/.gemini/config/skills.json`)
+- **OMP / OpenCode**: `team-utilisation`, `vault-review-extraction`, `work-handoff` (canonical source `References/skills/OMP/`; loaded by OMP at `~/.omp/agent/skills/` and by OpenCode via `~/.config/opencode/skills/`)
 - **Pi-Bolt**: 9 Obsidian skills (`defuddle`, `json-canvas`, `knap`, `obsidian-*`, `ponytail`)
 - **Pi**: `archify`, `archify-pr`
 
