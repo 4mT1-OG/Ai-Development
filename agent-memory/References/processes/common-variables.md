@@ -8,7 +8,7 @@ version: 1.0
 
 # Common Variables for Process Documents
 
-This file defines canonical paths and variables used across all process documents in `agent-memory/References/processes/`. 
+This file defines canonical paths and variables used across all process documents in `agent-memory/References/processes/`.
 
 **Usage:** Include at the top of each process document:
 
@@ -252,21 +252,6 @@ SUBTASK_REQUIRED_FIELDS=(
 )
 ```
 
-## Message Board Constants
-
-```bash
-# Thread format
-THREAD_PREFIX="task-"
-
-# Deduplication window
-DEDUPE_WINDOW=1800  # 30 minutes
-
-# Message statuses
-MSG_STATUS_PENDING="pending"
-MSG_STATUS_READ="read"
-MSG_STATUS_DUPLICATE="duplicate"
-```
-
 ---
 
 ## Usage Examples
@@ -300,8 +285,4 @@ MESSAGE_DB = os.path.join(VAULT, "TaskNotes", "Messages", "messages.db")
 
 ---
 
-## Maintenance
-
-- Update this file when paths change
-- Keep in sync with `drift-audit.md` canonical topology
-- Run drift audit after changes: `bash agent-memory/References/processes/drift-audit.md`---
+- Run drift audit after changes: `bash agent-memory/References/processes/drift-audit.md`

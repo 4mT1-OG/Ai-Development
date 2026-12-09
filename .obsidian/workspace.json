@@ -43,12 +43,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "agent-memory/References/processes/project-process.md",
+                "file": "agent-memory/USER.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "project-process"
+              "title": "USER"
             }
           },
           {
@@ -278,14 +278,20 @@
       "new-3d-graph:Open 3d graph": false
     }
   },
-  "active": "197a28132b15aa86",
+  "active": "28d4f1a07a40c7a4",
   "lastOpenFiles": [
+    "vectordb/chroma.sqlite3-journal",
+    "TaskNotes/Messages/msg-1796824633087-021c552a.md",
+    "TaskNotes/Messages/msg-1796823704001-8098cee1.md",
+    "TaskNotes/Messages/msg-1796822786870-dfc85c42.md",
+    "agent-memory/References/processes/memory-process.md",
+    "agent-memory/Operation-Guide.md",
+    "agent-memory/References/processes/project-process.md",
+    "TaskNotes/Messages/msg-1796821833662-2eb99e80.md",
     "agent-memory/References/processes/project-process 1.md",
     "agent-memory/References/processes/kanban-process.md",
     "agent-memory/References/processes/Kanban Process.md",
-    "agent-memory/References/processes/project-process.md",
     "TaskNotes/Messages/msg-1796820898859-8dc40001.md",
-    "vectordb/chroma.sqlite3-journal",
     "vectordb/b5d063de-3db8-45d9-8c82-55349a17caa2/link_lists.bin",
     "vectordb/b5d063de-3db8-45d9-8c82-55349a17caa2/length.bin",
     "vectordb/b5d063de-3db8-45d9-8c82-55349a17caa2/header.bin",
@@ -304,16 +310,9 @@
     "agent-memory/References/processes/drift-audit.md",
     "TaskNotes/Messages/msg-1796819914422-1d395622.md",
     "agent-memory/USER.md",
-    "agent-memory/Operation-Guide.md",
     "agent-memory/References/operation-guide.md",
     "agent-memory/References/processes/vectordb-data-sources.md",
     "agent-memory/References/processes/projects-process.md",
-    "agent-memory/References/processes/Project Template.md",
-    "agent-memory/References/processes/kanban-process 1.md",
-    "TaskNotes/Messages/msg-1796819103676-f280dd81.md",
-    "agent-memory/Active/project/vectordb.md",
-    "agent-memory/Active/project/registry.md",
-    "agent-memory/Active/project/Agent-Skill-Workflow-Program.md",
     "agent-memory/Active/scripts/__pycache__/test-project-process-overlap.cpython-313.pyc",
     "agent-memory/Active/scripts/test-project-process-overlap.py",
     "agent-memory/Archive/skill-vendor-backups/archify/story/brand.svg",

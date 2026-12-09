@@ -189,7 +189,7 @@ Collections: task_cards, message_threads, reports, archive_docs | Top-5
 
 ---
 
-## 5. Data Sources (Absorbed from vectordb-data-sources.md)
+## 6. Data Sources (Absorbed from vectordb-data-sources.md)
 
 The ChromaDB vector store is built from four vault sources:
 
@@ -220,7 +220,7 @@ Sources → vector-sync.py (incremental) → ChromaDB at /home/amti/AiResearch/v
 
 ---
 
-## 6. Related Documents
+## 7. Related Documents
 
 - [kanban-process.md](kanban-process.md) — Task lifecycle and cron triggers
 - [message-board.md](message-board.md) — Message board and `/search` command
@@ -230,7 +230,7 @@ Sources → vector-sync.py (incremental) → ChromaDB at /home/amti/AiResearch/v
 
 ---
 
-## 7. Version History
+## 8. Version History
 
 | Version | Date | Changes |
 |---------|------|---------|

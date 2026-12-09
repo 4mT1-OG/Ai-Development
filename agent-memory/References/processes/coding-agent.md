@@ -1,4 +1,4 @@
- ---
+---
 title: Coding Agent Process
 date: 2026-12-09
 status: active
@@ -196,26 +196,6 @@ A fallback agent does **not** activate itself, pick its own tasks, or change the
 3. Close any temporary fallback session (`agent-manager kill <id>`; delete/archive if temporary).
 4. Ensure `agent-manager` settings reflect desired active agent.
 
-## 11. Verification Checklist
-
-- [ ] **Antigravity headless smoke-test passes** (when selected): `agy -p "Reply with exactly: SMOKE_OK" --print-timeout 30s` returns `SMOKE_OK`.
-- [ ] **Antigravity `agent-manager` smoke-test passes** (when selected): `agent-manager spawn --tool antigravity` returns `SMOKE_OK`.
-- [ ] **OpenCode headless smoke-test passes** (when selected): `opencode -p "Reply with exactly: SMOKE_OK"` returns `SMOKE_OK`.
-- [ ] **OpenCode `agent-manager` smoke-test passes** (when selected): `agent-manager spawn --tool opencode` returns `SMOKE_OK`.
-- [ ] **Freebuff headless smoke-test** — blocked, not a check: no release ships `--acp` (0.2.38 rejects it) and agent-manager has no `freebuff` tool. Re-open only per `agent-memory/Reports/2026-12-09-freebuff-agent-manager-integration.md` §8.
-- [ ] **omp fallback smoke-test passes**: `omp --model "Ornith-1.5-9B-Q4_K_M" -p "Reply with exactly: SMOKE_OK"` returns `SMOKE_OK`.
-- [ ] Handoff names the card path, output, acceptance, and evidence rule.
-- [ ] Output checked by someone other than the producer for risky changes.
-- [ ] Card reflects real status and blocker.
-- [ ] `agent-manager`, `pi-bolt`, llama.cpp/local-ai healthy.
-
-## 12. Restoration When Active Agent Recovers
-
-1. Smoke-test the recovered agent (see §8 or §9).
-2. Reassign the card to the recovered agent; clear `blocked_reason`.
-3. Close any temporary fallback session (`agent-manager kill <id>`; delete/archive if temporary).
-4. Ensure `agent-manager` settings reflect desired active agent.
-
 ## 12. Verification Checklist
 
 - [ ] **Antigravity headless smoke-test passes** (when selected): `agy -p "Reply with exactly: SMOKE_OK" --print-timeout 30s` returns `SMOKE_OK`.
@@ -242,7 +222,7 @@ agent-manager settings set hidden_tools "claude,codex,command-code,copilot,curso
 git -C $VAULT checkout -- TaskNotes/Tasks/<card>.md
 ```
 
-## 13. RACI
+## 14. RACI
 
 | Step | Responsible | Accountable | Consulted | Informed |
 |---|---|---|---|---|
@@ -254,7 +234,7 @@ git -C $VAULT checkout -- TaskNotes/Tasks/<card>.md
 | Restore active agent | OMP/Operator | OMP | — | team |
 | Switch active agent | Operator | OMP | — | team |
 
-## 14. Known Failure Modes
+## 15. Known Failure Modes
 
 - **Coding agent starts dispatching** → stop it; role violation (OMP owns orchestration).
 - **Active agent quota exhausted** → verify with usage command / logs, move to fallback ladder; do not retry blindly.
@@ -264,7 +244,7 @@ git -C $VAULT checkout -- TaskNotes/Tasks/<card>.md
 - **Both agents exhausted** → fall back to local agents (omp, Pi-Bolt, hermes) per ladder in §3.
 - **Freebuff assumed to be a fallback** → it is not (§3). An interactive TUI with no `--acp`/`--print` cannot be handed a card; do not script keystrokes into it, and do not build a third-party ACP/PTY bridge (free-mode admission refuses non-official clients and records a strike).
 
-## 14. References
+## 16. References
 
 - Episode note (archived): `agent-memory/Archive/opencode-free-allowance-temporary-fallback.md`
 - Freebuff integration research (2026-12-09): `agent-memory/Reports/2026-12-09-freebuff-agent-manager-integration.md`
