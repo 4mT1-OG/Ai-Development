@@ -2,7 +2,7 @@
 title: T1 Handoff Template
 date: 2026-12-05
 status: active
-owner: opencode
+owner: omp
 ---
 
 # T1 Handoff: <title>
@@ -10,9 +10,9 @@ owner: opencode
 - handoff_id:
 - schema_version: work-handoff/v1
 - created_at:
-- sender: opencode
+- sender: omp
 - receiver: <agent/session>
-- orchestrator: opencode
+- orchestrator: omp
 - owner: <one owner> (solo mode: sender may equal orchestrator)
 - status: pending
 
@@ -52,4 +52,4 @@ owner: opencode
 - next_step:
 
 ## Reporting rule
-- Report back to OpenCode with findings + evidence (paths/commands/output), checked/not_checked, blockers, next step.
+- Report back to OMP with findings + evidence (paths/commands/output), checked/not_checked, blockers, next step.

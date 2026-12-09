@@ -2,8 +2,8 @@
 title: Drift Audit Process
 date: 2026-12-09
 status: active
-owner: opencode
-version: 2.0
+owner: antigravity
+version: 2.1
 supersedes: Drift Audit Checklist v1 (archived 2026-12-09)
 ---
 
@@ -15,19 +15,23 @@ Run it read-only. Fix only after recording evidence.
 
 ## Canonical topology (verified 2026-12-09)
 
+```bash
+VAULT=/home/amti/AiResearch
+```
+
 | Component | Canonical value |
 |---|---|
-| Active vault | `/home/amti/AiResearch` (git work tree) |
+| Active vault | `$VAULT` (git work tree) |
 | Legacy vault | `/home/amti/Hesa` (retired; no new agent state) |
 | Memory | Obsidian vault notes: `agent-memory/MEMORY.md`, `agent-memory/USER.md` |
-| References | `/home/amti/AiResearch/agent-memory/References` |
-| Proposals | `/home/amti/AiResearch/agent-memory/Active/proposals` |
-| Reports | `/home/amti/AiResearch/agent-memory/Archive/reports` |
-| Task board | `/home/amti/AiResearch/TaskNotes/Tasks` |
-| Message board | `/home/amti/AiResearch/TaskNotes/Messages/messages.db` |
+| References | `$VAULT/agent-memory/References` |
+| Proposals | `$VAULT/agent-memory/Active/proposals` |
+| Reports | `$VAULT/agent-memory/Archive/reports` |
+| Task board | `$VAULT/TaskNotes/Tasks` |
+| Message board | `$VAULT/TaskNotes/Messages/messages.db` |
 | Pi config | `~/.pi/agent/settings.json` (`extensions`, `packages`) |
 | Pi-Bolt config | `~/.pi-bolt/agent/settings.json` (`skills[]` -> `References/skills/pi-bolt`) |
-| OpenCode config | `~/.config/opencode/` (`AGENTS.md`, `skills/`) |
+| Antigravity config | `~/.gemini/antigravity-cli/settings.json`, `~/.gemini/config/` (`AGENTS.md`, `skills.json`, `mcp_config.json`) |
 | OMP config | `~/.omp/AGENTS.md` |
 | llama router | `127.0.0.1:9931` (on-demand) |
 | Backup | obsidian-git, hourly **while Obsidian is open** |
@@ -35,7 +39,6 @@ Run it read-only. Fix only after recording evidence.
 The path is lowercase `agent-memory`. `AgentMemory` (capital) is stale and must not appear in active configs, scripts or skill docs.
 
 `pi-hermes-memory` was removed 2026-12-09. There is no `.pi-memory` store, no `hermes-memory-config.json`, and no `pi-hermes-memory` npm dependency. Memory is plain Obsidian vault notes; the vault is the single source of truth.
-
 ## When to run
 - After any config, skill, service or vault-structure change.
 - Weekly baseline check.
@@ -59,17 +62,19 @@ git -C "$VAULT" rev-parse --is-inside-work-tree
 test -d /home/amti/Hesa && echo "Hesa present (expected)"
 
 # live config targets only (skip ~/.pi/agent/{sessions,git,cache,*-bak})
-CONF="$HOME/.config/opencode/AGENTS.md $HOME/.config/opencode/skills \
+CONF="$HOME/.gemini/config/AGENTS.md $HOME/.gemini/config/skills.json $HOME/.gemini/antigravity-cli/settings.json \
 $HOME/.pi/agent/settings.json $HOME/.omp/AGENTS.md $HOME/.omp/agent/skills \
 $HOME/.pi-bolt/agent/settings.json $HOME/.pi-bolt/agent/extensions"
 
 # no legacy-vault writes in live configs
-grep -RIn '/home/amti/Hesa' $CONF 2>/dev/null | grep -vi legacy || echo "PASS: no legacy writes"
+for f in $CONF; do
+  grep -RIn '/home/amti/Hesa' "$f" 2>/dev/null | grep -vi legacy || true
+done | head -1 | grep -q . && echo "FAIL: legacy writes found" || echo "PASS: no legacy writes"
 
 # no stale capital `AgentMemory/` path in live configs or agent scripts
-grep -RIn 'AgentMemory/' "$VAULT/agent-memory/Active/scripts" "$VAULT/agent-memory/References" $CONF 2>/dev/null \
-  --exclude='drift-audit.md' --exclude='*bak*' | grep -v '/Archive/' || echo "PASS: no stale capital paths"
-```
+for f in "$VAULT/agent-memory/Active/scripts" "$VAULT/agent-memory/References" $CONF; do
+  grep -RIn 'AgentMemory/' "$f" 2>/dev/null --exclude='drift-audit.md' --exclude='*bak*' | grep -v '/Archive/' || true
+done | head -1 | grep -q . && echo "FAIL: stale capital paths found" || echo "PASS: no stale capital paths"
 
 Expected: git work tree; Hesa present but not written; no `AgentMemory` path in configs/scripts/skill docs.
 
@@ -91,9 +96,17 @@ Expected: memory lives only as visible vault notes (`agent-memory/MEMORY.md`, `a
 ## C. Config pointers resolve
 
 ```bash
+VAULT=/home/amti/AiResearch
+
 # every path named in AGENTS.md must exist
-grep -oE '/home/amti/[^ `)]+' ~/.config/opencode/AGENTS.md \
-  | while read -r p; do test -e "$p" || echo "MISSING $p"; done
+for am in ~/.gemini/config/AGENTS.md ~/.omp/AGENTS.md; do
+  grep -oE '/home/amti/[^ `)]+' "$am" \
+    | while read -r p; do test -e "$p" || echo "MISSING ($am) $p"; done
+done
+
+# Antigravity skills.json entries must exist
+jq -r '.entries[].path' ~/.gemini/config/skills.json \
+  | while read -r d; do test -d "$d" || echo "MISSING skills dir: $d"; done
 
 # every Pi-Bolt skill file must exist
 jq -r '.skills[]' ~/.pi-bolt/agent/settings.json \
@@ -110,25 +123,26 @@ S="$VAULT/agent-memory/References/skills"
 # every skill folder must have SKILL.md
 for d in "$S"/*/*/; do test -f "$d/SKILL.md" || echo "NO SKILL.md: $d"; done
 
-# loaded OpenCode copy must match the vault OMP skills
+# Antigravity skills.json must resolve to the vault OMP skills
 for d in "$S"/OMP/*/; do n=$(basename "$d")
-  diff -q "$d/SKILL.md" ~/.config/opencode/skills/"$n"/SKILL.md 2>/dev/null \
-    || echo "DIFF/MISSING loaded copy: $n"
+  test -f "$d/SKILL.md" || echo "MISSING vault OMP skill: $n"
 done
+grep -q "$S/OMP" ~/.gemini/config/skills.json \
+  || echo "MISSING Antigravity skills.json pointer to $S/OMP"
 
-# loaded copies (OpenCode + OMP) must not carry stale paths
-# (OMP copies may differ in wording, so path-refs only)
-for ld in ~/.config/opencode/skills ~/.omp/agent/skills; do
+# loaded copies (OMP) and Antigravity skill sources must not carry stale paths
+for ld in "$S"/OMP ~/.omp/agent/skills; do
   grep -RIn 'AgentMemory/\|\.pi-memory\|team-status\.sh' "$ld" --include='*.md' \
     --exclude='*bak*' || echo "PASS: no stale paths in $ld"
 done
 
 # Pi-Bolt configured count should match the registry rows
 echo "pi-bolt configured: $(jq '.skills | length' ~/.pi-bolt/agent/settings.json)"
-echo "pi-bolt registered: $(grep -cE '^\| *[a-z-]+ *\| *Pi-Bolt *\| *References/skills/pi-bolt/' "$S/index.md")"
-```
+# Count registered Pi-Bolt skills by checking skill directories (more robust than markdown parsing)
+pi_bolt_skills=$(find "$S/pi-bolt" -mindepth 1 -maxdepth 1 -type d | wc -l)
+echo "pi-bolt registered: $pi_bolt_skills"
 
-Expected: all folders have `SKILL.md`; loaded OMP copies identical; configured Pi-Bolt count = registry count; no skill exists only outside the registry.
+Expected: all folders have `SKILL.md`; Antigravity `skills.json` points at `References/skills/OMP`; configured Pi-Bolt count = registry count; no skill exists only outside the registry.
 
 ## E. Services & timers
 
@@ -138,7 +152,9 @@ for u in vault-watch.service llama-router.service n8n.service \
          task-handover-daemon.timer pibolt-kanban-scanner.timer; do
   printf '%-28s %s\n' "$u" "$(systemctl --user is-active "$u")"
 done
-systemctl --user is-enabled vault-watch.service llama-router.service
+for u in vault-watch.service llama-router.service; do
+  printf '%-28s %s\n' "$u" "$(systemctl --user is-enabled "$u")"
+done
 curl -fsS http://127.0.0.1:9931/health
 ```
 

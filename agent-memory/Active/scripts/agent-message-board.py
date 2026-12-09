@@ -18,7 +18,13 @@ MESSAGES_DIR = Path("/home/amti/AiResearch/TaskNotes/Messages")
 
 # Process rules: 1 task = 1 thread = thread_id (== task_id); names are canonical.
 # Owner: omp. See agent-memory/References/processes/message-board.md
-AGENT_ALIASES = {"operator": "Operator", "omp-bolt": "Pi-Bolt", "pi-bolt": "Pi-Bolt"}
+AGENT_ALIASES = {
+    "operator": "Operator",
+    "omp-bolt": "Pi-Bolt",
+    "pi-bolt": "Pi-Bolt",
+    "antigravity": "Antigravity",
+    "agy": "Antigravity",
+}
 DEDUPE_WINDOW = 1800  # seconds; same thread+from+to+content inside this is one message
 
 

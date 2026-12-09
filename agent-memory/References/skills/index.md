@@ -1,6 +1,6 @@
 ---
 title: Skill Registry - Single Source of Truth
-date: 2026-12-08
+date: 2026-12-09
 status: active
 owner: omp
 ---
@@ -32,7 +32,7 @@ owner: omp
 
 `References/skills/` is the source of truth; agents load copies from their own config dirs:
 - **OMP**: `~/.omp/agent/skills/` (from `References/skills/OMP/`)
-- **OpenCode**: `~/.config/opencode/skills/` (from `References/skills/OMP/`)
+- **Antigravity**: `~/.gemini/config/skills.json` -> `References/skills/OMP/`
 - **Pi-Bolt**: `~/.pi-bolt/agent/settings.json` `skills[]` -> `References/skills/pi-bolt/`
 - **Pi**: no vault skills configured.
 

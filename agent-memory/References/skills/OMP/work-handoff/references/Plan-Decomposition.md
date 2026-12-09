@@ -2,7 +2,7 @@
 title: Plan Decomposition (multi-handoff)
 date: 2026-12-05
 status: active
-owner: opencode
+owner: omp
 ---
 
 # Plan: <parent objective>

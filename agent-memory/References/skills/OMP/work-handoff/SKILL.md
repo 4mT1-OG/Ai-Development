@@ -7,7 +7,7 @@ description: Delegate, transfer, or resume work between orchestrator and colleag
 
 Use when delegating, transferring, resuming, or reviewing work across agent sessions. A handoff is a **versioned contract** (not “look at this”): one bounded objective, one current owner.
 
-> **Role note (2026-12-08):** OMP is orchestrator. OpenCode may only be `receiver`/executor or assigned verifier in a handoff—never `orchestrator`, never the dispatcher.
+> **Role note (2026-12-09):** OMP is orchestrator. Antigravity (`agy`) may only be `receiver`/executor or assigned verifier in a handoff—never `orchestrator`, never the dispatcher.
 
 ## Read first
 - `/home/amti/ACTIVE-TASKS.md` (tasks, tracking, preferences)

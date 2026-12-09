@@ -29,15 +29,14 @@ Rules:
   ```bash
   python3 agent-memory/Active/scripts/agent-message-board.py export
   ```
-- **One task = one thread.** `thread_id = task-<task_id>`, always with the `task-` prefix.
-  `canonical_thread()` enforces it; the 2026-12-09 cleanup merged 262 rows / 13 threads that
-  used the bare id.
+- **One task = one thread.** `thread_id = task_id`, always equal to the task id.
+  `canonical_thread()` enforces it (legacy `task-`-prefixed values are stripped).
 
 ## 2. Identity
 
-- Canonical names: `omp`, `Pi`, `Pi-Bolt`, `OpenCode`, `Operator`, `system`, `agent-manager`.
+- Canonical names: `omp`, `Pi`, `Pi-Bolt`, `Antigravity`, `Operator`, `system`, `agent-manager`.
 - `canonical_agent()` fixes case and known typos on write (`operator` → `Operator`,
-  `omp-Bolt`/`pi-bolt` → `Pi-Bolt`). Do not add new spellings; fix the caller.
+  `omp-Bolt`/`pi-bolt` → `Pi-Bolt`, `antigravity`/`agy` → `Antigravity`). Do not add new spellings; fix the caller.
 - `to_agent` is the recipient who must act. It is not a CC list.
 
 ## 3. Message lifecycle
@@ -61,9 +60,9 @@ pending ──ack──> read ──(normalize)──> archived?   (no archive s
 - **Unread** = `status='pending' AND to_agent=<me> AND from_agent<><me>`. List it with
   `inbox <Agent>`; `inbox <Agent> --ack` lists and acks in one step.
 - Statuses `proposition`, `planning`, `in-progress`, `verification`, `verified`,
-  `final-confirmation` appear on old rows: they are **task** states written into the message
-  table by legacy callers. Do not write task state here; it belongs on the card.
-
+  `final-confirmation` appear in message **content** (the `STATE:` signature for
+  dedupe/verification). Canonical task state lives on the Kanban card (see
+  `kanban-process.md`). Do not write task state as a separate message field.
 ## 4. Idempotency (the noise rule)
 
 `send_message()` refuses to create a second row when **thread + from + to + content** match
@@ -83,9 +82,9 @@ What that means in practice:
 | Writer | Cadence | What it may post |
 |---|---|---|
 | `pibolt-kanban-scanner` | 30 min | new proposition assigned, execution handoff |
-| `agent-cron` (`Pi`, `Pi-Bolt`, `omp`, `Operator`) | 15 min | posts as `system`: nudges (PLANNING REQUIRED / PLAN REJECTED / PLAN APPROVED / ACTION REQUIRED / VERIFICATION PENDING / OPERATOR APPROVAL REQUIRED) plus 3 gated transitions |
+| `agent-cron` (`Pi`, `Pi-Bolt`, `omp`, `Operator`) | 15 min | posts as `system`: nudges (PLANNING REQUIRED / PLAN REJECTED / PLAN APPROVED / ACTION REQUIRED / VERIFICATION PENDING / OPERATOR APPROVAL REQUIRED) plus 4 gated transitions |
 | `task-handover-daemon` | 5 min | HANDOVER REQUEST / NOTIFICATION, TASK READY, COMPLETION, FINAL-CONFIRMATION — once per state signature |
-| `omp-cron` | 15 min | stalled-task fallback dispatch, coordination |
+| `omp-cron` (runs `agent-cron.py omp`) | 15 min | stalled-task fallback dispatch, coordination |
 | agents (manual) | on action | `/done [evidence]`, `/blocked [reason]`, `/assign @agent`, results |
 
 Every notification must end with `STATE: [<status>|<dateModified>|<next_agent>]` so repeat
@@ -113,7 +112,7 @@ python3 $B ack omp task-<id>  # ack one thread
 ```
 
 `normalize` is idempotent and safe on a live board (WAL, 30 s busy timeout). Back up first:
-`cp TaskNotes/Messages/messages.db /tmp/opencode/msgboard-$(date +%F)/`.
+`cp TaskNotes/Messages/messages.db /tmp/agent-backups/msgboard-$(date +%F)/`.
 
 Retention: no row is ever deleted. Duplicates are flagged; `read` rows stay as history.
 The board is ~480 live rows / 1.9 MB at this cadence — revisit retention (archive `read`
@@ -141,9 +140,28 @@ print("live", q("select count(*) from messages where status<>'duplicate'"),
       "duplicates", q("select count(*) from messages where status='duplicate'"),
       "pending", q("select count(*) from messages where status='pending'"),
       "threads", q("select count(distinct thread) from messages"))
-print("split threads", q("select count(*) from messages where thread not like 'task-%'"))
+print("legacy task- prefixed threads", q("select count(*) from messages where thread like 'task-%'"))
 PY
 ```
 
-Targets: 0 rows without the `task-` prefix, duplicate share under 5%, `pending` under one
-day of traffic (~150).
+Targets: 0 rows with the `task-` prefix (thread_id = task_id), duplicate share under 5%,
+`pending` under one day of traffic (~150).
+
+## 10. Shared Loop Protocol
+
+The Shared loop (2026-12-08-shared-loop-proposal) defines six atomic invariants. They are
+enforced as process rules; evidence is required before any transition to `done`.
+
+- **A1 - Read-only invariance checks.** Verify 1 taskid = 1 thread = 1 message board
+  (thread_id = task_id), single source of truth, no hidden context. Check-only: no writes.
+- **A2 - Active mode gated on operator go-ahead.** Any mutation (status change, dedupe,
+  card edit) requires operator approval; the automation never deletes DB rows on its own.
+- **B1 - Template fix.** Task cards carry their own necessary acceptance criteria (no
+  copy-pasted boilerplate); each card's `## Acceptance Criteria` reflects its objective/plan.
+- **B2 - Card sync.** Task card status is synced with the message thread status
+  (status flow: proposition -> planning -> in-progress -> verification -> final-confirmation -> done).
+- **C1 - Completion loop.** A task reaches `done` only via `/done [evidence]` after all
+  subtasks and acceptance criteria pass; subtask completion requires evidence links in the
+  message thread; rework loops at most 2 passes before escalation.
+- **D1 - Idle-handoff daemon.** `agent-idle-handoff.sh`: once-per-state notifications,
+  notification-only, never sets status.

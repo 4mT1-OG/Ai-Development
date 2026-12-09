@@ -126,7 +126,7 @@ def iso_now():
 def touch(path, fm, body):
     fm = re.sub(r"(?m)^dateModified:.*$", f"dateModified: {iso_now()}", fm, count=1)
     if not DRY:
-        path.write_text(f"---{fm}\n---\n{body}")
+        path.write_text(f"---\n{fm}\n---\n{body}")
     return fm
 
 
@@ -137,7 +137,7 @@ def append_progress(path, fm, body, line):
     else:
         body = body.rstrip() + f"\n\n## Progress\n{entry}\n"
     if not DRY:
-        path.write_text(f"---{fm}\n---\n{body}")
+        path.write_text(f"---\n{fm}\n---\n{body}")
     return body
 
 # ------------------------------------------------------------------ parsing

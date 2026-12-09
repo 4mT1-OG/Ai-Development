@@ -2,7 +2,7 @@
 title: T2 Handoff Template
 date: 2026-12-05
 status: active
-owner: opencode
+owner: omp
 ---
 
 # T2 Handoff: <title>
@@ -10,9 +10,9 @@ owner: opencode
 - handoff_id:
 - schema_version: work-handoff/v1
 - created_at:
-- sender: opencode
+- sender: omp
 - receiver: <agent/session>
-- orchestrator: opencode
+- orchestrator: omp
 - owner: <one owner> (solo mode: sender may equal orchestrator)
 - status: pending
 
@@ -85,6 +85,6 @@ owner: opencode
 - idempotent: yes/no
 
 ## Reporting rule (required)
-- Executor reports directly to OpenCode (orchestrator) via Agent Manager message/task update.
+- Executor reports directly to OMP (orchestrator) via Agent Manager message/task update.
 - Return: status, what changed/found, evidence, checked/not_checked, side effects, unknowns/blockers, next_step, next_owner, safe_recovery_point.
-- OpenCode verifies before marking completed.
+- OMP verifies before marking completed.
