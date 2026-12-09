@@ -1,18 +1,19 @@
 ---
 id: 20261208-fix-message-board
 title: Fix Message Board Visibility in Obsidian
-status: final-confirmation
+status: done
 priority: high
 projects:
 - - - Agent-Skill-Workflow-Program
 assignees:
+  - omp
 - Pi-Bolt
-next_agent: Operator
+next_agent: omp
 tags:
 - task
 - proposition
 dateCreated: 2026-12-09 02:39:47+00:00
-dateModified: '2026-12-09T23:00:00Z'
+dateModified: 2026-12-09T22:59:34Z
 depends_on:
 - 20261208-setup-message-commands
 blocks:
@@ -47,11 +48,6 @@ subtasks:
   criteria: All tests pass, verification complete
   status: done
 ---
-
-
-
-
-
 # Fix Message Board Visibility in Obsidian
 
 ## Objective

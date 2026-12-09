@@ -27,7 +27,7 @@ subtasks:
   - id: sub-001
     title: Create project note for kanban-process integration
     assignees:
-      - Pi
+      - Pi-Bolt
     next_agent: omp
     depends_on: []
     criteria: Project note at agent-memory/Active/project/kanban-process.md with aim, scope, success criteria, decisions
@@ -35,7 +35,7 @@ subtasks:
   - id: sub-002
     title: Document kanban-process v5.0 in vector DB (reports collection)
     assignees:
-      - Pi
+      - Pi-Bolt
     next_agent: omp
     depends_on: [sub-001]
     criteria: kanban-process.md v5.0 indexed in reports collection; linked from project note
@@ -43,7 +43,7 @@ subtasks:
   - id: sub-003
     title: Integrate message-board.md v2.0 with vector search
     assignees:
-      - Pi
+      - Pi-Bolt
     next_agent: omp
     depends_on: [sub-001]
     criteria: message-board.md indexed, /search finds it; linked from project note

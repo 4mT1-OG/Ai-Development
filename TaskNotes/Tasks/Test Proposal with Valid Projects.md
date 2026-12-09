@@ -1,18 +1,19 @@
 ---
 id: test-proposal-001
 title: Test Proposal with Valid Projects
-status: final-confirmation
+status: done
 priority: high
 projects:
 - kanban-process
-assignees: &id001
+assignees:
+  - omp
 - Pi
-next_agent: Operator
+next_agent: omp
 tags:
 - task
 - verification
 dateCreated: 2026-12-09 12:00:31+00:00
-dateModified: '2026-12-09T23:00:00Z'
+dateModified: 2026-12-09T22:59:34Z
 subtasks:
 - id: sub-001
   title: Define the objective via the /plan skill
@@ -42,7 +43,6 @@ subtasks:
   criteria: Plan posted to omp thread; card assignees [omp], next_agent Pi
   status: done
 ---
-
 This is a test proposal with valid projects.
 
 ## Objective

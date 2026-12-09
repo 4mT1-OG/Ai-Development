@@ -13,11 +13,11 @@
             "state": {
               "type": "bases",
               "state": {
-                "file": "BASE.base",
-                "viewName": "View"
+                "file": "TaskNotes/Views/kanban-default.base",
+                "viewName": "Kanban Board"
               },
-              "icon": "lucide-table",
-              "title": "BASE"
+              "icon": "tasknotes-simple",
+              "title": "kanban-default"
             }
           }
         ]
@@ -98,7 +98,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "BASE.base",
+                "file": "TaskNotes/Views/kanban-default.base",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -146,7 +146,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "BASE.base",
+                "file": "TaskNotes/Views/kanban-default.base",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -161,7 +161,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "BASE.base",
+                "file": "TaskNotes/Views/kanban-default.base",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -197,43 +197,43 @@
       "agent-client:Open agent client": false
     }
   },
-  "active": "28d4f1a07a40c7a4",
+  "active": "330e04cae363dda5",
   "lastOpenFiles": [
+    "vectordb/chroma.sqlite3-journal",
     "TaskNotes/Messages/messages.db-shm",
     "TaskNotes/Messages/messages.db-wal",
-    "vectordb/chroma.sqlite3-journal",
-    "TaskNotes/Messages/msg-1796856783567-63d0af2c.md",
-    "TaskNotes/Messages/msg-1796856783557-1a900397.md",
-    "TaskNotes/Messages/msg-1796856783547-fe0a7326.md",
-    "TaskNotes/Messages/msg-1796856783535-a443ef8a.md",
-    "TaskNotes/Messages/msg-1796856783525-6b96ca6b.md",
-    "TaskNotes/Messages/msg-1796856783510-0b6f9102.md",
-    "TaskNotes/Messages/msg-1796856783499-73573e49.md",
-    "TaskNotes/Messages/msg-1796856783482-efe0a277.md",
-    "TaskNotes/Messages/msg-1796856783468-c7d7da4e.md",
-    "TaskNotes/Messages/msg-1796856783452-e2afce0e.md",
-    "AGENTS.md",
-    "agent-memory/USER.md",
-    "TaskNotes/Messages/msg-1796856684391-04fd170e.md",
-    "TaskNotes/Messages/msg-1796856476760-ffd9b6c5.md",
-    "TaskNotes/Messages/msg-1796856476743-7bb62e1e.md",
-    "TaskNotes/Messages/msg-1796856476737-99093e00.md",
-    "TaskNotes/Messages/msg-1796856476732-e56c7eb7.md",
-    "TaskNotes/Messages/msg-1796856476725-9e17a067.md",
-    "TaskNotes/Messages/msg-1796856476712-21ddc026.md",
-    "TaskNotes/Messages/msg-1796856476705-0555aedd.md",
-    "TaskNotes/Messages/msg-1796856476698-852bbdc0.md",
-    "TaskNotes/Messages/msg-1796856476686-d7977d76.md",
-    "TaskNotes/Messages/msg-1796856476668-6306ca7f.md",
-    "TaskNotes/Messages/msg-1796856473920-e11680e1.md",
-    "agent-memory/Operation-Guide.md",
+    "TaskNotes/Tasks/test-vctx-obsidian.md",
+    "TaskNotes/Tasks/test-vctx-planning.md",
+    "TaskNotes/Tasks/test-vctx-gate1.md",
+    "TaskNotes/Messages/msg-1796860528486-16446b89.md",
+    "TaskNotes/Tasks/test-vector-ctx-throwaway.md",
+    "TaskNotes/Messages/msg-1796859860723-63773249.md",
+    "TaskNotes/Messages/msg-1796859842328-c1d4b5db.md",
+    "TaskNotes/Messages/msg-1796859830919-32f0bd53.md",
+    "TaskNotes/Messages/msg-1796859803977-d91202be.md",
+    "TaskNotes/Messages/msg-1796859803957-22f4bbd0.md",
+    "TaskNotes/Messages/msg-1796859798991-0e467d81.md",
+    "TaskNotes/Messages/msg-1796859785797-ffc76db4.md",
+    "TaskNotes/Messages/msg-1796859757053-85b4786c.md",
+    "TaskNotes/Messages/msg-1796859738299-b212036c.md",
+    "TaskNotes/Messages/msg-1796859723922-fa6dd706.md",
+    "test-pipeline-evidence.md",
+    "TaskNotes/Messages/msg-1796859693515-fc108655.md",
+    "TaskNotes/Messages/msg-1796859684380-5eec3736.md",
+    "TaskNotes/Messages/msg-1796859679489-cbab717d.md",
+    "TaskNotes/Messages/msg-1796859661321-8bd148af.md",
+    "TaskNotes/Tasks/20261209-test-pipeline.md",
+    "TaskNotes/Messages/msg-1796859655942-906e4efa.md",
+    "TaskNotes/Messages/msg-1796859653362-85e0dd53.md",
+    "TaskNotes/Tasks/Test Pipeline Integration.md",
+    "agent-memory/Active/proposals/2026-12-09-test-pipeline.md",
+    "TaskNotes/Views/kanban-default.base",
+    "BASE.base",
     "agent-memory/local/local/fb-anchor-test/050-idle.txt",
     "agent-memory/local/local/freebuff-pane-probe.sh",
     "agent-memory/local/local/freebuff-anchor-test.sh",
     "omp_lanes/ea0dede9/build/turn-logs/01.log",
     "omp_lanes/ea0dede9/ref",
-    "omp_lanes/ea0dede9/tests",
-    "omp_lanes/ea0dede9/src",
     "agent-memory/Archive/skill-vendor-backups/archify/story/brand.svg",
     "agent-memory/References/skills/pi/archify/story/brand.svg",
     "agent-memory/Archive/Skill-Vendor-Backups/archify/story/brand.svg",

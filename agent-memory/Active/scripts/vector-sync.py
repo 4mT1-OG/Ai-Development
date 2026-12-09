@@ -236,6 +236,71 @@ def embed_texts(llm, texts):
     return [llm.embed(t) for t in texts]
 
 
+# ===== query helper (dispatch context injection) =====
+
+_QUERY_LLM = None  # lazy singleton: bge-small loads at most once per process
+
+
+def query_context(query_text, collections=None, top_k=5, max_chars=3000):
+    """Return a dedupe-stable "Related context (vector)" block, or "" on any failure.
+
+    Reads ChromaDB only; never writes. Each hit renders ONLY collection, source
+    id and a doc-start preview (<=140 chars): volatile metadata (scores,
+    last_activity, msg_count) is deliberately excluded so the block is
+    byte-identical across cron cycles - board dedupe and the handover daemon
+    depend on stable content. Hits are score-sorted desc, capped at top_k total
+    across all requested collections; the block never exceeds max_chars. Any
+    failure (missing store, embed-model load error, empty result) returns ""
+    so the caller can degrade without blocking a gate post.
+    """
+    global _QUERY_LLM
+    try:
+        if not query_text or not str(query_text).strip():
+            return ""
+        names = list(collections) if collections else list(COLLECTIONS.keys())
+        client = chromadb.PersistentClient(path=str(CHROMA_PATH))
+        if _QUERY_LLM is None:
+            _QUERY_LLM = load_embedding_model()
+        q_emb = _QUERY_LLM.embed(str(query_text)[:1800])
+        hits = []
+        for name in names:
+            if name not in COLLECTIONS:
+                print(f"  query_context: unknown collection: {name}")
+                continue
+            try:
+                coll = client.get_collection(name)
+                res = coll.query(
+                    query_embeddings=[q_emb], n_results=top_k,
+                    include=["documents", "distances"],
+                )
+            except Exception as e:
+                print(f"  query_context: {name} query failed: {e}")
+                continue
+            ids = res.get("ids", [[]])[0]
+            docs = res.get("documents", [[]])[0]
+            dists = res.get("distances", [[]])[0]
+            for i, doc_id in enumerate(ids):
+                doc = docs[i] if i < len(docs) and docs[i] else ""
+                dist = dists[i] if i < len(dists) else 0.0
+                hits.append((1.0 - dist, name, doc_id, doc))
+        if not hits:
+            return ""
+        hits.sort(key=lambda h: (-h[0], h[1], h[2]))
+        lines = ["Related context (vector):"]
+        used = len(lines[0]) + 1
+        for score, name, doc_id, doc in hits[:top_k]:
+            preview = " ".join((doc or "").split())[:140]
+            line = f"- [{name}] {doc_id}: {preview}"
+            if len(lines) > 1 and used + len(line) + 1 > max_chars:
+                break
+            lines.append(line)
+            used += len(line) + 1
+        return "\n".join(lines)
+    except Exception as e:
+        print(f"  query_context failed: {e}")
+        return ""
+
+
 def collection_records(client, name):
     """Return {id: document} for an existing collection."""
     coll = client.get_collection(name)

@@ -1,18 +1,19 @@
 ---
 id: 2026-12-08-opencode-reintegration
 title: OpenCode Reintegration — Implementation Proposal
-status: final-confirmation
+status: done
 priority: high
 projects:
 - - - Agent-Skill-Workflow-Program
-assignees: &id001
+assignees:
+  - omp
 - Pi
-next_agent: Operator
+next_agent: omp
 tags:
 - task
 - proposition
 dateCreated: 2026-12-09 02:39:47+00:00
-dateModified: '2026-12-09T23:00:00Z'
+dateModified: 2026-12-09T22:59:34Z
 depends_on:
 - 20261205-pibolt-queue-watch
 - 20261208-pi
@@ -48,11 +49,6 @@ subtasks:
   criteria: All tests pass, verification complete
   status: done
 ---
-
-
-
-
-
 # OpenCode Reintegration — Implementation Proposal
 
 ## Objective

@@ -1,4 +1,159 @@
-# Operation Guide: Process-Defining Files
+---
+title: Operation Guide
+date: 2026-12-09
+status: active
+owner: omp
+version: 1.2
+---
+
+# Operation Guide
+
+This document defines the foundational operating principles for all agents. Every agent must internalize and follow these principles in all tasks.
+
+---
+
+## Core Principle
+
+**Always prioritize simple and effective solutions.**
+
+Complexity is a liability. The simplest solution that fully solves the problem is the best solution.
+
+---
+
+## Collective Task Completion
+
+### Information Accessibility
+- Complete tasks in a manner that allows **all agents to obtain information and continue with ease**
+- Document decisions, reasoning, and evidence in the message board (thread_id = task_id)
+- Use canonical locations: TaskNotes for tasks, References for processes, Archive for history
+- No hidden context - if it's not written down, it didn't happen
+
+### Shared Understanding
+- Before acting, verify the current state from canonical sources
+- After acting, update the canonical sources
+- Reason locally between agents, propose the most locally effective solution
+- Escalate to OMP only when local resolution fails
+
+---
+
+## Security First
+
+### Mandatory Security Practices
+- **Stress test proposed solutions before integration** - never deploy untested code
+- Validate all inputs, sanitize all outputs
+- No secrets in vault - use external secret management
+- Principle of least privilege for all agent operations
+- Audit trails for all modifications (message board + git)
+
+### Risk Identification
+- **Don't be afraid to call out agent behavior which could be risky**
+- Flag: unbounded loops, unbounded memory, uncontrolled writes, privilege escalation
+- Call out: silent failures, missing error handling, unvalidated assumptions
+- Document: what could go wrong, blast radius, rollback plan
+
+---
+
+## Reasoning & Evaluation
+
+### Before Implementation
+- **Provide reasoning upon implementation** - what we gain / what we lose
+- Evaluate: simpler alternative? safer alternative? more maintainable alternative?
+- Ask: "Is there another better way to complete this task that makes it more effective, safer, easier for agent-manager?"
+- Prototype → stress test → evaluate → integrate
+
+### After Completion
+- **Always evaluate work completed** - was it the best approach?
+- Retrospective: what worked, what didn't, what would we change?
+- Feed learnings back into References/ (processes, templates, skills)
+- Measure: time, complexity, security surface, maintainability
+
+---
+
+## Autonomous Operation in Agent-Manager
+
+### Task Selection
+- **Always evaluate the most beneficial task to be completed first**
+- Priority order: blocked tasks → high-priority unassigned → oldest → dependencies that unblock others
+- Consider: impact, urgency, agent availability, dependency graph
+- OMP cron-service enforces this via continuous re-prioritization
+- Handover daemon (5min) posts once-per-state idle and completion notifications; it never changes task status. See `References/processes/kanban-process.md` §2.8
+
+### Local Reasoning
+- **Tend to reason between agents locally** and propose most locally effective solutions
+- Direct agent-to-agent communication via message board
+- Escalate to OMP only when: cross-cutting concerns, resource conflicts, security decisions
+- Document local agreements in task thread
+
+---
+
+## Progress Blockers - Root Cause Identification
+
+### Mandatory Blocker Analysis
+**Always identify what's the reason for not progressing tasks.**
+
+When a task stalls, document:
+1. **What** - exact blocker (missing info, missing skill, dependency, resource, decision)
+2. **Why** - root cause (unclear requirements, missing prerequisite, agent unavailable, fear of risk)
+3. **Who** - which agent can unblock
+4. **How** - specific action to unblock
+5. **When** - target resolution time
+
+### Blocker Categories
+| Category | Example | Resolution |
+|---|---|---|
+| **Missing Information** | Unclear requirements | Ask clarifying questions in thread |
+| **Missing Skill** | Agent lacks capability | Assign fallback agent, upskill |
+| **Dependency** | Waiting on another task | Track in `depends_on`, escalate if stalled |
+| **Resource** | Tool/model unavailable | Provision or workaround |
+| **Decision** | Needs Operator/OMP approval | Escalate with recommendation |
+| **Fear/Risk** | Agent hesitant due to risk | Document risk, propose mitigation, stress test |
+
+---
+
+## Continuous Improvement Loop
+
+```
+Plan → Execute → Evaluate → Learn → Improve → (repeat)
+```
+
+### Evaluation Checkpoints
+- **Per task**: Was the solution simple? Effective? Secure? Maintainable?
+- **Per sprint**: What patterns emerged? What processes need updating?
+- **Per quarter**: Are we getting faster/safer/simpler? Metrics review.
+
+### Feed Forward
+- Update `References/processes/kanban-process.md` with process improvements
+- Update `References/processes/` for other process changes (e.g., `drift-audit.md`)
+- Update `References/skills/` with new capabilities; propose gaps via the Skill Gap section in `References/skills/index.md`
+- Archive learnings in `Archive/`
+
+---
+
+## File Replacement and Modification Rules
+
+- **Never replace a process note that is already set up by fully overriding the file.** If a note exists, update it in place (targeted edits only); do not rewrite the whole file from scratch.
+- **Do not move reference files.** Canonical locations are fixed (`TaskNotes/`, `References/processes/`, `Archive/`); moving or relocating reference files is not allowed.
+- **Always propose the suggested overview and show a comparison before a `.md` file is written.** For any new or replaced markdown note, state the proposed structure/summary and show a diff-style comparison of old vs proposed before writing.
+
+---
+
+## Summary: Non-Negotiables
+
+| Principle           | Enforcement                            |
+| ------------------- | -------------------------------------- |
+| Simple > Complex    | CRON rejects over-engineered solutions |
+| Documented > Verbal | Message board is source of truth       |
+| Tested > Assumed    | Stress test before integrate           |
+| Secure > Fast       | Security review mandatory              |
+| Local > Central     | Reason between agents first            |
+| Evaluated > Done    | Retrospective mandatory                |
+| Blockers Explicit   | CRON detects, escalates, resolves      |
+
+---
+
+*This document is the foundational operating ethic. All agents must reference this before starting any task.*
+
+---
 
 ## Repository Structure and Operations (Base Guide)
 
@@ -21,7 +176,7 @@ This is the **agent-memory** vault for the multi-agent research system (OMP, Pi,
 
 | Path | Purpose |
 |------|---------|
-| `agent-memory/References/processes/` | **8 canonical process files** -- never copy/move |
+| `agent-memory/References/processes/` | **9 canonical process files** -- never copy/move |
 | `agent-memory/Active/project/` | Living project instances (created from process defs) |
 | `agent-memory/Active/proposals/` | Incoming proposal markdown files |
 | `agent-memory/Active/scripts/` | Operational scripts (see below) |
@@ -46,8 +201,6 @@ The following scripts in `agent-memory/Active/scripts/` are operational:
 - `task_registry.py` -- canonical task lookup for all agents
 - `stall_monitor.py` -- stall detection (runs every 5 min via systemd)
 - `omp_orchestrator.py` / `omp_orchestrator_integration.py` -- OMP lane/turn orchestration used by `omp-cron.sh`
-
-Non-operational entries in `agent-memory/Active/scripts/` (pending separate cleanup): `agent_cron.py` (import shim), `chat-ui/`, `message-channel-server.py`, `__pycache__/`.
 
 ### Archived Scripts
 
@@ -111,13 +264,13 @@ Process-defining files are permanent reference points that must remain in their 
 - `drift-audit.md` — Drift identification and remediation
 - `common-variables.md` — Shared variable definitions for consistency
 - `kanban-process.md` — **Process definition** for kanban integration project (14 sections, 7 ADRs, 6 subtasks)
+- `memory-process.md` — Canonical memory lifecycle process (capture → review → store → find → update → retire)
 
 ### Project Instances (Living Documents — in `agent-memory/Active/project/`)
-- `kanban-process.md` — Living project instance (aim, scope, status, decisions) — **created from the process definition**
-- `vectordb-integration.md` — Living project instance (aim, scope, status, decisions) — **created from the process definition**
 - `agent-teamwork.md` — Living project instance (aim, scope, status, decisions) — **created from the process definition**
-- `registry.md` — Active project registry
-- `PROCESS.md` — Operational copy (legacy, for reference only)
+- `kanban-integration.md` — Living project instance (aim, scope, status, decisions) — **created from the process definition**
+- `REGISTRY.md` — Active project registry
+- `vectordb-integration.md` — Living project instance (aim, scope, status, decisions) — **created from the process definition**
 
 ### Reports (Completed Work — in `agent-memory/Reports/`)
 - `YYYY-MM-DD-*.md` — Dated reports: drift audits, setup plans, integration tests, retrospectives
@@ -137,7 +290,7 @@ Process-defining files are permanent reference points that must remain in their 
 | **Purpose** | The *rules and template* for a project type | The *living record* of a specific project |
 | **Content** | Framework, gates, rules, ADRs, subtask template | Aim, scope, status, decisions, evidence |
 | **Mutability** | Updated only when the framework changes | Updated continuously as project progresses |
-| **Example** | `kanban-process.md` in `References/processes/` | `kanban-process.md` in `Active/project/` |
+| **Example** | `kanban-process.md` in `References/processes/` | `kanban-integration.md` in `Active/project/` |
 
 **Rule:** The file in `References/processes/` is the canonical process definition. The file in `Active/project/` (if it exists) is the living instance created from that definition. They share a name but serve different roles. Never confuse the two.
 
@@ -188,6 +341,7 @@ Process-defining files are permanent reference points that must remain in their 
 - `agent-memory/References/processes/drift-audit.md` — drift identification
 - `agent-memory/References/processes/common-variables.md` — shared variable definitions
 - `agent-memory/References/processes/kanban-process.md` — kanban integration process definition
+- `agent-memory/References/processes/memory-process.md` — canonical memory lifecycle process
 
 ### ❌ UNACCEPTABLE: Any other file defining or describing processes
 - `agent-memory/Active/project/*.md` — These are project instances, NOT process definitions
@@ -223,6 +377,7 @@ The following files **MUST exist** in `agent-memory/References/processes/` and s
 | `drift-audit.md` | Drift identification and remediation |
 | `common-variables.md` | Shared variables for consistency |
 | `kanban-process.md` | Kanban integration process definition (14 sections, 7 ADRs, 6 subtasks) |
+| `memory-process.md` | Canonical memory lifecycle process (capture → review → store → find → update → retire) |
 
 **No other files defining processes should exist anywhere in the agent-memory hierarchy.** Agents must not consult, reference, or gather operational information from any file outside `agent-memory/References/processes/`.
 

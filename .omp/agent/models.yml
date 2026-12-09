@@ -1,0 +1,27 @@
+providers:
+  openrouter-free:
+    api: openai-completions
+    apiKey: ${OPENROUTER_API_KEY}
+    baseUrl: https://openrouter.ai/api/v1
+    compat: {}
+    models:
+      - meta-llama/llama-3.2-3b-instruct:free
+      - microsoft/phi-3-mini-128k-instruct:free
+      - google/gemma-2-9b-it:free
+      - mistralai/mistral-7b-instruct:free
+  local-ollama:
+    api: openai-completions
+    apiKey: ''
+    baseUrl: http://127.0.0.1:11434/v1
+    compat: {}
+    models:
+      - llama3.2
+      - phi3
+      - gemma2
+  nvidia-nemotron:
+    api: openai-completions
+    apiKey: ${NVIDIA_API_KEY}
+    baseUrl: https://integrate.api.nvidia.com/v1
+    compat: {}
+    models:
+      - nvidia/nemotron-3-ultra-550b-a55b
