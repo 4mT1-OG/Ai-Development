@@ -14,7 +14,7 @@
 # the agent is idle -- scanning the whole pane gives false BUSY.
 #
 # Usage:
-#   freebuff-pane-probe.sh [--pane TARGET] [--json] [--debug]
+#   freebuff-pane-probe.sh [--pane TARGET] [--json] [--debug] [--duration]
 #   freebuff-pane-probe.sh [--pane TARGET] --wait idle|busy [--timeout SECONDS] [--interval SECONDS]
 #
 # Default pane: $FREEBUFF_PANE, else freebuff-main:0.0
@@ -30,6 +30,7 @@ set -uo pipefail
 PANE="${FREEBUFF_PANE:-freebuff-main:0.0}"
 JSON=0
 DEBUG=0
+DURATION=0
 WAIT=""
 TIMEOUT=180
 INTERVAL=2
@@ -39,6 +40,7 @@ while [ $# -gt 0 ]; do
     --pane)     PANE="${2:?--pane needs a target}"; shift 2 ;;
     --json)     JSON=1; shift ;;
     --debug)    DEBUG=1; shift ;;
+    --duration) DURATION=1; shift ;;
     --wait)     WAIT="${2:?--wait needs idle|busy}"; shift 2 ;;
     --timeout)  TIMEOUT="${2:?}"; shift 2 ;;
     --interval) INTERVAL="${2:?}"; shift 2 ;;
@@ -46,6 +48,25 @@ while [ $# -gt 0 ]; do
     *)          echo "unknown argument: $1" >&2; exit 4 ;;
   esac
 done
+
+# How long the pane has been in ITS CURRENT state is not derivable from one capture, so the
+# last observed state is persisted per pane. A harness can use it to time out a hung turn.
+STATE_DIR="${XDG_RUNTIME_DIR:-${TMPDIR:-/tmp}}/freebuff-pane-probe-$(id -u)"
+mkdir -p "$STATE_DIR" 2>/dev/null
+STATE_FILE="$STATE_DIR/$(printf '%s' "$PANE" | tr -c 'A-Za-z0-9_.-' '_').state"
+
+record_state() {  # shellcheck disable=2139
+  local now prev_state="" prev_since=""
+  now=$(date +%s)
+  if [ -f "$STATE_FILE" ]; then read -r prev_state prev_since < "$STATE_FILE"; fi
+  if [ "$prev_state" = "$1" ] && [ -n "$prev_since" ] && [ "$prev_since" -le "$now" ] 2>/dev/null; then
+    SINCE="$prev_since"
+  else
+    SINCE="$now"
+  fi
+  DURATION_S=$(( now - SINCE ))
+  printf '%s %s\n' "$1" "$SINCE" > "$STATE_FILE.tmp.$$" && mv -f "$STATE_FILE.tmp.$$" "$STATE_FILE"
+}
 
 if ! command -v tmux >/dev/null 2>&1; then
   echo "tmux not found on PATH" >&2
@@ -98,14 +119,21 @@ probe_once() {
 
 emit() {
   local state="$1" why="$2"
+  record_state "$state"
   if [ "$JSON" -eq 1 ]; then
     # Minimal JSON string escaping: quotes and backslashes are enough for pane text.
     local esc
     esc="$(printf '%s' "$why" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' | tr -d '\000-\037')"
-    printf '{"pane":"%s","state":"%s","evidence":"%s"}\n' "$PANE" "$state" "$esc"
+    printf '{"pane":"%s","state":"%s","since":%s,"duration_s":%s,"evidence":"%s"}\n' \
+      "$PANE" "$state" "$SINCE" "$DURATION_S" "$esc"
+  elif [ "$DURATION" -eq 1 ]; then
+    # Opt-in: "<state> <seconds>". Default stdout stays state-only so harnesses that
+    # compare the whole line keep working.
+    printf '%s %ss\n' "$state" "$DURATION_S"
+    [ "$DEBUG" -eq 1 ] && printf '  anchor: %s\n  pane:   %s\n' "$why" "$PANE" >&2
   else
     printf '%s\n' "$state"
-    [ "$DEBUG" -eq 1 ] && printf '  anchor: %s\n  pane:   %s\n' "$why" "$PANE" >&2
+    [ "$DEBUG" -eq 1 ] && printf '  anchor: %s\n  in this state for: %ss\n  pane:   %s\n' "$why" "$DURATION_S" "$PANE" >&2
   fi
 }
 

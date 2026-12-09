@@ -5,7 +5,7 @@
     - `catalogs/*.json` are model lists, not launch definitions; hooks are lifecycle-only and `hooks.toml` is absent
   - Gate 2 — Freebuff is TUI-only
     - 0.2.38 rejects `--acp`, `--print`, `--headless`, `--json`; no `session/*` or `agent-client-protocol` strings in the binary
-    - upstream: #1611 open/stale, #1789 closed as product-direction, #1799 design discussion, #947 headless request
+    - upstream: PR 1611 open/stale, PR 1789 closed as product-direction, PR 1799 design discussion, PR 947 headless request
   - Gate 3 — free-mode admission
     - non-official clients are refused with `third_party_client_warning` plus a strike (ban risk); self-built binaries are refused too
     - so no PTY/ACP bridge (bufflink, codebuff-agent-acp) and no SDK wrapper

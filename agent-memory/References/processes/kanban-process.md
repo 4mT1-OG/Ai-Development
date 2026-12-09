@@ -117,17 +117,20 @@ flowchart TD
 
 | Phase | Primary Agent | Fallback Agent | Trigger / Input | Output |
 |---|---|---|---|---|
-| **Proposition** | Operator (only) | - | Business need | Proposition with project aim in `projects` field |
-| **Proposition Intake** | Pi-Bolt (cron 30min) | OMP | `agent-memory/Active/proposals/` | Kanban card + Message thread (assignees: Pi-Bolt, next_agent: Pi) |
-| **Planning & Research** | Pi (primary) | OMP / Pi-Bolt | Kanban proposition | Atomic subtasks with `id`, `title`, `assignees`, `next_agent`, `depends_on`, `criteria`, `status` + project link |
-| **Plan Validation** | OMP (only) | - | Pi's plan | Approved plan or rejection with blockers |
-| **Subtask Creation** | OMP (only) | - | Approved plan | Subtask Kanban cards + Message threads |
-| **Execution** | Pi-Bolt (vault) / Pi (research) / OMP (coord) / OpenCode (code/tests) | Each other | Dispatched subtask | `done evidence` in message thread |
-| **Verification** | OMP (framework) / Auto (simple) | - | Evidence + acceptance criteria | `verified` or rejection with gap |
-| **Final Confirmation** | Operator (only) | - | OMP verification pack | `done` to archive |
-
-**Key Points:**
-- **Proposition only by Operator** — defines project aim in `projects` field
+| **Execution** | Pi-Bolt (vault) / Pi (research) / OMP (coord) / **Antigravity (`agy`)** (code/tests) | Each other | Dispatched subtask | `done evidence` in message thread |
+126:| **Verification** | OMP (framework) / Auto (simple) | - | Evidence + acceptance criteria | `verified` or rejection with gap |
+127:| **Final Confirmation** | Operator (only) | - | OMP verification pack | `done` to archive |
+128:
+129:**Key Points:**
+130:- **Proposition only by Operator** — defines project aim in `projects` field
+131:- **Pi-Bolt cron (30min)** scans `agent-memory/Active/proposals/`, creates Kanban + message thread
+132:- **Pi-Agent** does planning & research; produces atomic subtasks with `depends_on`
+133:- **OMP validates plan**, creates subtasks, delegates to agents (parallel dispatch)
+134:- **Agents pull from queue** when `depends_on` met; log `done evidence` in message thread
+135:- **Antigravity (`agy`) handles code implementation and test subtasks** — sole assignee while working
+136:- **OMP Verification Framework** (detailed below) validates evidence against acceptance criteria
+137:- **Parallel by default** — all ready subtasks dispatched simultaneously
+139:- **Handover daemon (5min)** nudges idle agents once per task state; notification-only, never sets status (§2.8)
 - **Pi-Bolt cron (30min)** scans `agent-memory/Active/proposals/`, creates Kanban + message thread
 - **Pi-Agent** does planning & research; produces atomic subtasks with `depends_on`
 - **OMP validates plan**, creates subtasks, delegates to agents (parallel dispatch)

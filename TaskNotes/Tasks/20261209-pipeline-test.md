@@ -15,7 +15,6 @@ tags:
 dateCreated: 2026-12-09T06:28:30Z
 dateModified: 2026-12-09T06:31:03Z
 subtasks:
-subtasks:
   - id: sub-001
     title: Research & Design
     assignees:

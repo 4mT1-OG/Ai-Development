@@ -1,3 +1,13 @@
+---
+---
+title: "Freebuff -> agent-manager: Integration Research"
+date: 2026-12-09
+author: Pi
+status: active
+tags: [report, analysis]
+---
+
+scope: Can the freebuff CLI be integrated as a tool in agent-manager
 # Freebuff → agent-manager: Integration Research
 
 **Date:** 2026-12-09
@@ -134,6 +144,60 @@ That is better than "parse for completion patterns" implies — two usable ancho
 | busy | elapsed timer + `Esc` on the status line (`working...  <n>s  ■ Esc`) |
 | idle | the composer box is present and empty (`Add to the current task`) |
 
+**Anchors verified live (2026-12-09)** — probe: `local/freebuff-pane-probe.sh` (exit 0 idle, 1 busy, 2 blocked, 3 unknown, 4 error). The probe also reports `duration_s` in `--json` and `--duration` ("busy 42s"), persisted per pane in `$XDG_RUNTIME_DIR/freebuff-pane-probe-<uid>/`, so a harness can time out a hung turn instead of waiting forever; default stdout stays state-only for compatibility.
+
+**Correction (2026-12-09, captured)**: the in-chat composer `Add to the current task (/ for
+commands)` is **not** an idle signal. It was observed on screen *simultaneously* with
+`working... 5m 31s ■ Esc` during a live turn, so a naive "composer visible ⇒ idle" rule would
+report idle mid-turn. Busy must keep precedence over idle, which is what the probe does. This
+also explains why the in-chat idle anchor was never observed as an idle state — the composer
+stays up while the status line is still live.
+
+**Fallback classifier (harness)**: `local/freebuff-anchor-test.sh` now samples the pane's
+process tree CPU (`/proc/<pid>/stat` over the tmux pane's descendants), tmux
+`#{window_activity}` (seconds since last pty output) and a screen hash, and only when the
+screen anchors return `unknown`. Verdicts are labelled `busy~` / `idle~` so a fallback
+never masquerades as an anchor; `idle~` additionally requires the pane to be quiet and cheap
+for the whole `--unknown-grace` window (measured in seconds, not polls). A synthetic
+busy→idle round trip through the fallback exits 0 and prints the caveat. Thresholds:
+`--cpu-busy` (5%), `--cpu-idle` (1%).
+
+| State | Anchor text | Verified how |
+|---|---|---|
+| busy | `working...  <n>s  ■ Esc` (a `↓` marker can appear before the timer) | captured mid-turn on the main pane, 2m59s and 8m36s elapsed |
+| idle (new chat) | `Enter a coding task or / for commands` | fresh instance, first screen |
+| idle (in chat) | `Add to the current task (/ for commands)` | main pane at rest |
+| blocked | `allows one session across CLI and Desktop` / `Take over` | second instance after `send-keys` |
+
+Composer wording **changes with context**, so match on `/ for commands`, not on the leading
+phrase. The ad banner also draws a box with the same `╰` corner glyph directly above the
+composer, which is why the probe requires both the border and `/ for commands`.
+
+**A fourth state matters more than the other three:** free mode permits **one session across
+CLI and Desktop**. A second instance starts normally, accepts keystrokes, and only *after*
+the prompt is sent parks on `Limited access… Take over to stop the other session`. It never
+becomes idle. Consequences worth carrying into any design:
+
+- Freebuff cannot be a parallel or pooled executor on the free tier — one agent at a time.
+- A probe/dispatch session cannot run beside a live Freebuff session, so the two cannot be
+  tested or used concurrently.
+- Measured 2026-12-09: with another session alive the gate appears at **+0s after the prompt
+  is sent** (not on startup, which shows a normal idle composer), and it persisted for the
+  full 150 s observation window. It is deterministic, not a race, and it does not clear by
+  itself while the other session lives.
+- Because of this, the **busy → idle transition of a real turn has not been observed**. The
+  three individual anchors are verified, but the full round trip is not. Run
+  `local/freebuff-anchor-test.sh` with no other Freebuff session alive to close that gap; it
+  starts a private session, waits for idle, sends one prompt, records every transition with
+  timestamps and full-pane captures, and exits 0 only if busy then idle were both seen.
+  `--max-turn SEC` (default 900) consumes that duration and fails fast on a hung turn with
+  exit 5 instead of waiting out `--timeout`; `--attach PANE` monitors an existing pane
+  without creating a session or sending keys. Duration accumulation, reset on state change
+  and the hang guard were verified against synthetic tmux panes — the real-turn path is
+  still unproven because of the lease.
+- A harness must detect `blocked` explicitly; treating it as "still starting" produces a
+  silent wait forever.
+
 The failure modes are still real:
 
 - `capture-pane -p` returns the **viewport only** (61 rows here), so a long answer scrolls out; you need `-S -` and still get whatever the redraw left behind.
@@ -142,7 +206,9 @@ The failure modes are still real:
 - Injecting a multi-line prompt with `send-keys "text" Enter` submits early at the first newline; bracketed paste (`send-keys -l`, then `Enter`) or a single-line prompt is required.
 - No backpressure: keys typed while a turn is running land in the composer, so a harness must poll the busy anchor before sending.
 
-**Status of the "2s polling default"**: unverified. `agent-manager` is a static Go binary and does
+**Status of the "2s polling default"**: unverified, and the probe proves polling must be
+state-driven rather than fixed-interval — the busy window for a one-line prompt was never
+observed at all, because the take-over gate pre-empted it. `agent-manager` is a static Go binary and does
 reference `capture-pane`, but its model is on-demand `read` plus `wait --until <state>`, not a
 fixed 2s loop; no 2s interval was found in the CLI surface.
 

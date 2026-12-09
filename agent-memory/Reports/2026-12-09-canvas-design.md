@@ -1,3 +1,13 @@
+---
+---
+title: "Obsidian Canvas Design: Agent Communication Visualization"
+date: 2026-12-09
+author: Pi
+status: active
+tags: [report, analysis]
+---
+
+goal: Design Canvas layout for agent handoff protocol visualization
 # Obsidian Canvas Design: Agent Communication Visualization
 
 **Date:** 2026-12-09

@@ -1,0 +1,61 @@
+
+  • Thinking
+    Now the loop's later checks compare `st = busy` and `st = idle` exactly. Need to normalize busy~ / idle~ for those checks, and print diag info. Current loop tail: ```   if [ "$st" != "$prev" ]; then     ...     printf '%s
+    %-9s +%ss (held %ss)\n' ...     ...     [ "$st" = "busy" ] && seen_busy=1     if [ "$st" = "blocked" ]; then ... fi     if [ "$seen_busy" = 1 ] && [ "$st" = "idle" ]; then ... fi   fi ``` Change to use normalized:
+    `base="${st%\~}"` and compare base. Also hang guard uses `[ "$st" = busy ]` — use base. And print cpu/act diag. Rewrite that block.
+
+  • Read local/freebuff-anchor-test.sh
+  • Edit local/freebuff-anchor-test.sh
+    -   [ "$st" = busy~ ] && seen_busy=1
+    -   # Hung-turn guard: the probe persists how long this pane has held its state.
+    -   if [ "$st" = busy ] && [ "$held" -ge "$MAX_TURN" ] 2>/dev/null; then
+    +   base="${st%~}"   # busy~ / idle~ came from the fallback, not from a screen anchor
+    +   [ "$base" = busy ] && seen_busy=1
+    +   # Hung-turn guard: the probe persists how long this pane has held its state.
+    +   if [ "$base" = busy ] && [ "$held" -ge "$MAX_TURN" ] 2>/dev/null; then
+
+    -     printf '%s %-9s +%ss (held %ss)\n' "$(date +%H:%M:%S)" "$st" "$elapsed" "$held"
+    -     printf '%s %s +%ss\n' "$(date +%H:%M:%S)" "$st" "$elapsed" >> "$LOG"
+    +     # cpu / pty age / screen-change make a fallback verdict auditable after the fact.
+    +     printf '%s %-9s +%ss (held %ss, cpu %s%%, pty %ss%s)\n' \
+    +       "$(date +%H:%M:%S)" "$st" "$elapsed" "$held" "$ACT_CPU" "$ACT_AGE" \
+    +       "$([ "$ACT_CHANGED" = 1 ] && echo ', screen changed')"
+    +     printf '%s %s +%ss cpu=%s%% pty=%ss chg=%s\n' \
+    +       "$(date +%H:%M:%S)" "$st" "$elapsed" "$ACT_CPU" "$ACT_AGE" "$ACT_CHANGED" >> "$LOG"
+
+    -     [ "$st" = "busy" ] && seen_busy=1
+    -     if [ "$st" = "blocked" ]; then
+    +     [ "$base" = "blocked" ] && { :; }
+    +     if [ "$base" = "blocked" ]; then
+
+    -     if [ "$seen_busy" = 1 ] && [ "$st" = "idle" ]; then
+    -       echo
+    -       echo "RESULT: busy -> idle observed; both anchors hold."
+    -       result=0
+    -       break
+    -     fi
+    +     if [ "$seen_busy" = 1 ] && [ "$base" = "idle" ]; then
+    +       echo
+    +       if [ "$st" = idle~ ]; then
+    +         echo "RESULT: busy -> idle observed, but the idle verdict came from the fallback (cpu/pty), not an anchor."
+    +       else
+    +         echo "RESULT: busy -> idle observed; both anchors hold."
+    +       fi
+    +       result=0
+    +       break
+    +     fi
+
+  • Thinking
+    Now test: bash -n; then fake panes. Fake A: CPU-busy, screen static, no anchors: `tmux new-session -d -s fb-spin 'echo hello; while :; do :; done'` → probe unknown; fallback: cpu high → busy~. Fake B: static screen, sleeping:
+     `echo hello; sleep 600` → cpu 0, no change → after grace (2s → quiet>=4) idle~; but seen_busy=0 so result 1 with "never saw busy". Fine. Test with --attach --poll 0.2 --unknown-grace 2 --timeout 8. Note: `anatomy` of `[
+    "$unknown_since" -eq 0 ]` when unset under `set -u`: unknown_since initialized to 0 before loop — yes. Also `ACT_AGE` may be -1 for unknown; printing fine. Potential bug: cpu% computed with `$(( (j - last_j) * 100 / (CLK *
+    (now - last_j_ts)) ))` — integer division fine. Another: `quiet` reset elif branch resets when st != unknown — ok. Test now. Also ensure probe still fine on main. For the spin fake, tmux pane_pid is the shell running the loop
+     → descendants none. Good. Let me run.
+ working...                                                                                                           ↓                                                                                                     16m 50s   ■ Esc
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                                                                                                                                          │
+│  ▍Add to the current task (/ for commands)                                                                                                                                                                                               │
+│                                                                                                                                                                                                                                          │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ DeepSeek V4.1 Flash Efficient · ~/AiResearch · /model to change · Chat: Freebuff Interaction With Coding Agents
+ ← for history · ? for help

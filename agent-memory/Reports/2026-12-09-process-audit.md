@@ -1,3 +1,11 @@
+---
+title: AiResearch Kanban Process Audit & Improvement Plan
+date: 2026-12-09
+author: Pi
+status: active
+tags: [report, analysis]
+---
+scope: kanban-process.md v4.18, message-board.md v1.0, active scripts, board state, system timers
 # AiResearch Kanban Process Audit & Improvement Plan
 
 **Date:** 2026-12-09

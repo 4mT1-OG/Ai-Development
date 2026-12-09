@@ -84,12 +84,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "agent-memory/References/processes/kanban-process.md",
+                "file": "agent-memory/Reports/2026-12-09-agent-communication-architecture.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "kanban-process"
+              "title": "2026-12-09-agent-communication-architecture"
             }
           },
           {
@@ -98,16 +98,16 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "agent-memory/References/processes/kanban-process.md",
+                "file": "local/stress-test-results.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "kanban-process"
+              "title": "stress-test-results"
             }
           }
         ],
-        "currentTab": 5
+        "currentTab": 6
       }
     ],
     "direction": "vertical"
@@ -141,7 +141,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "",
+                "query": "agent-comm",
                 "matchingCase": true,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -320,44 +320,44 @@
       "new-3d-graph:Open 3d graph": false
     }
   },
-  "active": "197a28132b15aa86",
+  "active": "fdd1be5686e63447",
   "lastOpenFiles": [
+    "TaskNotes/Messages/msg-1796802671699-d70f3e83.md",
+    "TaskNotes/Messages/msg-1796802452769-cd1b02dc.md",
+    "TaskNotes/Messages/msg-1796802452758-fb4accdd.md",
+    "TaskNotes/Messages/msg-1796802452746-fdc45885.md",
+    "TaskNotes/Messages/msg-1796802452735-ef67304f.md",
+    "TaskNotes/Messages/msg-1796802452721-7ba4f06c.md",
+    "TaskNotes/Messages/msg-1796802452709-16eedcbf.md",
+    "TaskNotes/Messages/msg-1796802452696-1222c7d0.md",
+    "TaskNotes/Messages/msg-1796802452688-810f4d5d.md",
+    "TaskNotes/Messages/msg-1796802452674-6ef10ea8.md",
+    "TaskNotes/Messages/msg-1796802452661-08cba69e.md",
+    "TaskNotes/Messages/msg-1796802452623-f9ca9334.md",
+    "TaskNotes/Messages/msg-1796802452595-f2ff66c9.md",
+    "vectordb/chroma.sqlite3-journal",
+    "agent-memory/Archive/proposals/rejected/2026-12-09-freebuff-tool-for-agent-manager.md",
+    "vectordb/b5d063de-3db8-45d9-8c82-55349a17caa2/link_lists.bin",
+    "vectordb/b5d063de-3db8-45d9-8c82-55349a17caa2/length.bin",
+    "vectordb/b5d063de-3db8-45d9-8c82-55349a17caa2/data_level0.bin",
+    "vectordb/b5d063de-3db8-45d9-8c82-55349a17caa2/header.bin",
+    "vectordb/b5d063de-3db8-45d9-8c82-55349a17caa2",
+    "logs",
+    "scripts/pibolt-kanban-scanner.sh",
+    "vectordb/768273c6-c147-4e34-967a-5be5d5570483/link_lists.bin",
+    "vectordb/768273c6-c147-4e34-967a-5be5d5570483/length.bin",
     "local/freebuff-logseq-blocks.md",
-    "agent-memory/Reports/2026-12-09-canvas-design.md",
-    "agent-memory/Active/scripts/sedzCYyQO",
-    "agent-memory/Active/scripts/process-message-commands.py",
-    "agent-memory/Active/scripts/process-message-commands.sh",
-    "agent-memory/Active/scripts/agent-idle-handoff.sh",
-    "agent-memory/Active/scripts/task-handover-daemon.sh",
-    "agent-memory/Active/scripts/omp-cron.sh",
-    "agent-memory/Active/scripts/agent-cron.sh",
+    "agent-memory/References/skills/index.md",
+    "agent-memory/References/agent-remits.md",
+    "agent-memory/References/operation-guide.md",
+    "agent-memory/USER.md",
+    "agent-memory/MEMORY.md",
+    "agent-memory/References/processes/kanban-process.md",
     "agent-memory/Reports/2026-12-09-agent-communication-architecture.md",
-    "local/fb-probe-final.txt",
-    "local/fb-probe-startup.txt",
-    "local/fb-probe",
+    "agent-memory/Reports/2026-12-09-canvas-design.md",
     "TaskNotes/Messages/msg-1796797930924-46a2bcd8.md",
     "TaskNotes/Messages/msg-1796797918533-30f1cde2.md",
     "TaskNotes/Messages/msg-1796797882316-f6628e78.md",
-    "TaskNotes/Messages/msg-1796797778266-9fcc0993.md",
-    "TaskNotes/Messages/msg-1796797774831-9f88d2f7.md",
-    "TaskNotes/Messages/msg-1796797746257-d1c38ddb.md",
-    "TaskNotes/Messages/msg-1796797742845-a7a61616.md",
-    "TaskNotes/Messages/msg-1796797738759-e408fe7b.md",
-    "TaskNotes/Messages/msg-1796797731503-a1b24d7a.md",
-    "TaskNotes/Messages/msg-1796797721127-a7bf649e.md",
-    "TaskNotes/Messages/msg-1796797718395-9183238a.md",
-    "TaskNotes/Tasks/20261209-pipeline-test.md",
-    "agent-memory/Active/proposals/2026-12-09-freebuff-tool-for-agent-manager.md",
-    "agent-memory/Reports/2026-12-09-freebuff-agent-manager-integration.md",
-    "agent-memory/Active/projects/index.md",
-    "TaskNotes/Messages/msg-1796797408585-70df62a2.md",
-    "TaskNotes/Messages/msg-1796797405044-b76c5eab.md",
-    "TaskNotes/Archive/handoff-storm-2026-12-09/handoff-storm-ff2b6332.md",
-    "TaskNotes/Archive/handoff-storm-2026-12-09/handoff-storm-fab45240.md",
-    "TaskNotes/Archive/handoff-storm-2026-12-09/handoff-storm-f81c2bb3.md",
-    "TaskNotes/Archive/handoff-storm-2026-12-09/handoff-storm-efeb159e.md",
-    "TaskNotes/Archive/handoff-storm-2026-12-09/handoff-storm-eaa9001e.md",
-    "TaskNotes/Archive/handoff-storm-2026-12-09/handoff-storm-e9185a22.md",
     "agent-memory/Archive/skill-vendor-backups/archify/story/brand.svg",
     "agent-memory/References/skills/pi/archify/story/brand.svg",
     "agent-memory/Archive/Skill-Vendor-Backups/archify/story/brand.svg",

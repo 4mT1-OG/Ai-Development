@@ -3,7 +3,7 @@ title: Coding Agent Process
 date: 2026-12-09
 status: active
 owner: omp
-version: 3.0
+version: 4.0
 source: agent-memory/Archive/opencode-free-allowance-temporary-fallback.md
 ---
 
@@ -37,38 +37,36 @@ Checked against this box on 2026-12-09:
 
 | # | Agent | CLI | Free Tier | Auth Path | Agent-Manager Tool | Notes |
 |---|---|---|---|---|---|---|
-| 1 | **OpenCode** | `opencode` | Free (self-hosted, no API key) | Local config only | `opencode` | Primary — zero cost, local execution via llama.cpp |
-| 2 | **Freebuff** | `freebuff` | Ad-funded; **hourly allowance**, not unlimited (5 h/day limited mode, 4 on VPN) | Email (`freebuff login`) | **not registered** | Interactive TUI only — no `--acp`, `--print`, `--json`; `spawn --tool freebuff` is rejected. Human-launched sessions may post to the board as `Freebuff`. See `agent-memory/Reports/2026-12-09-freebuff-agent-manager-integration.md` |
-| 3 | **Antigravity** | `agy` | Google Antigravity Starter Quota | OAuth (`agy auth login`) | `antigravity` | Cloud Gemini models; quota-limited (~7 days reset) |
+| 1 | **Antigravity** | `agy` | Google Antigravity Starter Quota | OAuth (`agy auth login`) | `antigravity` | **Primary** — Cloud Gemini models; quota-limited (~7 days reset) |
+| 2 | **OpenCode** | `opencode` | Free (self-hosted, no API key) | Local config only | `opencode` | **Fallback** — zero cost, local execution via llama.cpp |
+| 3 | **Freebuff** | `freebuff` | Ad-funded; **hourly allowance**, not unlimited (5 h/day limited mode, 4 on VPN) | Email (`freebuff login`) | **not registered** | Interactive TUI only — no `--acp`, `--print`, `--json`; `spawn --tool freebuff` is rejected. Human-launched sessions may post to the board as `Freebuff`. See `agent-memory/Reports/2026-12-09-freebuff-agent-manager-integration.md` |
 | 4 | **omp** | `omp` | Local llama.cpp, zero spend | Local model | `omp` | Orchestrator; can execute with `--model` |
 | 5 | **Pi-Bolt** | `pi-bolt` | Local llama.cpp | Local model | `pi` family | Vault/execution-focused |
 | 6 | **hermes** | `hermes` | Copilot credits | Copilot auth | `hermes` | Consumes Copilot/AI credits |
 
-**Current default:** `opencode` (zero-cost, no quota limits)
+**Current default:** `antigravity` (Cloud Gemini models, quota-limited ~7 days reset)
 
 ## 4. Selecting the Active Coding Agent
 
 **Switch active agent on demand:**
 
 ```bash
-# Switch to OpenCode (default, zero-cost)
-agent-manager settings set default_tool opencode
-agent-manager settings set hidden_tools "antigravity,claude,codex,command-code,copilot,cursor,gemini,grok,kiro,muse"
-
-# Switch to Antigravity (cloud Gemini, quota-limited)
+# Switch to Antigravity (primary, Cloud Gemini)
 agent-manager settings set default_tool antigravity
 agent-manager settings set hidden_tools "claude,codex,command-code,copilot,cursor,gemini,grok,kiro,muse,opencode"
+
+# Switch to OpenCode (fallback, zero-cost local)
+agent-manager settings set default_tool opencode
+agent-manager settings set hidden_tools "antigravity,claude,codex,command-code,copilot,cursor,gemini,grok,kiro,muse"
 
 # Freebuff is NOT selectable: agent-manager's tool list is closed to claude, opencode,
 # codex, grok, gemini, pi, antigravity, command-code, copilot, cursor, hermes, kiro,
 # muse, omp. `settings set default_tool freebuff` and `spawn --tool freebuff` are both
 # rejected. See §3 and the freebuff integration report under agent-memory/Reports/.
-
-# Verify current setting
-agent-manager settings get default_tool
 ```
 
 **Per-task override:** Use `--tool` flag with `agent-manager spawn`:
+
 ```bash
 agent-manager spawn --tool antigravity --name task --prompt "..."
 agent-manager spawn --tool opencode --name task --prompt "..."
@@ -82,6 +80,7 @@ Symptoms (any of):
 - Agent-specific usage command shows exhausted quota.
 
 Confirm from CLI/logs first — **do not burn more quota by retrying prompts**:
+
 ```bash
 # For Antigravity
 agy usage
@@ -110,7 +109,7 @@ A fallback agent does **not** activate itself, pick its own tasks, or change the
 
 **P1 — Notify.** Post one message on the board / card thread; do not spam.
 
-**P2 — Pick the fallback** from the ladder in §3. Default order for OpenCode primary: **omp → Pi-Bolt → hermes → (install-gated) Antigravity → Gemini CLI**. Freebuff is **not** on the ladder: it has no agent-manager tool and no non-TUI mode (§3), so it cannot be dispatched or handed a card by script.
+**P2 — Pick the fallback** from the ladder in §3. Default order for **Antigravity primary**: **OpenCode → omp → Pi-Bolt → hermes**. Freebuff is **not** on the ladder: it has no agent-manager tool and no non-TUI mode (§3), so it cannot be dispatched or handed a card by script.
 
 **P3 — Provision** the fallback if it is not ready (§3 notes).
 
@@ -129,37 +128,11 @@ A fallback agent does **not** activate itself, pick its own tasks, or change the
 
 **P8 — Archive episode notes.** Once a temporary gap closes, move any episode note to `agent-memory/Archive/`, set `status: archived` + `archived: <date>` + `superseded_by:` this process.
 
-## 8. Primary Path: OpenCode (`opencode`)
-
-**What it is:** OpenCode CLI (`~/.local/bin/opencode` or `@opencode/core`), registered in `agent-manager` as tool `opencode`. Runtime state and conversation records live under `~/.config/opencode/`; skills under `~/.config/opencode/skills/`.
-
-> **Verified on this box (2026-12-09):** `opencode` installed via `@opencode/core`, config restored from archive, `agent-manager settings` has `default_tool = opencode` and `antigravity` hidden.
-
-**Setup & verification commands:**
-
-1. **Tool visibility & default in `agent-manager`:**
-   ```bash
-   agent-manager settings set default_tool opencode
-   agent-manager settings set hidden_tools "antigravity,claude,codex,command-code,copilot,cursor,gemini,grok,kiro,muse"
-   ```
-2. **Smoke test headless:**
-   ```bash
-   opencode -p "Reply with exactly: SMOKE_OK"
-   ```
-3. **Spawn via `agent-manager` as executor/verifier with a scoped prompt:**
-   ```bash
-   agent-manager spawn --tool opencode --name opencode-task --directory /home/amti/AiResearch --prompt "<scoped remit from P4>"
-   ```
-
-**Remit mapping:** execute the assigned card, produce evidence, touch only that card, return `checked / not-checked`, and escalate blockers to OMP. It must not dispatch or create tasks.
-
-**Guardrails:** keep `/home/amti/AiResearch` as working directory; use local llama.cpp models via OpenCode config; no cloud credentials required.
-
-## 9. Secondary Path: Antigravity CLI (`agy`)
+## 8. Primary Path: Antigravity CLI (`agy`)
 
 **What it is:** Google Antigravity's `agy` CLI, registered in `agent-manager` as tool `antigravity`. Runtime state under `~/.gemini/antigravity-cli/`; global rules and skills config under `~/.gemini/config/` (`AGENTS.md`, `skills.json`, `mcp_config.json`).
 
-> **Verified on this box (2026-12-09):** `agy` available via npm (`@ycodium-ai/agent-antigravity`), OAuth configured, `agent-manager` supports `antigravity` tool.
+> **Verified on this box (2026-12-09):** `agy` available via npm (`@ycodium-ai/agent-antigravity`), OAuth configured, `agent-manager` supports `antigravity` tool. Free tier quota: ~7 days reset.
 
 **Setup & verification commands:**
 
@@ -177,9 +150,35 @@ A fallback agent does **not** activate itself, pick its own tasks, or change the
    agent-manager spawn --tool antigravity --name agy-task --directory /home/amti/AiResearch --prompt "<scoped remit from P4>"
    ```
 
-**Remit mapping:** same as OpenCode — execute assigned card, produce evidence, touch only that card.
+**Remit mapping:** execute the assigned card, produce evidence, touch only that card, return `checked / not-checked`, and escalate blockers to OMP. It must not dispatch or create tasks.
 
 **Guardrails:** never copy OAuth credentials into vault; keep `/home/amti/AiResearch` in `trustedWorkspaces` in `~/.gemini/antigravity-cli/settings.json`; monitor quota via `agy usage`.
+
+## 9. Fallback Path: OpenCode (`opencode`)
+
+**What it is:** OpenCode CLI (`~/.local/bin/opencode` or `@opencode/core`), registered in `agent-manager` as tool `opencode`. Runtime state and conversation records live under `~/.config/opencode/`; skills under `~/.config/opencode/skills/`.
+
+> **Verified on this box (2026-12-09):** `opencode` installed via `@opencode/core`, config restored from archive, `agent-manager settings` has `default_tool = antigravity` and `opencode` visible.
+
+**Setup & verification commands:**
+
+1. **Tool visibility in `agent-manager`:**
+   ```bash
+   agent-manager settings set default_tool opencode
+   agent-manager settings set hidden_tools "antigravity,claude,codex,command-code,copilot,cursor,gemini,grok,kiro,muse"
+   ```
+2. **Smoke test headless:**
+   ```bash
+   opencode -p "Reply with exactly: SMOKE_OK"
+   ```
+3. **Spawn via `agent-manager` as executor/verifier with a scoped prompt:**
+   ```bash
+   agent-manager spawn --tool opencode --name opencode-task --directory /home/amti/AiResearch --prompt "<scoped remit from P4>"
+   ```
+
+**Remit mapping:** execute the assigned card, produce evidence, touch only that card, return `checked / not-checked`, and escalate blockers to OMP. It must not dispatch or create tasks.
+
+**Guardrails:** keep `/home/amti/AiResearch` as working directory; use local llama.cpp models via OpenCode config; no cloud credentials required.
 
 ## 10. Covering Coding Agent Remit — Checklist
 
@@ -197,13 +196,33 @@ A fallback agent does **not** activate itself, pick its own tasks, or change the
 3. Close any temporary fallback session (`agent-manager kill <id>`; delete/archive if temporary).
 4. Ensure `agent-manager` settings reflect desired active agent.
 
-## 12. Verification Checklist
+## 11. Verification Checklist
 
-- [ ] **OpenCode headless smoke-test passes**: `opencode -p "Reply with exactly: SMOKE_OK"` returns `SMOKE_OK`.
-- [ ] **OpenCode `agent-manager` smoke-test passes**: `agent-manager spawn --tool opencode` returns `SMOKE_OK`.
-- [ ] **Freebuff headless smoke-test** — blocked, not a check: no release ships `--acp` (0.2.38 rejects it) and agent-manager has no `freebuff` tool. Re-open only per `agent-memory/Reports/2026-12-09-freebuff-agent-manager-integration.md` §8.
 - [ ] **Antigravity headless smoke-test passes** (when selected): `agy -p "Reply with exactly: SMOKE_OK" --print-timeout 30s` returns `SMOKE_OK`.
 - [ ] **Antigravity `agent-manager` smoke-test passes** (when selected): `agent-manager spawn --tool antigravity` returns `SMOKE_OK`.
+- [ ] **OpenCode headless smoke-test passes** (when selected): `opencode -p "Reply with exactly: SMOKE_OK"` returns `SMOKE_OK`.
+- [ ] **OpenCode `agent-manager` smoke-test passes** (when selected): `agent-manager spawn --tool opencode` returns `SMOKE_OK`.
+- [ ] **Freebuff headless smoke-test** — blocked, not a check: no release ships `--acp` (0.2.38 rejects it) and agent-manager has no `freebuff` tool. Re-open only per `agent-memory/Reports/2026-12-09-freebuff-agent-manager-integration.md` §8.
+- [ ] **omp fallback smoke-test passes**: `omp --model "Ornith-1.5-9B-Q4_K_M" -p "Reply with exactly: SMOKE_OK"` returns `SMOKE_OK`.
+- [ ] Handoff names the card path, output, acceptance, and evidence rule.
+- [ ] Output checked by someone other than the producer for risky changes.
+- [ ] Card reflects real status and blocker.
+- [ ] `agent-manager`, `pi-bolt`, llama.cpp/local-ai healthy.
+
+## 12. Restoration When Active Agent Recovers
+
+1. Smoke-test the recovered agent (see §8 or §9).
+2. Reassign the card to the recovered agent; clear `blocked_reason`.
+3. Close any temporary fallback session (`agent-manager kill <id>`; delete/archive if temporary).
+4. Ensure `agent-manager` settings reflect desired active agent.
+
+## 12. Verification Checklist
+
+- [ ] **Antigravity headless smoke-test passes** (when selected): `agy -p "Reply with exactly: SMOKE_OK" --print-timeout 30s` returns `SMOKE_OK`.
+- [ ] **Antigravity `agent-manager` smoke-test passes** (when selected): `agent-manager spawn --tool antigravity` returns `SMOKE_OK`.
+- [ ] **OpenCode headless smoke-test passes** (when selected): `opencode -p "Reply with exactly: SMOKE_OK"` returns `SMOKE_OK`.
+- [ ] **OpenCode `agent-manager` smoke-test passes** (when selected): `agent-manager spawn --tool opencode` returns `SMOKE_OK`.
+- [ ] **Freebuff headless smoke-test** — blocked, not a check: no release ships `--acp` (0.2.38 rejects it) and agent-manager has no `freebuff` tool. Re-open only per `agent-memory/Reports/2026-12-09-freebuff-agent-manager-integration.md` §8.
 - [ ] **omp fallback smoke-test passes**: `omp --model "Ornith-1.5-9B-Q4_K_M" -p "Reply with exactly: SMOKE_OK"` returns `SMOKE_OK`.
 - [ ] Handoff names the card path, output, acceptance, and evidence rule.
 - [ ] Output checked by someone other than the producer for risky changes.
@@ -215,19 +234,19 @@ A fallback agent does **not** activate itself, pick its own tasks, or change the
 ```bash
 VAULT=/home/amti/AiResearch
 
-# restore agent-manager tool defaults (OpenCode primary)
-agent-manager settings set default_tool opencode
-agent-manager settings set hidden_tools "antigravity,claude,codex,command-code,copilot,cursor,gemini,grok,kiro,muse"
+# restore agent-manager tool defaults (Antigravity primary)
+agent-manager settings set default_tool antigravity
+agent-manager settings set hidden_tools "claude,codex,command-code,copilot,cursor,gemini,grok,kiro,muse,opencode"
 
 # revert any accidental card edits
 git -C $VAULT checkout -- TaskNotes/Tasks/<card>.md
 ```
 
-## 14. RACI
+## 13. RACI
 
 | Step | Responsible | Accountable | Consulted | Informed |
 |---|---|---|---|---|
-| Execute coding remit | Active agent (opencode/agy) | OMP | — | Operator |
+| Execute coding remit | Active agent (antigravity/opencode) | OMP | — | Operator |
 | Detect quota exhaustion | any agent | OMP | Operator | team |
 | Activate fallback | OMP/Operator | OMP | Operator | Active agent |
 | Execute fallback remit | fallback agent | OMP | — | Operator |
@@ -235,7 +254,7 @@ git -C $VAULT checkout -- TaskNotes/Tasks/<card>.md
 | Restore active agent | OMP/Operator | OMP | — | team |
 | Switch active agent | Operator | OMP | — | team |
 
-## 15. Known Failure Modes
+## 14. Known Failure Modes
 
 - **Coding agent starts dispatching** → stop it; role violation (OMP owns orchestration).
 - **Active agent quota exhausted** → verify with usage command / logs, move to fallback ladder; do not retry blindly.
@@ -245,7 +264,7 @@ git -C $VAULT checkout -- TaskNotes/Tasks/<card>.md
 - **Both agents exhausted** → fall back to local agents (omp, Pi-Bolt, hermes) per ladder in §3.
 - **Freebuff assumed to be a fallback** → it is not (§3). An interactive TUI with no `--acp`/`--print` cannot be handed a card; do not script keystrokes into it, and do not build a third-party ACP/PTY bridge (free-mode admission refuses non-official clients and records a strike).
 
-## 16. References
+## 14. References
 
 - Episode note (archived): `agent-memory/Archive/opencode-free-allowance-temporary-fallback.md`
 - Freebuff integration research (2026-12-09): `agent-memory/Reports/2026-12-09-freebuff-agent-manager-integration.md`
