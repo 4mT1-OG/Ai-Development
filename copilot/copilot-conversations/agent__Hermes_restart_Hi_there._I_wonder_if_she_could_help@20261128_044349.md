@@ -42,8 +42,8 @@ A new folder `Hermes Restart/`. Total ≤ 20 cap is satisfied (4).
 
 - [[PROMPT]] — generated bare-bones master prompt (`PROMPT.md`)
 - [[STAGING]] — the two-at-a-time staging plan (`STAGING.md`)
-- [[Hermes Restart/skills/vault-read/SKILL]] — read-only, read one note
-- [[Hermes Restart/skills/vault-search/SKILL]] — read-only, find notes
+- [[agent-memory/Archive/Hermes Restart/skills/vault-read/SKILL]] — read-only, read one note
+- [[agent-memory/Archive/Hermes Restart/skills/vault-search/SKILL]] — read-only, find notes
 
 I verified the YAML frontmatter parses on all four.
 

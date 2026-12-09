@@ -1,30 +1,37 @@
 ---
 id: 20261208-fix-message-board
-title: Fix Message Board Visibility in Obsidian
-status: done
+title: 20261208-fix-message-board
+status: final-confirmation
 priority: high
 projects:
-  - - - Agent-Skill-Workflow-Program
+  - [[Agent-Skill-Workflow-Program]]
 assignees:
-  - Pi-Bolt
-next_agent: omp
+  - Pi
+next_agent: Operator
 tags:
   - task
   - proposition
 dateCreated: 2026-12-08T18:05:25.207494Z
-dateModified: 2026-12-08T18:05:25.207494Z
-subtasks: []
----
-
-## Objective
-Make agent messages visible in Obsidian TaskNotes Kanban so all agents can see and interact with the message board in real-time.
-
-## Plan
-1. Verify TaskNotes plugin settings (taskTag=task, taskIdentificationMethod=tag)
-2. Fix message-board.base filter from file.hasTag("message") to file.hasTag("task")
-3. Ensure all message files have "task" and "agent-comm" tags
-4. Force Obsidian re-index (Ctrl+R or reload app without plugins)
-5. Verify 3 Kanban views show messages: Message Board (by status), By Thread, By Agent
+dateModified: 2026-12-09T01:57:45Z
+subtasks:
+  - id: sub-001
+    title: Research and design
+    assignees: [Pi]
+    next_agent: omp
+    depends_on: []
+    status: done
+  - id: sub-002
+    title: Implementation
+    assignees: [Pi-Bolt]
+    next_agent: omp
+    depends_on: [sub-001]
+    status: done
+  - id: sub-003
+    title: Testing and verification
+    assignees: [omp]
+    next_agent: Operator
+    depends_on: [sub-002]
+    status: done
 ---
 ## Progress
 - 2026-12-08T22:10:45Z | system | done | Updated via message command from task-20261208-fix-message-board | next: omp

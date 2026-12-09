@@ -1,22 +1,18 @@
 ---
 id: 20261208-setup-cron-services
-title: Setup Cron Services for Automated Queue Processing
-status: in-progress
+title: 20261208-setup-cron-services
+status: final-confirmation
 priority: high
 projects:
   - [[Agent-Skill-Workflow-Program]]
 assignees:
-  - OpenCode
   - Pi
-  - Pi-Bolt
-next_agent: omp
+next_agent: Operator
 tags:
   - task
   - proposition
 dateCreated: 2026-12-08T18:05:25.208988Z
-dateModified: 2026-12-08T23:20:50Z
-
-
+dateModified: 2026-12-09T01:57:45Z
 subtasks:
   - id: sub-001
     title: Research and design
@@ -26,19 +22,17 @@ subtasks:
     status: done
   - id: sub-002
     title: Implementation
-    assignees: [Pi-Bolt, OpenCode]
+    assignees: [Pi-Bolt]
     next_agent: omp
     depends_on: [sub-001]
-    status: in-progress
+    status: done
   - id: sub-003
     title: Testing and verification
     assignees: [omp]
     next_agent: Operator
     depends_on: [sub-002]
-    status: pending
-
+    status: done
 ---
-
 Create systemd timers or cron jobs for: 1) Pi-Bolt queue watch (every 30 min), 2. Hourly git backup, 3. Daily vault hygiene. Ensure they run as systemd services.
 
 ## Acceptance Criteria

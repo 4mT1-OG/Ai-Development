@@ -52,7 +52,7 @@ Do not blindly overwrite canonical files. No `sudo` unless approved. No secrets 
 
 ## Defaults
 - `max_retries_per_step=2`, `max_handoff_depth=2`, `no_progress_rounds=2`, timeout required.
-- T1 record: ACTIVE-TASKS row (+ message). T2 record: `AgentMemory/Tasks/<handoff_id>.md` + ACTIVE-TASKS row.
+- T1 record: ACTIVE-TASKS row (+ message). T2 record: `agent-memory/Active/tasks/<handoff_id>.md` + ACTIVE-TASKS row.
 - Verification owner: orchestrator or named reviewer (not producer alone for risky changes).
 - Multi-handoff work: use a plan/decomposition record (parent objective, child handoff IDs, depends_on/blocks, join condition, global budget). See `references/Plan-Decomposition.md`.
 

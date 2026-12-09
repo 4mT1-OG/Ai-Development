@@ -1,41 +1,38 @@
 ---
 id: 20261208-skill
-title: Skill Vault Audit Integration Plan
-status: planning
+title: 20261208-skill
+status: final-confirmation
 priority: high
 projects:
   - [[Agent-Skill-Workflow-Program]]
 assignees:
-  - Pi-Bolt
-next_agent: omp
+  - Pi
+next_agent: Operator
 tags:
   - task
   - proposition
 dateCreated: 2026-12-08T18:05:25.211088Z
-dateModified: 2026-12-08T22:52:01Z
-
+dateModified: 2026-12-09T01:57:45Z
 subtasks:
   - id: sub-001
-    title: Inventory all agent skills in vault
+    title: Research and design
     assignees: [Pi]
     next_agent: omp
     depends_on: []
-    status: in-progress
+    status: done
   - id: sub-002
-    title: Map skill ownership and dependencies
-    assignees: [Pi]
+    title: Implementation
+    assignees: [Pi-Bolt]
     next_agent: omp
     depends_on: [sub-001]
-    status: pending
+    status: done
   - id: sub-003
-    title: Create skill integration and proof-test plan
-    assignees: [OpenCode]
-    next_agent: omp
+    title: Testing and verification
+    assignees: [omp]
+    next_agent: Operator
     depends_on: [sub-002]
-    status: pending
-
+    status: done
 ---
-
 # Skill & Setup Audit + Vault Integration Plan
 
 > **Status:** Draft proposal (no canonical changes). Read-only audit performed 2026-12-05.

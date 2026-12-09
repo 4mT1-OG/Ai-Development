@@ -1,7 +1,7 @@
 ---
 id: 20261208-omp-handover-omp-reintegration
 title: OMP handover and omp reintegration
-status: in-progress
+status: done
 priority: high
 scheduled: 2026-12-08
 projects:
@@ -12,7 +12,7 @@ tags:
   - task
   - agent-loop
 dateCreated: 2026-12-08T14:00:56Z
-dateModified: 2026-12-08T20:30:00Z
+dateModified: 2026-12-09T01:36:30.016+00:00
 owner: omp
 next_action: Execute Phase 2 (config migration), Phase 3 (session handover), Phase 4 (verification)
 next_agent: omp
@@ -20,6 +20,7 @@ progress: "Proposed: handover map drafted and validated; OMP smoke OK, Pi/Pi-Bol
 blockedBy:
   - uid: "[[Make sure OMP is fully respobile and taken over from opencode]]"
     reltype: FINISHTOSTART
+completedDate: 2026-12-09
 ---
 
 ## Problem

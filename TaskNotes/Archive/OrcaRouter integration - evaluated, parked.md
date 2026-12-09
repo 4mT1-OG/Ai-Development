@@ -1,7 +1,7 @@
 ---
 id: 20261205-orcarouter-evaluated
 title: OrcaRouter integration — evaluated, parked
-status: proposition
+status: done
 priority: low
 projects:
   - "[[Agent-Skill-Workflow-Program]]"
@@ -12,13 +12,13 @@ tags:
   - agents
   - providers
 dateCreated: 2026-12-05T22:05:00Z
-dateModified: 2026-12-05T22:15:44.859+00:00
+dateModified: 2026-12-09T01:36:05.209+00:00
 owner: omp
 next_action: Revisit only if the OrcaRouter console grants this key scope for `orcarouter/auto`; otherwise no action
 next_agent: none
 progress: "Parked: credential valid, account has free entitlement, but reachable capacity is one contended model at ~66% success."
-completedDate: 2026-12-05
 tasknotes_manual_order: tnnaaaaaaaab
+completedDate: 2026-12-09
 ---
 
 Evaluated OrcaRouter (`api.orcarouter.ai`, OpenAI-compatible) as a provider for omp / Pi / Pi-Bolt. Decision: **not integrated, parked.** Recorded so the next session does not repeat the probe work.

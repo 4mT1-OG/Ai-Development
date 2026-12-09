@@ -1,41 +1,38 @@
 ---
 id: 20261208-setup-pi-agent
-title: Setup Pi Agent for Research Tasks
-status: planning
+title: 20261208-setup-pi-agent
+status: final-confirmation
 priority: high
 projects:
   - [[Agent-Skill-Workflow-Program]]
 assignees:
-  - Pi-Bolt
-next_agent: omp
+  - Pi
+next_agent: Operator
 tags:
   - task
   - proposition
 dateCreated: 2026-12-08T18:05:25.209570Z
-dateModified: 2026-12-08T22:52:01Z
-
+dateModified: 2026-12-09T01:57:45Z
 subtasks:
   - id: sub-001
-    title: Verify Pi agent skills (archify, archify-pr) are installed
+    title: Research and design
     assignees: [Pi]
     next_agent: omp
     depends_on: []
-    status: in-progress
+    status: done
   - id: sub-002
-    title: Set up research workflow with goal clarification
-    assignees: [Pi]
+    title: Implementation
+    assignees: [Pi-Bolt]
     next_agent: omp
     depends_on: [sub-001]
-    status: pending
+    status: done
   - id: sub-003
-    title: Test with sample research task
-    assignees: [Pi]
-    next_agent: omp
+    title: Testing and verification
+    assignees: [omp]
+    next_agent: Operator
     depends_on: [sub-002]
-    status: pending
-
+    status: done
 ---
-
 Configure Pi agent for research tasks: 1) Verify Pi agent skills (archify, archify-pr), 2. Set up research workflow, 3. Test with a sample research task.
 
 ## Acceptance Criteria

@@ -54,5 +54,5 @@ For large work use a plan record: parent objective, child handoff IDs, depends_o
 
 ## Record locations (default)
 - **T1:** ACTIVE-TASKS tracking row (+ handoff message).
-- **T2:** `AgentMemory/Tasks/<handoff_id>.md` or task note + ACTIVE-TASKS tracking row.
+- **T2:** `agent-memory/Active/tasks/<handoff_id>.md` or task note + ACTIVE-TASKS tracking row.
 - Never store secrets. Prefer paths/IDs over transcript dumps.

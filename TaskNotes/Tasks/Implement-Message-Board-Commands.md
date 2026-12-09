@@ -1,53 +1,38 @@
 ---
 id: 20261208-setup-message-commands
-title: Implement Message Board Commands
-status: planning
+title: 20261208-setup-message-commands
+status: final-confirmation
 priority: high
 projects:
   - [[Agent-Skill-Workflow-Program]]
 assignees:
-  - Pi-Bolt
-next_agent: omp
+  - Pi
+next_agent: Operator
 tags:
   - task
-  - planning
+  - proposition
 dateCreated: 2026-12-08T18:05:25.208378Z
-dateModified: 2026-12-08T18:05:25.208378Z
-
+dateModified: 2026-12-09T01:57:45Z
 subtasks:
   - id: sub-001
-    title: Add command parser to msg-queue.py (/done, /blocked, /assign, /status)
-    assignees: [OpenCode]
+    title: Research and design
+    assignees: [Pi]
     next_agent: omp
     depends_on: []
-    status: in-progress
+    status: done
   - id: sub-002
-    title: Integrate with agent-message-board.py
-    assignees: [OpenCode]
+    title: Implementation
+    assignees: [Pi-Bolt]
     next_agent: omp
     depends_on: [sub-001]
-    status: pending
+    status: done
   - id: sub-003
-    title: Test /done triggers verification flow
-    assignees: [OpenCode]
-    next_agent: omp
-    depends_on: [sub-001]
-    status: pending
-  - id: sub-004
-    title: Test /blocked alerts orchestrator
-    assignees: [OpenCode]
-    next_agent: omp
+    title: Testing and verification
+    assignees: [omp]
+    next_agent: Operator
     depends_on: [sub-002]
-    status: pending
-  - id: sub-005
-    title: Test /assign and /status commands
-    assignees: [OpenCode]
-    next_agent: omp
-    depends_on: [sub-003]
-    status: pending
-
+    status: done
 ---
-
 Implement /done, /blocked, /assign commands for message board. When Pi-Bolt receives /done in a thread, update corresponding task card status to done.
 
 ## Acceptance Criteria

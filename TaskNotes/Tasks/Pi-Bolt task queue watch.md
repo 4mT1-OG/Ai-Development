@@ -1,25 +1,38 @@
 ---
 id: 20261205-pibolt-queue-watch
-title: Pi-Bolt Task Queue Watch
-status: done
+title: 20261205-pibolt-queue-watch
+status: final-confirmation
 priority: high
 projects:
   - [[Agent-Skill-Workflow-Program]]
 assignees:
-  - Pi-Bolt
-next_agent: omp
+  - Pi
+next_agent: Operator
 tags:
   - task
-  - verification
+  - proposition
 dateCreated: 2026-12-08T18:05:25.212025Z
-dateModified: 2026-12-08T18:05:25.212025Z
+dateModified: 2026-12-09T01:57:45Z
 subtasks:
-  - systemd timer every 30min
-  - Scanner fixed (no infinite loop)
-  - Deduplication working
-  - Git auto-backup hourly
+  - id: sub-001
+    title: Research and design
+    assignees: [Pi]
+    next_agent: omp
+    depends_on: []
+    status: done
+  - id: sub-002
+    title: Implementation
+    assignees: [Pi-Bolt]
+    next_agent: omp
+    depends_on: [sub-001]
+    status: done
+  - id: sub-003
+    title: Testing and verification
+    assignees: [omp]
+    next_agent: Operator
+    depends_on: [sub-002]
+    status: done
 ---
-
 Pi-Bolt is responsible for queue watch (every 30 min):
 1. Check `AgentMemory/Inbox/Agent-Proposals/` for new/updated proposals.
 2. Bring proposals into TaskNotes Kanban as cards (`tasks`) with owner + due-for-ack.

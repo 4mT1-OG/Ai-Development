@@ -8,7 +8,7 @@ description: Execution-support checklist for an assigned agent (not orchestrator
 **Role boundary (2026-12-08): OMP is the orchestrator/leader.** OpenCode is an execution/review sub-agent only. OpenCode MUST NOT dispatch, assign, prioritize, start/stop agent jobs, or change task ownership/status except the single task card it was explicitly assigned by OMP/Operator. If asked to orchestrate, defer to OMP.
 
 ## When invoked by OMP/Operator (bounded execution)
-1. Run `AiResearch/AgentMemory/Reports/team-status.sh` (read-only context).
+1. Read the assigned card under `AiResearch/TaskNotes/Tasks/` and recent messages (`AiResearch/TaskNotes/Messages/messages.db`) for read-only context.
 2. Execute only the assigned task. Do not pick up other tasks.
 3. Update only the assigned card: `owner`/`next_agent`/`status`/`progress` and append a `## Progress` line on start and on completion (evidence only).
 4. Finish at `verification` with checked/not-checked evidence; never self-promote to `done`/`final-confirmation` except when already assigned as verifier and evidence is complete.

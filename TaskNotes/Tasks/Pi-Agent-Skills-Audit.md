@@ -1,41 +1,38 @@
 ---
 id: 20261208-pi
-title: Pi Agent Skills Audit
-status: planning
+title: 20261208-pi
+status: final-confirmation
 priority: high
 projects:
   - [[Agent-Skill-Workflow-Program]]
 assignees:
-  - Pi-Bolt
-next_agent: Pi-Bolt
+  - Pi
+next_agent: Operator
 tags:
   - task
   - proposition
 dateCreated: 2026-12-08T18:05:25.210675Z
-dateModified: 2026-12-08T22:52:01Z
-
+dateModified: 2026-12-09T01:57:45Z
 subtasks:
   - id: sub-001
-    title: Inventory all Pi agent skills and capabilities
+    title: Research and design
     assignees: [Pi]
     next_agent: omp
     depends_on: []
-    status: in-progress
+    status: done
   - id: sub-002
-    title: Identify gaps and overlaps in skill set
-    assignees: [Pi]
+    title: Implementation
+    assignees: [Pi-Bolt]
     next_agent: omp
     depends_on: [sub-001]
-    status: pending
+    status: done
   - id: sub-003
-    title: Create skill registry and integration plan
-    assignees: [OpenCode]
-    next_agent: omp
+    title: Testing and verification
+    assignees: [omp]
+    next_agent: Operator
     depends_on: [sub-002]
-    status: pending
-
+    status: done
 ---
-
 # Pi Agent — Skills/Capabilities Audit (2026-12-05, refreshed)
 
 ## Evidence

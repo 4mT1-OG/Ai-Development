@@ -1,7 +1,7 @@
 ---
 id: 20261208-message-board-troubleshooting
 title: Troubleshoot Message Board Visibility in Obsidian
-status: proposition
+status: done
 priority: high
 scheduled: 2026-12-08T16:26:46.226817Z
 projects:
@@ -14,10 +14,11 @@ tags:
   - message-board
   - obsidian
 dateCreated: 2026-12-08T16:26:46.226849Z
-dateModified: 2026-12-08T16:26:46.226851Z
+dateModified: 2026-12-09T01:36:19.347+00:00
 owner: Pi-Bolt
 next_agent: Pi-Bolt
 progress: "Proposed: Investigate and fix message board visibility in Obsidian TaskNotes Kanban"
+completedDate: 2026-12-09
 ---
 
 # Troubleshoot Message Board Visibility in Obsidian

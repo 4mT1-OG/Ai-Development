@@ -1,37 +1,224 @@
 ---
-title: Drift Audit Checklist
-date: 2026-12-05
+title: Drift Audit Process
+date: 2026-12-09
 status: active
 owner: opencode
+version: 2.0
+supersedes: Drift Audit Checklist v1 (archived 2026-12-09)
 ---
 
-# Drift Audit Checklist (skills/paths/services)
+# Drift Audit Process
 
-Run when configs change, after migration, or weekly.
+Detect and record divergence between **what the configs claim** and **what exists on disk / runs on the system**. Drift here means stale paths, broken symlinks, missing skill files, inactive services, unregistered skills, tracked runtime data, or legacy-vault writes.
 
-## Paths/config
-- [ ] `~/.pi/agent/hermes-memory-config.json` memoryDir points to active vault (`/home/amti/AiResearch/AgentMemory/.pi-memory`)
-- [ ] `~/.pi-bolt/agent/settings.json` skill paths exist
-- [ ] `~/.config/opencode/AGENTS.md` points to active vault; Hesa marked legacy
-- [ ] `vault-watch.service` watches active vault
-- [ ] No unexpected active paths still pointing to Hesa (except legacy marker)
+Run it read-only. Fix only after recording evidence.
 
-## Skills
-- [ ] Pi-Bolt configured skills exist on disk (9)
-- [ ] Vault library copies match registry
-- [ ] OpenCode/global skills present (`work-handoff`, `archify`, `archify-pr`)
-- [ ] No unreviewed new skill added without registry update
+## Canonical topology (verified 2026-12-09)
 
-## Services/health
-- [ ] `vault-watch` active
-- [ ] `llama-router` healthy on `127.0.0.1:9931`
-- [ ] n8n state matches decision (disabled if superseded)
-- [ ] disk/VRAM not constrained for intended model load
+| Component | Canonical value |
+|---|---|
+| Active vault | `/home/amti/AiResearch` (git work tree) |
+| Legacy vault | `/home/amti/Hesa` (retired; no new agent state) |
+| Memory | Obsidian vault notes: `agent-memory/MEMORY.md`, `agent-memory/USER.md` |
+| References | `/home/amti/AiResearch/agent-memory/References` |
+| Proposals | `/home/amti/AiResearch/agent-memory/Active/proposals` |
+| Reports | `/home/amti/AiResearch/agent-memory/Archive/reports` |
+| Task board | `/home/amti/AiResearch/TaskNotes/Tasks` |
+| Message board | `/home/amti/AiResearch/TaskNotes/Messages/messages.db` |
+| Pi config | `~/.pi/agent/settings.json` (`extensions`, `packages`) |
+| Pi-Bolt config | `~/.pi-bolt/agent/settings.json` (`skills[]` -> `References/skills/pi-bolt`) |
+| OpenCode config | `~/.config/opencode/` (`AGENTS.md`, `skills/`) |
+| OMP config | `~/.omp/AGENTS.md` |
+| llama router | `127.0.0.1:9931` (on-demand) |
+| Backup | obsidian-git, hourly **while Obsidian is open** |
 
-## Memory/state
-- [ ] MEMORY.md / USER.md present in active `.pi-memory`
-- [ ] runtime DB wal/shm files not staged for git
-- [ ] ACTIVE-TASKS updated for material actions
+The path is lowercase `agent-memory`. `AgentMemory` (capital) is stale and must not appear in active configs, scripts or skill docs.
 
-## Evidence
-- Record command outputs/paths in `AgentMemory/Reports/YYYY-MM-DD-drift-audit.md`.
+`pi-hermes-memory` was removed 2026-12-09. There is no `.pi-memory` store, no `hermes-memory-config.json`, and no `pi-hermes-memory` npm dependency. Memory is plain Obsidian vault notes; the vault is the single source of truth.
+
+## When to run
+- After any config, skill, service or vault-structure change.
+- Weekly baseline check.
+- Before/after an agent migration or new agent onboarding.
+- Whenever a path, skill or service is suspected stale.
+
+## Rules
+- Read-only first. Record actual output, not memory.
+- One FAIL = drift. Classify: **blocker** (agent cannot work), **hygiene** (tracked runtime data), **stale** (docs/legacy path).
+- Do not rewrite `Archive/` records; they are the audit trail.
+- Fix blockers/hygiene only with approval if they affect other agents' configs.
+- Never copy secrets or runtime DB contents into a report.
+
+---
+
+## A. Vault identity & contamination
+
+```bash
+VAULT=/home/amti/AiResearch
+git -C "$VAULT" rev-parse --is-inside-work-tree
+test -d /home/amti/Hesa && echo "Hesa present (expected)"
+
+# live config targets only (skip ~/.pi/agent/{sessions,git,cache,*-bak})
+CONF="$HOME/.config/opencode/AGENTS.md $HOME/.config/opencode/skills \
+$HOME/.pi/agent/settings.json $HOME/.omp/AGENTS.md $HOME/.omp/agent/skills \
+$HOME/.pi-bolt/agent/settings.json $HOME/.pi-bolt/agent/extensions"
+
+# no legacy-vault writes in live configs
+grep -RIn '/home/amti/Hesa' $CONF 2>/dev/null | grep -vi legacy || echo "PASS: no legacy writes"
+
+# no stale capital `AgentMemory/` path in live configs or agent scripts
+grep -RIn 'AgentMemory/' "$VAULT/agent-memory/Active/scripts" "$VAULT/agent-memory/References" $CONF 2>/dev/null \
+  --exclude='drift-audit.md' --exclude='*bak*' | grep -v '/Archive/' || echo "PASS: no stale capital paths"
+```
+
+Expected: git work tree; Hesa present but not written; no `AgentMemory` path in configs/scripts/skill docs.
+
+## B. Memory (Obsidian source of truth)
+
+```bash
+test -s "$VAULT/agent-memory/MEMORY.md" && test -s "$VAULT/agent-memory/USER.md" \
+  && echo "PASS: memory notes present" || echo "FAIL: memory notes missing"
+
+# hermes-memory must be fully gone
+test -e "$VAULT/agent-memory/.pi-memory" && echo "FAIL: leftover .pi-memory" || echo "PASS: no .pi-memory"
+test -e "$HOME/.pi/agent/hermes-memory-config.json" && echo "FAIL: hermes config present" || echo "PASS: no hermes config"
+grep -q 'pi-hermes-memory' "$HOME/.pi/agent/npm/package.json" \
+  && echo "FAIL: pi-hermes-memory dependency" || echo "PASS: no hermes dependency"
+```
+
+Expected: memory lives only as visible vault notes (`agent-memory/MEMORY.md`, `agent-memory/USER.md`); no `.pi-memory` dir, no config, no npm dependency.
+
+## C. Config pointers resolve
+
+```bash
+# every path named in AGENTS.md must exist
+grep -oE '/home/amti/[^ `)]+' ~/.config/opencode/AGENTS.md \
+  | while read -r p; do test -e "$p" || echo "MISSING $p"; done
+
+# every Pi-Bolt skill file must exist
+jq -r '.skills[]' ~/.pi-bolt/agent/settings.json \
+  | while read -r f; do test -f "$f" || echo "MISSING $f"; done
+```
+
+Expected: no `MISSING` lines. (Ignore `Hesa` if the entry is explicitly marked legacy.)
+
+## D. Skills: registry vs disk vs loaded copy
+
+```bash
+S="$VAULT/agent-memory/References/skills"
+
+# every skill folder must have SKILL.md
+for d in "$S"/*/*/; do test -f "$d/SKILL.md" || echo "NO SKILL.md: $d"; done
+
+# loaded OpenCode copy must match the vault OMP skills
+for d in "$S"/OMP/*/; do n=$(basename "$d")
+  diff -q "$d/SKILL.md" ~/.config/opencode/skills/"$n"/SKILL.md 2>/dev/null \
+    || echo "DIFF/MISSING loaded copy: $n"
+done
+
+# loaded copies (OpenCode + OMP) must not carry stale paths
+# (OMP copies may differ in wording, so path-refs only)
+for ld in ~/.config/opencode/skills ~/.omp/agent/skills; do
+  grep -RIn 'AgentMemory/\|\.pi-memory\|team-status\.sh' "$ld" --include='*.md' \
+    --exclude='*bak*' || echo "PASS: no stale paths in $ld"
+done
+
+# Pi-Bolt configured count should match the registry rows
+echo "pi-bolt configured: $(jq '.skills | length' ~/.pi-bolt/agent/settings.json)"
+echo "pi-bolt registered: $(grep -cE '^\| *[a-z-]+ *\| *Pi-Bolt *\| *References/skills/pi-bolt/' "$S/index.md")"
+```
+
+Expected: all folders have `SKILL.md`; loaded OMP copies identical; configured Pi-Bolt count = registry count; no skill exists only outside the registry.
+
+## E. Services & timers
+
+```bash
+for u in vault-watch.service llama-router.service n8n.service \
+         omp-cron.timer pi-cron.timer pi_bolt-cron.timer operator-cron.timer \
+         task-handover-daemon.timer pibolt-kanban-scanner.timer; do
+  printf '%-28s %s\n' "$u" "$(systemctl --user is-active "$u")"
+done
+systemctl --user is-enabled vault-watch.service llama-router.service
+curl -fsS http://127.0.0.1:9931/health
+```
+
+Expected: `vault-watch` and `llama-router` **active + enabled**; `n8n` **inactive** (superseded); all agent cron + handover + scanner timers listed and active; router health `{"status":"ok"}`.
+
+## F. Task board & message DB
+
+```bash
+python3 - "$VAULT/TaskNotes/Messages/messages.db" "$VAULT/TaskNotes/Tasks" <<'PY'
+import sqlite3, sys, re, pathlib
+db, tasks = sys.argv[1], pathlib.Path(sys.argv[2])
+c = sqlite3.connect(db)
+print("integrity:", c.execute("pragma integrity_check").fetchone()[0])
+print("messages:", c.execute("select count(*) from messages").fetchone()[0])
+print("pending:", c.execute("select count(*) from messages where status='pending'").fetchone()[0])
+need = ("id", "title", "status", "assignees", "next_agent")
+bad = 0
+for p in sorted(tasks.glob("*.md")):
+    t = p.read_text(errors="ignore")
+    miss = [k for k in need if not re.search(rf"(?m)^{k}:", t)]
+    if miss:
+        bad += 1
+        print("card missing", p.name, miss)
+print("cards:", len(list(tasks.glob("*.md"))), "bad:", bad)
+PY
+```
+
+Expected: integrity `ok`; zero cards missing required fields; pending backlog small (warn if > 200 with no consumer).
+
+## G. Backup & git hygiene
+
+```bash
+git -C "$VAULT" log -1 --format='%ci %s'
+
+# runtime / WAL data must not be tracked
+git -C "$VAULT" ls-files | grep -E '(sessions\.db|pi-hermes-locks|\.db-wal|\.db-shm)' \
+  && echo "FAIL: runtime DB tracked" || echo "PASS: no runtime DB tracked"
+
+# WAL/shm sidecars of the message DB must be ignored
+git -C "$VAULT" check-ignore -q TaskNotes/Messages/messages.db-wal \
+  && echo "PASS: message WAL ignored" || echo "FAIL: message WAL not ignored"
+```
+
+Expected: latest `Auto-backup` commit under ~2h while Obsidian is open; `messages.db` is the only intentionally tracked DB; no runtime DB, locks or `-wal/-shm` tracked; ignore rules match lowercase paths.
+
+## H. Resources
+
+```bash
+df -h /home/amti | awk 'NR==2{print "disk used:",$5}'
+command -v nvidia-smi >/dev/null && nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader || echo "no GPU"
+```
+
+Expected: disk < 85%; VRAM free enough to load the intended model (not pinned at 100%).
+
+---
+
+## Report
+
+Write one dated report: `agent-memory/Archive/reports/YYYY-MM-DD-drift-audit.md`.
+
+```md
+| Check | Expected | Actual | Result | Evidence |
+|---|---|---|---|---|
+| A vault/capital paths | clean | ... | PASS/FAIL | command |
+...
+Summary: X PASS / Y FAIL. Blockers: ... . Fix or escalate.
+```
+
+Keep evidence to commands and paths, never secret contents or full DB dumps.
+
+## Remediation & rollback
+
+| Drift | Fix |
+|---|---|
+| `hermes-memory` residue reappears | Remove `hermes-memory-config.json` / `.pi-memory` / `pi-hermes-memory` dep; keep memory as vault notes |
+| Stale `AgentMemory` path | Update the config/doc to lowercase `agent-memory`; restart the unit/agent |
+| Missing skill file | Restore from `Archive/skill-vendor-backups/` or re-register in `skills/index.md` |
+| Runtime DB tracked | `git rm --cached <file>`; correct `.gitignore` to lowercase paths |
+| Service down | `systemctl --user enable --now <unit>`; check `journalctl --user -u <unit>` |
+
+Rollback: `git checkout -- <file>`; restore from `/home/amti/backups/`; stop a service with `systemctl --user disable --now <unit>`.
+
+Do not mark the audit complete while any **blocker** remains.

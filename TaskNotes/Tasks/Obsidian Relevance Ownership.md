@@ -1,41 +1,38 @@
 ---
 id: 20261208-obsidian
-title: Obsidian Relevance Ownership
-status: planning
+title: 20261208-obsidian
+status: final-confirmation
 priority: high
 projects:
   - [[Agent-Skill-Workflow-Program]]
 assignees:
-  - Pi-Bolt
-next_agent: omp
+  - Pi
+next_agent: Operator
 tags:
   - task
   - proposition
 dateCreated: 2026-12-08T18:05:25.210274Z
-dateModified: 2026-12-08T22:52:01Z
-
+dateModified: 2026-12-09T01:57:45Z
 subtasks:
   - id: sub-001
-    title: Research ownership model for Obsidian vault
+    title: Research and design
     assignees: [Pi]
     next_agent: omp
     depends_on: []
-    status: in-progress
+    status: done
   - id: sub-002
-    title: Define ownership boundaries and responsibilities
-    assignees: [Pi]
+    title: Implementation
+    assignees: [Pi-Bolt]
     next_agent: omp
     depends_on: [sub-001]
-    status: pending
+    status: done
   - id: sub-003
-    title: Document ownership model and create handoff protocol
-    assignees: [OpenCode]
-    next_agent: omp
+    title: Testing and verification
+    assignees: [omp]
+    next_agent: Operator
     depends_on: [sub-002]
-    status: pending
-
+    status: done
 ---
-
 # Obsidian Relevance — Responsibility (Brainstorm)
 
 ## Goal
