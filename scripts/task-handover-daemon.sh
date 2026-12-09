@@ -25,6 +25,15 @@ print(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] Task Handover Daemon started")
 conn = sqlite3.connect('/home/amti/AiResearch/TaskNotes/Messages/messages.db')
 cursor = conn.cursor()
 
+def already_notified(thread_id, kind, sig):
+    """True if a system message of `kind` was already sent for this exact task state."""
+    cursor.execute(
+        "SELECT COUNT(*) FROM messages WHERE thread = ? AND from_agent = 'system' "
+        "AND content LIKE ? AND content LIKE ?",
+        (thread_id, kind + '%', '%STATE: [' + sig + ']%'),
+    )
+    return cursor.fetchone()[0] > 0
+
 # Configuration
 IDLE_THRESHOLD = 300  # 5 minutes in seconds
 HANDOVER_DELAY = 600  # 10 minutes before forced handover
@@ -92,16 +101,13 @@ for agent in agents:
         task_last_activity = cursor.fetchone()[0] or 0
         task_idle = time.time() - task_last_activity
         
-        # Check if handover already requested recently
-        cursor.execute('''
-            SELECT COUNT(*) FROM messages 
-            WHERE thread = ? AND from_agent = 'system' 
-            AND content LIKE '%HANDOVER REQUEST%' 
-            AND created_at > ?
-        ''', (thread_id, time.time() - HANDOVER_DELAY))
-        recent_handover = cursor.fetchone()[0]
-        
-        if recent_handover > 0:
+        # Notify once per task state: any status/assignee/next_agent edit bumps dateModified
+        sig = f"{status}|{get_field('dateModified')}|{next_agent}"
+        # shortcut: assignee and next branches dedup separately, so a task with both can
+        # emit one REQUEST(+NOTIFICATION) and one READY per state. Bounded/one-time, not a
+        # loop. Upgrade to a per-recipient state ledger if this proves noisy.
+        kind = 'HANDOVER REQUEST' if is_assignee else 'TASK READY FOR HANDOVER'
+        if already_notified(thread_id, kind, sig):
             continue
         
         # Determine handover type
@@ -125,7 +131,8 @@ for agent in agents:
                         f"3. Estimated completion time\n"
                         f"4. Confirm ready for handover to {next_agent}\n\n"
                         f"Use /done [evidence] to complete, /blocked [reason] to block, "
-                        f"or /assign @{next_agent} to hand over.",
+                        f"or /assign @{next_agent} to hand over.\n"
+                        f"STATE: [{sig}]",
                 thread=thread_id,
                 priority='high'
             )
@@ -146,7 +153,7 @@ for agent in agents:
                 )
         
         elif is_next and task_idle > HANDOVER_DELAY:
-            # Next agent should be aware task is ready
+            # Next agent should be aware task is ready (dedup handled above by state)
             print(f"  NEXT AGENT NOTIFICATION: {task_id} ready for {agent}")
             
             module.send_message(
@@ -157,7 +164,8 @@ for agent in agents:
                         f"Status: {status}\n"
                         f"You are next_agent. Task thread: {thread_id}\n\n"
                         f"Review task status and take over when ready.\n"
-                        f"Use /assign @{agent} to accept handover.",
+                        f"Use /assign @{agent} to accept handover.\n"
+                        f"STATE: [{sig}]",
                 thread=thread_id,
                 priority='normal'
             )
@@ -178,16 +186,6 @@ for (thread_id, completed_at) in recent_completions:
         continue
     task_id = thread_id[5:]
     
-    # Check if handover notification already sent for this completion
-    cursor.execute('''
-        SELECT COUNT(*) FROM messages 
-        WHERE thread = ? AND from_agent = 'system' 
-        AND content LIKE '%COMPLETION HANDOVER%' 
-        AND created_at > ?
-    ''', (thread_id, completed_at - 60))
-    if cursor.fetchone()[0] > 0:
-        continue
-    
     # Find task card
     task_files = list(Path('/home/amti/AiResearch/TaskNotes/Tasks').glob('*.md'))
     for task_file in task_files:
@@ -206,32 +204,35 @@ for (thread_id, completed_at) in recent_completions:
         
         # Verify task is done and has next_agent
         if status == 'done' and next_agent:
-            print(f"  COMPLETION HANDOVER: {task_id} -> {next_agent}")
-            
-            # Notify next_agent immediately
-            module.send_message(
-                from_agent='system',
-                to_agent=next_agent,
-                content=f"COMPLETION HANDOVER: {title} ({task_id})\n\n"
-                        f"Task completed at {datetime.fromtimestamp(completed_at).strftime('%Y-%m-%d %H:%M:%S')}.\n"
-                        f"Status: {status}\n"
-                        f"You are next_agent. Task thread: {thread_id}\n\n"
-                        f"Please take over the next phase. Review task card for context.\n"
-                        f"Use /assign @{next_agent} to confirm acceptance.",
-                thread=thread_id,
-                priority='high'
-            )
-            
-            # Also notify Operator for tracking
-            module.send_message(
-                from_agent='system',
-                to_agent='Operator',
-                content=f"TASK COMPLETED: {title} ({task_id})\n\n"
-                        f"Handover to {next_agent} initiated.\n"
-                        f"Task thread: {thread_id}",
-                thread=thread_id,
-                priority='normal'
-            )
+            sig = f"{status}|{get_field('dateModified')}|{next_agent}"
+            if not already_notified(thread_id, 'COMPLETION HANDOVER', sig):
+                print(f"  COMPLETION HANDOVER: {task_id} -> {next_agent}")
+                
+                # Notify next_agent immediately
+                module.send_message(
+                    from_agent='system',
+                    to_agent=next_agent,
+                    content=f"COMPLETION HANDOVER: {title} ({task_id})\n\n"
+                            f"Task completed at {datetime.fromtimestamp(completed_at).strftime('%Y-%m-%d %H:%M:%S')}.\n"
+                            f"Status: {status}\n"
+                            f"You are next_agent. Task thread: {thread_id}\n\n"
+                            f"Please take over the next phase. Review task card for context.\n"
+                            f"Use /assign @{next_agent} to confirm acceptance.\n"
+                            f"STATE: [{sig}]",
+                    thread=thread_id,
+                    priority='high'
+                )
+                
+                # Also notify Operator for tracking
+                module.send_message(
+                    from_agent='system',
+                    to_agent='Operator',
+                    content=f"TASK COMPLETED: {title} ({task_id})\n\n"
+                            f"Handover to {next_agent} initiated.\n"
+                            f"Task thread: {thread_id}",
+                    thread=thread_id,
+                    priority='normal'
+                )
         break
 
 # Also check for tasks that moved to final-confirmation (awaiting Operator approval)
@@ -246,16 +247,6 @@ for (thread_id,) in final_confirmations:
     if not thread_id.startswith('task-'):
         continue
     task_id = thread_id[5:]
-    
-    # Check if already notified
-    cursor.execute('''
-        SELECT COUNT(*) FROM messages 
-        WHERE thread = ? AND from_agent = 'system' 
-        AND content LIKE '%FINAL-CONFIRMATION READY%' 
-        AND created_at > ?
-    ''', (thread_id, time.time() - 3600))
-    if cursor.fetchone()[0] > 0:
-        continue
     
     task_files = list(Path('/home/amti/AiResearch/TaskNotes/Tasks').glob('*.md'))
     for task_file in task_files:
@@ -272,19 +263,22 @@ for (thread_id,) in final_confirmations:
         title = get_field('title')
         
         if status == 'final-confirmation':
-            print(f"  FINAL-CONFIRMATION READY: {task_id} -> Operator")
-            
-            module.send_message(
-                from_agent='system',
-                to_agent='Operator',
-                content=f"FINAL-CONFIRMATION READY: {title} ({task_id})\n\n"
-                        f"All subtasks verified. Task awaiting your approval.\n"
-                        f"Status: {status}\n"
-                        f"Task thread: {thread_id}\n\n"
-                        f"Please review and approve with /done or request changes.",
-                thread=thread_id,
-                priority='high'
-            )
+            sig = f"{status}|{get_field('dateModified')}|{get_field('next_agent')}"
+            if not already_notified(thread_id, 'FINAL-CONFIRMATION READY', sig):
+                print(f"  FINAL-CONFIRMATION READY: {task_id} -> Operator")
+                
+                module.send_message(
+                    from_agent='system',
+                    to_agent='Operator',
+                    content=f"FINAL-CONFIRMATION READY: {title} ({task_id})\n\n"
+                            f"All subtasks verified. Task awaiting your approval.\n"
+                            f"Status: {status}\n"
+                            f"Task thread: {thread_id}\n\n"
+                            f"Please review and approve with /done or request changes.\n"
+                            f"STATE: [{sig}]",
+                    thread=thread_id,
+                    priority='high'
+                )
         break
 
 conn.close()

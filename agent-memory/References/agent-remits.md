@@ -16,7 +16,7 @@ source: TaskNotes/Tasks/Agent Remits & Model Policy.md
 | **Pi-Bolt**  | Vault Executor    | Execute vault/file operations, message board commands, subtasks                                                              |
 | **Pi**       | Research/Planning | Clarify goals, research, draft plans with atomic subtasks                                                                    |
 | **Operator** | Final Authority   | Approve/reject, canonical decisions, define projects                                                                         |
-| OpenCode     | Implementatio     | OpenCode is described as a coding agent that can assist with multistep development work, which fits that implementation role |
+| OpenCode     | Implementation    | OpenCode is described as a coding agent that can assist with multistep development work, which fits that implementation role |
 
 ## Model Policy
 
@@ -39,3 +39,5 @@ All tasks use `TaskNotes/Tasks/` with frontmatter:
 - `assignees`: Current responsible agent(s)
 - `next_agent`: Different agent for handoff
 - `subtasks`: Atomic work items (created in planning)
+
+Handover between statuses is announced once per task state by the handover daemon (notification-only, does not change status). See `References/processes/kanban-process.md` §2.8.

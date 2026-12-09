@@ -3,7 +3,7 @@ title: Kanban Process - Permanent Operating Procedure
 date: 2026-12-08
 status: active
 owner: omp
-version: 4.15
+version: 4.16
 ---
 
 # Kanban Process - Permanent Operating Procedure
@@ -143,6 +143,7 @@ flowchart TD
 - **OMP Verification Framework** (detailed below) validates evidence against acceptance criteria
 - **Parallel by default** - all ready subtasks dispatched simultaneously
 - **Message board** - single thread per task (thread_id = task_id), all communication logged
+- **Handover daemon (5min)** nudges idle agents once per task state; notification-only, never sets status (§2.8)
 
 ---
 
@@ -379,6 +380,56 @@ flowchart TD
 
 ---
 
+### 2.8 Task Handover Daemon - Once-Per-State Notifications
+
+The handover daemon (`scripts/task-handover-daemon.sh`, systemd `task-handover-daemon.timer`) runs every 5 minutes (`OnBootSec=2min`, `OnUnitActiveSec=5min`, `RandomizedDelaySec=30`, oneshot, `TimeoutStartSec=300`). It detects idle agents/tasks and posts handover messages to the message board.
+
+**Notification-only guarantee:** the daemon has no code path that writes task `status`. It never marks a task complete. Status changes remain with the assigned agent and OMP, and completion still requires `/done [evidence]` reviewed against acceptance criteria.
+
+```mermaid
+flowchart TD
+  TICK["Timer every 5min"] --> IDLE["For each agent: idle = now - last_activity"]
+  IDLE --> IDLEQ{"idle over 300s?"}
+  IDLEQ -->|No| COMPLETE
+  IDLEQ -->|Yes| SCAN["Scan task cards: agent is assignee or next_agent"]
+  SCAN --> TIDLE{"thread idle over 600s and status not done?"}
+  TIDLE -->|No| COMPLETE
+  TIDLE -->|Yes| DEDUP{"STATE already notified?"}
+  DEDUP -->|Yes| COMPLETE["Completion / final-confirmation branches"]
+  DEDUP -->|No| ROUTE{"assignee or next_agent?"}
+  ROUTE -->|assignee| REQ["HANDOVER REQUEST to assignee + HANDOVER NOTIFICATION to next_agent"]
+  ROUTE -->|next_agent| READY["TASK READY FOR HANDOVER to next_agent"]
+  REQ --> COMPLETE
+  READY --> COMPLETE
+  COMPLETE --> C1["recent /done within 1h + status done + next_agent: COMPLETION HANDOVER to next_agent, TASK COMPLETED to Operator"]
+  COMPLETE --> C2["recent final-confirmation message within 1h + status final-confirmation: FINAL-CONFIRMATION READY to Operator"]
+```
+
+**Message types:**
+
+| Trigger | Message | Recipient |
+|---|---|---|
+| Assignee idle, thread idle > 10 min | `HANDOVER REQUEST` | assignee |
+| Same, with a `next_agent` | `HANDOVER NOTIFICATION` | next_agent |
+| `next_agent` idle, thread idle > 10 min | `TASK READY FOR HANDOVER` | next_agent |
+| `/done` in last hour + status `done` + `next_agent` | `COMPLETION HANDOVER` | next_agent |
+| Same | `TASK COMPLETED` | Operator |
+| Status `final-confirmation` | `FINAL-CONFIRMATION READY` | Operator |
+
+**Once-per-state dedup:**
+- Every notification ends with `STATE: [<status>|<dateModified>|<next_agent>]`.
+- Before sending, the daemon checks for an existing system message on the same thread with the same kind and state signature, and skips if found.
+- Result: one notification per task state, not one every 10 minutes. Any real card edit bumps `dateModified`, which changes the signature and re-arms exactly one notification.
+- A card edit that does not bump `dateModified` will not re-notify.
+
+**Known limitations (pre-existing):**
+- Only the first item of a block-style `assignees:` list is parsed, so multi-assignee cards route only to the first.
+- Agents are evaluated in order `Pi-Bolt -> Pi -> omp -> Operator -> OpenCode`; the first agent to post resets the thread idle timer, so later agents may skip the task in that cycle.
+- `Operator` is skipped until it has sent at least one message.
+- Handover messages are written `pending`; no process marks them read, so the board accrues rows at task-edit cadence.
+
+---
+
 ## 3. Zero-Idle Guarantees by Stage
 
 | Stage | Max Idle | CRON Action |
@@ -389,7 +440,7 @@ flowchart TD
 | `verification` | 15 min/subtask | Auto-verify or escalate |
 | `final-confirmation` | 60 min | Nudge Operator |
 
-**Mechanism**: CRON runs every 5min, scans ALL tasks, computes `stalled = now - last_activity`, acts immediately.
+**Mechanism**: OMP CRON runs every 5min, scans ALL tasks, computes `stalled = now - last_activity`, acts immediately. The handover daemon (also 5min) adds once-per-state idle and completion notifications (§2.8).
 
 ---
 
@@ -412,6 +463,8 @@ flowchart TD
 
 **Key shift**: OMP is the only "always-on" agent via CRON. Others pull work when ready. OpenCode is sole assignee for code/test subtasks.
 
+**Handover daemon**: systemd-owned automation, not an agent. It posts once-per-state idle and completion notifications (`HANDOVER REQUEST`, `TASK READY FOR HANDOVER`, `COMPLETION HANDOVER`, `FINAL-CONFIRMATION READY`) and never changes task status. See §2.8.
+
 ---
 
 ## 5. Status Definitions with Hard Timing
@@ -427,7 +480,7 @@ flowchart TD
 
 ---
 
-## 5. Task Schema (Essential Fields Only)
+## 5.1 Task Schema (Essential Fields Only)
 
 ```yaml
 id: "20261208-fix-message-board"
@@ -490,6 +543,7 @@ subtasks:
 15. **Revision limit: 2 passes** - agents self-revise at most twice before escalating
 16. **No silent goal/criteria changes** - OMP must approve any goal or criteria changes
 17. **OpenCode sole assignee** - for code/test subtasks; OpenCode cannot mark own work verified
+18. **Handover daemon (5min)** - notifies once per task state (`status|dateModified|next_agent`); notification-only, never changes status
 
 ---
 
@@ -509,4 +563,4 @@ board_health:
 
 ---
 
-*Canonical process v4.15. OMP Cron-Service (5min) + Pi-Bolt Proposal Cron (30min) + Agent Task Cron (15min) are the heartbeats ensuring zero idle time. OpenCode config preserved at ~/.config/opencode/.*
+*Canonical process v4.16. OMP Cron-Service (5min) + Task Handover Daemon (5min) + Pi-Bolt Proposal Cron (30min) + Agent Task Cron (15min) are the heartbeats ensuring zero idle time. OpenCode config preserved at ~/.config/opencode/.*

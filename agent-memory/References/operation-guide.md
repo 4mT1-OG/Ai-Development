@@ -76,6 +76,7 @@ Complexity is a liability. The simplest solution that fully solves the problem i
 - Priority order: blocked tasks → high-priority unassigned → oldest → dependencies that unblock others
 - Consider: impact, urgency, agent availability, dependency graph
 - OMP cron-service enforces this via continuous re-prioritization
+- Handover daemon (5min) posts once-per-state idle and completion notifications; it never changes task status. See `References/processes/kanban-process.md` §2.8
 
 ### Local Reasoning
 - **Tend to reason between agents locally** and propose most locally effective solutions
@@ -122,8 +123,8 @@ Plan → Execute → Evaluate → Learn → Improve → (repeat)
 
 ### Feed Forward
 - Update `References/processes/kanban-process.md` with process improvements
-- Update `References/templates/` with new templates
-- Update `References/skills/` with new capabilities
+- Update `References/processes/` for other process changes (e.g., `drift-audit.md`)
+- Update `References/skills/` with new capabilities; propose gaps via the Skill Gap section in `References/skills/index.md`
 - Archive learnings in `Archive/`
 
 ---

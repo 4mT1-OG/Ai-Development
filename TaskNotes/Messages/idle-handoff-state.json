@@ -359,7 +359,7 @@
       "escalated": false,
       "closed": true,
       "outcome": "still-working",
-      "cooldown_until": 1796775102.2001123,
+      "cooldown_until": 1796776911.353162,
       "response": {
         "kind": "working",
         "fields": {},
@@ -783,7 +783,7 @@
       "reason": "idle+stale-update",
       "message_id": "msg-1796772810412-4b029809",
       "reminder_sent": true,
-      "escalated": false,
+      "escalated": true,
       "closed": false,
       "outcome": null,
       "cooldown_until": 0
@@ -796,7 +796,7 @@
       "reason": "idle",
       "message_id": "msg-1796772810418-7e820a55",
       "reminder_sent": true,
-      "escalated": false,
+      "escalated": true,
       "closed": false,
       "outcome": null,
       "cooldown_until": 0

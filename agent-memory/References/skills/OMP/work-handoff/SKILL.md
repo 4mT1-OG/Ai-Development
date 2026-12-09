@@ -7,6 +7,8 @@ description: Delegate, transfer, or resume work between orchestrator and colleag
 
 Use when delegating, transferring, resuming, or reviewing work across agent sessions. A handoff is a **versioned contract** (not “look at this”): one bounded objective, one current owner.
 
+> **Role note (2026-12-08):** OMP is orchestrator. OpenCode may only be `receiver`/executor or assigned verifier in a handoff—never `orchestrator`, never the dispatcher.
+
 ## Read first
 - `/home/amti/ACTIVE-TASKS.md` (tasks, tracking, preferences)
 - `/home/amti/SHARED-MEMORY-CONVENTIONS.md` (draft guidance)
@@ -52,9 +54,14 @@ Do not blindly overwrite canonical files. No `sudo` unless approved. No secrets 
 - `max_retries_per_step=2`, `max_handoff_depth=2`, `no_progress_rounds=2`, timeout required.
 - T1 record: ACTIVE-TASKS row (+ message). T2 record: `AgentMemory/Tasks/<handoff_id>.md` + ACTIVE-TASKS row.
 - Verification owner: orchestrator or named reviewer (not producer alone for risky changes).
-- Multi-handoff work: use a plan/decomposition record (parent objective, child handoff IDs, depends_on/blocks, join condition, global budget). See `AgentMemory/Templates/Plan-Decomposition.md`.
+- Multi-handoff work: use a plan/decomposition record (parent objective, child handoff IDs, depends_on/blocks, join condition, global budget). See `references/Plan-Decomposition.md`.
 
 ## Templates
+
+Full fill-in forms live in `references/`:
+- `references/T1-Handoff.md` - bounded read/reversible delegation
+- `references/T2-Handoff.md` - write/side-effect work needing approvals
+- `references/Plan-Decomposition.md` - multi-handoff parent/child plan
 
 ### Handoff (T1/T2)
 ```md

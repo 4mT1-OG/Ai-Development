@@ -40,3 +40,35 @@ Agents load skills directly from their config directories (outside vault) which 
 Original vendor sources preserved in Archive/skill-vendor-backups/:
 - archify/ (full vendor source)
 - archify-pr/ (full vendor source)
+
+## Skill Gap Proposal
+
+Use when a task failed, was manual, unsafe, or slow and needs a new capability. One skill has one owner; add it to the map above before use.
+
+### Skill Gap: <name>
+
+- date:
+- status: draft
+- owner:
+
+#### Trigger / problem
+(What task failed, was manual, unsafe, or slow?)
+
+#### Needed capability
+- Input:
+- Output:
+- Constraints/guardrails:
+- Owner agent:
+
+#### Existing alternatives
+-
+
+#### Proposal
+- Skill/tool/workflow to add or change:
+- Source of truth path:
+- Risk/rollback:
+
+#### Acceptance / proof test
+- [ ] Test case:
+- [ ] Evidence:
+- [ ] Validated by:

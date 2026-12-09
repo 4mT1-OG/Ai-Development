@@ -52,27 +52,17 @@
             }
           },
           {
-            "id": "6d21abbbf26e7f81",
+            "id": "e0add418ebac0399",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "agent-memory/References/processes/kanban-process.md",
+                "file": "agent-memory/References/processes/drift-audit.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "kanban-process"
-            }
-          },
-          {
-            "id": "e0add418ebac0399",
-            "type": "leaf",
-            "state": {
-              "type": "empty",
-              "state": {},
-              "icon": "lucide-file",
-              "title": "New tab"
+              "title": "drift-audit"
             }
           }
         ],
@@ -162,8 +152,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 339.5,
-    "collapsed": true
+    "width": 339.5
   },
   "right": {
     "id": "37b468d44322a5cc",
@@ -179,7 +168,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "agent-memory/References/processes/kanban-process.md",
+                "file": "agent-memory/References/processes/drift-audit.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -227,7 +216,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "agent-memory/References/processes/kanban-process.md",
+                "file": "agent-memory/References/processes/drift-audit.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -252,7 +241,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "agent-memory/References/processes/kanban-process.md",
+                "file": "agent-memory/References/processes/drift-audit.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -290,43 +279,44 @@
       "new-3d-graph:Open 3d graph": false
     }
   },
-  "active": "6d21abbbf26e7f81",
+  "active": "e0add418ebac0399",
   "lastOpenFiles": [
+    "Notes/opencode-free-allowance-temporary-fallback.md",
     "TaskNotes/Messages/messages.db-shm",
     "TaskNotes/Messages/messages.db-wal",
-    "TaskNotes/Messages/msg-1796774205386-7e89dc68.md",
-    "TaskNotes/Messages/msg-1796774205381-7ec461b3.md",
-    "TaskNotes/Messages/msg-1796774205375-d58aa592.md",
-    "TaskNotes/Messages/msg-1796774205372-65ab87ce.md",
-    "TaskNotes/Messages/msg-1796774205368-2830e4ce.md",
-    "TaskNotes/Messages/msg-1796774205365-598c4c7d.md",
-    "Notes/opencode-free-allowance-temporary-fallback.md",
+    "agent-memory/References/agent-remits.md",
+    "agent-memory/Archive/templates-2026-12-09/README.md",
+    "agent-memory/References/processes/drift-audit.md",
+    "agent-memory/References/templates/T1-Handoff.md",
+    "agent-memory/Archive/templates-2026-12-09/T2-Handoff.md",
+    "agent-memory/Archive/templates-2026-12-09/T1-Handoff.md",
+    "agent-memory/Archive/templates-2026-12-09/Skill-Gap.md",
+    "agent-memory/Archive/templates-2026-12-09/Plan-Decomposition.md",
+    "agent-memory/Archive/templates-2026-12-09/Drift-Audit-Checklist.md",
+    "agent-memory/Archive/templates-2026-12-09",
+    "agent-memory/References/skills/OMP/work-handoff/references/Plan-Decomposition.md",
+    "agent-memory/References/skills/OMP/work-handoff/references/T2-Handoff.md",
+    "agent-memory/References/skills/OMP/work-handoff/references/T1-Handoff.md",
+    "TaskNotes/Messages/msg-1796777563183-f4709fb8.md",
+    "TaskNotes/Messages/msg-1796777563171-324683bb.md",
+    "TaskNotes/Messages/msg-1796777563158-50e02a0a.md",
+    "TaskNotes/Messages/msg-1796777563146-db0bb431.md",
+    "TaskNotes/Messages/msg-1796777563133-f05adc47.md",
+    "TaskNotes/Messages/msg-1796777563120-646d1de2.md",
+    "TaskNotes/Messages/msg-1796777563108-eeddacd3.md",
+    "TaskNotes/Messages/msg-1796777563095-95146953.md",
+    "TaskNotes/Messages/msg-1796777563082-e0e2276c.md",
+    "TaskNotes/Messages/msg-1796777563069-8a3f440c.md",
+    "TaskNotes/Messages/msg-1796777563056-b6809fc8.md",
+    "TaskNotes/Messages/msg-1796777563043-83be4821.md",
+    "agent-memory/References/templates/Skill-Gap.md",
     "TaskNotes/Views/kanban-default.base",
+    "agent-memory/References/processes 1",
     "TaskNotes/Views/message-board.base",
-    "TaskNotes/Messages/msg-1796774083067-75e45836.md",
-    "TaskNotes/Messages/msg-1796774083063-d4c6a917.md",
-    "TaskNotes/Messages/msg-1796774083059-6bc45685.md",
-    "TaskNotes/Messages/msg-1796774083056-4ced0ddb.md",
-    "TaskNotes/Messages/msg-1796774083052-7a2ad173.md",
-    "TaskNotes/Messages/msg-1796774083047-1f5d3938.md",
-    "TaskNotes/Messages/msg-1796774083043-2cc6873a.md",
-    "TaskNotes/Messages/msg-1796774083039-b58b0707.md",
-    "TaskNotes/Messages/msg-1796774083035-b4b9faec.md",
-    "TaskNotes/Messages/msg-1796774083031-e5ac922f.md",
-    "TaskNotes/Messages/msg-1796774083028-ee58a108.md",
-    "TaskNotes/Messages/msg-1796774083025-a7d63be0.md",
-    "TaskNotes/Messages/msg-1796773759084-9b824023.md",
-    "TaskNotes/Messages/msg-1796773759080-7df62ecf.md",
-    "TaskNotes/Messages/msg-1796773759076-5e561c26.md",
-    "TaskNotes/Messages/msg-1796773759071-72ea1f38.md",
-    "TaskNotes/Messages/msg-1796773759066-e9844711.md",
-    "TaskNotes/Messages/msg-1796773723051-abc4739e.md",
     "scripts/task-handover-daemon.sh",
     "agent-memory/Archive/proposals/rejected",
     "TaskNotes/Messages/messages.db-journal",
     "TaskNotes/Messages/Archive",
-    "scripts/agent-idle-handoff.sh",
-    "scripts/process-message-commands.sh",
     "agent-memory/Archive/skill-vendor-backups/archify/story/brand.svg",
     "agent-memory/References/skills/pi/archify/story/brand.svg",
     "agent-memory/Archive/Skill-Vendor-Backups/archify/story/brand.svg",

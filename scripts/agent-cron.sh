@@ -24,7 +24,7 @@ from io import StringIO
 
 sys.path.insert(0, '/home/amti/AiResearch/scripts')
 spec = __import__('importlib.util').util.spec_from_file_location('agent_message_board', '/home/amti/AiResearch/scripts/agent-message-board.py')
-module = __import__('importlib.util').module_from_spec(spec)
+module = __import__('importlib.util').util.module_from_spec(spec)
 spec.loader.exec_module(module)
 
 agent = sys.argv[1]
@@ -60,52 +60,46 @@ for f in sorted(Path('/home/amti/AiResearch/TaskNotes/Tasks').glob('*.md')):
             subtasks_text = subtasks_match.group(1)
             try:
                 subtasks_yaml = 'subtasks:' + subtasks_text
-                subtasks = yaml.safe_load(subtasks_yaml)
+                subtasks = yaml.safe_load(subtasks_yaml) or {}
+                statuses = {st.get('id'): st.get('status') for st in subtasks.get('subtasks', [])}
                 for subtask in subtasks.get('subtasks', []):
                     if subtask.get('status') == 'pending':
-                        deps = subtask.get('depends_on', [])
+                        deps = subtask.get('depends_on') or []
                         # Check if all deps are done
-                        all_done = True
-                        for dep in deps:
-                            dep_status = None
-                            for st in subtasks.get('subtasks', []):
-                                if st.get('id') == dep:
-                                    dep_status = st.get('status')
-                                    break
-                                if dep_status != 'done':
-                                    all_done = False
-                                    break
-                        if all_done:
-                            # Check if this subtask is assigned to this agent
-                            assignees_list = subtask.get('assignees', [])
-                            if agent in assignees_list:
-                                print(f'  Found ready subtask {subtask.get("id")}')
-                                # Get parent task ID from file content
-                                task_id_match = re.search(r'(?m)^id:\s*(.*)$', content)
-                                task_id = task_id_match.group(1).strip() if task_id_match else subtask.get('id')
-                                thread_id_full = f'task-{task_id}'
-                                # Format lists without quotes: [Pi-Bolt] not ['Pi-Bolt']
-                                assignees_str = '[' + ', '.join(assignees_list) + ']'
-                                deps_str = '[' + ', '.join(deps) + ']'
-                                new_content = content.replace(
-                                    f'- id: {subtask.get("id")}\n    title: {subtask.get("title")}\n    assignees: {assignees_str}\n    next_agent: {subtask.get("next_agent")}\n    depends_on: {deps_str}\n    status: pending',
-                                    f'- id: {subtask.get("id")}\n    title: {subtask.get("title")}\n    assignees: {assignees_str}\n    next_agent: {subtask.get("next_agent")}\n    depends_on: {deps_str}\n    status: in-progress'
+                        all_done = all(statuses.get(dep) == 'done' for dep in deps)
+                        if all_done and agent in (subtask.get('assignees') or []):
+                            print(f'  Found ready subtask {subtask.get("id")}')
+                            # Get parent task ID from file content
+                            task_id_match = re.search(r'(?m)^id:\s*(.*)$', content)
+                            task_id = task_id_match.group(1).strip() if task_id_match else subtask.get('id')
+                            thread_id_full = f'task-{task_id}'
+                            # Flip this subtask's status line (flow or block YAML)
+                            block = re.search(
+                                rf'(?ms)^[ \t]*- id:[ \t]*{re.escape(str(subtask.get("id")))}\b.*?(?=^[ \t]*- id:|\Z)',
+                                content,
+                            )
+                            if not block:
+                                continue
+                            new_content = content.replace(
+                                block.group(0),
+                                re.sub(r'(?m)^([ \t]*status:[ \t]*)pending\b', r'\1in-progress', block.group(0)),
+                                1,
+                            )
+                            if new_content != content:
+                                new_content = re.sub(r'dateModified:.*', 'dateModified: ' + ts, new_content)
+                                f.write_text(new_content)
+                                print(f'  Started subtask {subtask.get("id")} for {task_id}')
+                                # Notify agent
+                                module.send_message(
+                                    from_agent=agent,
+                                    to_agent=agent,
+                                    content=f'{agent} ACK: Starting subtask {subtask.get("id")} for {task_id}',
+                                    thread=thread_id_full,
+                                    priority='normal'
                                 )
-                                if new_content != content:
-                                    new_content = re.sub(r'dateModified:.*', 'dateModified: ' + ts, new_content)
-                                    f.write_text(new_content)
-                                    print(f'  Started subtask {subtask.get("id")} for {task_id}')
-                                    # Notify agent
-                                    module.send_message(
-                                        from_agent=agent,
-                                        to_agent=agent,
-                                        content=f'{agent} ACK: Starting subtask {subtask.get("id")} for {task_id}',
-                                        thread=thread_id_full,
-                                        priority='normal'
-                                    )
-                                    break
-                except Exception as e:
-                    pass
+                                break
+            except Exception as e:
+                pass
 
 for (thread_id,) in threads:
     cursor.execute('''

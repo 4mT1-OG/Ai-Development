@@ -19,3 +19,6 @@ AgentMemory/.pi-hermes-locks.sqlite-shm
 # --- local agent/editor dirs (do not version) ---
 .claude/
 .codex/
+
+# message-board notes are regenerable from messages.db (cron writes ~90/hour)
+TaskNotes/Messages/msg-*.md

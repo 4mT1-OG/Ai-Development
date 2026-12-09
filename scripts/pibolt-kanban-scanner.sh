@@ -13,15 +13,13 @@ import re
 from pathlib import Path
 import time
 import sqlite3
-from io import StringIO
 
 sys.path.insert(0, '/home/amti/AiResearch/scripts')
 spec = importlib.util.spec_from_file_location('agent_message_board', '/home/amti/AiResearch/scripts/agent-message-board.py')
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 
-agent = sys.argv[1] if len(sys.argv) > 1 else 'Pi-Bolt'
-print(f'[{time.strftime("%Y-%m-%d %H:%M:%S")}] Pi-Bolt Kanban Scanner started for agent: {agent}')
+print(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] Pi-Bolt Kanban Scanner started")
 
 conn = sqlite3.connect('/home/amti/AiResearch/TaskNotes/Messages/messages.db')
 cursor = conn.cursor()
@@ -224,7 +222,7 @@ for task in actionable:
         print(f"Task in planning: {task['title']} - waiting for Pi plan")
     
     elif task['status'] == 'in-progress':
-        print(f'Task in progress: {task["title"]} - Pi-Bolt should execute')
+        print(f"Task in progress: {task['title']} - Pi-Bolt should execute")
         
         # Check subtasks - complete any in-progress subtasks assigned to Pi-Bolt
         subtasks_match = re.search(r'subtasks:(.*?)(?:\n---|\n## |\Z)', content, re.DOTALL)
