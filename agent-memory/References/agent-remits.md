@@ -17,6 +17,7 @@ source: TaskNotes/Tasks/Agent Remits & Model Policy.md
 | **Pi**       | Research/Planning | Clarify goals, research, draft plans with atomic subtasks                                                                    |
 | **Operator** | Final Authority   | Approve/reject, canonical decisions, define projects                                                                         |
 | **OpenCode** | Implementation | Primary coding agent (`opencode`) for bounded code implementation, multistep development, and test subtasks assigned by OMP/Operator |
+| **Freebuff** | Unmanaged executor | No agent-manager tool and no non-TUI mode (no `--acp`, no headless): human-launched sessions only. May read its inbox and post evidence to the message board; never spawned, dispatched or assigned a card by script |
 
 ## Model Policy
 
@@ -30,6 +31,10 @@ Each agent owns specific skills (see `References/skills/index.md`):
 - **OMP / OpenCode**: `team-utilisation`, `vault-review-extraction`, `work-handoff` (canonical source `References/skills/OMP/`; loaded by OMP at `~/.omp/agent/skills/` and by OpenCode via `~/.config/opencode/skills/`)
 - **Pi-Bolt**: 9 Obsidian skills (`defuddle`, `json-canvas`, `knap`, `obsidian-*`, `ponytail`)
 - **Pi**: `archify`, `archify-pr`
+
+Environment note: Freebuff is listed as an agent identity for the message board only. It is
+not a selectable coding agent — see
+`Reports/2026-12-09-freebuff-agent-manager-integration.md`.
 
 ## Task Schema
 

@@ -52,19 +52,6 @@
             }
           },
           {
-            "id": "f477ad1a396eb9be",
-            "type": "leaf",
-            "state": {
-              "type": "bases",
-              "state": {
-                "file": "TaskNotes/Views/kanban-default.base",
-                "viewName": "Kanban Board"
-              },
-              "icon": "tasknotes-simple",
-              "title": "kanban-default"
-            }
-          },
-          {
             "id": "6850bd581cac24a4",
             "type": "leaf",
             "state": {
@@ -119,7 +106,8 @@
               "title": "kanban-process"
             }
           }
-        ]
+        ],
+        "currentTab": 5
       }
     ],
     "direction": "vertical"
@@ -332,44 +320,44 @@
       "new-3d-graph:Open 3d graph": false
     }
   },
-  "active": "45b725e49bced9eb",
+  "active": "197a28132b15aa86",
   "lastOpenFiles": [
-    "TaskNotes/Tasks/handoff-storm-efeb159e.md",
-    "TaskNotes/Tasks/handoff-storm-cbabdb64.md",
-    "TaskNotes/Tasks/handoff-storm-be68dec7.md",
-    "TaskNotes/Tasks/handoff-storm-6ece6f9e.md",
-    "TaskNotes/Tasks/handoff-storm-6d4ca598.md",
-    "TaskNotes/Tasks/handoff-storm-2269c5c7.md",
-    "TaskNotes/Tasks/handoff-storm-11f7dd57.md",
-    "TaskNotes/Tasks/handoff-storm-36548ed6.md",
-    "TaskNotes/Tasks/handoff-storm-d3f98038.md",
-    "TaskNotes/Tasks/handoff-storm-8d83d3c6.md",
-    "TaskNotes/Messages/messages.db-shm",
-    "TaskNotes/Messages/messages.db-wal",
-    "agent-memory/Active/scripts/__pycache__/message-commands.cpython-313.pyc.139672080623072",
-    "agent-memory/Active/scripts/__pycache__/agent-message-board.cpython-313.pyc.139672080623072",
-    "agent-memory/References/processes/kanban-process.md",
-    "agent-memory/Archive/opencode-config-2026-12-09/skills/work-handoff/references/protocol.md.bak-20261205-v2",
-    "agent-memory/Archive/opencode-config-2026-12-09/skills/work-handoff/references/protocol.md",
-    "agent-memory/Archive/opencode-config-2026-12-09/skills/work-handoff/references/T2-Handoff.md",
-    "agent-memory/Archive/opencode-config-2026-12-09/skills/work-handoff/references/T1-Handoff.md",
-    "agent-memory/Archive/opencode-config-2026-12-09/skills/work-handoff/references/Plan-Decomposition.md",
-    "agent-memory/Archive/opencode-config-2026-12-09/skills/work-handoff/references",
-    "agent-memory/Archive/opencode-config-2026-12-09/skills/work-handoff/SKILL.md.bak-20261205-v2",
-    "agent-memory/Archive/opencode-config-2026-12-09/skills/work-handoff/SKILL.md",
-    "agent-memory/Archive/opencode-config-2026-12-09/skills/vault-review-extraction/SKILL.md",
-    "agent-memory/Archive/opencode-config-2026-12-09/skills/team-utilisation/SKILL.md",
-    "agent-memory/Archive/opencode-config-2026-12-09/skills/work-handoff",
-    "agent-memory/Archive/opencode-config-2026-12-09/skills/vault-review-extraction",
-    "agent-memory/Archive/opencode-config-2026-12-09/skills/team-utilisation",
-    "agent-memory/Archive/opencode-config-2026-12-09/AGENTS.md",
-    "agent-memory/References/processes/common-variables.md",
-    "agent-memory/References/operation-guide.md",
-    "TaskNotes/Tasks/handoff-storm-1631d9c4.md",
-    "TaskNotes/Tasks/handoff-storm-c3bebc30.md",
-    "TaskNotes/Tasks/handoff-storm-af5b571b.md",
-    "TaskNotes/Tasks/handoff-storm-403b6d0c.md",
-    "TaskNotes/Tasks/handoff-storm-c9478cca.md",
+    "local/freebuff-logseq-blocks.md",
+    "agent-memory/Reports/2026-12-09-canvas-design.md",
+    "agent-memory/Active/scripts/sedzCYyQO",
+    "agent-memory/Active/scripts/process-message-commands.py",
+    "agent-memory/Active/scripts/process-message-commands.sh",
+    "agent-memory/Active/scripts/agent-idle-handoff.sh",
+    "agent-memory/Active/scripts/task-handover-daemon.sh",
+    "agent-memory/Active/scripts/omp-cron.sh",
+    "agent-memory/Active/scripts/agent-cron.sh",
+    "agent-memory/Reports/2026-12-09-agent-communication-architecture.md",
+    "local/fb-probe-final.txt",
+    "local/fb-probe-startup.txt",
+    "local/fb-probe",
+    "TaskNotes/Messages/msg-1796797930924-46a2bcd8.md",
+    "TaskNotes/Messages/msg-1796797918533-30f1cde2.md",
+    "TaskNotes/Messages/msg-1796797882316-f6628e78.md",
+    "TaskNotes/Messages/msg-1796797778266-9fcc0993.md",
+    "TaskNotes/Messages/msg-1796797774831-9f88d2f7.md",
+    "TaskNotes/Messages/msg-1796797746257-d1c38ddb.md",
+    "TaskNotes/Messages/msg-1796797742845-a7a61616.md",
+    "TaskNotes/Messages/msg-1796797738759-e408fe7b.md",
+    "TaskNotes/Messages/msg-1796797731503-a1b24d7a.md",
+    "TaskNotes/Messages/msg-1796797721127-a7bf649e.md",
+    "TaskNotes/Messages/msg-1796797718395-9183238a.md",
+    "TaskNotes/Tasks/20261209-pipeline-test.md",
+    "agent-memory/Active/proposals/2026-12-09-freebuff-tool-for-agent-manager.md",
+    "agent-memory/Reports/2026-12-09-freebuff-agent-manager-integration.md",
+    "agent-memory/Active/projects/index.md",
+    "TaskNotes/Messages/msg-1796797408585-70df62a2.md",
+    "TaskNotes/Messages/msg-1796797405044-b76c5eab.md",
+    "TaskNotes/Archive/handoff-storm-2026-12-09/handoff-storm-ff2b6332.md",
+    "TaskNotes/Archive/handoff-storm-2026-12-09/handoff-storm-fab45240.md",
+    "TaskNotes/Archive/handoff-storm-2026-12-09/handoff-storm-f81c2bb3.md",
+    "TaskNotes/Archive/handoff-storm-2026-12-09/handoff-storm-efeb159e.md",
+    "TaskNotes/Archive/handoff-storm-2026-12-09/handoff-storm-eaa9001e.md",
+    "TaskNotes/Archive/handoff-storm-2026-12-09/handoff-storm-e9185a22.md",
     "agent-memory/Archive/skill-vendor-backups/archify/story/brand.svg",
     "agent-memory/References/skills/pi/archify/story/brand.svg",
     "agent-memory/Archive/Skill-Vendor-Backups/archify/story/brand.svg",

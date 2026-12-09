@@ -24,6 +24,7 @@ AGENT_ALIASES = {
     "pi-bolt": "Pi-Bolt",
     "antigravity": "Antigravity",
     "agy": "Antigravity",
+    "freebuff": "Freebuff",
 }
 DEDUPE_WINDOW = 1800  # seconds; same thread+from+to+content inside this is one message
 

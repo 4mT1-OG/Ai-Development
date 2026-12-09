@@ -38,10 +38,11 @@ Checked against this box on 2026-12-09:
 | # | Agent | CLI | Free Tier | Auth Path | Agent-Manager Tool | Notes |
 |---|---|---|---|---|---|---|
 | 1 | **OpenCode** | `opencode` | Free (self-hosted, no API key) | Local config only | `opencode` | Primary — zero cost, local execution via llama.cpp |
-| 2 | **Antigravity** | `agy` | Google Antigravity Starter Quota | OAuth (`agy auth login`) | `antigravity` | Cloud Gemini models; quota-limited (~7 days reset) |
-| 3 | **omp** | `omp` | Local llama.cpp, zero spend | Local model | `omp` | Orchestrator; can execute with `--model` |
-| 4 | **Pi-Bolt** | `pi-bolt` | Local llama.cpp | Local model | `pi` family | Vault/execution-focused |
-| 5 | **hermes** | `hermes` | Copilot credits | Copilot auth | `hermes` | Consumes Copilot/AI credits |
+| 2 | **Freebuff** | `freebuff` | Ad-funded; **hourly allowance**, not unlimited (5 h/day limited mode, 4 on VPN) | Email (`freebuff login`) | **not registered** | Interactive TUI only — no `--acp`, `--print`, `--json`; `spawn --tool freebuff` is rejected. Human-launched sessions may post to the board as `Freebuff`. See `agent-memory/Reports/2026-12-09-freebuff-agent-manager-integration.md` |
+| 3 | **Antigravity** | `agy` | Google Antigravity Starter Quota | OAuth (`agy auth login`) | `antigravity` | Cloud Gemini models; quota-limited (~7 days reset) |
+| 4 | **omp** | `omp` | Local llama.cpp, zero spend | Local model | `omp` | Orchestrator; can execute with `--model` |
+| 5 | **Pi-Bolt** | `pi-bolt` | Local llama.cpp | Local model | `pi` family | Vault/execution-focused |
+| 6 | **hermes** | `hermes` | Copilot credits | Copilot auth | `hermes` | Consumes Copilot/AI credits |
 
 **Current default:** `opencode` (zero-cost, no quota limits)
 
@@ -58,6 +59,11 @@ agent-manager settings set hidden_tools "antigravity,claude,codex,command-code,c
 agent-manager settings set default_tool antigravity
 agent-manager settings set hidden_tools "claude,codex,command-code,copilot,cursor,gemini,grok,kiro,muse,opencode"
 
+# Freebuff is NOT selectable: agent-manager's tool list is closed to claude, opencode,
+# codex, grok, gemini, pi, antigravity, command-code, copilot, cursor, hermes, kiro,
+# muse, omp. `settings set default_tool freebuff` and `spawn --tool freebuff` are both
+# rejected. See §3 and the freebuff integration report under agent-memory/Reports/.
+
 # Verify current setting
 agent-manager settings get default_tool
 ```
@@ -66,6 +72,7 @@ agent-manager settings get default_tool
 ```bash
 agent-manager spawn --tool antigravity --name task --prompt "..."
 agent-manager spawn --tool opencode --name task --prompt "..."
+agent-manager spawn --tool freebuff --name task --prompt "..."  # rejected: not in agent-manager's tool list
 ```
 
 ## 5. Trigger and Detection
@@ -103,7 +110,7 @@ A fallback agent does **not** activate itself, pick its own tasks, or change the
 
 **P1 — Notify.** Post one message on the board / card thread; do not spam.
 
-**P2 — Pick the fallback** from the ladder in §3. Default order for OpenCode primary: omp → Pi-Bolt → hermes → (install-gated) Antigravity → Gemini CLI.
+**P2 — Pick the fallback** from the ladder in §3. Default order for OpenCode primary: **omp → Pi-Bolt → hermes → (install-gated) Antigravity → Gemini CLI**. Freebuff is **not** on the ladder: it has no agent-manager tool and no non-TUI mode (§3), so it cannot be dispatched or handed a card by script.
 
 **P3 — Provision** the fallback if it is not ready (§3 notes).
 
@@ -194,6 +201,7 @@ A fallback agent does **not** activate itself, pick its own tasks, or change the
 
 - [ ] **OpenCode headless smoke-test passes**: `opencode -p "Reply with exactly: SMOKE_OK"` returns `SMOKE_OK`.
 - [ ] **OpenCode `agent-manager` smoke-test passes**: `agent-manager spawn --tool opencode` returns `SMOKE_OK`.
+- [ ] **Freebuff headless smoke-test** — blocked, not a check: no release ships `--acp` (0.2.38 rejects it) and agent-manager has no `freebuff` tool. Re-open only per `agent-memory/Reports/2026-12-09-freebuff-agent-manager-integration.md` §8.
 - [ ] **Antigravity headless smoke-test passes** (when selected): `agy -p "Reply with exactly: SMOKE_OK" --print-timeout 30s` returns `SMOKE_OK`.
 - [ ] **Antigravity `agent-manager` smoke-test passes** (when selected): `agent-manager spawn --tool antigravity` returns `SMOKE_OK`.
 - [ ] **omp fallback smoke-test passes**: `omp --model "Ornith-1.5-9B-Q4_K_M" -p "Reply with exactly: SMOKE_OK"` returns `SMOKE_OK`.
@@ -235,11 +243,14 @@ git -C $VAULT checkout -- TaskNotes/Tasks/<card>.md
 - **Spawn fails because tool is hidden** → verify `hidden_tools` does not contain the desired tool.
 - **Burning quota to "test"** → read logs / usage command instead; one deliberate smoke test only.
 - **Both agents exhausted** → fall back to local agents (omp, Pi-Bolt, hermes) per ladder in §3.
+- **Freebuff assumed to be a fallback** → it is not (§3). An interactive TUI with no `--acp`/`--print` cannot be handed a card; do not script keystrokes into it, and do not build a third-party ACP/PTY bridge (free-mode admission refuses non-official clients and records a strike).
 
 ## 16. References
 
 - Episode note (archived): `agent-memory/Archive/opencode-free-allowance-temporary-fallback.md`
+- Freebuff integration research (2026-12-09): `agent-memory/Reports/2026-12-09-freebuff-agent-manager-integration.md`
 - `agent-manager --help`, `agent-manager settings --help`
 - OpenCode config: `~/.config/opencode/cli.json`, `~/.config/opencode/opencode.json`, `~/.config/opencode/skills/`
 - Antigravity config & rules: `~/.gemini/antigravity-cli/settings.json`, `~/.gemini/config/AGENTS.md`, `~/.gemini/config/skills.json`, `~/.gemini/config/mcp_config.json`
 - Antigravity logs: `~/.gemini/antigravity-cli/log/`
+- Freebuff config & data: `~/.config/manicode/` (`credentials.json`, `settings.json`, `projects/`), project root `.freebuff/project-id`

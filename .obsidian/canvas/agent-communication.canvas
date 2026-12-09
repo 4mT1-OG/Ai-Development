@@ -1,0 +1,838 @@
+{
+  "nodes": [
+    {
+      "id": "node-omp",
+      "type": "text",
+      "x": 100,
+      "y": 100,
+      "width": 120,
+      "height": 120,
+      "color": "#3b82f6",
+      "text": "OMP\nOrchestrator"
+    },
+    {
+      "id": "node-pi",
+      "type": "text",
+      "x": 100,
+      "y": 300,
+      "width": 120,
+      "height": 120,
+      "color": "#3b82f6",
+      "text": "Pi\nResearch & Planning"
+    },
+    {
+      "id": "node-pibolt",
+      "type": "text",
+      "x": 100,
+      "y": 500,
+      "width": 120,
+      "height": 120,
+      "color": "#3b82f6",
+      "text": "Pi-Bolt\nVault/File Ops"
+    },
+    {
+      "id": "node-opencode",
+      "type": "text",
+      "x": 100,
+      "y": 700,
+      "width": 120,
+      "height": 120,
+      "color": "#3b82f6",
+      "text": "OpenCode\nCode Impl"
+    },
+    {
+      "id": "node-operator",
+      "type": "text",
+      "x": 100,
+      "y": 900,
+      "width": 120,
+      "height": 120,
+      "color": "#3b82f6",
+      "text": "Operator\nFinal Authority"
+    },
+    {
+      "id": "status-prop",
+      "type": "text",
+      "x": 350,
+      "y": 100,
+      "width": 140,
+      "height": 80,
+      "color": "#22c55e",
+      "text": "proposition\n(10 min max)"
+    },
+    {
+      "id": "status-plan",
+      "type": "text",
+      "x": 350,
+      "y": 250,
+      "width": 140,
+      "height": 80,
+      "color": "#22c55e",
+      "text": "planning\n(30 min max)"
+    },
+    {
+      "id": "status-iprog",
+      "type": "text",
+      "x": 350,
+      "y": 400,
+      "width": 140,
+      "height": 80,
+      "color": "#22c55e",
+      "text": "in-progress\n(60 min/subtask)"
+    },
+    {
+      "id": "status-verify",
+      "type": "text",
+      "x": 350,
+      "y": 550,
+      "width": 140,
+      "height": 80,
+      "color": "#22c55e",
+      "text": "verification\n(15 min/subtask)"
+    },
+    {
+      "id": "status-final",
+      "type": "text",
+      "x": 350,
+      "y": 700,
+      "width": 140,
+      "height": 80,
+      "color": "#22c55e",
+      "text": "final-confirmation\n(60 min max)"
+    },
+    {
+      "id": "status-done",
+      "type": "text",
+      "x": 350,
+      "y": 850,
+      "width": 140,
+      "height": 80,
+      "color": "#22c55e",
+      "text": "done\n→ Archive"
+    },
+    {
+      "id": "cmd-done",
+      "type": "text",
+      "x": 600,
+      "y": 100,
+      "width": 100,
+      "height": 100,
+      "color": "#f97316",
+      "text": "/done [evidence]"
+    },
+    {
+      "id": "cmd-blocked",
+      "type": "text",
+      "x": 600,
+      "y": 250,
+      "width": 100,
+      "height": 100,
+      "color": "#f97316",
+      "text": "/blocked [reason]"
+    },
+    {
+      "id": "cmd-assign",
+      "type": "text",
+      "x": 600,
+      "y": 400,
+      "width": 100,
+      "height": 100,
+      "color": "#f97316",
+      "text": "/assign @agent"
+    },
+    {
+      "id": "cmd-status",
+      "type": "text",
+      "x": 600,
+      "y": 550,
+      "width": 100,
+      "height": 100,
+      "color": "#f97316",
+      "text": "/status <status>"
+    },
+    {
+      "id": "esc-prop",
+      "type": "text",
+      "x": 850,
+      "y": 100,
+      "width": 110,
+      "height": 110,
+      "color": "#ef4444",
+      "text": "Proposition stall\n>10m\n→ OMP assigns investigator"
+    },
+    {
+      "id": "esc-plan",
+      "type": "text",
+      "x": 850,
+      "y": 250,
+      "width": 110,
+      "height": 110,
+      "color": "#ef4444",
+      "text": "Planning stall\n>30m\n→ Fallback planner"
+    },
+    {
+      "id": "esc-iprog",
+      "type": "text",
+      "x": 850,
+      "y": 400,
+      "width": 110,
+      "height": 110,
+      "color": "#ef4444",
+      "text": "In-progress stall\n>30m\n→ Re-dispatch"
+    },
+    {
+      "id": "esc-verify",
+      "type": "text",
+      "x": 850,
+      "y": 550,
+      "width": 110,
+      "height": 110,
+      "color": "#ef4444",
+      "text": "Verification stall\n>15m\n→ Auto-verify or OMP escalate"
+    },
+    {
+      "id": "esc-final",
+      "type": "text",
+      "x": 850,
+      "y": 700,
+      "width": 110,
+      "height": 110,
+      "color": "#ef4444",
+      "text": "Final-confirmation\n>60m\n→ Nudge Operator"
+    },
+    {
+      "id": "msg-handover-req",
+      "type": "text",
+      "x": 1100,
+      "y": 200,
+      "width": 140,
+      "height": 80,
+      "color": "#a855f7",
+      "text": "HANDOVER REQUEST\n(assignee idle >10m)"
+    },
+    {
+      "id": "msg-handover-notif",
+      "type": "text",
+      "x": 1100,
+      "y": 350,
+      "width": 140,
+      "height": 80,
+      "color": "#a855f7",
+      "text": "HANDOVER NOTIFICATION\n(to next_agent)"
+    },
+    {
+      "id": "msg-completion",
+      "type": "text",
+      "x": 1100,
+      "y": 500,
+      "width": 140,
+      "height": 80,
+      "color": "#a855f7",
+      "text": "COMPLETION HANDOVER\n(/done + status=done)"
+    },
+    {
+      "id": "msg-final",
+      "type": "text",
+      "x": 1100,
+      "y": 700,
+      "width": 140,
+      "height": 80,
+      "color": "#a855f7",
+      "text": "FINAL-CONFIRMATION READY\n(to Operator)"
+    },
+    {
+      "id": "sys-message-board",
+      "type": "text",
+      "x": 600,
+      "y": 750,
+      "width": 160,
+      "height": 90,
+      "color": "#8b5cf6",
+      "text": "Message Board DB\n(messages.db)"
+    },
+    {
+      "id": "sys-kanban",
+      "type": "text",
+      "x": 600,
+      "y": 850,
+      "width": 160,
+      "height": 90,
+      "color": "#8b5cf6",
+      "text": "Kanban Board\n(TaskNotes/Tasks/)"
+    },
+    {
+      "id": "cron-omp",
+      "type": "text",
+      "x": 100,
+      "y": -100,
+      "width": 100,
+      "height": 100,
+      "color": "#64748b",
+      "text": "OMP Cron\n(5min)"
+    },
+    {
+      "id": "cron-pi",
+      "type": "text",
+      "x": 100,
+      "y": 300,
+      "width": 100,
+      "height": 100,
+      "color": "#64748b",
+      "text": "Pi Cron\n(15min)"
+    },
+    {
+      "id": "cron-pibolt",
+      "type": "text",
+      "x": 100,
+      "y": 500,
+      "width": 100,
+      "height": 100,
+      "color": "#64748b",
+      "text": "Pi-Bolt Cron\n(15min)"
+    },
+    {
+      "id": "cron-operator",
+      "type": "text",
+      "x": 100,
+      "y": 900,
+      "width": 100,
+      "height": 100,
+      "color": "#64748b",
+      "text": "Operator Cron\n(15min)"
+    },
+    {
+      "id": "cron-pibolt-30",
+      "type": "text",
+      "x": 100,
+      "y": 500,
+      "width": 100,
+      "height": 100,
+      "color": "#64748b",
+      "text": "Pi-Bolt Proposal\n(30min)"
+    },
+    {
+      "id": "daemon-handover",
+      "type": "text",
+      "x": 1100,
+      "y": 900,
+      "width": 140,
+      "height": 80,
+      "color": "#a855f7",
+      "text": "Handover Daemon\n(5min)"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-1",
+      "fromNode": "node-omp",
+      "toNode": "node-pibolt",
+      "label": "proposition intake",
+      "color": "#3b82f6",
+      "style": "solid"
+    },
+    {
+      "id": "edge-2",
+      "fromNode": "node-pibolt",
+      "toNode": "node-pi",
+      "label": "planning handoff",
+      "color": "#3b82f6",
+      "style": "solid"
+    },
+    {
+      "id": "edge-3",
+      "fromNode": "node-pi",
+      "toNode": "node-omp",
+      "label": "plan submission",
+      "color": "#3b82f6",
+      "style": "solid"
+    },
+    {
+      "id": "edge-4",
+      "fromNode": "node-omp",
+      "toNode": "node-pibolt",
+      "label": "subtask dispatch",
+      "color": "#3b82f6",
+      "style": "solid"
+    },
+    {
+      "id": "edge-5",
+      "fromNode": "node-omp",
+      "toNode": "node-pi",
+      "label": "research dispatch",
+      "color": "#3b82f6",
+      "style": "solid"
+    },
+    {
+      "id": "edge-6",
+      "fromNode": "node-omp",
+      "toNode": "node-opencode",
+      "label": "code/test dispatch",
+      "color": "#3b82f6",
+      "style": "solid"
+    },
+    {
+      "id": "edge-7",
+      "fromNode": "node-pibolt",
+      "toNode": "node-omp",
+      "label": "/done evidence",
+      "color": "#22c55e",
+      "style": "dashed"
+    },
+    {
+      "id": "edge-8",
+      "fromNode": "node-pi",
+      "toNode": "node-omp",
+      "label": "/done evidence",
+      "color": "#22c55e",
+      "style": "dashed"
+    },
+    {
+      "id": "edge-9",
+      "fromNode": "node-opencode",
+      "toNode": "node-omp",
+      "label": "/done evidence",
+      "color": "#22c55e",
+      "style": "dashed"
+    },
+    {
+      "id": "edge-10",
+      "fromNode": "node-omp",
+      "toNode": "node-operator",
+      "label": "verification pack",
+      "color": "#ef4444",
+      "style": "solid"
+    },
+    {
+      "id": "edge-11",
+      "fromNode": "status-prop",
+      "toNode": "status-plan",
+      "label": "proposition→planning",
+      "color": "#22c55e",
+      "style": "solid"
+    },
+    {
+      "id": "edge-12",
+      "fromNode": "status-plan",
+      "toNode": "status-iprog",
+      "label": "planning→in-progress",
+      "color": "#22c55e",
+      "style": "solid"
+    },
+    {
+      "id": "edge-13",
+      "fromNode": "status-iprog",
+      "toNode": "status-verify",
+      "label": "in-progress→verification",
+      "color": "#22c55e",
+      "style": "solid"
+    },
+    {
+      "id": "edge-14",
+      "fromNode": "status-verify",
+      "toNode": "status-final",
+      "label": "verification→final-confirmation",
+      "color": "#ef4444",
+      "style": "solid"
+    },
+    {
+      "id": "edge-15",
+      "fromNode": "status-final",
+      "toNode": "status-done",
+      "label": "Operator approves",
+      "color": "#8b5cf6",
+      "style": "solid"
+    },
+    {
+      "id": "edge-16",
+      "fromNode": "cron-pibolt",
+      "toNode": "node-pibolt",
+      "label": "proposition intake (30min)",
+      "color": "#64748b",
+      "style": "dashed"
+    },
+    {
+      "id": "edge-17",
+      "fromNode": "cron-pi",
+      "toNode": "node-pi",
+      "label": "planning nudge (15min)",
+      "color": "#64748b",
+      "style": "dashed"
+    },
+    {
+      "id": "edge-18",
+      "fromNode": "cron-omp",
+      "toNode": "node-omp",
+      "label": "stall scan (5min)",
+      "color": "#64748b",
+      "style": "dashed"
+    },
+    {
+      "id": "edge-19",
+      "fromNode": "cron-pi",
+      "toNode": "node-pi",
+      "label": "PLANNING REQUIRED nudge",
+      "color": "#64748b",
+      "style": "dotted"
+    },
+    {
+      "id": "edge-18",
+      "fromNode": "cron-omp",
+      "toNode": "node-omp",
+      "label": "PLAN REJECTED/APPROVED",
+      "color": "#3b82f6",
+      "style": "solid"
+    },
+    {
+      "id": "edge-19",
+      "fromNode": "cron-pibolt",
+      "toNode": "node-pibolt",
+      "label": "ACTION REQUIRED nudge",
+      "color": "#64748b",
+      "style": "dotted"
+    },
+    {
+      "id": "edge-20",
+      "fromNode": "cron-omp",
+      "toNode": "node-omp",
+      "label": "VERIFICATION PENDING/PASSED",
+      "color": "#ef4444",
+      "style": "solid"
+    },
+    {
+      "id": "edge-21",
+      "fromNode": "status-prop",
+      "toNode": "esc-prop",
+      "label": "stall >10m",
+      "color": "#ef4444",
+      "style": "dotted"
+    },
+    {
+      "id": "edge-22",
+      "fromNode": "esc-prop",
+      "toNode": "node-omp",
+      "label": "auto-assign investigator",
+      "color": "#ef4444",
+      "style": "solid"
+    },
+    {
+      "id": "edge-22",
+      "fromNode": "status-plan",
+      "toNode": "esc-plan",
+      "label": "stall >30m",
+      "color": "#ef4444",
+      "style": "dotted"
+    },
+    {
+      "id": "edge-23",
+      "fromNode": "esc-plan",
+      "toNode": "node-omp",
+      "label": "fallback planner",
+      "color": "#ef4444",
+      "style": "solid"
+    },
+    {
+      "id": "edge-24",
+      "fromNode": "esc-plan",
+      "toNode": "node-pibolt",
+      "label": "fallback planner",
+      "color": "#ef4444",
+      "style": "solid"
+    },
+    {
+      "id": "edge-25",
+      "fromNode": "status-iprog",
+      "toNode": "esc-iprog",
+      "label": "stall >30m",
+      "color": "#ef4444",
+      "style": "dotted"
+    },
+    {
+      "id": "edge-26",
+      "fromNode": "esc-iprog",
+      "toNode": "node-omp",
+      "label": "re-dispatch",
+      "color": "#ef4444",
+      "style": "solid"
+    },
+    {
+      "id": "edge-27",
+      "fromNode": "status-verify",
+      "toNode": "esc-verify",
+      "label": "stall >15m",
+      "color": "#ef4444",
+      "style": "dotted"
+    },
+    {
+      "id": "edge-28",
+      "fromNode": "esc-verify",
+      "toNode": "node-omp",
+      "label": "auto-verify/escalate",
+      "color": "#ef4444",
+      "style": "solid"
+    },
+    {
+      "id": "edge-29",
+      "fromNode": "status-final",
+      "toNode": "esc-final",
+      "label": "stall >60m",
+      "color": "#ef4444",
+      "style": "dotted"
+    },
+    {
+      "id": "edge-30",
+      "fromNode": "esc-final",
+      "toNode": "node-operator",
+      "label": "nudge Operator",
+      "color": "#ef4444",
+      "style": "solid"
+    },
+    {
+      "id": "edge-31",
+      "fromNode": "node-pi",
+      "toNode": "cmd-done",
+      "label": "executes /done",
+      "color": "#f97316",
+      "style": "dotted"
+    },
+    {
+      "id": "edge-32",
+      "fromNode": "node-pibolt",
+      "toNode": "cmd-done",
+      "label": "executes /done",
+      "color": "#f97316",
+      "style": "dotted"
+    },
+    {
+      "id": "edge-33",
+      "fromNode": "node-opencode",
+      "toNode": "cmd-done",
+      "label": "executes /done",
+      "color": "#f97316",
+      "style": "dotted"
+    },
+    {
+      "id": "edge-34",
+      "fromNode": "node-omp",
+      "toNode": "cmd-blocked",
+      "label": "executes /blocked",
+      "color": "#f97316",
+      "style": "dotted"
+    },
+    {
+      "id": "edge-35",
+      "fromNode": "node-omp",
+      "toNode": "cmd-assign",
+      "label": "executes /assign",
+      "color": "#f97316",
+      "style": "dotted"
+    },
+    {
+      "id": "edge-36",
+      "fromNode": "node-omp",
+      "toNode": "cmd-status",
+      "label": "executes /status",
+      "color": "#f97316",
+      "style": "dotted"
+    },
+    {
+      "id": "edge-37",
+      "fromNode": "node-pibolt",
+      "toNode": "cmd-assign",
+      "label": "executes /assign",
+      "color": "#f97316",
+      "style": "dotted"
+    },
+    {
+      "id": "edge-38",
+      "fromNode": "cmd-done",
+      "toNode": "node-verify",
+      "label": "triggers verification",
+      "color": "#f97316",
+      "style": "solid"
+    },
+    {
+      "id": "edge-39",
+      "fromNode": "cmd-blocked",
+      "toNode": "esc-verify",
+      "label": "triggers escalation",
+      "color": "#ef4444",
+      "style": "dotted"
+    },
+    {
+      "id": "edge-38",
+      "fromNode": "cmd-assign",
+      "toNode": "agent",
+      "label": "reassigns subtask",
+      "color": "#f97316",
+      "style": "dotted"
+    },
+    {
+      "id": "edge-39",
+      "fromNode": "daemon-handover",
+      "toNode": "msg-handover-req",
+      "label": "assignee idle >10m",
+      "color": "#a855f7",
+      "style": "solid"
+    },
+    {
+      "id": "edge-39",
+      "fromNode": "daemon-handover",
+      "toNode": "msg-handover-notif",
+      "label": "notifies next_agent",
+      "color": "#a855f7",
+      "style": "solid"
+    },
+    {
+      "id": "edge-40",
+      "fromNode": "msg-handover-req",
+      "toNode": "msg-handover-notif",
+      "label": "pair",
+      "color": "#a855f7",
+      "style": "dashed"
+    },
+    {
+      "id": "edge-41",
+      "fromNode": "node-omp",
+      "toNode": "msg-completion",
+      "label": "/done + status=done",
+      "color": "#a855f7",
+      "style": "solid"
+    },
+    {
+      "id": "edge-42",
+      "fromNode": "msg-completion",
+      "toNode": "node-archive",
+      "label": "completion handover",
+      "color": "#8b5cf6",
+      "style": "solid"
+    },
+    {
+      "id": "edge-43",
+      "fromNode": "status-final",
+      "toNode": "msg-final",
+      "label": "final-confirmation ready",
+      "color": "#a855f7",
+      "style": "solid"
+    },
+    {
+      "id": "edge-44",
+      "fromNode": "msg-final",
+      "toNode": "node-operator",
+      "label": "notifies Operator",
+      "color": "#a855f7",
+      "style": "solid"
+    },
+    {
+      "id": "edge-45",
+      "fromNode": "sys-message-board",
+      "toNode": "sys-kanban",
+      "label": "sync",
+      "color": "#8b5cf6",
+      "style": "dashed"
+    },
+    {
+      "id": "edge-46",
+      "fromNode": "sys-message-board",
+      "toNode": "cron-pi",
+      "label": "reads threads",
+      "color": "#64748b",
+      "style": "dashed"
+    },
+    {
+      "id": "edge-47",
+      "fromNode": "sys-message-board",
+      "toNode": "cron-pibolt",
+      "label": "reads threads",
+      "color": "#64748b",
+      "style": "dashed"
+    },
+    {
+      "id": "edge-48",
+      "fromNode": "sys-message-board",
+      "toNode": "cron-omp",
+      "label": "reads threads",
+      "color": "#64748b",
+      "style": "dashed"
+    },
+    {
+      "id": "edge-49",
+      "fromNode": "sys-message-board",
+      "toNode": "cron-operator",
+      "label": "reads threads",
+      "color": "#64748b",
+      "style": "dashed"
+    },
+    {
+      "id": "edge-49",
+      "fromNode": "daemon-handover",
+      "toNode": "sys-message-board",
+      "label": "reads threads",
+      "color": "#64748b",
+      "style": "dashed"
+    },
+    {
+      "id": "edge-50",
+      "fromNode": "node-omp",
+      "toNode": "status-prop",
+      "label": "proposition→planning",
+      "color": "#22c55e",
+      "style": "solid"
+    },
+    {
+      "id": "edge-51",
+      "fromNode": "status-plan",
+      "toNode": "status-iprog",
+      "label": "planning→in-progress",
+      "color": "#22c55e",
+      "style": "solid"
+    },
+    {
+      "id": "edge-52",
+      "fromNode": "status-iprog",
+      "toNode": "status-verify",
+      "label": "in-progress→verification",
+      "color": "#22c55e",
+      "style": "solid"
+    },
+    {
+      "id": "edge-53",
+      "fromNode": "status-verify",
+      "toNode": "status-final",
+      "label": "verification→final-confirmation",
+      "color": "#ef4444",
+      "style": "solid"
+    },
+    {
+      "id": "edge-54",
+      "fromNode": "status-final",
+      "toNode": "status-done",
+      "label": "Operator approves",
+      "color": "#8b5cf6",
+      "style": "solid"
+    },
+    {
+      "id": "edge-55",
+      "fromNode": "cmd-done",
+      "toNode": "status-verify",
+      "label": "triggers verification",
+      "color": "#f97316",
+      "style": "solid"
+    },
+    {
+      "id": "edge-56",
+      "fromNode": "cmd-blocked",
+      "toNode": "esc-verify",
+      "label": "triggers escalation",
+      "color": "#ef4444",
+      "style": "dotted"
+    },
+    {
+      "id": "edge-57",
+      "fromNode": "cmd-assign",
+      "toNode": "agent",
+      "label": "reassigns subtask",
+      "color": "#f97316",
+      "style": "dotted"
+    }
+  ]
+}

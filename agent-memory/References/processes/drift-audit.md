@@ -32,6 +32,7 @@ VAULT=/home/amti/AiResearch
 | Pi config | `~/.pi/agent/settings.json` (`extensions`, `packages`) |
 | Pi-Bolt config | `~/.pi-bolt/agent/settings.json` (`skills[]` -> `References/skills/pi-bolt`) |
 | OpenCode config | `~/.config/opencode/` (`cli.json`, `opencode.json`, `service.json`, `skills/`) |
+| Freebuff config (pending --acp) | `~/.config/manicode/` (`credentials.json`, `settings.json`, `projects/`, `skills/`), project root `.freebuff/project-id` |
 | Antigravity config (optional) | `~/.gemini/antigravity-cli/settings.json`, `~/.gemini/config/` (`AGENTS.md`, `skills.json`, `mcp_config.json`) |
 | OMP config | `~/.omp/AGENTS.md` |
 | llama router | `127.0.0.1:9931` (on-demand) |
@@ -64,6 +65,7 @@ test -d /home/amti/Hesa && echo "Hesa present (expected)"
 
 # live config targets only (skip ~/.pi/agent/{sessions,git,cache,*-bak})
 CONF="$HOME/.config/opencode/cli.json $HOME/.config/opencode/opencode.json $HOME/.config/opencode/service.json \
+$HOME/.config/manicode/credentials.json $HOME/.config/manicode/settings.json \
 $HOME/.gemini/config/AGENTS.md $HOME/.gemini/config/skills.json $HOME/.gemini/antigravity-cli/settings.json \
 $HOME/.pi/agent/settings.json $HOME/.omp/AGENTS.md $HOME/.omp/agent/skills \
 $HOME/.pi-bolt/agent/settings.json $HOME/.pi-bolt/agent/extensions"
@@ -132,6 +134,10 @@ for d in "$S"/*/*/; do test -f "$d/SKILL.md" || echo "NO SKILL.md: $d"; done
 for d in ~/.config/opencode/skills/*/; do
   test -f "$d/SKILL.md" || echo "NO SKILL.md: $d"
 done
+# Freebuff skills must have SKILL.md (when --acp available)
+for d in ~/.config/manicode/skills/*/; do
+  test -f "$d/SKILL.md" || echo "NO SKILL.md: $d"
+done
 # Antigravity skills.json must resolve to the vault OMP skills
 for d in "$S"/OMP/*/; do n=$(basename "$d")
   test -f "$d/SKILL.md" || echo "MISSING vault OMP skill: $n"
@@ -140,8 +146,7 @@ grep -q "$S/OMP" ~/.gemini/config/skills.json \
   || echo "MISSING Antigravity skills.json pointer to $S/OMP"
 
 # loaded copies (OMP) and Antigravity skill sources must not carry stale paths
-# loaded copies (OMP) and Antigravity skill sources must not carry stale paths
-for ld in "$S"/OMP ~/.omp/agent/skills ~/.config/opencode/skills; do
+for ld in "$S"/OMP ~/.omp/agent/skills ~/.config/opencode/skills ~/.config/manicode/skills; do
   grep -RIn 'AgentMemory/\|\.pi-memory\|team-status\.sh' "$ld" --include='*.md' \
     --exclude='*bak*' || echo "PASS: no stale paths in $ld"
 done
@@ -152,7 +157,7 @@ echo "pi-bolt configured: $(jq '.skills | length' ~/.pi-bolt/agent/settings.json
 pi_bolt_skills=$(find "$S/pi-bolt" -mindepth 1 -maxdepth 1 -type d | wc -l)
 echo "pi-bolt registered: $pi_bolt_skills"
 
-Expected: all folders have SKILL.md; Antigravity skills.json points at References/skills/OMP; OpenCode skills in ~/.config/opencode/skills/; configured Pi-Bolt count = registry count; no skill exists only outside the registry.
+Expected: all folders have SKILL.md; Antigravity skills.json points at References/skills/OMP; OpenCode skills in ~/.config/opencode/skills/; Freebuff skills in ~/.config/manicode/skills/; configured Pi-Bolt count = registry count; no skill exists only outside the registry.
 
 ## E. Services & timers
 
