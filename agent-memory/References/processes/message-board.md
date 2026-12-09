@@ -114,7 +114,9 @@ python3 $B ack omp task-<id>  # ack one thread
 `normalize` is idempotent and safe on a live board (WAL, 30 s busy timeout). Back up first:
 `cp TaskNotes/Messages/messages.db /tmp/opencode/msgboard-$(date +%F)/`.
 
-Retention: no row is ever deleted. Duplicates are flagged; `read` rows are history.
+Retention: no row is ever deleted. Duplicates are flagged; `read` rows stay as history.
+The board is ~480 live rows / 1.9 MB at this cadence — revisit retention (archive `read`
+rows older than 30 days) only if it passes 10k rows or 50 MB.
 
 ## 8. Known limits (fix before trusting the numbers)
 
