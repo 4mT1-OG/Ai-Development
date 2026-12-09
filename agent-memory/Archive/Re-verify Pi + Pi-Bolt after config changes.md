@@ -11,8 +11,9 @@ tags:
   - task
   - agent-loop
   - verification
+  - archived
 dateCreated: 2026-12-05T19:59:00Z
-dateModified: 2026-12-08T20:15:00Z
+dateModified: 2026-12-09T21:31:20.071+00:00
 owner: omp
 next_action: Dispatch one bounded read-only job per agent, then verify evidence
 next_agent: omp
@@ -21,7 +22,7 @@ blockedBy:
   - uid: "[[compress the development notes]]"
     reltype: FINISHTOSTART
 ---
-
+/
 Pairs with `AgentNotes state refresh` — that card fixes the record, this one establishes whether the record should say "unblocked" by actually running the agents.
 
 ## Problem

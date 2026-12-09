@@ -37,6 +37,17 @@ CHROMA_PATH = VAULT / "vectordb"
 STATUSES = ["proposition", "planning", "in-progress", "verification",
             "final-confirmation", "done"]
 DRY = os.environ.get("DRY_RUN") == "1" or "--dry-run" in sys.argv
+ORIG_KEYS = set()  # set by process_thread: frontmatter keys a card write may not drop
+
+
+def top_level_keys(fm):
+    return set(re.findall(r"(?m)^([A-Za-z_][\w-]*):", fm))
+
+
+def guard_keys(fm):
+    lost = ORIG_KEYS - top_level_keys(fm)
+    if lost:
+        raise RuntimeError(f"refusing card write: frontmatter keys would be lost: {sorted(lost)}")
 
 
 def load_module():
@@ -127,6 +138,7 @@ def iso_now():
 
 def touch(path, fm, body):
     fm = re.sub(r"(?m)^dateModified:.*$", f"dateModified: {iso_now()}", fm, count=1)
+    guard_keys(fm)
     if not DRY:
         path.write_text(f"---\n{fm}\n---\n{body}")
     return fm
@@ -138,6 +150,7 @@ def append_progress(path, fm, body, line):
         body = body.replace("## Progress", f"## Progress\n{entry}", 1)
     else:
         body = body.rstrip() + f"\n\n## Progress\n{entry}\n"
+    guard_keys(fm)
     if not DRY:
         path.write_text(f"---\n{fm}\n---\n{body}")
     return body
@@ -509,13 +522,14 @@ def parse_command(text):
     return None
 
 def process_thread(task_id, dry=False):
-    global DRY
+    global DRY, ORIG_KEYS
     DRY = DRY or dry
     path = card_path(task_id)
     if not path:
         print(f"no card for {task_id}")
         return []
     _, fm, _, body = split_card(path)
+    ORIG_KEYS = top_level_keys(fm)
     rows = mb.get_thread_messages(task_id)
     results = []
     for row in rows:

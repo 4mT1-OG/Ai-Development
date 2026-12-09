@@ -188,7 +188,7 @@ billion-context (npm billion-context v0.1.216, GitHub ranxianglei/billion-contex
 §
 Hermes agent harness (Python) exists at /home/amti/.hermes: config.yaml (compression settings under `compression:`), Python venv at /home/amti/.hermes/hermes-agent/venv, CLI wrapper /home/amti/.local/bin/hermes, skills under /home/amti/.hermes/skills/ (e.g. /home/amti/.hermes/skills/software-development/ponytail/SKILL.md), compression engine at hermes-agent/agent/context_compressor.py with params threshold_percent, target_ratio, protect_first_n, protect_last_n. Effective threshold floors at 0.75 for context windows <512K (raise-only). `hermes config show`, `hermes skills list`, `hermes prompt-size --json` are the verification commands. <!-- created=2026-11-26, last=2026-11-26 -->
 §
-Installed via Pi: npm:pi-web-access (added 211 packages) and npm:pi-goal-x; both are in Pi user packages. pi install npm:pi-web-access and pi install npm:pi-goal-x completed successfully. <!-- created=2026-11-26, last=2026-11-26 -->
+Installed via Pi: npm:pi-web-access (added 211 packages); npm:pi-goal-x was removed at user request in favor of npm:@narumitw/pi-plan-mode (the /plan skill). pi install npm:pi-web-access and pi install npm:@narumitw/pi-plan-mode completed successfully. <!-- created=2026-11-26, last=2026-11-26 -->
 §
 Pi-Bolt owns Obsidian skills; Pi owns coding/memory side; only Ponytail lite overlaps. /compact is standalone Pi core; Hermes memory uses session_before_compact flush hook, not a skill overlap. <!-- created=2026-11-26, last=2026-11-26 -->
 §

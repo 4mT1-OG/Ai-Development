@@ -1,0 +1,4 @@
+model: local/test-model
+approval-mode: yolo
+max-time: 4800
+base-url: http://127.0.0.1:8798/v1

@@ -4,55 +4,24 @@
     "type": "split",
     "children": [
       {
-        "id": "1e5c472fc05b3fb6",
+        "id": "19268cf9684133f0",
         "type": "tabs",
         "children": [
           {
-            "id": "b1bd157d5f8c7ae3",
-            "type": "leaf",
-            "pinned": true,
-            "state": {
-              "type": "bases",
-              "state": {
-                "file": "TaskNotes/Views/kanban-default.base",
-                "viewName": "Kanban Board"
-              },
-              "pinned": true,
-              "icon": "tasknotes-simple",
-              "title": "kanban-default"
-            }
-          },
-          {
-            "id": "188ae04b813afda9",
-            "type": "leaf",
-            "pinned": true,
-            "state": {
-              "type": "bases",
-              "state": {
-                "file": "TaskNotes/Views/message-board.base",
-                "viewName": "Message Board"
-              },
-              "pinned": true,
-              "icon": "tasknotes-simple",
-              "title": "message-board"
-            }
-          },
-          {
-            "id": "197a28132b15aa86",
+            "id": "330e04cae363dda5",
             "type": "leaf",
             "state": {
-              "type": "bases",
+              "type": "markdown",
               "state": {
-                "file": "TaskNotes/Views/kanban-default.base",
-                "viewName": "Kanban Board"
+                "file": "agent-memory/MEMORY.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "tasknotes-simple",
-              "title": "kanban-default"
+              "icon": "lucide-file",
+              "title": "MEMORY"
             }
           }
-        ],
-        "currentTab": 2,
-        "stacked": true
+        ]
       }
     ],
     "direction": "vertical"
@@ -130,7 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "TaskNotes/Views/kanban-default.base",
+                "file": "agent-memory/MEMORY.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -178,7 +147,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "TaskNotes/Views/kanban-default.base",
+                "file": "agent-memory/MEMORY.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -193,7 +162,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "TaskNotes/Views/kanban-default.base",
+                "file": "agent-memory/MEMORY.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -202,7 +171,7 @@
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 4
       }
     ],
     "direction": "horizontal",
@@ -218,9 +187,7 @@
       "templates:Insert template": false,
       "command-palette:Open command palette": false,
       "bases:Create new base": false,
-      "copilot:Open Copilot Chat": false,
       "obsidian-git:Open Git source control": false,
-      "realclaudian:Open Claudian": false,
       "tasknotes:Open mini calendar view": true,
       "tasknotes:Open calendar view": false,
       "tasknotes:Open tasks view": false,
@@ -228,46 +195,47 @@
       "tasknotes:Open Kanban board": true,
       "tasknotes:Open Pomodoro timer": true,
       "tasknotes:Create new task": false,
-      "new-3d-graph:Open 3d graph": false
+      "agent-client:Open agent client": false
     }
   },
-  "active": "197a28132b15aa86",
+  "active": "28d4f1a07a40c7a4",
   "lastOpenFiles": [
-    "Re-verify Pi + Pi-Bolt after config changes.md",
-    "OMP handover and omp reintegration.md",
-    "TaskNotes/Views/kanban-default.base",
-    "TaskNotes/Views/message-board.base",
-    "agent-memory/References/processes/proposition-process.md",
-    "local/stress-test-results.md",
-    "TaskNotes/Views/cron-services.base",
+    "agent-memory/Active/proposals/20261209-freebuff-integration-test.md",
     "vectordb/chroma.sqlite3-journal",
-    "agent-memory/Operation-Guide.md",
-    "agent-memory/Reports/2026-12-09-vectordb-agent-teamwork-setup-plan.md",
-    "agent-memory/Active/scripts/stress-test-harness.py",
-    "agent-memory/Active/scripts/stress-task-factory.py",
-    "agent-memory/Active/scripts/stress-handoff-orchestrator.py",
-    "agent-memory/Active/scripts/freebuff-anchor-test.sh",
-    "agent-memory/Active/scripts/freebuff-pane-probe.sh",
-    "agent-memory/Active/scripts/consolidate_threads.py",
-    "TaskNotes/Messages/msg-1796827438059-7cfcd8ce.md",
-    "local/freebuff-logseq-blocks.md",
-    "agent-memory/References/Operation-Guide 1.md",
-    "TaskNotes/Messages/msg-1796826505162-7b8c2a5d.md",
-    "agent-memory/References/operation-guide.md",
-    "agent-memory/MEMORY.md",
-    "agent-memory/Active/project/REGISTRY.md",
-    "agent-memory/Active/project/agent-teamwork.md",
-    "agent-memory/Active/project/vectordb-integration.md",
-    "TaskNotes/Tasks/Test Proposal with Valid Projects.md",
-    "TaskNotes/Messages/msg-1796825577660-3c24251d.md",
-    "agent-memory/References/processes/vectordb-process.md",
-    "agent-memory/References/processes/coding-agent.md",
-    "agent-memory/References/processes/common-variables.md",
-    "agent-memory/References/processes/drift-audit.md",
-    "agent-memory/References/processes/kanban-process.md",
+    "TaskNotes/Messages/messages.db-shm",
+    "TaskNotes/Messages/messages.db-wal",
+    "TaskNotes/Messages/msg-1796854599716-c7e686da.md",
+    "TaskNotes/Messages/msg-1796854597170-df7fce9e.md",
+    "omp_lanes/ea0dede9/build/turn-logs/01.log",
+    "omp_lanes/ea0dede9/ref",
+    "omp_lanes/ea0dede9/tests",
+    "omp_lanes/ea0dede9/src",
+    "omp_lanes/ea0dede9/build/turn-logs",
+    "omp_lanes/ea0dede9/build",
+    "omp_lanes/ea0dede9/prompts/turns/01-turn.md",
+    "omp_lanes/ea0dede9/prompts/turns",
     "agent-memory/References/processes/memory-process.md",
-    "agent-memory/References/processes/project-process.md",
-    "agent-memory/USER.md",
+    "TaskNotes/Messages/msg-1796854515099-492b19df.md",
+    "TaskNotes/Messages/msg-1796854515083-563df433.md",
+    "TaskNotes/Messages/msg-1796854515074-86702ca9.md",
+    "TaskNotes/Messages/msg-1796854515060-f222a8c3.md",
+    "TaskNotes/Messages/msg-1796854515045-0a71557d.md",
+    "TaskNotes/Messages/msg-1796854515036-5f9e2a7d.md",
+    "TaskNotes/Messages/msg-1796854515022-c3d091a6.md",
+    "TaskNotes/Messages/msg-1796854515007-340b0b34.md",
+    "TaskNotes/Messages/msg-1796854514993-6062d37a.md",
+    "TaskNotes/Messages/msg-1796854514978-0b6f31af.md",
+    "TaskNotes/Messages/msg-1796854511303-3b8203c5.md",
+    "TaskNotes/Messages/msg-1796854507377-54fb055a.md",
+    "agent-memory/Active/ledger.md",
+    "TaskNotes/Messages/msg-1796854507356-8fb502a4.md",
+    "TaskNotes/Messages/msg-1796854503499-2dc0ac35.md",
+    "agent-memory/MEMORY.md",
+    "omp_lanes/c4cb11c5/prompts/turns/01-turn.md",
+    "AGENTS.md",
+    "TaskNotes/Messages/msg-1796854451406-82a480a1.md",
+    "TaskNotes/Messages/msg-1796854451380-795e6954.md",
+    "TaskNotes/Messages/msg-1796854451358-6f95852a.md",
     "agent-memory/Archive/skill-vendor-backups/archify/story/brand.svg",
     "agent-memory/References/skills/pi/archify/story/brand.svg",
     "agent-memory/Archive/Skill-Vendor-Backups/archify/story/brand.svg",

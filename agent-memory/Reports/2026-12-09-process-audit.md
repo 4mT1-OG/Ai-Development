@@ -179,7 +179,7 @@ DONE → ARCHIVE (auto-move to TaskNotes/Archive/)
 |---|---|---|
 | **Operator** | Task creator & final approver | Creates propositions; approves at final-confirmation |
 | **OMP** | Orchestrator & validator | Cron scanning; plan validation; verification; dispatch |
-| **Pi** | Research & planning | Creates atomic subtasks with all 7 fields; goal skill (`/goal`) |
+| **Pi** | Research & planning | Creates atomic subtasks with all 7 fields; plan skill (`/plan`) |
 | **Pi-Bolt** | Vault/file execution | Proposition intake; executes assigned subtasks |
 | **OpenCode** | Code implementation | Sole assignee for code/test subtasks |
 | **System crons** | Notification only | Nudges, stall detection, handover notifications |

@@ -2,7 +2,7 @@
 id: 20261208-omp-handover-omp-reintegration
 title: OMP handover and omp reintegration
 status: done
-priority: high
+priority: none
 scheduled: 2026-12-08
 projects:
   - "[[agent-memory/Archive/Agent-Skill-Workflow-Program]]"
@@ -11,8 +11,9 @@ assignees:
 tags:
   - task
   - agent-loop
+  - archived
 dateCreated: 2026-12-08T14:00:56Z
-dateModified: 2026-12-09T01:36:30.016+00:00
+dateModified: 2026-12-09T21:31:14.735+00:00
 owner: omp
 next_action: Execute Phase 2 (config migration), Phase 3 (session handover), Phase 4 (verification)
 next_agent: omp

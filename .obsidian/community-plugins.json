@@ -2,5 +2,7 @@
   "obsidian-git",
   "tasknotes",
   "slick-mermaid",
-  "obsidian-chat-view"
+  "obsidian-chat-view",
+  "dataview",
+  "agent-client"
 ]

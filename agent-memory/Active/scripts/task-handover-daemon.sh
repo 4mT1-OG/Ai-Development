@@ -92,7 +92,8 @@ for agent in agents:
         if status == 'done':
             continue
         
-        thread_id = f'task-{task_id}'
+        # DB stores threads canonically (no 'task-' prefix); canonical_thread() strips it
+        thread_id = task_id
         
         # Get task's last activity
         cursor.execute('''

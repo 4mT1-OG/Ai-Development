@@ -1,0 +1,3 @@
+model: test_local/test-model
+approval-mode: yolo
+max-time: 4800

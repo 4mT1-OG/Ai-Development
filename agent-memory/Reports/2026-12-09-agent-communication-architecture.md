@@ -20,7 +20,7 @@ goal: Analyze current agent communication architecture and adapt integration pla
 |-------|------|---------------|-------------------|------------------|
 | **omp** | Orchestrator | 489 | 492 | Central coordinator; cron scanning, plan validation, verification, dispatch |
 | **system** | Automation | 228 | - | Cron notifications, system messages |
-| **Pi** | Research & Planning | 173 | 205 | Planning, research, goal clarification, subtask design |
+| **Pi** | Research & Planning | 173 | 205 | Planning, research, plan mode, subtask design |
 | **Pi-Bolt** | Vault/File Execution | 133 | 278 | Proposition intake, vault operations, file operations |
 | **agent-manager** | Session Management | 112 | 10 | Session control, hooks |
 | **Operator** | Final Authority | 15 | 140 | Final approval, proposition creation |
@@ -85,7 +85,7 @@ goal: Analyze current agent communication architecture and adapt integration pla
 | **Operator** | Final authority | Creates propositions; final approval at `final-confirmation`; defines project aim |
 | **OMP** | Orchestrator | Cron scanning (5min); plan validation; verification; subtask creation & dispatch; stall detection; escalation |
 | **Pi-Bolt** | Vault/File execution | Proposition intake (30min cron); vault/file operations; file operations; subtask execution |
-| **Pi** | Research & Planning | Planning & research; goal clarification (`/goal`); atomic subtask design with all 7 fields |
+| **Pi** | Research & Planning | Planning & research; plan mode (`/plan`); atomic subtask design with all 7 fields |
 | **OpenCode** | Code implementation | Sole assignee for code/test subtasks; cannot mark own work verified |
 | **Pi-Bolt (cron 30min)** | Proposition intake | Scans `agent-memory/Active/proposals/`, creates Kanban card + message thread |
 | **System crons** | Automation | Notification-only; nudges; stall detection; handover notifications |
@@ -104,7 +104,7 @@ PROPOSITION
 PROPOSITION INTAKE (Pi-Bolt)
     ↓ Creates Kanban card + message thread (assignees: Pi-Bolt, next_agent: Pi)
 PLANNING (Pi assigned)
-    ↓ Pi: Research + goal clarification (/goal) + atomic subtasks
+    ↓ Pi: Research + plan mode (/plan) + atomic subtasks
 PLANNING
     ↓ Pi submits plan to OMP
 OMP VALIDATES PLAN

@@ -1,14 +1,14 @@
 ---
 title: Agent Skill & Workflow Program
 date: 2026-12-05
-status: planning
+status: done
 owner: omp
 orchestrator: omp
 notes: "2026-12-08: OMP is orchestrator; OpenCode is execution/review sub-agent only."
 related:
   - "[[../AgentMemory/Inbox/Agent-Proposals/work-handoff-set-v2-proposal]]"
-dateModified: 2026-12-05T16:45:26.386+00:00
-priority: high
+dateModified: 2026-12-09T15:23:10.835+00:00
+priority: normal
 tags:
   - agent-loop
   - task
@@ -18,6 +18,7 @@ blockedBy:
   - uid: "[[Be direct and clear]]"
     reltype: FINISHTOSTART
 tasknotes_manual_order: tnbceiririri
+completedDate: 2026-12-09
 ---
 
 Audit by Orchestration Attribute

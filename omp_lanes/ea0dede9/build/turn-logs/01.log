@@ -1,0 +1,11 @@
+COMMAND: omp -p --model local/Ornith-1.5-9B-Q4_K_M --approval-mode yolo --max-time 4800 @/home/amti/AiResearch/omp_lanes/ea0dede9/prompts/turns/01-turn.md Implement the attached turn exactly; images are reference material; where the prompt gives explicit numbers the prompt wins; finish with checks + a NOTES.md checkpoint
+START: 2026-12-09T22:16:19.870627+00:00
+
+Model "local/Ornith-1.5-9B-Q4_K_M" not found
+
+Run `omp models find <pattern>` to search, or `omp models` to list all.
+
+
+END: 2026-12-09T22:16:20.885926+00:00
+DURATION: 1.0s
+EXIT 1

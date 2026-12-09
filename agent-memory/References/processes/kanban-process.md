@@ -1,436 +1,396 @@
 ---
-title: Kanban Process Integration Project
-id: kanban-process
-slug: kanban-process
+title: Kanban Process - Permanent Operating Procedure
+date: 2026-12-09
 status: active
-priority: critical
-created: 2026-12-09
-started: 2026-12-09
-target_completion: 2026-12-20
-actual_completion: N/A
-owner: OMP
-participants: OMP, Pi, Pi-Bolt, Operator
-tags: kanban, process, vector-db, message-board, integration
-related_proposals:
-  - 2026-12-09-integrating-kanban-process
-parent_project: agent-skill-workflow-program
-child_projects: []
+owner: omp
+version: 5.0
+supersedes: 4.18
 ---
 
-# Kanban Process Integration Project
+# Kanban Process v5.0 - Permanent Operating Procedure
 
-## 1. Project Metadata
+This document defines the canonical Kanban process for the AiResearch agent team.
+**All agents must follow this process.** It supersedes all prior versions.
 
-| Field | Value |
-|-------|-------|
-| **Project ID** | `kanban-process` |
-| **Title** | Kanban Process Integration Project |
-| **Slug** | `kanban-process` |
-| **Status** | `Active` |
-| **Priority** | `Critical` |
-| **Created** | 2026-12-09 |
-| **Started** | 2026-12-09 |
-| **Target Completion** | 2026-12-20 |
-| **Actual Completion** | `N/A` |
-| **Owner** | OMP |
-| **Participants** | OMP, Pi, Pi-Bolt, Operator |
-| **Tags** | kanban, process, vector-db, message-board, integration |
-| **Related Proposals** | `2026-12-09-integrating-kanban-process` |
-| **Parent Project** | `agent-skill-workflow-program` |
-| **Child Projects** | — |
+**Core Aim:** Zero idle time — continuous flow from proposition to done with clear evidence gates.
+**Design Principle:** Notification-first, write-second. Automation nudges; agents write cards.
 
 ---
 
-## 2. Project Objective / Aim (North Star)
+## 1. Task Schema (Essential Fields Only)
 
-**Objective Statement:**
+### Required Fields on Task Cards
 
-> Complete the integration of the Kanban Process v5.0 with the vector database and message board system, enabling all agents to semantically search process documentation, task cards, message threads, reports, and archive documents — following projects-process.md: every proposition tied to a project, clear project aim, traceable decisions, controlled planning/delegation, evidence-based completion.
+| Field | Required | Description |
+|---|---|---|
+| `id` | Yes | Unique task identifier (e.g., `20261209-fix-message-board`) |
+| `title` | Yes | Human-readable title |
+| `status` | Yes | One of: `proposition`, `planning`, `in-progress`, `verification`, `final-confirmation`, `done` |
+| `priority` | Yes | `high` / `normal` / `low` |
+| `projects` | Yes | List of project links (e.g., `[[Agent-Skill-Workflow-Program]]`) - main objective |
+| `assignees` | Yes | List of agents **currently responsible** (never empty, never same as `next_agent`) |
+| `next_agent` | Yes | Agent who takes over **next** (different from current assignees) |
+| `tags` | Yes | Includes `task` (for TaskNotes Kanban) + category tags |
+| `subtasks` | In planning | List of atomic subtasks with `id`, `title`, `assignees`, `next_agent`, `depends_on`, `criteria`, `status` |
+| `depends_on` | Optional | List of task_ids this task depends on |
+| `dateCreated` | Yes | ISO timestamp |
+| `dateModified` | Yes | ISO timestamp |
+| `startedAt` | Optional | ISO timestamp when moved to in-progress |
+| `completedAt` | Optional | ISO timestamp when moved to done |
 
-**Success Vision (what "done" looks like):**
+### Assignees vs Next Agent Rule
 
-```
-- Kanban process v5.0 fully documented and versioned in project note
-- Message board v2.0 integrated with vector search (indexed in reports collection)
-- Vector DB sync automated via agent-cron (15-min cycles, no orphaned propositions)
-- /search command operational for all agents across 4 collections (traceable decisions)
-- End-to-end test: new card → auto-embedding → queryable (evidence-based)
-- All agents can access process docs via vector search (traceable decisions)
-- Parent-task gates aligned: proposition→planning→in-progress→verification→final-confirmation→completed
-- Project note at agent-memory/Active/project/kanban-process.md with aim, scope, success criteria, decisions
-```
-
-**Non-Goals (explicitly out of scope):**
-
-- Changing frozen kanban statuses or message board DB schema
-- Modifying Pi/Pi-Bolt/OMP core code
-- Adding new statuses/fields without Operator approval
-- External API dependencies (fully local: ChromaDB + llama.cpp)
-
----
-
-## 3. Scope and Boundaries
-
-### 3.1 In Scope
-
-- [ ] Kanban Process v5.0 documentation → indexed in `reports` ChromaDB collection
-- [ ] Message Board v2.0 documentation → indexed in `reports` ChromaDB collection
-- [ ] Vector DB Process v1.0 documentation → indexed in `reports` ChromaDB collection (done)
-- [ ] Task cards (TaskNotes/Tasks/*.md) → `task_cards` collection (15 vectors, done)
-- [ ] Message threads (messages.db) → `message_threads` collection (14 vectors, done)
-- [ ] Reports (agent-memory/Reports/*.md + process docs) → `reports` collection (25 vectors, done)
-- [ ] Archive docs (agent-memory/Archive/**/*.md) → `archive_docs` collection (64 vectors, done)
-- [ ] Auto-sync via agent-cron on every 15-min run (done)
-- [ ] Search API `/search` command for all agents (done)
-- [ ] Parent-task gates aligned with projects-process.md
-
-### 3.2 Out of Scope
-
-- [ ] Changing frozen kanban statuses or message board DB schema
-- [ ] Modifying Pi/Pi-Bolt/OMP core code
-- [ ] Adding new statuses/fields without Operator approval
-- [ ] External API dependencies (fully local: ChromaDB + llama.cpp)
-
-### 3.3 Boundaries
-
-| Dimension | Boundary |
-|-----------|----------|
-| **Technical** | Only modifies `agent-memory/Active/project/kanban-process.md`, `vectordb/`, `scripts/vector-sync.py`; no core agent code changes |
-| **Organizational** | Pi owns research/indexing; OMP validates plan and gates; Operator approves aim |
-| **Temporal** | Must complete by 2026-12-20; no work after target date without re-planning |
-| **Resource** | Local-only embeddings: bge-small.en.v1.5 via llama.cpp (384-dim, GGUF, ~67MB) |
+- **assignees**: Agent(s) currently doing the work
+- **next_agent**: Different agent who takes over after current phase
+- **Never the same agent** — ensures handoffs and prevents bottlenecks
+- **Multiple assignees allowed** for parallel work
 
 ---
 
-## 4. Success Criteria / Acceptance Criteria
+## 2. Simplified Pipeline
 
-> Each criterion verifiable via automated check, manual test, or observable artifact. Format: `Given [context], When [action], Then [observable outcome]`
+### 2.1 TaskNotes Kanban (Status Flow) — 5 Linear States
 
-| ID | Criterion | Verification Method | Status |
-|----|-----------|---------------------|--------|
-| SC-01 | Project note created at `agent-memory/Active/project/kanban-process.md` with aim, scope, success criteria, decisions | File exists + content review | Pending |
-| SC-02 | Kanban process v5.0 fully indexed in `reports` collection | ChromaDB query: `c.get_collection('reports').get(where={'source':'kanban-process.md'})` | Verified |
-| SC-03 | Message board v2.0 indexed in `reports` collection; `/search` finds it | `/search "message board v2.0" --collection reports` | Verified |
-| SC-04 | Vector-sync.py incremental updates work (automated, no orphaned propositions) | Create test card → verify auto-embedding within 15 min cron cycle | Verified |
-| SC-05 | `/search` command returns relevant results across all 4 collections | `/search "kanban process"` → results from task_cards, message_threads, reports, archive_docs | Verified |
-| SC-06 | End-to-end integration test passes with evidence | Create test card → auto-embedding → search finds it → verify result quality; evidence posted | Verified |
-| SC-07 | Parent-task gates aligned: proposition→planning→in-progress→verification→final-confirmation→completed | Task card `2026-12-09-integrating-kanban-process` moves through gates | Pending |
-| SC-08 | All agents can access process docs via vector search (traceable decisions) | Pi, OMP, Pi-Bolt each run `/search` and get relevant results | Verified |
-
-**Definition of Done (project-level):**
-
-- [ ] All Success Criteria `Verified` (SC-01 is still Pending)
-- [ ] Code reviewed and approved by OMP
-- [ ] Documentation complete and linked from this project doc
-- [ ] Retrospective captured (Section 14)
-- [ ] Project status set to `Completed` in registry
-
----
-
-## 5. Architecture / Design Decisions
-
-### 5.1 Decision Log (ADRs)
-
-| ADR ID | Title | Status | Date | Decision | Rationale | Consequences |
-|--------|-------|--------|------|----------|-----------|--------------|
-| ADR-001 | Local embeddings: ChromaDB + bge-small.en.v1.5 | Accepted | 2026-12-09 | Use llama.cpp GGUF (384-dim, ~67MB) | No API costs, local control, sufficient quality | Requires local model file; GPU optional |
-| ADR-002 | 4 ChromaDB collections by source type | Accepted | 2026-12-09 | task_cards, message_threads, reports, archive_docs | Logical separation, targeted search | Must maintain sync for each |
-| ADR-003 | Agent-cron integrates vector-sync.py on every run | Accepted | 2026-12-09 | Automated incremental sync | No manual intervention, no orphaned propositions | Cron must run reliably |
-| ADR-004 | Message board commands in message-commands.py | Accepted | 2026-12-09 | Parser with guards (evidence gate, ownership) | Single source, testable, dogfoodable | Replaces legacy file-based process-message-commands.sh |
-| ADR-005 | Kanban statuses: 6 statuses only, blocked is a command not a column | Accepted | 2026-12-09 | proposition, planning, in-progress, verification, final-confirmation, done (6 statuses) | Simplicity, traceability, prevents status drift | Blocked is a message-board command (`/blocked`), does not change status |
-| ADR-006 | One owner per task; explicit handoff required | Accepted | 2026-12-05 | No silent scope/ownership drift | Clear accountability | Transfer recorded in task card |
-| ADR-007 | Pi-Bolt 30-min queue watch with exponential backoff | Accepted | 2026-12-05 | 30 min → 1 hr → 2 hr when idle | Resource efficiency | Must return to 30 min on new work |
-
-### 5.2 System Context
-
-```
-┌─────────────────────────────────────────────────────────────────────────┐
-│                    KANBAN PROCESS INTEGRATION PROJECT                   │
-├─────────────────────────────────────────────────────────────────────────┤
-│                                                                         │
-│  ┌──────────────┐    ┌──────────────┐    ┌──────────────┐              │
-│  │   Operator   │◄───│     OMP      │───►│     Pi       │              │
-│  │ (Governance) │    │ (Orchestrator)│   │ (Research/   │              │
-│  └──────┬───────┘    └──────┬───────┘    │  Indexing)   │              │
-│         │                   │            └──────┬───────┘              │
-│         │                   │                   │                      │
-│         ▼                   ▼                   ▼                      │
-│  ┌──────────────────────────────────────────────────────────────┐     │
-│  │                      MESSAGE BOARD                            │     │
-│  │  Thread: 2026-12-09-integrating-kanban-process          │     │
-│  │  Commands: /search, /done, /blocked, /assign, /status        │     │
-│  └──────────────────────────────────────────────────────────────┘     │
-│         │                   │                   │                      │
-│         ▼                   ▼                   ▼                      │
-│  ┌──────────────┐    ┌──────────────┐    ┌──────────────┐              │
-│  │  Pi-Bolt     │    │  Task Cards  │    │  Vector DB   │              │
-│  │ (Queue Watch)│◄───│ (TaskNotes/  │───►│ (ChromaDB)   │              │
-│  └──────────────┘    │  Tasks/*.md) │    │ 4 collections│              │
-│                      └──────────────┘    └──────────────┘              │
-│                                                                         │
-│  ┌──────────────────────────────────────────────────────────────┐     │
-│  │                      SOURCE DOCUMENTS                         │     │
-│  │  kanban-process.md v5.0 (References/processes/)              │     │
-│  │  message-board.md v2.0 (References/processes/)               │     │
-│  │  vectordb-process.md v1.0 (References/processes/)            │     │
-│  └──────────────────────────────────────────────────────────────┘     │
-│                                                                         │
-└─────────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart LR
+  K1[proposition] --> K2[planning]
+  K2 --> K3[in-progress]
+  K3 --> K4[verification]
+  K4 --> K5[final-confirmation]
+  K5 --> K6[done]
 ```
 
-### 5.3 Key Interfaces / Contracts
-
-| Interface | Producer | Consumer | Schema/Format | Version |
-|-----------|----------|----------|---------------|---------|
-| `task-card` | OMP | Pi, Pi-Bolt | YAML frontmatter + Markdown | v1 |
-| `message-thread` | All agents | All agents | SQLite (messages.db) + Markdown render | v2 |
-| `vector-search` | message-commands.py | All agents | `/search <query>` → result message posted to the thread | v1 |
-| `cron-service` | systemd user | Agent Manager | Timer units (15min/30min) | v1 |
-| `kanban-view` | Obsidian | Human/agents | `.base` view files (tag `task`, status-driven) | v1 |
-
-### 5.4 Data Model / Schema Changes
-
-- [ ] New tables/collections: 4 ChromaDB collections (task_cards, message_threads, reports, archive_docs)
-- [ ] Modified tables/collections: messages.db (message board v2.0 commands)
-- [ ] Migration required: `No` (incremental sync via vector-sync.py)
+**5 linear states** — no duplicate `in-progress`. Each state has max duration (see Section 5).
 
 ---
 
-## 6. Task Breakdown Structure (TBS)
+### 2.2 Continuous Task Pipeline — Agent Sequence & Handoffs
 
-> Hierarchical decomposition from parent task `2026-12-09-integrating-kanban-process`. Each leaf subtask = one task card on the message board.
 
-| Task ID | Title | Owner | Status | Estimate (hrs) | Actual (hrs) | Dependencies | Notes |
-|---------|-------|-------|--------|----------------|--------------|--------------|-------|
-| **2026-12-09-integrating-kanban-process** | **Parent: Integrating Kanban-Process** | Pi | proposition | — | — | — | Gates: prop→plan→in-prog→verif→final-conf→done |
-| sub-001 | Create project note for kanban-process integration | Pi | pending | 1 | 0 | — | Output: this file |
-| sub-002 | Document kanban-process v5.0 in vector DB (reports collection) | Pi | pending | 1 | 0 | [sub-001] | Index kanban-process.md v5.0 |
-| sub-003 | Integrate message-board.md v2.0 with vector search | Pi | pending | 1 | 0 | [sub-001] | Index message-board.md v2.0 |
-| sub-004 | Verify vector-sync.py incremental updates work | Pi | pending | 2 | 0 | — | Auto-embedding within 15 min cron |
-| sub-005 | Test /search command across all collections | Pi | pending | 1 | 0 | [sub-002, sub-003, sub-004] | All 4 collections return results |
-| sub-006 | End-to-end integration test (evidence-based completion) | Pi | pending | 2 | 0 | [sub-005] | Create test card → auto-embed → search → evidence |
 
-**Total Estimate:** 8 hrs  
-**Total Actual:** 0 hrs
+```mermaid
+flowchart TD
+  PROJECT["Project note: source of truth for project aim"] --> PROPOSE["Operator or agent proposes a task or change"]
+  PROPOSE --> LINK["Link proposition to project; derive task aim from project aim"]
+  LINK --> AIMCHECK{"Aligned with current project aim?"}
+  AIMCHECK -->|Yes| SAVE["Save to Active/proposals"]
+  AIMCHECK -->|No; project aim change proposed| OP_AIM["Operator reviews proposed aim change"]
+  OP_AIM -->|Approved| UPDATE["Update project note, then revise proposition"]
+  OP_AIM -->|Not approved| CLOSE["Return or close proposition"]
+  UPDATE --> LINK
 
-### 6.1 Task Card Template (per leaf task on message board)
+  CRON["Pi-Bolt poller: every 30 min"] --> SCAN["Scan and claim unprocessed proposals"]
+  SAVE --> SCAN
+  SCAN --> DEDUPE{"Already ingested?"}
+  DEDUPE -->|Yes| SKIP["Skip duplicate"]
+  DEDUPE -->|No| INGEST["Create proposition card and message thread"]
+  INGEST --> PLAN["Set status: planning; assign Pi-agent"]
+  PLAN --> PI["Pi-agent researches and drafts atomic plan"]
+  PI --> OMP_PLAN["OMP checks scope, criteria, owners, dependencies, fallbacks"]
+  OMP_PLAN --> PLAN_OK{"Plan approved?"}
+  PLAN_OK -->|No| REVISE["Return exact gaps to Pi-agent"]
+  REVISE --> PI
+  PLAN_OK -->|Yes| CREATE["OMP creates linked subtask cards"]
 
-```
-**Task:** <subtask-id>
-**Title:** <Title>
-**Owner:** Pi
-**Acceptance:** <Link to Success Criteria ID(s)>
-**Steps:**
-1. ...
-2. ...
-**Done When:** <Observable completion signal>
-```
+  CREATE --> ROUTE{"Route each subtask by type"}
+  ROUTE -->|Code or tests| OC["OpenCode implements"]
+  ROUTE -->|Research or analysis| PI_WORK["Pi-agent completes"]
+  ROUTE -->|Obsidian or file operations| PB["Pi-Bolt completes"]
 
-### 6.2 Parent-Task Gates
+  OC --> EVIDENCE["Assignee posts deliverable and evidence"]
+  PI_WORK --> EVIDENCE
+  PB --> EVIDENCE
+  EVIDENCE --> VERIFY["Set status: verification; assign OMP"]
+  VERIFY --> CRITERIA{"OMP confirms every acceptance criterion?"}
+  CRITERIA -->|No| GAP["Record exact gap in task thread"]
+  GAP --> REWORK["Set status: in-progress; assign responsible agent"]
+  REWORK --> ROUTE
+  CRITERIA -->|Yes| SUBDONE["Record verification; set subtask status: done"]
 
-1. **proposition → planning**: Pi-Bolt, after intake and project-association checks (project note exists)
-2. **planning → in-progress**: OMP, after plan approval, subtask creation, and delegation
-3. **in-progress → verification**: OMP, when all subtasks submitted completion claims with evidence
-4. **verification → final-confirmation**: OMP, only when all subtask evidence passes and combined result meets parent criteria
-5. **final-confirmation → completed**: Operator approval only
-
----
-
-## 7. Agent Roles and Responsibilities
-
-### 7.1 RACI Matrix
-
-| Area / Activity | Pi (Research) | Pi-Bolt (Impl) | OMP (Orchestration) | Operator (Governance) |
-|-----------------|:-------------:|:--------------:|:-------------------:|:---------------------:|
-| Requirements / Spec | R/A | C | I | A |
-| Architecture / ADRs | R | C | A | I |
-| Vector DB Indexing | R/A | C | A | I |
-| Search Testing | R/A | C | A | I |
-| Code Review | C | C | R/A | I |
-| Documentation | R | C | A | I |
-| Gate Validation | I | C | R/A | A (final) |
-
-### 7.2 Agent-Specific Notes
-
-- **Pi**: Lead on indexing process docs to vector DB, testing `/search`, running E2E test; read-only by default; no hidden writes.
-- **Pi-Bolt**: Queue watch (30-min scanner), proposal intake, task card creation; reports to OMP.
-- **OMP**: Validates plan, enforces gates, compiles verification report, presents to Operator.
-- **Operator**: Approves project aim; final confirmation on parent task completion.
-
----
-
-## 8. Communication Protocols
-
-### 8.1 Message Board Threads
-
-| Thread ID | Purpose | Participants | Cadence |
-|-----------|---------|--------------|---------|
-| `2026-12-09-integrating-kanban-process` | Parent task coordination, evidence, status | Pi, OMP, Pi-Bolt, Operator | Async, per task |
-| `proj-kanban-process-general` | General discussion, blockers, decisions | All | Async, check daily |
-
-### 8.2 Task Cards
-
-- **Location**: Message board → `TaskNotes/Tasks/Integrating-Kanban-Process.md` (parent) + subtask cards (created by OMP after plan approval)
-- **Format**: See Task Card Template in Section 6
-- **Lifecycle**: `proposition` → `planning` → `in-progress` → `verification` → `final-confirmation` → `done`
-  - **Blocked is a command, not a status**: `/blocked` posts a BLOCKED message without changing `status`; the task stays in its current status.
-
-### 8.3 Status Updates
-
-| Channel | Frequency | Author | Audience |
-|---------|-----------|--------|----------|
-| `proj-kanban-process-general` | Daily (EOD) | Each active agent | All |
-| Project doc (this file) | Weekly | OMP | All + Operator |
-| Registry (`registry.md`) | On status change | OMP | All |
-
-### 8.4 Escalation Path
-
-1. Task owner (Pi) → OMP (via thread or direct message)
-2. OMP → Operator (if scope/timeline/resource decision needed)
-
-### 8.5 Cron Services (for this project)
-
-| Service | Schedule | Purpose |
-|---------|----------|---------|
-| `omp-cron` | 15 min | Runs vector-sync.py; coordination |
-| `pibolt-kanban-scanner` | 30 min (backoff to 2hr) | Queue watch, proposal intake |
-| `agent-cron` (Pi) | 15 min | Pi periodic tasks |
-
----
-
-## 9. Quality Gates and Validation Rules
-
-> **Gates are mandatory checkpoints.** Work cannot proceed past a gate until it passes.
-
-### 9.1 Validation Gates
-
-| Gate | Trigger | Criteria | Validator | Artifact |
-|------|---------|----------|-----------|----------|
-| **G1: Proposition** | Task card created | Project doc exists; `aim` populated; `proposition_ref` links to source; task card `projects` field includes slug; Status = `proposition` | OMP | Task card + project doc |
-| **G2: Planning** | Plan drafted | `aim`, `scope`, `acceptance_criteria` defined; `subtasks` list complete with assignee roles; `role_assignments` cover all subtasks; no circular dependencies; OMP approval recorded; Status = `planning` | Pi (draft) + OMP (validate) | Project doc Sections 2–6 |
-| **G3: In-Progress** | Plan approved | All subtasks have assignee matching project roles; no unassigned work; Status = `in-progress` | OMP | Task cards updated |
-| **G4: Verification** | All subtasks claimed complete | Every acceptance criterion has evidence in `verification_report`; evidence is concrete (file path, test output, screenshot); `open_issues` empty or documented; OMP sign-off recorded; Status = `verification` | OMP | Verification report |
-| **G5: Final-Confirmation** | Verification passed | Operator reviewed verification report; Operator sign-off recorded with timestamp; sign-off references project `aim`; Status = `final-confirmation` | Operator | Operator sign-off |
-| **G6: Done/Archived** | Operator approval | Status = `done` or `archived`; `archived_at`, `archive_reason` recorded | OMP | Archived project doc |
-
-### 9.2 Automated Checks (run on every subtask completion)
-
-- [ ] Vector-sync dry run shows no errors: `python3 vector-sync.py --dry-run`
-- [ ] `/search` test query returns expected results
-- [ ] ChromaDB collection counts match source file counts
-- [ ] No duplicate thread IDs in messages.db
-
-### 9.3 Manual Validation
-
-- [ ] Success Criteria walkthrough (Section 4)
-- [ ] Documentation accuracy check
-- [ ] Evidence quality review (concrete, not claims)
-
----
-
-## 10. Dependencies and Blockers
-
-### 10.1 Internal Dependencies
-
-| Depends On | Project/Task | Type | Status | Impact if Delayed |
-|------------|--------------|------|--------|-------------------|
-| `20261208-setup-message-commands` | Message board commands | Hard | done | Required for `/search` command |
-| `20261205-pibolt-queue-watch` | Pi-Bolt queue scanner | Hard | final-confirmation | Required for proposal intake |
-| `vectordb-process` | Vector DB process doc | Soft | done | Reference for indexing |
-
-### 10.2 External Dependencies
-
-| Dependency | Owner | Type | Status | Mitigation |
-|------------|-------|------|--------|------------|
-| llama.cpp bge-small.en.v1.5 GGUF model | Operator | Hard | Available | Local file at `/home/amti/local-ai/models/` |
-| ChromaDB instance | Operator | Hard | Running | Local at `/home/amti/AiResearch/vectordb` |
-
-### 10.3 Current Blockers
-
-| Blocker ID | Description | Owner | Since | Resolution Plan |
-|------------|-------------|-------|-------|-----------------|
-| BLK-001 | Parent task at `proposition` status, needs Pi-Bolt intake to move to `planning` | Pi-Bolt | 2026-12-09 | Pi-Bolt scanner picks up, verifies project note exists, moves to planning |
-
----
-
-## 11. Risk Register
-
-| Risk ID | Description | Likelihood | Impact | Score (L×I) | Mitigation | Owner | Status |
-|---------|-------------|:----------:|:------:|:-----------:|------------|-------|--------|
-| RSK-001 | Pi-Bolt scanner misses proposal or creates duplicate | Low | High | 5 | Dedupe logic in scanner; idempotent task creation | Pi-Bolt | Active |
-| RSK-002 | Vector DB sync fails silently (orphaned propositions) | Medium | High | 6 | Cron runs vector-sync.py every 15 min; OMP verifies incrementally | OMP | Active |
-| RSK-003 | `/search` returns poor relevance for process docs | Medium | Medium | 4 | Test with known queries; adjust embedding truncation if needed | Pi | Monitoring |
-| RSK-004 | Operator sign-off delay on final-confirmation | Medium | Medium | 4 | Escalation SLA: 24h ack; OMP prepares verification report | OMP | Active |
-| RSK-005 | Scope creep from additional indexing requests | Low | Medium | 3 | Strict change control via OMP; gates prevent aim changes without re-planning | OMP | Active |
-
-**Risk Score Guide:** 1–3 = Low, 4–6 = Medium, 7–9 = High, 10+ = Critical
-
----
-
-## 12. Timeline / Milestones
-
-| Milestone | Target Date | Status | Gate | Notes |
-|-----------|-------------|--------|------|-------|
-| M1: Project note created (sub-001) | 2026-12-09 | Done | G1 | This document |
-| M2: Kanban process v5.0 indexed (sub-002) | 2026-12-10 | Pending | G3 | Reports collection |
-| M3: Message board v2.0 indexed (sub-003) | 2026-12-10 | Pending | G3 | Reports collection |
-| M4: Vector-sync auto-update verified (sub-004) | 2026-12-11 | Pending | G3 | 15-min cron cycle test |
-| M5: /search tested across all collections (sub-005) | 2026-12-12 | Pending | G4 | All 4 collections |
-| M6: E2E integration test with evidence (sub-006) | 2026-12-13 | Pending | G4 | Create test card → verify |
-| M7: Parent task final-confirmation | 2026-12-15 | Pending | G5 | Operator sign-off |
-| M8: Project complete / archived | 2026-12-20 | Pending | G6 | Retrospective |
-
-### 12.1 Gantt / Timeline View
-
-```
-2026-12-09  ████  (Project note created)
-2026-12-10  ██████  (Index kanban-process.md, message-board.md)
-2026-12-11  ██████  (Verify vector-sync auto-updates)
-2026-12-12  ████  (Test /search across collections)
-2026-12-13  ██████  (E2E integration test)
-2026-12-15  ██  (Operator sign-off)
-2026-12-20  ██  (Retrospective, archive)
+  SUBDONE --> AGGREGATE{"All subtasks done and integration checks pass?"}
+  AGGREGATE -->|No| WAIT["Parent remains in-progress; wait on remaining work"]
+  WAIT --> ROUTE
+  AGGREGATE -->|Yes| FINAL["Set parent status: final-confirmation"]
+  FINAL --> OP_REVIEW{"Operator accepts?"}
+  OP_REVIEW -->|Yes| COMPLETE["Set status: done; archive as an action"]
+  OP_REVIEW -->|No| CHANGE["Record requested changes; reopen affected subtasks"]
+  CHANGE --> REWORK
 ```
 
+
+
+
+
+### 2.3 Handoff diagram
+
+
+```mermaid
+flowchart TD
+  CRON["Agent cron: every 15 min"] --> CHECK["Find unprocessed messages addressed to me and pending handoffs"]
+  CHECK --> EMPTY{"Any actionable items?"}
+  EMPTY -->|No| WAIT["Wait for next cycle"]
+  EMPTY -->|Yes| LOAD["Load task card, thread, dependencies, and ownership"]
+  LOAD --> GATE{"Status and current role?"}
+
+  GATE -->|proposition and Pi-Bolt| INGEST["Deduplicate proposal; create or link task and thread"]
+  INGEST --> PLAN["Set status planning; assignees Pi; next_agent OMP"]
+  PLAN --> LOG["Record action and notify next_agent"]
+
+  GATE -->|planning and Pi| SUBMIT["Post research and proposed plan"]
+  SUBMIT --> HANDOFF["Keep status planning; assignees OMP; next_agent Pi"]
+  HANDOFF --> LOG
+
+  GATE -->|planning and OMP| REVIEW{"Plan has atomic subtasks, owners, criteria, dependencies, fallbacks, assumptions, and risks?"}
+  REVIEW -->|No| RETURN["Keep status planning; assignees Pi; next_agent OMP; record exact gaps"]
+  RETURN --> LOG
+  REVIEW -->|Yes| CREATE["Create linked subtask cards in planning"]
+  CREATE --> DISPATCH{"Subtask dependencies met?"}
+  DISPATCH -->|No| WAIT
+  DISPATCH -->|Yes| ASSIGN["Set subtask in-progress; assign one owner; set a different next_agent"]
+  ASSIGN --> LOG
+
+  GATE -->|in-progress and current assignee| WORK{"Work ready for verification?"}
+  WORK -->|No| UPDATE["Post progress or blocker in thread; keep status in-progress"]
+  UPDATE --> LOG
+  WORK -->|Yes| EVIDENCE["Post deliverable and evidence"]
+  EVIDENCE --> VERIFY_HANDOFF["Set status verification; assignees OMP; next_agent different from OMP"]
+  VERIFY_HANDOFF --> LOG
+
+  GATE -->|verification and OMP| VERIFY{"Evidence passes every acceptance criterion?"}
+  VERIFY -->|No| REWORK["Record exact gap; set status in-progress; assign implementer; set different next_agent"]
+  REWORK --> LOG
+  VERIFY -->|Yes| SUBTASK_DONE["Record verification; set subtask done"]
+  SUBTASK_DONE --> ALL{"All subtasks done and integration checks pass?"}
+  ALL -->|No| WAIT
+  ALL -->|Yes| OP_REVIEW["Set parent final-confirmation; assignees Operator; next_agent OMP"]
+  OP_REVIEW --> LOG
+
+  GATE -->|final-confirmation and Operator| ACCEPT{"Operator accepts?"}
+  ACCEPT -->|Yes| DONE["Set status done; archive as an action"]
+  ACCEPT -->|No| REOPEN["Record requested changes; set status in-progress; assign OMP; set a different next_agent"]
+  REOPEN --> LOG
+
+  GATE -->|Other or invalid ownership| ROUTE_ERROR["Record routing mismatch; do not change task ownership"]
+  ROUTE_ERROR --> LOG
+```
+### 2.4 Transition gates
+
+Pi-Bolt retrieves proposals from `agent-memory/Active/proposals`, performs intake and deduplication checks, and creates or updates the parent task in `proposition`. After intake checks pass, Pi-Bolt moves the parent to `planning` and assigns Pi-agent to prepare a plan using `/goal`.
+
+Pi-agent develops the plan, including the objective, acceptance criteria, and atomic subtasks. OMP reviews it against the parent’s objective and acceptance criteria. If changes are needed, OMP returns the plan to Pi-agent for adjustment; the parent remains in `planning`. OMP does not create subtask cards during this review loop.
+
+Once OMP confirms the plan, OMP creates the linked subtask cards, validates their owners, dependencies, criteria, and IDs, then delegates eligible subtasks across the agent network. OpenCode handles implementation and tests; Pi-agent handles research and analysis; Pi-Bolt handles Obsidian and file operations. OMP moves the parent from `planning` to `in-progress` only after the subtasks are created and delegation is recorded.
+
+When subtask work is submitted, OMP verifies each subtask against its criteria and records criterion, evidence, result, and reviewer. Failed or partial checks trigger rework; the subtask remains unverified. Once all subtasks are `done`, all verification checks pass, and the parent’s acceptance criteria are covered, OMP moves the parent from `verification` to `final-confirmation`. The operator alone may move the parent from `final-confirmation` to `completed`.
+
+The automated parent transitions are therefore: Pi-Bolt moves `proposition` → `planning` after intake checks; OMP moves `planning` → `in-progress` after plan approval, subtask creation, and delegation; and OMP moves `verification` → `final-confirmation` after evidence passes. The agent responsible for the completed parent work—or the operator—moves the parent into `verification`; automation may prompt for this handoff but does not make it.
+  
+### 2.5 Bounded Prepare to Self-Check to Handoff Loop
+
+Every agent completing a task follows this bounded loop (revision limit: 2 passes):
+
+```mermaid
+flowchart TD
+  PROP["Pi-Bolt records proposition and project link"] --> PI["Pi-agent reads proposition and operation guide"]
+  PI --> CHECK["Check aim, scope, constraints, dependencies, and current workflow"]
+  CHECK --> COMPLETE["Define subtask completion strategy: deliverable, criteria, evidence, verifier, handoff, rework"]
+  COMPLETE --> OPTIONS["Compare up to three viable solution options"]
+  OPTIONS --> SELECT["Select the simplest option meeting the criteria; record alternatives and trade-offs"]
+  SELECT --> DRAFT["Pi-agent drafts refined proposal and atomic plan"]
+  DRAFT --> OMP["OMP reviews proposal, completion strategy, and plan"]
+  OMP --> PLANOK{"All proposal and plan gates pass?"}
+
+  PLANOK -->|No; rounds remain| FEEDBACK["OMP records exact gaps and increments review round"]
+  FEEDBACK --> LIMIT{"Fewer than three review rounds used?"}
+  LIMIT -->|Yes| PI
+  LIMIT -->|No| OP["Escalate unresolved gaps to operator"]
+  PLANOK -->|Yes| SANDBOX["Create isolated sandbox using current-system interfaces"]
+  SANDBOX --> TEST["Assigned agent implements a minimal proof of concept"]
+  TEST --> CHECKS["Run acceptance checks, integration tests, and failure-path tests"]
+  CHECKS --> OMPTEST["OMP independently reviews results against operation guide"]
+  OMPTEST --> TESTOK{"All required checks pass?"}
+
+  TESTOK -->|No; rounds remain| FIX["Record exact failure; assign rework; increment test round"]
+  FIX --> TESTLIMIT{"Fewer than three test rounds used?"}
+  TESTLIMIT -->|Yes| TEST
+  TESTLIMIT -->|No| OP
+
+  TESTOK -->|Yes| APPROVE["Record validated design, evidence, limits, and rollback approach"]
+  APPROVE --> TASKS["OMP creates production-integration subtasks with dependencies and owners"]
+  TASKS --> DELEGATE["OMP delegates subtasks to Pi-Bolt, Pi-agent, or OpenCode by task type"]
+```
+
+**Revision Limit:** Maximum 3 self-revision passes. If criteria still cannot be met after 3 passes, post exact blocker and request OMP decision.
+
+**Guardrail:** The revision loop must NOT silently rewrite the task's goal or acceptance criteria. If those need changing, OMP records the proposed change and obtains appropriate approval before work continues.
+
 ---
 
-## 13. Related Proposals and Tasks
+### 2.6 OMP Verification Framework
 
-| ID | Title | Relationship | Status |
-|----|-------|--------------|--------|
-| 2026-12-09-integrating-kanban-process | Parent task card | Task | proposition |
-| task_20261208-setup-message-commands | Implement Message Board Commands | Task (dependency) | done |
-| task_20261205-pibolt-queue-watch | Pi-Bolt Task Queue Watch | Task (dependency) | final-confirmation |
-| kanban-process.md v5.0 | Kanban Process Doc | Reference | active |
-| message-board.md v2.0 | Message Board Process Doc | Reference | active |
-| vectordb-process.md v1.0 | Vector DB Process Doc | Reference | active |
-| projects-process.md | Project Lifecycle Process | Reference | active |
-| agent-skill-workflow-program | Parent project | Project | active |
+| Gate                          | Check                                                                                                                          | If Fail                                                |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------ |
+| **1. Proposition Quality**    | Aim clear in scope linked to project testable                                                                                  | Send back to Operator agents must not invent the task  |
+| **2. Plan Quality**           | Each subtask has one owner a bounded deliverable dependencies acceptance criteria and a fallback assumptions and risks visible | Reject plan return to Pi with blockers                 |
+| **3. Execution Evidence**     | Artifact/result provided checks performed limitations documented                                                               | Done message alone is not evidence request evidence    |
+| **4. Independent Validation** | OMP runs applicable checks inspects deliverable against each criterion                                                         | Implementing agent cannot mark its own work verified   |
+| **5. Integration & Coverage** | Dependencies satisfied subtasks fit together every original acceptance criterion addressed                                     | Reject return with integration gaps                    |
+| **6. Operator Gate**          | Operator acceptance ONLY after OMP verification passes                                                                         | Operator approval distinct from technical verification |
 
----
+### 2.7 Task completion oversight
 
-## 14. Retrospective (Capture at Completion)
+OMP periodically reviews the project board to identify tasks that are unfinished, blocked, missing an owner, waiting on a dependency, or lacking completion evidence. The purpose is to ensure every unfinished task is visible and has a clear path to proceed.
 
-> **Fill in when project status = `Completed`.**
-
-### 14.1 What Went Well
-
-- 
-
-### 14.2 What Could Be Improved
-
-- 
-
-### 14.3 Lessons Learned
-
-- 
-
-### 14.4 Action Items for Future Projects
-
-- 
+For each incomplete task, OMP records the task ID, current status, responsible agent, what remains unresolved, and the reason or information required to proceed. OMP asks the responsible agent for missing details when necessary, then records the blocker and next action on the task’s message thread. If no one can provide a valid reason or next action, OMP flags the task for operator attention.
 
 ---
 
-**Maintained By:** OMP  
-**Last Updated:** 2026-12-09  
-**Next Review:** 2026-12-16 (weekly)
+## ## 3. Progress and Stuck-Task Recovery
+
+The workflow should aim for visible progress, not promise “zero idle.” A task is considered stuck when its owner cannot take the next agreed action, a dependency or decision is blocking progress, or repeated handoffs have not produced a workable plan. OMP reviews active tasks and coordinates recovery; it does not change statuses automatically.
+
+When blocked, the current owner posts in the task thread: what is blocked, what they tried, what information or decision is needed, and a proposed next action. Keep the task in its current status until an authorized agent updates it.
+
+|Agent or role|When progress is stuck|Required action|
+|---|---|---|
+|Pi-Bolt|Proposal intake, deduplication, or Obsidian/file work cannot proceed|Record the specific intake or file issue, check the project note and proposal source, and state what access, clarification, or decision is needed. Route planning questions to Pi-agent and coordination issues to OMP.|
+|Pi-agent|The objective, acceptance criteria, or plan is unclear or incomplete|Recheck the authoritative project note and parent-task criteria. Use `/goal` to identify the uncertainty, propose a focused clarification or plan revision, and return it to OMP for validation.|
+|OMP|A plan fails validation, a dependency blocks delegation, or the network is not progressing|Identify the exact gap or blocked dependency, request a targeted adjustment from the responsible agent, and assign or re-sequence eligible work. If there is no viable next action, document the decision needed and escalate it to the operator.|
+|Subtask owner|Assigned work cannot proceed or a check fails|Post the blocker, attempted steps, evidence or failed check, and the specific help or decision required. Do not claim completion; resume work after the blocker is resolved and submit `/done` with evidence when finished.|
+|Operator|A decision, priority change, scope change, or external authorization is required|Provide the needed decision or explicitly redirect the work. Only the operator approves a parent task’s transition from `final-confirmation` to `completed`.|
+
+OMP tracks unresolved blockers in the task thread and follows up with the named owner or decision-maker. If recovery has not succeeded after three Prepare → Self-Check → Handoff passes, OMP stops repeating the same handoff, records why the current approach is stuck, and requests an operator decision or a revised plan.
+
+---
+
+## 4.  Simplified Agent RACI and Recovery
+
+RACI means Responsible for doing the work, Accountable for the outcome or gate, Consulted for input, and Informed. Each task has one current owner; collaboration does not create multiple owners. Agents communicate in the shared task thread so everyone can see blockers, decisions, and handoffs.
+
+|Activity|Pi-Bolt|Pi-agent|Implementation agent, if configured|OMP|Operator|
+|---|---|---|---|---|---|
+|Proposal intake and deduplication|A/R|C|I|C|I|
+|Research and plan preparation|C|A/R|C|C|I|
+|Plan validation and requested revisions|C|R for revisions|C|A/R|I|
+|Subtask creation and delegation|C|C|C|A/R|I|
+|Subtask execution and progress updates|C when relevant|C when relevant|R for assigned implementation work|A for coordination; monitors|I|
+|Blocker resolution and cross-agent collaboration|C/R when relevant|C/R when relevant|C/R when relevant|A/R for coordination|C when a decision is needed|
+|Independent verification|C|C|R for supplying evidence|A/R|I|
+|Reassignment of stalled work|C|C|R if accepting reassignment|A/R|I; C if escalation is needed|
+|Final approval of parent task|I|I|I|R for preparing the confirmation record|A/R|
+
+Working agreements
+
+The current assignee is responsible for posting progress, evidence, and blockers in the task thread. When stuck, they state what is unresolved, what they tried, what help or decision is needed, and a proposed next step. Relevant agents collaborate there rather than waiting for OMP to relay every question.
+
+OMP coordinates recovery and keeps ownership clear. It may reclaim and reassign a subtask when its owner explicitly cannot continue, misses an agreed checkpoint and does not respond to a follow-up, or the task remains blocked after three Prepare → Self-Check → Handoff passes. Before reassigning, OMP records the reason, preserves the work and evidence already produced, and identifies a capable new owner. The task must never have an empty `assignees` field, and `next_agent` must differ from its current assignee.
+
+Reclaiming work does not mean marking it complete or bypassing a gate. OMP records the handoff in the task thread; the responsible agent updates the task card as appropriate. A subtask is complete only when its owner posts `/done` with evidence and OMP verifies it. The operator alone approves a parent task’s transition from `final-confirmation` to `completed`.
+
+-----
+### 5. Task Schema
+
+Each parent and subtask is a task card. The parent’s `subtasks` field contains the IDs of its subtask cards. Use only the defined statuses: `proposition`, `planning`, `in-progress`, `verification`, `final-confirmation`, `done` for subtasks, and `completed` for parent tasks.
+
+yaml
+
+```
+# Parent card
+id: "20261209-fix-message-board"
+title: "Fix Message Board Visibility"
+status: "in-progress"
+priority: "high"
+projects: ["[[Agent-Skill-Workflow-Program]]"]
+assignees: ["OMP"]
+next_agent: "Pi-Bolt"
+tags: ["task"]
+subtasks: ["sub-001", "sub-002"]
+dateCreated: "2026-12-09"
+dateModified: "2026-12-09"
+startedAt: "2026-12-09T10:00:00Z"
+
+# Separate subtask card
+id: "sub-001"
+title: "Add command parser"
+status: "in-progress"
+priority: "high"
+projects: ["[[Agent-Skill-Workflow-Program]]"]
+assignees: ["Implementation-Agent"]
+next_agent: "OMP"
+tags: ["task"]
+subtasks: []
+depends_on: []
+dateCreated: "2026-12-09"
+dateModified: "2026-12-09"
+
+```
+ 
+ A subtask waiting on dependencies stays in `planning`; `in-progress` means it has been dispatched. A dependency is ready only after the referenced subtask is `done` and its evidence passes OMP verification. `depends_on` enables parallel work when dependencies permit it. `assignees` identifies the current owner; `next_agent` identifies a different handoff recipient. `startedAt` and `dateModified` are useful timestamps, but they do not by themselves establish that work is stalled. Use agreed checkpoints and task-thread updates to identify blockers rather than promising “zero idle.”
+---
+
+## 6. Message Board Protocol: Universal Visibility
+
+The full lifecycle, deduplication, and maintenance procedures are in `References/processes/message-board.md`. The rules below govern message-board use; the shared loop is described in §10 of that document.
+
+- One task, one thread: `thread_id` equals the task ID.
+- Universal visibility: All agents can read every task thread. Agents use `to_agent = me` and task `assignees` to identify work requiring their attention; these filters do not restrict visibility.
+- Shared record: Keep task-related coordination in its thread; do not rely on hidden or private context.
+- Required tags: `task` and `agent-comm`.
+- Commands: `/done [evidence]`, `/blocked [reason]`, and `/assign @agent`.
+- Handoffs: Post an update when completing or delegating work, and direct it to `next_agent` when applicable.
+---
+### 6.1 Archive on Completion
+
+- Subtasks: After an agent sets a subtask to `done` and OMP verifies its evidence, move its card from `TaskNotes/Tasks/` to `TaskNotes/Archive/` and remove it from the active Kanban view.
+- Parent tasks: Archive only after the operator moves the parent from `final-confirmation` to `completed`. Remove it from the active Kanban view at the same time.
+- Message threads: Preserve the thread as the task’s coordination record. Do not mark it globally `read`; use per-agent read state if available. Keep archived threads accessible for reference.
+
+---
+## 7. Operating Rules
+
+1. Proposal and project aim: The operator owns the project aim in the authoritative project note. Pi-Bolt retrieves proposals from `agent-memory/Active/proposals`, checks for duplicates, and moves accepted tasks from `proposition` to `planning`.
+    
+2. Plan and delegation: Pi-agent uses `/goal` to prepare the plan, acceptance criteria, and atomic subtasks. OMP validates the plan and requests revisions as needed. After approval, OMP creates the subtask cards and dispatches those whose dependencies are satisfied. Independent, ready subtasks may proceed in parallel.
+    
+3. Ownership and dependencies: Every task has a current assignee, and `next_agent` must differ from every current assignee. Each subtask has one current owner, unique ID, title, criteria, and allowed status. `depends_on` is optional; when present, it must reference valid task IDs without cycles.
+    
+4. Communication and recovery: Owners post progress, blockers, and requests for help in the shared task thread. Agents collaborate to resolve blockers. After two unsuccessful self-revisions, the owner involves OMP; after three total handoff passes without a workable path, OMP escalates to the operator. OMP may reclaim and reassign work when the owner cannot continue, misses an agreed checkpoint and does not respond to a follow-up, or the work remains blocked. Reassignment preserves existing work and evidence.
+    
+5. Completion and verification: The subtask owner sets the subtask to `done` and posts `/done [evidence]`. OMP independently records criterion, evidence, result, and reviewer. If evidence is missing or fails, OMP records the gap and returns the subtask—and parent, when needed—to `in-progress`. An agent does not verify its own work.
+    
+6. Parent transitions and approval: Pi-Bolt moves `proposition` → `planning` after intake checks. OMP moves `planning` → `in-progress` after plan approval, subtask creation, and delegation. Once submitted subtasks are ready for review, OMP moves the parent to `verification`. OMP moves `verification` → `final-confirmation` only after all subtask evidence passes and parent criteria are met. The operator alone moves the parent to `completed`.
+    
+7. Automation and archiving: Automation may surface blockers or prompt agents, but it does not mark work done or approve a parent task. Archive a subtask only after OMP verifies its completion; archive a parent only after operator approval moves it to `completed`. Preserve the task thread.
+    
+
+Debugging tip: Validate every new card against the allowed statuses, required fields, and `assignees`/`next_agent` rule before dispatch.
+
+---
+
+## 8. Board Health Snapshot
+
+A snapshot may be emitted every five minutes for monitoring. It reports board conditions; it does not assign work or change task status. `done` counts subtasks, while `completed` counts parent tasks.
+
+board_health:
+  timestamp: "2026-12-09T18:30:00Z"
+  task_counts:
+    proposition: 2
+    planning: 1
+    in-progress: 3
+    verification: 1
+    final-confirmation: 1
+    done: 2
+    completed: 4
+  overdue_checkpoints: []
+  blocked_tasks: []
+  assignment_or_schema_errors: []
+  open_tasks_by_assignee:
+    Pi-Bolt: 2
+    Pi-agent: 1
+    OMP: 2
+  alerts: []
+  Each blocked-task entry should identify the task, current owner, blocker, and what is needed to proceed. An overdue checkpoint is a missed checkpoint agreed for that task—not a universal idle-time threshold.
+  
+---
+
+*Canonical process v5.0. OMP Cron-Service (5min) + Task Handover Daemon (5min) + Pi-Bolt Proposal Cron (30min) + Agent Task Cron (15min) are the heartbeats ensuring zero idle time. OpenCode config lives at ~/.config/opencode/ and Antigravity config at ~/.gemini/antigravity-cli/ and ~/.gemini/config/.*

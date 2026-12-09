@@ -1,0 +1,10 @@
+COMMAND: omp -p --model local/test-model --approval-mode yolo --max-time 4800 --base-url http://127.0.0.1:8798/v1 @/home/amti/AiResearch/omp_lanes/a4e370ff/prompts/turns/01-turn.md Implement the attached turn exactly; images are reference material; where the prompt gives explicit numbers the prompt wins; finish with checks + a NOTES.md checkpoint
+START: 2026-12-09T22:11:46.169942+00:00
+
+Error: unknown flag: --base-url
+Run `omp --help` for available flags.
+
+
+END: 2026-12-09T22:11:46.761934+00:00
+DURATION: 0.6s
+EXIT 2

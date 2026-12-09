@@ -1,5 +1,99 @@
 # Operation Guide: Process-Defining Files
 
+## Repository Structure and Operations (Base Guide)
+
+This is the **agent-memory** vault for the multi-agent research system (OMP, Pi, Pi-Bolt, Operator). It manages:
+- **Process definitions** (canonical, in `References/processes/`)
+- **Active project instances** (living documents in `Active/project/`)
+- **Proposals intake** (scanned by Pi-Bolt kanban scanner)
+- **Task cards** (in `TaskNotes/Tasks/`)
+- **Message board** (SQLite + Markdown in `TaskNotes/Messages/`)
+- **Vector DB sync** (ChromaDB at `/home/amti/AiResearch/vectordb`)
+- **Cron services** (systemd user timers)
+
+### Key Flows
+1. **Proposal Intake** -> `pibolt-kanban-scanner.sh` (30-min) scans `Active/proposals/`, validates projects against `Active/project/REGISTRY.md`, creates task card in `TaskNotes/Tasks/`, notifies Pi-Bolt
+2. **Cron Pipeline** -> `agent-cron.py` (15-min per agent) runs vector-sync, checks message board, advances task gates
+3. **Vector Sync** -> `vector-sync.py` increments ChromaDB collections: `task_cards`, `message_threads`, `reports`, `archive_docs`
+4. **Idle Detection** -> `task-handover-daemon.sh` (5-min) detects stalled tasks, requests handover
+
+### Key Directories
+
+| Path | Purpose |
+|------|---------|
+| `agent-memory/References/processes/` | **8 canonical process files** -- never copy/move |
+| `agent-memory/Active/project/` | Living project instances (created from process defs) |
+| `agent-memory/Active/proposals/` | Incoming proposal markdown files |
+| `agent-memory/Active/scripts/` | Operational scripts (see below) |
+| `agent-memory/Reports/` | All dated reports -- no `local/` folder |
+| `agent-memory/Archive/` | Read-only historical files |
+| `TaskNotes/Tasks/` | Kanban task cards (markdown with frontmatter) |
+| `TaskNotes/Messages/` | Message board (SQLite + markdown export) |
+| `/home/amti/AiResearch/vectordb/` | ChromaDB persistent store |
+
+### Operational Scripts (Active)
+
+The following scripts in `agent-memory/Active/scripts/` are operational:
+- `agent-cron.py` / `agent-cron.sh` -- shared cron for Pi, Pi-Bolt, Operator
+- `agent-cron-all.sh` -- runs task awareness for all agents (consolidates the per-agent crons)
+- `omp-cron.sh` -- OMP standalone orchestration
+- `pibolt-kanban-scanner.sh` -- proposal intake + validation
+- `task-handover-daemon.sh` -- idle detection
+- `agent-message-board.py` -- core message board module
+- `message-commands.py` -- `/search`, `/done`, `/blocked`, `/assign`
+- `vector-sync.py` -- ChromaDB incremental sync
+- `sdd_dispatcher.py` -- SDD dispatch integration for complex implementation tasks
+- `task_registry.py` -- canonical task lookup for all agents
+- `stall_monitor.py` -- stall detection (runs every 5 min via systemd)
+- `omp_orchestrator.py` / `omp_orchestrator_integration.py` -- OMP lane/turn orchestration used by `omp-cron.sh`
+
+Non-operational entries in `agent-memory/Active/scripts/` (pending separate cleanup): `agent_cron.py` (import shim), `chat-ui/`, `message-channel-server.py`, `__pycache__/`.
+
+### Archived Scripts
+
+18 files were moved to `agent-memory/Archive/unused-scripts/` (stress tests, legacy handoff, freebuff, canvas sync, etc.). The directory is read-only.
+
+### Runtime/Tooling Preferences
+
+| Component | Requirement |
+|------|---------|
+| Python | 3.11+ (system) |
+| ChromaDB | Local file-based (`/home/amti/AiResearch/vectordb`) |
+| Embedding Model | `bge-small-en-v1.5.gguf` via llama.cpp (~67MB, 384-dim) |
+| SQLite | `TaskNotes/Messages/messages.db` |
+| Systemd | User services + timers (verify with `systemctl --user list-timers`) |
+| YAML | ruamel.yaml for frontmatter parsing |
+
+**No Node.js, no npm, no external APIs** -- local-first architecture.
+
+### Development Commands
+
+```bash
+# Start all
+systemctl --user start omp-cron pi-cron pi_bolt-cron operator-cron pibolt-kanban-scanner task-handover-daemon
+
+# Check status
+systemctl --user status omp-cron pibolt-kanban-scanner task-handover-daemon
+
+# View logs
+journalctl --user -u pibolt-kanban-scanner -f
+```
+
+Manual script execution:
+```bash
+# Run Pi-Bolt scanner manually
+/home/amti/AiResearch/agent-memory/Active/scripts/pibolt-kanban-scanner.sh
+
+# Run agent cron for specific agent
+/home/amti/AiResearch/agent-memory/Active/scripts/agent-cron.sh "Pi-Bolt"
+
+# Run vector sync
+python3 /home/amti/AiResearch/agent-memory/Active/scripts/vector-sync.py
+
+# Run drift audit
+bash /home/amti/AiResearch/agent-memory/References/processes/drift-audit.md
+```
+
 ## Permanent Reference Points
 
 **CRITICAL RULE: Never copy, move, or duplicate process-defining files.**
@@ -59,19 +153,6 @@ Process-defining files are permanent reference points that must remain in their 
 - **Indexing:** Reports are indexed in the `reports` ChromaDB collection via `vector-sync.py`
 
 **Rule:** If it's a dated report of completed work, it goes in `agent-memory/Reports/`. No exceptions.
-
----
-
-## Key Distinction: Process Definition vs Project Instance
-
-| Aspect | Process Definition (`References/processes/`) | Project Instance (`Active/project/`) |
-|--------|---------------------------------------------|--------------------------------------|
-| **Purpose** | The *rules and template* for a project type | The *living record* of a specific project |
-| **Content** | Framework, gates, rules, ADRs, subtask template | Aim, scope, status, decisions, evidence |
-| **Mutability** | Updated only when the framework changes | Updated continuously as project progresses |
-| **Example** | `kanban-process.md` in `References/processes/` | `kanban-process.md` in `Active/project/` |
-
-**Rule:** The file in `References/processes/` is the canonical process definition. The file in `Active/project/` (if it exists) is the living instance created from that definition. They share a name but serve different roles. Never confuse the two.
 
 ---
 

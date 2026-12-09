@@ -1,0 +1,6 @@
+{
+  "stalled_final_confirmation": {},
+  "stalled_in_progress": {
+    "test-proposal-001": true
+  }
+}

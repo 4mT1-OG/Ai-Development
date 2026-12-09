@@ -26,20 +26,17 @@ print(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] Pi-Bolt Kanban Scanner started")
 # --- Project Registry Validation ---
 def load_active_projects():
     """Parse registry.md and return dict of project_id -> status (active/archived)"""
-    registry_path = Path('/home/amti/AiResearch/agent-memory/Active/projects/registry.md')
+    registry_path = Path('/home/amti/AiResearch/agent-memory/Active/project/REGISTRY.md')
     if not registry_path.exists():
         print(f"  WARNING: Registry not found at {registry_path}")
         return {}
     
     content = registry_path.read_text()
-    # Find all project entries with ID and Status
+    # Match table rows: | `project-id` | ... | status |
     projects = {}
-    # Match project sections: ### name followed by - **ID**: `...` and - **Status**: ...
-    # Pattern: ### <name>\n...\n- **ID**: \`<id>\`\n...\n- **Status**: <status>
-    for match in re.finditer(r'###\s+([^\n]+)\n(?:.*?\n)*?- \*\*ID\*\*: `([^`]+)`\n(?:.*?\n)*?- \*\*Status\*\*: (\w+)', content):
-        name = match.group(1).strip()
-        pid = match.group(2).strip()
-        status = match.group(3).strip().lower()
+    for match in re.finditer(r'\|\s*`([^`]+)`\s*\|\s*[^|]*\|\s*[^|]*\|\s*(\w+)', content):
+        pid = match.group(1).strip()
+        status = match.group(2).strip().lower()
         projects[pid] = status
     return projects
 

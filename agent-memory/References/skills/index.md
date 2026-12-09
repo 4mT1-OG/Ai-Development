@@ -25,8 +25,6 @@ owner: omp
 | obsidian-markdown | Pi-Bolt | References/skills/pi-bolt/obsidian-markdown/ |
 | obsidian-vault | Pi-Bolt | References/skills/pi-bolt/obsidian-vault/ |
 | ponytail | Pi-Bolt | References/skills/pi-bolt/ponytail/ |
-| archify | Pi | References/skills/pi/archify/ |
-| archify-pr | Pi | References/skills/pi/archify-pr/ |
 
 ## Loading
 
@@ -35,12 +33,6 @@ owner: omp
 - **OpenCode**: `~/.config/opencode/skills/` (from `References/skills/OMP/`)
 - **Freebuff**: `~/.config/manicode/skills/` (from `References/skills/OMP/`) — when `--acp` available
 - **Pi-Bolt**: `~/.pi-bolt/agent/settings.json` `skills[]` -> `References/skills/pi-bolt/`
-
-## Vendor Backups
-
-Original vendor sources preserved in Archive/skill-vendor-backups/:
-- archify/ (full vendor source)
-- archify-pr/ (full vendor source)
 
 ## Skill Gap Proposal
 

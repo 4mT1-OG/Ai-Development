@@ -129,6 +129,14 @@ Plan → Execute → Evaluate → Learn → Improve → (repeat)
 
 ---
 
+## File Replacement and Modification Rules
+
+- **Never replace a process note that is already set up by fully overriding the file.** If a note exists, update it in place (targeted edits only); do not rewrite the whole file from scratch.
+- **Do not move reference files.** Canonical locations are fixed (`TaskNotes/`, `References/processes/`, `Archive/`); moving or relocating reference files is not allowed.
+- **Always propose the suggested overview and show a comparison before a `.md` file is written.** For any new or replaced markdown note, state the proposed structure/summary and show a diff-style comparison of old vs proposed before writing.
+
+---
+
 ## Summary: Non-Negotiables
 
 | Principle           | Enforcement                            |

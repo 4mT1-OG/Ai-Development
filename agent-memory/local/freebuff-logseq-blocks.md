@@ -1,0 +1,26 @@
+- Freebuff ↔ agent-manager: integration research (2026-12-09)
+  - Verdict: not integrable today. Four independent gates, none workable from the vault.
+  - Gate 1 — agent-manager's tool list is closed
+    - 14 tools only; `spawn --tool freebuff` and `settings set default_tool freebuff` are rejected
+    - `catalogs/*.json` are model lists, not launch definitions; hooks are lifecycle-only and `hooks.toml` is absent
+  - Gate 2 — Freebuff is TUI-only
+    - 0.2.38 rejects `--acp`, `--print`, `--headless`, `--json`; no `session/*` or `agent-client-protocol` strings in the binary
+    - upstream: PR 1611 open/stale, PR 1789 closed as product-direction, PR 1799 design discussion, PR 947 headless request
+  - Gate 3 — free-mode admission
+    - non-official clients are refused with `third_party_client_warning` plus a strike (ban risk); self-built binaries are refused too
+    - so no PTY/ACP bridge (bufflink, codebuff-agent-acp) and no SDK wrapper
+  - Gate 4 — update service
+    - the npm wrapper and the native binary are both replaced on update; local patches never survive
+    - a surviving patched build would be refused by Gate 3 anyway
+  - One-session constraint (verified live 2026-12-09)
+    - free mode allows one session across CLI and Desktop; a second instance parks on a take-over gate instead of running
+    - consequence: no parallel Freebuff agents, no pooled executor, and a probe session cannot run beside a live one
+  - Options
+    - A: official `--acp` plus agent-manager registering the tool — the real unlock, no timeline
+    - B: agent-manager built-in PTY-driven `freebuff` tool — draft feature request in the vault's Active/proposals
+    - C: message-board identity only — shipped; human-launched sessions can read their inbox and post evidence
+    - D/E: ACP bridge and local patch — rejected
+  - Screen scraping (tmux) is workable but outside the control plane
+    - anchors: busy = elapsed timer plus Esc; idle = composer box with `/ for commands`; blocked = take-over gate
+    - probe: `local/freebuff-pane-probe.sh` returns idle/busy/blocked from the pane's bottom lines
+  - Source: `agent-memory/Reports/2026-12-09-freebuff-agent-manager-integration.md` in the AiResearch vault

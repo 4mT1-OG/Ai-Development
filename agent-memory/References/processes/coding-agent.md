@@ -6,7 +6,7 @@ owner: omp
 version: 4.0
 source: agent-memory/Archive/opencode-free-allowance-temporary-fallback.md
 ---
-
+c
 ```bash
 VAULT=/home/amti/AiResearch
 ```

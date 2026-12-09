@@ -1,0 +1,4 @@
+model: local/Ornith-1.5-9B-Q4_K_M
+approval-mode: yolo
+max-time: 4800
+base-url: http://127.0.0.1:8798/v1

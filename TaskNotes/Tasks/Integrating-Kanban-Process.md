@@ -1,10 +1,10 @@
 ---
 id: 2026-12-09-integrating-kanban-process
 title: Integrating Kanban-Process
-status: proposition
+status: in-progress
 assignees:
   - Pi
-next_agent: Pi-Bolt
+next_agent: omp
 tags:
   - kanban
   - process
@@ -73,7 +73,6 @@ subtasks:
     criteria: Create test card → verify auto-embedding → search finds it → verify result quality; evidence posted
     status: pending
 ---
-
 # Integrating Kanban-Process
 
 ## Objective

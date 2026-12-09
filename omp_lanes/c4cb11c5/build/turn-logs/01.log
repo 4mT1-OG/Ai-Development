@@ -1,0 +1,13 @@
+COMMAND: omp -p --model local/test-model --approval-mode yolo --max-time 4800 @/home/amti/AiResearch/omp_lanes/c4cb11c5/prompts/turns/01-turn.md Implement the attached turn exactly; images are reference material; where the prompt gives explicit numbers the prompt wins; finish with checks + a NOTES.md checkpoint
+START: 2026-12-09T22:14:49.967147+00:00
+
+Failed to load config file models, Schema error: providers.test_local: must be apiKey a non-empty string (was {"api":"openai-completions","apiKey":"","baseUrl":"http://127.0.0.1:8080/v1","compat":{}})
+
+Model "local/test-model" not found
+
+Run `omp models find <pattern>` to search, or `omp models` to list all.
+
+
+END: 2026-12-09T22:14:52.077080+00:00
+DURATION: 2.1s
+EXIT 1
