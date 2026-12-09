@@ -52,7 +52,7 @@ Hesa/
 Ornith-1.5-9B-Q4_K_M, ~33k context. Context hygiene/memory >> adding tools. Prefer concise direct answers. <!-- created=2026-11-26, last=2026-11-26 -->
 §
 ## Persistent Memory Architecture (distilled) — compared vs. implemented
-
+best code agent on opencode api
 Source: user-provided Hermes-era design ("Persistent Memory Architecture" section: current state, intended design, pilot criteria).
 
 ### Comparison vs. current implementation (pi-hermes-memory + Hesa vault)

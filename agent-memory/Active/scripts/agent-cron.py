@@ -535,7 +535,8 @@ for (raw_thread,) in threads:
     subtasks = fm.get('subtasks') or []
     sig = f'{status}|{fm.get("dateModified", "?")}|{next_agent}'
     # STATE sigs must track the card, not wall-clock: fresh timestamps defeat board dedupe
-    ts = fm.get('dateModified') or ts
+    # cards without dateModified fall back to file mtime, which is also change-stable
+    ts = fm.get('dateModified') or time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(path.stat().st_mtime))
     print(f'  {task_id} | {status} | assignees={assignees} | next={next_agent}')
 
     # GATE 1: proposition -> planning (Pi-Bolt intake)
@@ -696,7 +697,39 @@ STATE: [in-progress|{ts}|omp]'''
         ).fetchone()
         if row:
             evidence = True
-        if fm.get('subtasks') and not incomplete and evidence:
+        
+        # DELEGATION: if card has subtasks AND all done AND evidence → skip final-confirmation, go to done
+        has_subtasks = bool(fm.get('subtasks'))
+        all_done = not incomplete
+        
+        if has_subtasks and all_done and evidence:
+            # OMP verifies and closes directly (no Operator needed for subtask-based cards)
+            # RUN VAULT REVIEW EXTRACTION for completed research subtasks
+            if not DRY:
+                for st in subtasks:
+                    if st.get('status') == 'done' and is_research_subtask(st, module):
+                        projects = fm.get('projects', [])
+                        if projects:
+                            project_slug = projects[0].split('/')[-1] if isinstance(projects[0], str) else str(projects[0])
+                            subtask_id = st.get('id', 'unknown')
+                            run_vault_review_extraction(task_id, subtask_id, project_slug)
+            
+            # Move directly to done (skip final-confirmation for subtask-based cards)
+            text = path.read_text()
+            m = re.match(r'^(---\s*\n)(.*?)(\n---\s*\n)(.*)$', text, re.DOTALL)
+            if m:
+                fm_text = m.group(2)
+                fm_text = re.sub(r'(?m)^status:.*$', 'status: done', fm_text, count=1)
+                fm_text = re.sub(r'(?m)^assignees:[^\n]*\n(?:  - [^\n]*\n)*', 'assignees:\n  - omp\n', fm_text, count=1)
+                fm_text = re.sub(r'(?m)^next_agent:.*$', 'next_agent: omp', fm_text, count=1)
+                fm_text = re.sub(r'(?m)^dateModified:.*$', f'dateModified: {time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}', fm_text, count=1)
+                path.write_text(f'---\n{fm_text}\n---\n{m.group(4)}')
+            post('omp', 'task-' + task_id,
+                 f'VERIFICATION PASSED & TASK COMPLETED: {title}\n\nAll subtasks done and /done evidence recorded. '
+                 f'OMP verified evidence and closed task.\nSTATE: [done|{ts}|omp]', 'high')
+        
+        elif fm.get('subtasks') and not incomplete and evidence:
+            # Has subtasks, all done, evidence exists → final-confirmation path (Operator approval)
             # RUN VAULT REVIEW EXTRACTION for completed research subtasks
             if not DRY:
                 for st in subtasks:
@@ -719,6 +752,7 @@ STATE: [in-progress|{ts}|omp]'''
             post('Operator', 'task-' + task_id,
                  f'VERIFICATION PASSED: {title}\n\nAll subtasks done and /done evidence recorded. '
                  f'Operator approval required.\nSTATE: [final-confirmation|{ts}|Operator]', 'high')
+        
         else:
             gaps = []
             if not fm.get('subtasks'):

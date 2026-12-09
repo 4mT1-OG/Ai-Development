@@ -4,44 +4,45 @@ title: Test Proposal with Valid Projects
 status: final-confirmation
 priority: high
 projects:
-  - kanban-process
-assignees:
-  - omp
+- kanban-process
+assignees: &id001
+- Pi
 next_agent: Operator
 tags:
-  - task
-  - verification
-dateCreated: 2026-12-09T12:00:31Z
-dateModified: 2026-12-09T22:15:07Z
+- task
+- verification
+dateCreated: 2026-12-09 12:00:31+00:00
+dateModified: '2026-12-09T23:00:00Z'
 subtasks:
-  - id: sub-001
-    title: Define the objective via the /plan skill
-    assignees:
-      - Pi
-    next_agent: omp
-    depends_on: []
-    criteria: Objective defined and stated in the thread/card
-    status: done
-  - id: sub-002
-    title: Write subtasks with all required fields
-    assignees:
-      - Pi
-    next_agent: omp
-    depends_on:
-      - sub-001
-    criteria: Every subtask has id, title, assignees, next_agent, depends_on, criteria, status
-    status: done
-  - id: sub-003
-    title: Post the plan to omp; set card assignees [omp] and next_agent Pi
-    assignees:
-      - Pi
-    next_agent: omp
-    depends_on:
-      - sub-001
-      - sub-002
-    criteria: Plan posted to omp thread; card assignees [omp], next_agent Pi
-    status: done
+- id: sub-001
+  title: Define the objective via the /plan skill
+  assignees: *id001
+  next_agent: omp
+  depends_on: []
+  criteria: Objective defined and stated in the thread/card
+  status: done
+- id: sub-002
+  title: Write subtasks with all required fields
+  assignees:
+  - Pi
+  next_agent: omp
+  depends_on:
+  - sub-001
+  criteria: Every subtask has id, title, assignees, next_agent, depends_on, criteria,
+    status
+  status: done
+- id: sub-003
+  title: Post the plan to omp; set card assignees [omp] and next_agent Pi
+  assignees:
+  - Pi
+  next_agent: omp
+  depends_on:
+  - sub-001
+  - sub-002
+  criteria: Plan posted to omp thread; card assignees [omp], next_agent Pi
+  status: done
 ---
+
 This is a test proposal with valid projects.
 
 ## Objective

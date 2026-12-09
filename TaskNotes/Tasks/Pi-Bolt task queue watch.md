@@ -5,14 +5,14 @@ status: final-confirmation
 priority: high
 projects:
 - - - Agent-Skill-Workflow-Program
-assignees:
-- omp
+assignees: &id001
+- Pi
 next_agent: Operator
 tags:
 - task
 - proposition
 dateCreated: 2026-12-09 02:39:47+00:00
-dateModified: '2026-12-09T02:48:19Z'
+dateModified: '2026-12-09T23:00:00Z'
 depends_on:
 - 20261208-setup-cron-services
 blocks:
@@ -28,8 +28,7 @@ blocks:
 subtasks:
 - id: sub-001
   title: Research and design
-  assignees:
-  - Pi
+  assignees: *id001
   next_agent: omp
   depends_on:
   - 20261208-setup-cron-services
@@ -54,6 +53,7 @@ subtasks:
   criteria: All tests pass, verification complete
   status: done
 ---
+
 
 
 

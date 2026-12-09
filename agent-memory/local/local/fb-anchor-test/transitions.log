@@ -1,0 +1,5 @@
+22:30:48 idle      (startup)
+22:30:48 prompt    sent
+22:30:48 unknown +0s cpu=0% pty=0s chg=0
+22:30:49 busy~ +1s cpu=8% pty=0s chg=1
+22:30:50 idle +2s cpu=21% pty=0s chg=1

@@ -4,45 +4,46 @@ title: Pipeline Integration Test Task
 status: done
 priority: high
 projects:
-  - [[Agent-Skill-Workflow-Program]]
-assignees:
-  - omp
+- - - Agent-Skill-Workflow-Program
+assignees: &id001
+- Pi
 next_agent: Operator
 tags:
-  - task
-  - test
-  - pipeline
-dateCreated: 2026-12-09T06:28:30Z
-dateModified: 2026-12-09T08:19:29Z
+- task
+- test
+- pipeline
+dateCreated: 2026-12-09 06:28:30+00:00
+dateModified: '2026-12-09T23:00:00Z'
 subtasks:
-  - id: sub-001
-    title: Research & Design
-    assignees:
-      - Pi
-    next_agent: omp
-    depends_on: []
-    criteria: Design doc with command specs, integration points, test plan
-    status: done
-  - id: sub-002
-    title: Implementation
-    assignees:
-      - Pi-Bolt
-    next_agent: omp
-    depends_on:
-      - sub-001
-    criteria: message-commands.py implements /done, /blocked, /assign, /status with guards; 24/24 tests pass; live dogfood on test card
-    status: done
-  - id: sub-003
-    title: Testing and Verification
-    assignees:
-      - omp
-    next_agent: Operator
-    depends_on:
-      - sub-002
-    criteria: All subtasks verified; evidence gates work; idempotency verified; pipeline test passes
-    status: done
-
+- id: sub-001
+  title: Research & Design
+  assignees: *id001
+  next_agent: omp
+  depends_on: []
+  criteria: Design doc with command specs, integration points, test plan
+  status: done
+- id: sub-002
+  title: Implementation
+  assignees:
+  - Pi-Bolt
+  next_agent: omp
+  depends_on:
+  - sub-001
+  criteria: message-commands.py implements /done, /blocked, /assign, /status with
+    guards; 24/24 tests pass; live dogfood on test card
+  status: done
+- id: sub-003
+  title: Testing and Verification
+  assignees:
+  - omp
+  next_agent: Operator
+  depends_on:
+  - sub-002
+  criteria: All subtasks verified; evidence gates work; idempotency verified; pipeline
+    test passes
+  status: done
 ---
+
 # Pipeline Integration Test Task
 
 ## Objective

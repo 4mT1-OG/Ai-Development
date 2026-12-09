@@ -4,47 +4,47 @@ title: Setup Cron Services for Automated Queue Processing
 status: done
 priority: high
 projects:
-  - - - Agent-Skill-Workflow-Program
-assignees:
-  - omp
+- - - Agent-Skill-Workflow-Program
+assignees: &id001
+- Pi
 next_agent: Operator
 tags:
-  - task
-  - proposition
-dateCreated: 2026-12-09T02:39:47Z
-dateModified: 2026-12-09T05:44:03.385+00:00
+- task
+- proposition
+dateCreated: 2026-12-09 02:39:47+00:00
+dateModified: '2026-12-09T23:00:00Z'
 depends_on: []
 blocks:
-  - 20261205-pibolt-queue-watch
-  - 20261208-setup-pi-agent
-  - 20261208-setup-message-commands
+- 20261205-pibolt-queue-watch
+- 20261208-setup-pi-agent
+- 20261208-setup-message-commands
 subtasks:
-  - id: sub-001
-    title: Research and design
-    assignees:
-      - Pi
-    next_agent: Operator
-    depends_on: []
-    criteria: Research completed and documented
-    status: done
-  - id: sub-002
-    title: Implementation
-    assignees:
-      - Pi-Bolt
-    next_agent: Operator
-    depends_on: []
-    criteria: Implementation completed with artifacts
-    status: done
-  - id: sub-003
-    title: Testing and verification
-    assignees:
-      - omp
-    next_agent: Operator
-    depends_on: []
-    criteria: All tests pass, verification complete
-    status: done
+- id: sub-001
+  title: Research and design
+  assignees: *id001
+  next_agent: Operator
+  depends_on: []
+  criteria: Research completed and documented
+  status: done
+- id: sub-002
+  title: Implementation
+  assignees:
+  - Pi-Bolt
+  next_agent: Operator
+  depends_on: []
+  criteria: Implementation completed with artifacts
+  status: done
+- id: sub-003
+  title: Testing and verification
+  assignees:
+  - omp
+  next_agent: Operator
+  depends_on: []
+  criteria: All tests pass, verification complete
+  status: done
 completedDate: 2026-12-09
 ---
+
 # Setup Cron Services for Automated Queue Processing
 
 ## Objective

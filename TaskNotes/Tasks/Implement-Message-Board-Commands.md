@@ -4,52 +4,52 @@ title: Implement Message Board Commands
 status: done
 priority: high
 projects:
-  - - - Agent-Skill-Workflow-Program
-assignees:
-  - omp
+- - - Agent-Skill-Workflow-Program
+assignees: &id001
+- Pi
 next_agent: Operator
 tags:
-  - task
-  - proposition
-dateCreated: 2026-12-09T02:39:47Z
-dateModified: 2026-12-09T08:27:36Z
+- task
+- proposition
+dateCreated: 2026-12-09 02:39:47+00:00
+dateModified: '2026-12-09T23:00:00Z'
 depends_on:
+- 20261208-setup-cron-services
+- 20261208-setup-pi-agent
+blocks:
+- 20261208-fix-message-board
+subtasks:
+- id: sub-001
+  title: Research and design
+  assignees: *id001
+  next_agent: omp
+  depends_on:
   - 20261208-setup-cron-services
   - 20261208-setup-pi-agent
-blocks:
-  - 20261208-fix-message-board
-subtasks:
-  - id: sub-001
-    title: Research and design
-    assignees:
-      - Pi
-    next_agent: omp
-    depends_on:
-      - 20261208-setup-cron-services
-      - 20261208-setup-pi-agent
-    criteria: Research completed and documented
-    status: done
-  - id: sub-002
-    title: Implementation
-    assignees:
-      - Pi-Bolt
-    next_agent: omp
-    depends_on:
-      - 20261208-setup-cron-services
-      - 20261208-setup-pi-agent
-    criteria: Implementation completed with artifacts
-    status: done
-  - id: sub-003
-    title: Testing and verification
-    assignees:
-      - omp
-    next_agent: Operator
-    depends_on:
-      - 20261208-setup-cron-services
-      - 20261208-setup-pi-agent
-    criteria: All tests pass, verification complete
-    status: done
+  criteria: Research completed and documented
+  status: done
+- id: sub-002
+  title: Implementation
+  assignees:
+  - Pi-Bolt
+  next_agent: omp
+  depends_on:
+  - 20261208-setup-cron-services
+  - 20261208-setup-pi-agent
+  criteria: Implementation completed with artifacts
+  status: done
+- id: sub-003
+  title: Testing and verification
+  assignees:
+  - omp
+  next_agent: Operator
+  depends_on:
+  - 20261208-setup-cron-services
+  - 20261208-setup-pi-agent
+  criteria: All tests pass, verification complete
+  status: done
 ---
+
 # Implement Message Board Commands
 
 ## Objective

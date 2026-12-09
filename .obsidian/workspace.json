@@ -11,14 +11,13 @@
             "id": "330e04cae363dda5",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "bases",
               "state": {
-                "file": "agent-memory/MEMORY.md",
-                "mode": "source",
-                "source": false
+                "file": "BASE.base",
+                "viewName": "View"
               },
-              "icon": "lucide-file",
-              "title": "MEMORY"
+              "icon": "lucide-table",
+              "title": "BASE"
             }
           }
         ]
@@ -99,7 +98,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "agent-memory/MEMORY.md",
+                "file": "BASE.base",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -147,7 +146,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "agent-memory/MEMORY.md",
+                "file": "BASE.base",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -162,7 +161,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "agent-memory/MEMORY.md",
+                "file": "BASE.base",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -200,42 +199,41 @@
   },
   "active": "28d4f1a07a40c7a4",
   "lastOpenFiles": [
-    "agent-memory/Active/proposals/20261209-freebuff-integration-test.md",
-    "vectordb/chroma.sqlite3-journal",
     "TaskNotes/Messages/messages.db-shm",
     "TaskNotes/Messages/messages.db-wal",
-    "TaskNotes/Messages/msg-1796854599716-c7e686da.md",
-    "TaskNotes/Messages/msg-1796854597170-df7fce9e.md",
+    "vectordb/chroma.sqlite3-journal",
+    "TaskNotes/Messages/msg-1796856783567-63d0af2c.md",
+    "TaskNotes/Messages/msg-1796856783557-1a900397.md",
+    "TaskNotes/Messages/msg-1796856783547-fe0a7326.md",
+    "TaskNotes/Messages/msg-1796856783535-a443ef8a.md",
+    "TaskNotes/Messages/msg-1796856783525-6b96ca6b.md",
+    "TaskNotes/Messages/msg-1796856783510-0b6f9102.md",
+    "TaskNotes/Messages/msg-1796856783499-73573e49.md",
+    "TaskNotes/Messages/msg-1796856783482-efe0a277.md",
+    "TaskNotes/Messages/msg-1796856783468-c7d7da4e.md",
+    "TaskNotes/Messages/msg-1796856783452-e2afce0e.md",
+    "AGENTS.md",
+    "agent-memory/USER.md",
+    "TaskNotes/Messages/msg-1796856684391-04fd170e.md",
+    "TaskNotes/Messages/msg-1796856476760-ffd9b6c5.md",
+    "TaskNotes/Messages/msg-1796856476743-7bb62e1e.md",
+    "TaskNotes/Messages/msg-1796856476737-99093e00.md",
+    "TaskNotes/Messages/msg-1796856476732-e56c7eb7.md",
+    "TaskNotes/Messages/msg-1796856476725-9e17a067.md",
+    "TaskNotes/Messages/msg-1796856476712-21ddc026.md",
+    "TaskNotes/Messages/msg-1796856476705-0555aedd.md",
+    "TaskNotes/Messages/msg-1796856476698-852bbdc0.md",
+    "TaskNotes/Messages/msg-1796856476686-d7977d76.md",
+    "TaskNotes/Messages/msg-1796856476668-6306ca7f.md",
+    "TaskNotes/Messages/msg-1796856473920-e11680e1.md",
+    "agent-memory/Operation-Guide.md",
+    "agent-memory/local/local/fb-anchor-test/050-idle.txt",
+    "agent-memory/local/local/freebuff-pane-probe.sh",
+    "agent-memory/local/local/freebuff-anchor-test.sh",
     "omp_lanes/ea0dede9/build/turn-logs/01.log",
     "omp_lanes/ea0dede9/ref",
     "omp_lanes/ea0dede9/tests",
     "omp_lanes/ea0dede9/src",
-    "omp_lanes/ea0dede9/build/turn-logs",
-    "omp_lanes/ea0dede9/build",
-    "omp_lanes/ea0dede9/prompts/turns/01-turn.md",
-    "omp_lanes/ea0dede9/prompts/turns",
-    "agent-memory/References/processes/memory-process.md",
-    "TaskNotes/Messages/msg-1796854515099-492b19df.md",
-    "TaskNotes/Messages/msg-1796854515083-563df433.md",
-    "TaskNotes/Messages/msg-1796854515074-86702ca9.md",
-    "TaskNotes/Messages/msg-1796854515060-f222a8c3.md",
-    "TaskNotes/Messages/msg-1796854515045-0a71557d.md",
-    "TaskNotes/Messages/msg-1796854515036-5f9e2a7d.md",
-    "TaskNotes/Messages/msg-1796854515022-c3d091a6.md",
-    "TaskNotes/Messages/msg-1796854515007-340b0b34.md",
-    "TaskNotes/Messages/msg-1796854514993-6062d37a.md",
-    "TaskNotes/Messages/msg-1796854514978-0b6f31af.md",
-    "TaskNotes/Messages/msg-1796854511303-3b8203c5.md",
-    "TaskNotes/Messages/msg-1796854507377-54fb055a.md",
-    "agent-memory/Active/ledger.md",
-    "TaskNotes/Messages/msg-1796854507356-8fb502a4.md",
-    "TaskNotes/Messages/msg-1796854503499-2dc0ac35.md",
-    "agent-memory/MEMORY.md",
-    "omp_lanes/c4cb11c5/prompts/turns/01-turn.md",
-    "AGENTS.md",
-    "TaskNotes/Messages/msg-1796854451406-82a480a1.md",
-    "TaskNotes/Messages/msg-1796854451380-795e6954.md",
-    "TaskNotes/Messages/msg-1796854451358-6f95852a.md",
     "agent-memory/Archive/skill-vendor-backups/archify/story/brand.svg",
     "agent-memory/References/skills/pi/archify/story/brand.svg",
     "agent-memory/Archive/Skill-Vendor-Backups/archify/story/brand.svg",

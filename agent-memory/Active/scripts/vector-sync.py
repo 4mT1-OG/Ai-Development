@@ -244,8 +244,14 @@ def collection_records(client, name):
 
 
 def sync(dry_run=False, force_full=False, target_collection=None):
-    llm = load_embedding_model()
     client = chromadb.PersistentClient(path=str(CHROMA_PATH))
+    llm = None
+
+    def get_llm():
+        nonlocal llm
+        if llm is None:
+            llm = load_embedding_model()
+        return llm
 
     names = [target_collection] if target_collection else list(COLLECTIONS.keys())
     for name in names:
@@ -265,6 +271,11 @@ def sync(dry_run=False, force_full=False, target_collection=None):
             seen_ids.add(item_id)
             dedup_items.append((item_id, doc_text, meta))
         items = dedup_items
+
+        # Prune: existing ids not produced by current sources are stale
+        expected_ids = {i for i, _, _ in items}
+        stale_ids = [i for i in existing if i not in expected_ids]
+
         adds, updates = [], []
         for item_id, doc_text, meta in items:
             if force_full:
@@ -276,6 +287,8 @@ def sync(dry_run=False, force_full=False, target_collection=None):
                 adds.append((item_id, doc_text, meta))
 
         print(f"\n=== Syncing {name} ===")
+        if stale_ids:
+            print(f"  would remove {len(stale_ids)} stale item(s)")
         if adds:
             print(f"  would add/update {len(adds)} item(s)")
         if updates:
@@ -285,13 +298,15 @@ def sync(dry_run=False, force_full=False, target_collection=None):
                 print(f"    + {item_id}")
             for item_id, doc_text, meta in updates[:5]:
                 print(f"    ~ {item_id}")
+            for item_id in stale_ids[:5]:
+                print(f"    - {item_id}")
             continue
 
         if adds:
             coll = client.get_collection(name)
             coll.add(
                 ids=[i for i, _, _ in adds],
-                embeddings=embed_texts(llm, [d for _, d, _ in adds]),
+                embeddings=embed_texts(get_llm(), [d for _, d, _ in adds]),
                 metadatas=[m for _, _, m in adds],
                 documents=[d for _, d, _ in adds],
             )
@@ -301,8 +316,12 @@ def sync(dry_run=False, force_full=False, target_collection=None):
             ids = [i for i, _, _ in updates]
             docs = [d for _, d, _ in updates]
             metas = [m for _, _, m in updates]
-            coll.upsert(ids=ids, embeddings=embed_texts(llm, docs), metadatas=metas, documents=docs)
+            coll.upsert(ids=ids, embeddings=embed_texts(get_llm(), docs), metadatas=metas, documents=docs)
             print(f"  updated {len(updates)}")
+        if stale_ids:
+            coll = client.get_collection(name)
+            coll.delete(ids=stale_ids)
+            print(f"  removed {len(stale_ids)} stale item(s)")
 
 
 def main():

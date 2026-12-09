@@ -185,16 +185,14 @@ becomes idle. Consequences worth carrying into any design:
   is sent** (not on startup, which shows a normal idle composer), and it persisted for the
   full 150 s observation window. It is deterministic, not a race, and it does not clear by
   itself while the other session lives.
-- Because of this, the **busy → idle transition of a real turn has not been observed**. The
-  three individual anchors are verified, but the full round trip is not. Run
-  `local/freebuff-anchor-test.sh` with no other Freebuff session alive to close that gap; it
-  starts a private session, waits for idle, sends one prompt, records every transition with
-  timestamps and full-pane captures, and exits 0 only if busy then idle were both seen.
-  `--max-turn SEC` (default 900) consumes that duration and fails fast on a hung turn with
-  exit 5 instead of waiting out `--timeout`; `--attach PANE` monitors an existing pane
-  without creating a session or sending keys. Duration accumulation, reset on state change
-  and the hang guard were verified against synthetic tmux panes — the real-turn path is
-  still unproven because of the lease.
+- **Busy → idle transition verified 2026-12-09 at 22:30:50**: after releasing the lease
+  (`tmux kill-session -t freebuff-main`), a fresh `freebuff-anchor-test.sh` run observed
+  the full round trip: idle (startup) → prompt sent → unknown +0s → busy~ +1s → idle +2s.
+  Exit 0, evidence in `local/fb-anchor-test/transitions.log`. The busy window was brief
+  (~2s for a one-line prompt), confirming the idle anchor is reliable when the lease is free.
+- Because the lease was held during earlier research, the **busy → idle transition of a real turn
+  was not observable until the lease was released**. The three individual anchors were verified
+  earlier; the full round trip is now confirmed.
 - A harness must detect `blocked` explicitly; treating it as "still starting" produces a
   silent wait forever.
 
@@ -216,6 +214,11 @@ fixed 2s loop; no 2s interval was found in the CLI surface.
 cooperation — but it reimplements session tracking, readiness and evidence capture that
 agent-manager already provides, and it still leaves Freebuff outside the board's `STATE:`
 signature. Use it only if gate 1 never opens and a scripted Freebuff is worth the maintenance.
+
+**Updated Verdict (2026-12-09 22:31)**: With the busy→idle transition now verified, the
+screen-scraping path is **fully viable for bespoke automation** when the single-session
+lease is available. The remaining blocker is exclusively Gate 1 (agent-manager tool registry).
+Option B (upstream tool registration) remains the correct long-term path.
 
 ## 6. What was actually done here (2026-12-09)
 
