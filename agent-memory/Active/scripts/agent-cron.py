@@ -210,7 +210,7 @@ for (raw_thread,) in threads:
     if agent not in assignees and agent != next_agent:
         continue
 
-    thread = 'task-' + task_id
+    thread = task_id  # DB stores threads without 'task-' prefix (canonical_thread strips it)
     title = fm.get('title') or task_id
     subtasks = fm.get('subtasks') or []
     sig = f'{status}|{fm.get("dateModified", "?")}|{next_agent}'
@@ -238,10 +238,13 @@ for (raw_thread,) in threads:
                 sid = s.get('id') or f'#{i+1}'
                 if sid in seen:
                     problems.append(f'{sid}: duplicate id')
-                for key in ('id', 'title', 'assignees', 'next_agent', 'depends_on', 'criteria', 'status'):
+                for key in ('id', 'title', 'assignees', 'next_agent', 'criteria', 'status'):
                     val = s.get(key)
                     if val in (None, '', []):
                         problems.append(f'{sid}: missing {key}')
+                # depends_on can be empty list (no deps) - only error if missing entirely
+                if 'depends_on' not in s or s.get('depends_on') is None:
+                    problems.append(f'{sid}: missing depends_on')
                 ass = [module.canonical_agent(a) for a in (s.get('assignees') or [])]
                 nxt = module.canonical_agent(s.get('next_agent') or '')
                 if nxt and nxt in ass:
@@ -255,7 +258,8 @@ for (raw_thread,) in threads:
             ready = next((s for s in subtasks if s.get('status') in ('pending', 'in-progress')), subtasks[0])
             impl = [module.canonical_agent(a) for a in (ready.get('assignees') or ['Pi-Bolt'])]
             # write transition
-            text = Path(f'/home/amti/AiResearch/TaskNotes/Tasks/{[p for p in sorted(Path("/home/amti/AiResearch/TaskNotes/Tasks").glob("*.md")) if f"-{task_id}.md" in p][0]}').read_text()
+            task_path = sorted(Path('/home/amti/AiResearch/TaskNotes/Tasks').glob(f'{task_id}.md'))[0]
+            text = task_path.read_text()
             m = re.match(r'^(---\s*\n)(.*?)(\n---\s*\n)(.*)$', text, re.DOTALL)
             if m:
                 fm_text = m.group(2)
@@ -263,7 +267,7 @@ for (raw_thread,) in threads:
                 fm_text = re.sub(r'(?m)^assignees:[^\n]*\n(?:  - [^\n]*\n)*', 'assignees:\n' + ''.join(f'  - {a}\n' for a in impl), fm_text, count=1)
                 fm_text = re.sub(r'(?m)^next_agent:.*$', 'next_agent: omp', fm_text, count=1)
                 fm_text = re.sub(r'(?m)^dateModified:.*$', f'dateModified: {time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}', fm_text, count=1)
-                task_path = sorted(Path('/home/amti/AiResearch/TaskNotes/Tasks').glob(f'*-{task_id}.md'))[0]
+                task_path = sorted(Path('/home/amti/AiResearch/TaskNotes/Tasks').glob(f'{task_id}.md'))[0]
                 task_path.write_text(f'---\n{fm_text}\n---\n{m.group(4)}')
             post(impl[0], 'task-' + task_id,
                  f'PLAN APPROVED: {title}\n\nAll required plan fields present. '
@@ -296,13 +300,12 @@ for (raw_thread,) in threads:
             "SELECT 1 FROM messages WHERE thread=? AND created_at > ? "
             "AND (content LIKE '%/done%' OR content LIKE '%EVIDENCE:%' OR content LIKE '%Evidence:%') "
             "LIMIT 1",
-            (f'task-{task_id}', time.time() - 7 * 86400),
+            (task_id, time.time() - 7 * 86400),
         ).fetchone()
         if row:
             evidence = True
         if fm.get('subtasks') and not incomplete and evidence:
-            # write transition
-            text = Path(f'/home/amti/AiResearch/TaskNotes/Tasks/{[p for p in sorted(Path("/home/amti/AiResearch/TaskNotes/Tasks").glob("*.md")) if f"-{task_id}.md" in p][0]}').read_text()
+            text = path.read_text()
             m = re.match(r'^(---\s*\n)(.*?)(\n---\s*\n)(.*)$', text, re.DOTALL)
             if m:
                 fm_text = m.group(2)
@@ -310,8 +313,7 @@ for (raw_thread,) in threads:
                 fm_text = re.sub(r'(?m)^assignees:[^\n]*\n(?:  - [^\n]*\n)*', 'assignees:\n  - omp\n', fm_text, count=1)
                 fm_text = re.sub(r'(?m)^next_agent:.*$', 'next_agent: Operator', fm_text, count=1)
                 fm_text = re.sub(r'(?m)^dateModified:.*$', f'dateModified: {time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}', fm_text, count=1)
-                task_path = sorted(Path('/home/amti/AiResearch/TaskNotes/Tasks').glob(f'*-{task_id}.md'))[0]
-                task_path.write_text(f'---\n{fm_text}\n---\n{m.group(4)}')
+                path.write_text(f'---\n{fm_text}\n---\n{m.group(4)}')
             post('Operator', 'task-' + task_id,
                  f'VERIFICATION PASSED: {title}\n\nAll subtasks done and /done evidence recorded. '
                  f'Operator approval required.\nSTATE: [final-confirmation|{ts}|Operator]', 'high')
@@ -339,11 +341,30 @@ for (raw_thread,) in threads:
                  f'STATE: [verification|{ts}|omp]', 'high')
 
     elif status == 'final-confirmation' and agent == 'Operator':
-        post('Operator', 'task-' + task_id,
-             f'OPERATOR APPROVAL REQUIRED: {title}\n\nOMP verification is recorded. '
-             f'Set status: done only after accepting the result.\n'
-             f'STATE: [final-confirmation|{ts}|Operator]', 'high')
-
+        # Check for /done evidence from Operator
+        row = cursor.execute(
+            "SELECT 1 FROM messages WHERE thread=? AND from_agent='Operator' AND created_at > ? "
+            "AND (content LIKE '%/done%' OR content LIKE '%EVIDENCE:%' OR content LIKE '%Evidence:%') "
+            "LIMIT 1",
+            (task_id, time.time() - 7 * 86400),
+        ).fetchone()
+        if row:
+            # write transition to done
+            text = path.read_text()
+            m = re.match(r'^(---\s*\n)(.*?)(\n---\s*\n)(.*)$', text, re.DOTALL)
+            if m:
+                fm_text = m.group(2)
+                fm_text = re.sub(r'(?m)^status:.*$', 'status: done', fm_text, count=1)
+                fm_text = re.sub(r'(?m)^dateModified:.*$', f'dateModified: {time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}', fm_text, count=1)
+                path.write_text(f'---\n{fm_text}\n---\n{m.group(4)}')
+            post('omp', 'task-' + task_id,
+                 f'TASK COMPLETED: {title}\n\nOperator approved. Task moved to done.\n'
+                 f'STATE: [done|{ts}|omp]', 'high')
+        else:
+            post('Operator', 'task-' + task_id,
+                 f'OPERATOR APPROVAL REQUIRED: {title}\n\nOMP verification is recorded. '
+                 f'Set status: done only after accepting the result.\n'
+                 f'STATE: [final-confirmation|{ts}|Operator]', 'high')
     print(f'  processed {task_id}')
 
 print(f'\n[{time.strftime("%Y-%m-%d %H:%M:%S")}] {agent} Cron completed')

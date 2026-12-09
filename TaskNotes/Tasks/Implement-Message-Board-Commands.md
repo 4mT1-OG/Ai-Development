@@ -1,18 +1,18 @@
 ---
 id: 20261208-setup-message-commands
 title: Implement Message Board Commands
-status: verification
+status: done
 priority: high
 projects:
   - - - Agent-Skill-Workflow-Program
 assignees:
-  - Pi
-next_agent: omp
+  - omp
+next_agent: Operator
 tags:
   - task
   - proposition
 dateCreated: 2026-12-09T02:39:47Z
-dateModified: 2026-12-09T05:43:56.220+00:00
+dateModified: 2026-12-09T08:27:36Z
 depends_on:
   - 20261208-setup-cron-services
   - 20261208-setup-pi-agent
@@ -38,7 +38,7 @@ subtasks:
       - 20261208-setup-cron-services
       - 20261208-setup-pi-agent
     criteria: Implementation completed with artifacts
-    status: verification
+    status: done
   - id: sub-003
     title: Testing and verification
     assignees:
@@ -48,9 +48,8 @@ subtasks:
       - 20261208-setup-cron-services
       - 20261208-setup-pi-agent
     criteria: All tests pass, verification complete
-    status: verification
+    status: done
 ---
-
 # Implement Message Board Commands
 
 ## Objective

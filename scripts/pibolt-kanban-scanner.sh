@@ -227,32 +227,40 @@ for task in actionable:
     elif task['status'] == 'in-progress':
         print(f'Task in progress: {task["title"]} - Pi-Bolt should execute')
         
-        # Check subtasks - complete any in-progress subtasks assigned to Pi-Bolt
-        subtasks_match = re.search(r'subtasks:(.*?)(?:\n---|\n## |\Z)', content, re.DOTALL)
-        if subtasks_match:
-            subtasks_text = subtasks_match.group(1)
+        # Read task file content
+        task_file = Path('/home/amti/AiResearch/TaskNotes/Tasks') / task['file']
+        content = task_file.read_text()
+        
+        # Check subtasks - execute any pending/in-progress subtasks assigned to Pi-Bolt
+        fm_match = re.match(r'^---\n(.*?)\n---', content, re.DOTALL)
+        if fm_match:
+            fm_content = fm_match.group(1)
             try:
-                subtasks_yaml = 'subtasks:' + subtasks_text
-                subtasks = yaml.safe_load(subtasks_yaml)
-                for subtask in subtasks.get('subtasks', []):
-                    if subtask.get('status') == 'in-progress' and 'Pi-Bolt' in subtask.get('assignees', []):
+                from ruamel.yaml import YAML
+                fm = YAML().load(fm_content)
+                subtasks = fm.get('subtasks', [])
+                for subtask in subtasks:
+                    if subtask.get('status') in ('pending', 'in-progress') and 'Pi-Bolt' in subtask.get('assignees', []):
                         subtask_id = subtask.get('id')
-                        print(f'  Completing subtask {subtask_id} for {task["task_id"]}')
+                        print(f'  Executing subtask {subtask_id} for {task["task_id"]}')
                         
-                        # Update subtask status to done using string replacement
+                        # Update subtask status to in-progress (then done after work)
+                        # Find and replace the subtask status
                         new_content = content.replace(
-                            f'  - id: {subtask_id}\n    title: {subtask.get("title")}\n    assignees: [Pi-Bolt]\n    next_agent: omp\n    depends_on: [sub-001]\n    status: in-progress',
-                            f'- id: {subtask_id}\n    title: {subtask.get("title")}\n    assignees: [Pi-Bolt]\n    next_agent: omp\n    depends_on: [sub-001]\n    status: done'
+                            f'    status: {subtask.get("status")}',
+                            '    status: in-progress',
+                            1  # only first occurrence
                         )
                         
                         if new_content != content:
+                            ts = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
                             new_content = re.sub(r'dateModified:.*', f'dateModified: {ts}', new_content)
                             with open(task_file, 'w') as f:
                                 f.write(new_content)
-                            print(f'  Completed subtask {subtask_id} for {task["task_id"]}')
+                            print(f'  Started subtask {subtask_id} for {task["task_id"]}')
                             break
             except Exception as e:
-                print(f'  Error completing subtasks: {str(e)}')
+                print(f'  Error processing subtasks: {str(e)}')
     
     conn.close()
 

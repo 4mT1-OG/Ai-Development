@@ -46,8 +46,8 @@ for f in sorted(tasks_dir.glob('*.md')):
             if line.startswith('- '):
                 assignees.append(line[2:].strip())
     
-    # Get last activity from message board
-    thread_id = f'task-{task_id}'
+    # Get last activity from message board - DB uses canonical thread (no 'task-' prefix)
+    thread_id = task_id  # canonical_thread strips 'task-' prefix
     cursor.execute('''
         SELECT MAX(created_at) FROM messages WHERE thread = ?
     ''', (thread_id,))
@@ -72,7 +72,7 @@ for task in all_tasks:
     if task['status'] == 'proposition' and task['stalled'] > 600:  # 10 min
         if not task['assignees']:
             # Auto-assign investigator + planner
-            thread_id = f'task-{task["task_id"]}'
+            thread_id = task['task_id']
             module.send_message(
                 from_agent='omp',
                 to_agent='Pi-Bolt',
@@ -85,7 +85,7 @@ for task in all_tasks:
 # 2. DETECT STALLED PLANNING (>30min)
 for task in all_tasks:
     if task['status'] == 'planning' and task['stalled'] > 1800:  # 30 min
-        thread_id = f'task-{task["task_id"]}'
+        thread_id = task['task_id']
         module.send_message(
             from_agent='omp',
             to_agent='Pi-Bolt',
@@ -93,12 +93,28 @@ for task in all_tasks:
             thread=thread_id,
             priority='high'
         )
+        # Also notify assignees
+        for assignee in task['assignees']:
+            module.send_message(
+                from_agent='omp',
+                to_agent=assignee,
+                content=f'STALLED PLANNING >30min: {task["title"]} ({task["task_id"]})\nPlanning has stalled. Please advance the plan or coordinate with Pi-Bolt.\nThread: {thread_id}',
+                thread=thread_id,
+                priority='high'
+            )
+        # Notify omp to trigger plan approval logic
+        module.send_message(
+            from_agent='omp',
+            to_agent='omp',
+            content=f'STALLED PLANNING >30min: {task["title"]} ({task["task_id"]})\nTask is in planning and stalled. Please review and approve/reject plan.\nThread: {thread_id}',
+            thread=thread_id,
+            priority='high'
+        )
         print(f"  Escalated stalled planning: {task['task_id']}")
-
 # 3. DETECT STALLED IN-PROGRESS (>30min)
 for task in all_tasks:
     if task['status'] == 'in-progress' and task['stalled'] > 1800:  # 30 min
-        thread_id = f'task-{task["task_id"]}'
+        thread_id = task['task_id']
         module.send_message(
             from_agent='omp',
             to_agent='Pi-Bolt',
@@ -106,8 +122,6 @@ for task in all_tasks:
             thread=thread_id,
             priority='high'
         )
-        print(f"  Re-dispatched stalled task: {task['task_id']}")
-
         print(f"  Re-dispatched stalled task: {task['task_id']}")
 
 # OPENCODE FALLBACK: Detect stalled in-progress tasks (>5min) and dispatch OpenCode as fallback
@@ -148,7 +162,7 @@ for task in all_tasks:
                             print(f"  Added OpenCode to assignees for task {task['task_id']}")
                     break
         # Dispatch OpenCode as fallback implementer
-        thread_id = f'task-{task["task_id"]}'
+        thread_id = task['task_id']
         module.send_message(
             from_agent='omp',
             to_agent='OpenCode',
@@ -170,7 +184,7 @@ for task in all_tasks:
 # OPENCODE FALLBACK: Detect stalled planning (>10min) and dispatch OpenCode for implementation planning
 for task in all_tasks:
     if task['status'] == 'planning' and task['stalled'] > 600:  # 10 min
-        thread_id = f'task-{task["task_id"]}'
+        thread_id = task['task_id']
         module.send_message(
             from_agent='omp',
             to_agent='OpenCode',
@@ -182,7 +196,7 @@ for task in all_tasks:
 # 4. DETECT STALLED VERIFICATION (>15min)
 for task in all_tasks:
     if task['status'] == 'verification' and task['stalled'] > 900:  # 15 min
-        thread_id = f'task-{task["task_id"]}'
+        thread_id = task['task_id']
         module.send_message(
             from_agent='omp',
             to_agent='omp',
@@ -195,7 +209,7 @@ for task in all_tasks:
 # 5. DETECT STALLED FINAL-CONFIRMATION (>60min)
 for task in all_tasks:
     if task['status'] == 'final-confirmation' and task['stalled'] > 3600:  # 60 min
-        thread_id = f'task-{task["task_id"]}'
+        thread_id = task['task_id']
         module.send_message(
             from_agent='omp',
             to_agent='Operator',
@@ -208,7 +222,7 @@ for task in all_tasks:
 # 6. DETECT UNASSIGNED TASKS
 for task in all_tasks:
     if task['status'] in {'proposition', 'planning', 'in-progress', 'verification'} and not task['assignees']:
-        thread_id = f'task-{task["task_id"]}'
+        thread_id = task['task_id']
         module.send_message(
             from_agent='omp',
             to_agent='Pi-Bolt',
@@ -223,9 +237,9 @@ for task in all_tasks:
     cursor.execute('''
         SELECT content FROM messages WHERE thread = ? AND from_agent = 'system' AND content LIKE '%blocked%'
         ORDER BY created_at DESC LIMIT 1
-    ''', (f'task-{task["task_id"]}',))
+    ''', (task['task_id'],))
     if cursor.fetchone():
-        thread_id = f'task-{task["task_id"]}'
+        thread_id = task['task_id']
         module.send_message(
             from_agent='omp',
             to_agent='Operator',

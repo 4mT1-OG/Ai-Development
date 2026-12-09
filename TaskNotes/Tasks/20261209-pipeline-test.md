@@ -1,19 +1,19 @@
 ---
 id: 20261209-pipeline-test
 title: Pipeline Integration Test Task
-status: planning
+status: done
 priority: high
 projects:
   - [[Agent-Skill-Workflow-Program]]
 assignees:
-  - Pi
-next_agent: omp
+  - omp
+next_agent: Operator
 tags:
   - task
   - test
   - pipeline
 dateCreated: 2026-12-09T06:28:30Z
-dateModified: 2026-12-09T06:31:03Z
+dateModified: 2026-12-09T08:19:29Z
 subtasks:
   - id: sub-001
     title: Research & Design
@@ -31,7 +31,7 @@ subtasks:
     depends_on:
       - sub-001
     criteria: message-commands.py implements /done, /blocked, /assign, /status with guards; 24/24 tests pass; live dogfood on test card
-    status: pending
+    status: done
   - id: sub-003
     title: Testing and Verification
     assignees:
@@ -40,7 +40,7 @@ subtasks:
     depends_on:
       - sub-002
     criteria: All subtasks verified; evidence gates work; idempotency verified; pipeline test passes
-    status: pending
+    status: done
 
 ---
 # Pipeline Integration Test Task
