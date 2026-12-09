@@ -382,7 +382,7 @@ flowchart TD
 
 ### 2.8 Task Handover Daemon - Once-Per-State Notifications
 
-The handover daemon (`scripts/task-handover-daemon.sh`, systemd `task-handover-daemon.timer`) runs every 5 minutes (`OnBootSec=2min`, `OnUnitActiveSec=5min`, `RandomizedDelaySec=30`, oneshot, `TimeoutStartSec=300`). It detects idle agents/tasks and posts handover messages to the message board.
+The handover daemon (`agent-memory/Active/scripts/task-handover-daemon.sh`, systemd `task-handover-daemon.timer`) runs every 5 minutes (`OnBootSec=2min`, `OnUnitActiveSec=5min`, `RandomizedDelaySec=30`, oneshot, `TimeoutStartSec=300`). It detects idle agents/tasks and posts handover messages to the message board.
 
 **Notification-only guarantee:** the daemon has no code path that writes task `status`. It never marks a task complete. Status changes remain with the assigned agent and OMP, and completion still requires `/done [evidence]` reviewed against acceptance criteria.
 
@@ -514,7 +514,10 @@ subtasks:
 
 ## 6. Message Board Protocol (Universal Visibility)
 
-- **1 taskid = 1 thread = 1 message board** (thread_id = task_id)
+> Canonical detail, lifecycle, dedupe and maintenance commands:
+> `References/processes/message-board.md`. Summary below stays authoritative for the rules.
+
+- **1 taskid = 1 thread = 1 message board** (thread_id = `task-<task_id>`)
 - **All agents see ALL messages** on each task thread
 - Each agent filters for their tasks (`to_agent = me` or `assignees` contains me)
 - Single source of truth - no hidden context

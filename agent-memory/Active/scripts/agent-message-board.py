@@ -16,6 +16,23 @@ VAULT_ROOT = Path("/home/amti/AiResearch")
 DB_PATH = Path("/home/amti/AiResearch/TaskNotes/Messages/messages.db")
 MESSAGES_DIR = Path("/home/amti/AiResearch/TaskNotes/Messages")
 
+# Process rules: 1 task = 1 thread = thread_id `task-<id>`; names are canonical.
+# Owner: omp. See agent-memory/References/processes/message-board.md
+AGENT_ALIASES = {"operator": "Operator", "omp-bolt": "Pi-Bolt", "pi-bolt": "Pi-Bolt"}
+DEDUPE_WINDOW = 1800  # seconds; same thread+from+to+content inside this is one message
+
+
+def canonical_agent(name: str) -> str:
+    name = (name or "all").strip()
+    return AGENT_ALIASES.get(name.lower(), name)
+
+
+def canonical_thread(thread: str) -> str:
+    thread = (thread or "").strip()
+    if not thread:
+        return f"task-{int(time.time())}"
+    return thread if thread.startswith("task-") else f"task-{thread}"
+
 def init_db():
     """Initialize database with schema."""
     with sqlite3.connect(DB_PATH, timeout=30) as db:
@@ -55,73 +72,103 @@ def send_message(
     """
     import uuid
     init_db()
-    
+
+    from_agent = canonical_agent(from_agent)
+    to_agent = canonical_agent(to_agent or "all")
+    thread_id = canonical_thread(thread)
+    content = (content or "").strip()
+
     msg_id = f"msg-{int(time.time()*1000)}-{uuid.uuid4().hex[:8]}"
-    thread_id = thread or f"task-{int(time.time())}"  # Use task-id format
-    
+
     title = title or f"Message from {from_agent} to {to_agent}"
-    to_agent = to_agent or "all"
     projects = projects or ["[[Agent-Skill-Workflow-Program]]"]
-    
+
     # 1. Write to SQLite (automation layer)
     def _write_sqlite(db):
+        # Idempotency: cron loops re-post the same ACK every run. Return the
+        # existing id instead of a second row (and no second .md file).
+        dup = db.execute(
+            "SELECT id FROM messages WHERE thread=? AND from_agent=? AND to_agent=? "
+            "AND content=? AND created_at > ? ORDER BY created_at DESC LIMIT 1",
+            (thread_id, from_agent, to_agent, content, time.time() - DEDUPE_WINDOW),
+        ).fetchone()
+        if dup:
+            return dup[0]
         db.execute("""
             INSERT INTO messages (id, thread, from_agent, to_agent, status, priority, title, content, created_at, updated_at)
             VALUES (?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?)
         """, (msg_id, thread_id, from_agent, to_agent, priority, title or f"Message from {from_agent} to {to_agent}", content, time.time(), time.time()))
-    
+        return None
+
     if _db is not None:
-        _write_sqlite(_db)
+        existing = _write_sqlite(_db)
     else:
         with sqlite3.connect(DB_PATH, timeout=30) as db:
             db.execute("PRAGMA journal_mode=WAL")
             db.execute("PRAGMA busy_timeout=30000")
-            _write_sqlite(db)
+            existing = _write_sqlite(db)
+    if existing:
+        return existing
     
-    # 2. Write Markdown for Operator view (Obsidian)
-    messages_dir = Path("/home/amti/AiResearch/TaskNotes/Messages")
-    messages_dir.mkdir(parents=True, exist_ok=True)
-    
-    filename = f"msg-{int(time.time()*1000)}-{uuid.uuid4().hex[:8]}.md"
-    filepath = Path("/home/amti/AiResearch/TaskNotes/Messages") / filename
-    
+    # 2. Write Markdown for the human view (derived; rebuild with `export`)
+    _write_md({"id": msg_id, "title": title, "status": "pending", "priority": priority,
+               "thread": thread_id, "from_agent": from_agent, "to_agent": to_agent,
+               "content": content, "created_at": time.time()}, projects)
+    return msg_id
+
+
+def _write_md(row: Dict[str, Any], projects: Optional[List[str]] = None) -> Path:
+    """Render one DB row as a TaskNotes message note. Markdown is a view, not state."""
+    projects = projects or ["[[Agent-Skill-Workflow-Program]]"]
     projects_yaml = "\n".join([f"  - {p}" for p in projects])
-    
+    ts = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(row["created_at"]))
     content_md = f"""---
-id: {msg_id}
-title: "{title}"
-status: pending
-priority: {priority}
-thread: "{thread_id}"
-from: "{from_agent}"
-to: "{to_agent}"
+id: {row['id']}
+title: "{row['title']}"
+status: {row['status']}
+priority: {row['priority']}
+thread: "{row['thread']}"
+from: "{row['from_agent']}"
+to: "{row['to_agent']}"
 projects:
 {projects_yaml}
 tags:
   - task
   - agent-comm
-dateCreated: {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
-dateModified: {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
-owner: {from_agent}
-next_agent: {to_agent}
-status: pending
+dateCreated: {ts}
+dateModified: {ts}
+owner: {row['from_agent']}
+next_agent: {row['to_agent']}
 ---
 
 # Message
 
 ## Context
-{content}
+{row['content']}
 
 ## Thread
-{thread_id}
+{row['thread']}
 
 ## Progress
-- {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} | {from_agent} | pending | Message sent via agent-manager | next: {to_agent}
+- {ts} | {row['from_agent']} | {row['status']} | next: {row['to_agent']}
 """
-    filepath = Path("/home/amti/AiResearch/TaskNotes/Messages") / filename
-    filepath.write_text(content_md)
-    
-    return msg_id
+    MESSAGES_DIR.mkdir(parents=True, exist_ok=True)
+    path = MESSAGES_DIR / f"{row['id']}.md"
+    path.write_text(content_md)
+    return path
+
+
+def export_markdown() -> int:
+    """Rebuild the markdown view from the DB (skips duplicates). Returns file count."""
+    init_db()
+    with sqlite3.connect(DB_PATH, timeout=30) as db:
+        db.row_factory = sqlite3.Row
+        rows = db.execute(
+            "SELECT * FROM messages WHERE status <> 'duplicate' ORDER BY created_at"
+        ).fetchall()
+    for row in rows:
+        _write_md(dict(row))
+    return len(rows)
 
 def get_messages(to_agent: Optional[str] = None, thread: Optional[str] = None, status: Optional[str] = None, from_agent: Optional[str] = None) -> List[Dict]:
     """Query messages from SQLite."""
@@ -138,7 +185,7 @@ def get_messages(to_agent: Optional[str] = None, thread: Optional[str] = None, s
             params.append(to_agent)
         if thread:
             query += " AND thread = ?"
-            params.append(thread)
+            params.append(canonical_thread(thread))
         if status:
             query += " AND status = ?"
             params.append(status)
@@ -175,9 +222,29 @@ def get_thread_history(thread: str) -> List[Dict]:
     """Get full conversation history for a thread."""
     return get_thread_messages(thread)
 
-def mark_message_read(message_id: str, agent: str):
-    """Mark a message as read by an agent (could extend with read_receipts table)."""
-    pass
+def mark_message_read(message_id: str, agent: str) -> None:
+    """Ack one message: pending -> read for its recipient."""
+    init_db()
+    with sqlite3.connect(DB_PATH, timeout=30) as db:
+        db.execute("PRAGMA busy_timeout=30000")
+        db.execute(
+            "UPDATE messages SET status='read', updated_at=? "
+            "WHERE id=? AND to_agent=? AND status='pending'",
+            (time.time(), message_id, canonical_agent(agent)),
+        )
+
+
+def mark_thread_read(thread: str, agent: str) -> int:
+    """Ack every pending message in a thread addressed to agent. Returns count."""
+    init_db()
+    with sqlite3.connect(DB_PATH, timeout=30) as db:
+        db.execute("PRAGMA busy_timeout=30000")
+        cur = db.execute(
+            "UPDATE messages SET status='read', updated_at=? "
+            "WHERE thread=? AND to_agent=? AND status='pending'",
+            (time.time(), canonical_thread(thread), canonical_agent(agent)),
+        )
+        return cur.rowcount
 
 # Agent-facing functions
 def get_my_messages(agent: str) -> List[Dict]:
@@ -222,9 +289,36 @@ def get_unread_count(agent: str) -> int:
         cursor = db.cursor()
         cursor.execute("""
             SELECT COUNT(*) FROM messages 
-            WHERE to_agent = ? AND status = 'pending'
-        """, (agent,))
+            WHERE to_agent = ? AND status = 'pending' AND from_agent <> ?
+        """, (canonical_agent(agent), canonical_agent(agent)))
         return cursor.fetchone()[0]
+
+
+def normalize_board() -> Dict[str, int]:
+    """One-time/idempotent repair: canonical thread + names, flag duplicate rows.
+
+    Duplicates are flagged `status='duplicate'`, never deleted (reversible).
+    """
+    init_db()
+    with sqlite3.connect(DB_PATH, timeout=30) as db:
+        db.execute("PRAGMA busy_timeout=30000")
+        t = db.execute("UPDATE messages SET thread='task-'||thread "
+                       "WHERE thread NOT LIKE 'task-%'").rowcount
+        a = 0
+        for alias, canon in AGENT_ALIASES.items():
+            a += db.execute("UPDATE messages SET from_agent=? WHERE lower(from_agent)=?", (canon, alias)).rowcount
+            a += db.execute("UPDATE messages SET to_agent=? WHERE lower(to_agent)=?", (canon, alias)).rowcount
+        d = db.execute("""
+            UPDATE messages SET status='duplicate', updated_at=?
+            WHERE status <> 'duplicate' AND id IN (
+                SELECT id FROM (
+                    SELECT id, ROW_NUMBER() OVER (
+                        PARTITION BY thread, from_agent, to_agent, content
+                        ORDER BY created_at, id) rn
+                    FROM messages WHERE status <> 'duplicate')
+                WHERE rn > 1)
+        """, (time.time(),)).rowcount
+    return {"threads_renamed": t, "agents_normalised": a, "duplicates_flagged": d}
 
 # Command handlers
 def handle_command(agent: str, thread: str, command: str, args: str) -> bool:
@@ -307,3 +401,11 @@ if __name__ == "__main__":
         init_db()
         print("Database initialized")
         print("Threads for omp:", get_threads_for_agent("omp"))
+    elif len(sys.argv) > 1 and sys.argv[1] == "normalize":
+        print(normalize_board())
+    elif len(sys.argv) > 1 and sys.argv[1] == "export":
+        print(f"exported {export_markdown()} message notes")
+    elif len(sys.argv) > 2 and sys.argv[1] == "ack":
+        print(f"acked {mark_thread_read(sys.argv[2], sys.argv[3])} messages")
+    elif len(sys.argv) > 2 and sys.argv[1] == "unread":
+        print(get_unread_count(sys.argv[2]))

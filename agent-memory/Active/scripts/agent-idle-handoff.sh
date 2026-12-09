@@ -124,7 +124,7 @@ def send_message(from_agent, to_agent, content, thread, priority="normal", title
         return "dry-run"
     import importlib.util
     spec = importlib.util.spec_from_file_location(
-        "agent_message_board", VAULT / "scripts" / "agent-message-board.py")
+        "agent_message_board", VAULT / "agent-memory" / "Active" / "scripts" / "agent-message-board.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module.send_message(from_agent=from_agent, to_agent=to_agent, content=content,
