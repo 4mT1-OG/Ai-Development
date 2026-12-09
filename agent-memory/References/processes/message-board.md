@@ -54,10 +54,11 @@ pending ──ack──> read ──(normalize)──> archived?   (no archive s
 | `read` | recipient has picked it up | `ack <agent> <thread>` |
 | `duplicate` | exact repeat; kept for audit, hidden from the view | `normalize` |
 
-- **Ack is mandatory.** After acting on a thread, the recipient runs
-  `agent-message-board.py ack <Agent> <thread_id>`; otherwise the message sits `pending`
-  and unread counts lie. *Known gap: the kanban scanners do not ack yet.*
-- **Unread** = `status='pending' AND to_agent=<me> AND from_agent<><me>`.
+- **Ack is mandatory.** `agent-cron` acks a thread automatically after it processes that
+  card for the agent (the cron is that agent's hands). Manual sessions use
+  `inbox <Agent>`. Without an ack the message stays `pending` and unread counts overstate.
+- **Unread** = `status='pending' AND to_agent=<me> AND from_agent<><me>`. List it with
+  `inbox <Agent>`; `inbox <Agent> --ack` lists and acks in one step.
 - Statuses `proposition`, `planning`, `in-progress`, `verification`, `verified`,
   `final-confirmation` appear on old rows: they are **task** states written into the message
   table by legacy callers. Do not write task state here; it belongs on the card.
@@ -102,10 +103,12 @@ suppression is verifiable by eye.
 
 ```bash
 B=agent-memory/Active/scripts/agent-message-board.py
-python3 $B normalize   # canonical threads/names + flag duplicates (never deletes)
-python3 $B export      # rebuild the Obsidian markdown view
-python3 $B unread omp  # unread count for one agent
-python3 $B ack omp task-<id>
+python3 $B normalize          # canonical threads/names + flag duplicates (never deletes)
+python3 $B export             # rebuild the Obsidian markdown view
+python3 $B unread omp         # unread count for one agent
+python3 $B inbox omp          # list pending messages for one agent
+python3 $B inbox omp --ack    # list and ack them
+python3 $B ack omp task-<id>  # ack one thread
 ```
 
 `normalize` is idempotent and safe on a live board (WAL, 30 s busy timeout). Back up first:
@@ -115,13 +118,14 @@ Retention: no row is ever deleted. Duplicates are flagged; `read` rows are histo
 
 ## 8. Known limits (fix before trusting the numbers)
 
-- Scanners read but never ack → `pending` overstates unread.
-- `msg-queue.py` is a second, unused implementation of the same API. Delete it or the two
-  will drift.
-- Obsidian sees only the markdown view; ack/status changes do not re-export automatically.
-  Re-run `export` after maintenance, not per message.
-- Dedupe is time-windowed, not state-hashed: a 31-minute cron with identical text will
-  still repeat.
+- The markdown view is refreshed by `export` (and by new sends); ack changes do not rewrite
+  notes, so a note's `status:` can lag the DB.
+- Dedupe is time-windowed, not state-hashed: a 31-minute cron with identical text will still
+  repeat.
+- `messages.db` is tracked in git on purpose: it is the only versioned record of the board
+  (the notes are gitignored). Expect the binary to change; that is not drift.
+- The Kanban scanners (`pi-kanban-scanner`, `pibolt-kanban-scanner`) read the board
+  read-only and do not ack.
 
 ## 9. Health check
 

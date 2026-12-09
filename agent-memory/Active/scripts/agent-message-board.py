@@ -294,6 +294,16 @@ def get_unread_count(agent: str) -> int:
         return cursor.fetchone()[0]
 
 
+def get_inbox(agent: str, ack: bool = False) -> List[Dict]:
+    """Pending messages addressed to agent, oldest first. Optionally ack them."""
+    agent = canonical_agent(agent)
+    rows = [m for m in get_messages(to_agent=agent, status="pending") if m["from_agent"] != agent]
+    if ack:
+        for m in rows:
+            mark_message_read(m["id"], agent)
+    return rows
+
+
 def normalize_board() -> Dict[str, int]:
     """One-time/idempotent repair: canonical thread + names, flag duplicate rows.
 
@@ -320,81 +330,6 @@ def normalize_board() -> Dict[str, int]:
         """, (time.time(),)).rowcount
     return {"threads_renamed": t, "agents_normalised": a, "duplicates_flagged": d}
 
-# Command handlers
-def handle_command(agent: str, thread: str, command: str, args: str) -> bool:
-    """Process a command from an agent. Returns True if command was handled."""
-    thread_id = thread
-    init_db()
-    
-    with sqlite3.connect(DB_PATH, timeout=30) as db:
-        db.execute("PRAGMA journal_mode=WAL")
-        db.execute("PRAGMA busy_timeout=30000")
-        db.row_factory = sqlite3.Row
-        cursor = db.cursor()
-        
-        # Verify agent is part of this thread
-        cursor.execute("SELECT thread FROM messages WHERE thread = ? AND (from_agent = ? OR to_agent = ?)", 
-                      (thread_id, agent, agent))
-        if not cursor.fetchone():
-            return False
-        
-        if command == "/done":
-            evidence = args.strip()
-            # Update message status
-            cursor.execute("""
-                UPDATE messages SET status = 'verified', updated_at = ? 
-                WHERE thread = ? AND from_agent = ?
-            """, (time.time(), thread_id, agent))
-            
-            # Post evidence to thread
-            send_message(
-                from_agent=agent,
-                to_agent="omp",  # OMP verifies
-                content=f"/done {evidence}",
-                thread=thread_id,
-                priority="high",
-                _db=db  # Pass the existing connection
-            )
-            return True
-            
-        elif command == "/blocked":
-            reason = args.strip()
-            cursor.execute("""
-                UPDATE messages SET status = 'blocked', updated_at = ? 
-                WHERE thread = ? AND from_agent = ?
-            """, (time.time(), thread_id, agent))
-            
-            send_message(
-                from_agent=agent,
-                to_agent="omp",
-                content=f"/blocked {reason}",
-                thread=thread_id,
-                priority="high",
-                _db=db  # Pass the existing connection
-            )
-            return True
-            
-        elif command == "/assign":
-            # Parse @agent from args
-            match = re.match(r'@(\w+)', args.strip())
-            if not match:
-                return False
-            new_assignee = match.group(1)
-            
-            # Update task card assignees (would need to update TaskNotes/Tasks/*.md)
-            # For now, post to thread
-            send_message(
-                from_agent=agent,
-                to_agent=new_assignee,
-                content=f"/assign @{new_assignee}",
-                thread=thread_id,
-                priority="high",
-                _db=db  # Pass the existing connection
-            )
-            return True
-            
-    return False
-
 if __name__ == "__main__":
     import sys
     if len(sys.argv) > 1 and sys.argv[1] == "test":
@@ -409,3 +344,8 @@ if __name__ == "__main__":
         print(f"acked {mark_thread_read(sys.argv[2], sys.argv[3])} messages")
     elif len(sys.argv) > 2 and sys.argv[1] == "unread":
         print(get_unread_count(sys.argv[2]))
+    elif len(sys.argv) > 2 and sys.argv[1] == "inbox":
+        msgs = get_inbox(sys.argv[2], ack="--ack" in sys.argv[3:])
+        for m in msgs:
+            print(f"{m['thread']} | {m['from_agent']} | {m['priority']} | {m['title']}")
+        print(f"-- {len(msgs)} message(s)" + (" [acked]" if "--ack" in sys.argv else ""))

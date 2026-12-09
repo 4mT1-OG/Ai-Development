@@ -57,7 +57,7 @@ msg_id = module.send_message(
             f'Pi remit (kanban-process v4.2): clarify goal -> research + evidence -> draft plan with atomic subtasks '
             f'(each with assignees/next_agent) -> post plan.ready + evidence pack in this thread. '
             f'If blocked, post the blocker (what/why/who/how/when) here instead of going silent.\n\n'
-            f'Task thread: thread-{task_id}',
+            f'Task thread: task-{task_id}',
     thread=task_id,
     priority='high' if priority == 'high' else 'normal'
 )
