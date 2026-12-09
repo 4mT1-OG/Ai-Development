@@ -57,12 +57,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "agent-memory/Active/projects/index.md",
+                "file": "agent-memory/References/processes/kanban-process.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "index"
+              "title": "kanban-process"
             }
           },
           {
@@ -96,18 +96,17 @@
             "id": "fdd1be5686e63447",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "bases",
               "state": {
-                "file": "agent-memory/References/processes/kanban-process.md",
-                "mode": "source",
-                "source": false
+                "file": "TaskNotes/Views/cron-services.base",
+                "viewName": ""
               },
-              "icon": "lucide-file",
-              "title": "kanban-process"
+              "icon": "lucide-layout-list",
+              "title": "cron-services"
             }
           }
         ],
-        "currentTab": 6
+        "currentTab": 3
       }
     ],
     "direction": "vertical"
@@ -320,8 +319,13 @@
       "new-3d-graph:Open 3d graph": false
     }
   },
-  "active": "fdd1be5686e63447",
+  "active": "6850bd581cac24a4",
   "lastOpenFiles": [
+    "agent-memory/Active/projects/index.md",
+    "TaskNotes/Views/message-board.base",
+    "agent-memory/Reports/2026-12-09-agent-communication-architecture.md",
+    "TaskNotes/Views/cron-services.base",
+    "agent-memory/References/processes/kanban-process.md",
     "vectordb/chroma.sqlite3-journal",
     "TaskNotes/Tasks/E2E Vector Sync Test.md",
     "TaskNotes/Tasks/test-vector-search.md",
@@ -349,14 +353,10 @@
     "TaskNotes/Messages/msg-1796804440307-15159039.md",
     "TaskNotes/Messages/msg-1796804437047-832dd10f.md",
     "TaskNotes/Messages/msg-1796804436942-db327ca2.md",
-    "TaskNotes/Messages/msg-1796804420112-65c80ba5.md",
-    "TaskNotes/Messages/msg-1796804369859-760efb19.md",
     "vectordb/b5d063de-3db8-45d9-8c82-55349a17caa2/link_lists.bin",
     "vectordb/b5d063de-3db8-45d9-8c82-55349a17caa2/length.bin",
     "vectordb/b5d063de-3db8-45d9-8c82-55349a17caa2/data_level0.bin",
     "vectordb/b5d063de-3db8-45d9-8c82-55349a17caa2/header.bin",
-    "vectordb/b5d063de-3db8-45d9-8c82-55349a17caa2",
-    "logs",
     "agent-memory/Archive/skill-vendor-backups/archify/story/brand.svg",
     "agent-memory/References/skills/pi/archify/story/brand.svg",
     "agent-memory/Archive/Skill-Vendor-Backups/archify/story/brand.svg",
