@@ -237,6 +237,49 @@ def check_stalls(once=False):
     
     save_state(state)
     return notifications
+def escalate_blocked(task_id, reason):
+    """Escalate a blocked task to OMP when it exceeds stall threshold with 3+ rework passes."""
+    state = load_state()
+    esc_state = state.setdefault("escalation", {})
+    entry = esc_state.get(task_id, {"passes": 0, "notified": False})
+    entry["passes"] += 1
+    esc_state[task_id] = entry
+    save_state(state)
+
+    if entry["passes"] >= 3 and not entry.get("notified"):
+        # Scan task cards to find thread and current assignee
+        import task_registry
+        tasks = task_registry._scan_tasks()
+        if task_id in tasks:
+            path, fm = tasks[task_id]
+            thread = task_id
+            assignees = fm.get("assignees") or []
+            next_agent = fm.get("next_agent") or ""
+            title = fm.get("title") or task_id
+            status = fm.get("status") or "unknown"
+        else:
+            thread = task_id
+            assignees = []
+            next_agent = ""
+            title = task_id
+            status = "unknown"
+
+        content = (
+            f'ESCALATION: {title} ({task_id})\n\n'
+            f'Reason: {reason}\n'
+            f'Status: {status}\n'
+            f'Assignees: {assignees}\n'
+            f'Next agent: {next_agent}\n'
+            f'Stall passes: {entry["passes"]} (threshold: 3)\n\n'
+            f'OMP final-judge decision required.\n'
+            f'STATE: [{status}|{datetime.now(timezone.utc).isoformat()}|omp]'
+        )
+        send_message("system", "omp", thread, content, "high")
+        entry["notified"] = True
+        esc_state[task_id] = entry
+        save_state(state)
+        return True
+    return False
 
 
 def log_priority_decision(task_id, title, status, priority_name, priority_level, hours_idle, target):

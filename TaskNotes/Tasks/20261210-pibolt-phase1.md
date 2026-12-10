@@ -1,0 +1,82 @@
+---
+id: 20261210-pibolt-phase1
+title: Investigate and fix failed pibolt-phase1 service
+status: in-progress
+priority: high
+projects:
+  - agent-health
+assignees:
+  - Pi-Bolt
+  - Pi
+next_agent: Pi-Bolt
+tags:
+  - task
+  - infrastructure
+dateCreated: 2026-12-10T09:00:00Z
+dateModified: 2026-12-10T09:53:51Z
+depends_on: []
+blocks: []
+subtasks:
+  - id: sub-001
+    title: Locate pibolt-phase1 service definition
+    assignees:
+      - Pi-Bolt
+    next_agent: Pi-Bolt
+    depends_on: []
+    criteria: Service definition file or systemd unit located and documented
+    status: done
+  - id: sub-002
+    title: Read logs and identify failure cause
+    assignees:
+      - Pi
+    next_agent: Pi
+    depends_on: [sub-001]
+    criteria: Failure cause documented from o2ctl services logs output
+    status: pending
+  - id: sub-003
+    title: Fix root cause and restart service
+    assignees:
+      - Pi-Bolt
+    next_agent: Pi-Bolt
+    depends_on: [sub-002]
+    criteria: Root cause fixed; service restarted successfully
+    status: pending
+  - id: sub-004
+    title: Verify service is running and post evidence
+    assignees:
+      - OMP
+    next_agent: OMP
+    depends_on: [sub-003]
+    criteria: o2ctl services status reports running; evidence posted to thread
+    status: pending
+---
+# Investigate and fix failed pibolt-phase1 service
+
+## Objective
+Determine why `pibolt-phase1` (supervised service) is in `failed` state and restore it to running.
+
+## Background
+`o2ctl services list` shows:
+- `pibolt-phase1` — failed — up 5m
+
+No implementation files for `pibolt-phase1` were found under `agent-memory/Active/scripts` (grep returned no matches), so the service definition location is unknown and must be located first.
+
+## Required Work
+1. Locate the `pibolt-phase1` service definition (startup script, systemd timer, o2ctl mount, or cron entry).
+2. Read its logs (`o2ctl services logs pibolt-phase1`) to identify the failure cause.
+3. Fix the root cause (crash loop, missing dependency, bad path, env var, etc.).
+4. Restart the service and confirm it transitions from `failed` to running.
+5. Post evidence to thread `20261210-pibolt-phase1`.
+
+## Acceptance Criteria
+- [ ] Service definition located and documented
+- [ ] Failure cause identified from logs
+- [ ] Root cause fixed
+- [ ] `o2ctl services status pibolt-phase1` reports running (not failed)
+- [ ] Evidence posted to thread `20261210-pibolt-phase1`
+
+## Evidence Location
+All coordination in thread `20261210-pibolt-phase1`
+
+## Note
+If the service is no longer needed, mark this task `done` with a decommission decision instead of restarting.

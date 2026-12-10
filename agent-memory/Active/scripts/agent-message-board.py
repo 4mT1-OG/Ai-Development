@@ -459,7 +459,25 @@ def get_inbox(agent: str, ack: bool = False) -> List[Dict]:
     if ack:
         for m in rows:
             mark_message_read(m["id"], agent)
-    return rows
+
+
+def post_handoff(from_agent: str, to_agent: str, task_id: str, content: str,
+                 thread: Optional[str] = None, priority: str = "normal") -> str:
+    """Handoff wrapper: enforces to_agent != from_agent, sets next_agent on thread."""
+    from_agent = canonical_agent(from_agent)
+    to_agent = canonical_agent(to_agent)
+    if to_agent == from_agent:
+        raise ValueError(f"handoff to_agent == from_agent ({to_agent})")
+    thread_id = canonical_thread(thread or task_id)
+    return send_message(from_agent=from_agent, to_agent=to_agent, content=content,
+                        thread=thread_id, priority=priority,
+                        title=f"Handoff: {task_id} -> {to_agent}")
+
+def get_pending_handoffs(agent: str) -> List[Dict]:
+    """Return pending messages addressed to agent (to_agent == agent, status == pending)."""
+    agent = canonical_agent(agent)
+    return [m for m in get_messages(to_agent=agent, status="pending")
+            if m["from_agent"] != agent]
 
 
 def normalize_board() -> Dict[str, int]:

@@ -544,9 +544,125 @@ def sync(dry_run=False, force_full=False, target_collection=None):
         if stale_ids:
             coll.delete(ids=stale_ids)
             print(f"  removed {len(stale_ids)} stale item(s)")
+def sync_task_card(task_id, dry_run=False):
+    """Index a single task card into both tier1 and tier2 collections."""
+    client = chromadb.PersistentClient(path=str(CHROMA_PATH))
+    results = {}
+    for tier in (1, 2):
+        name = f"task_cards_tier{tier}"
+        if name not in COLLECTIONS:
+            continue
+        try:
+            coll = client.get_collection(name)
+        except Exception:
+            coll = client.create_collection(
+                name=name,
+                metadata={"hnsw:space": "cosine", "dimension": COLLECTIONS[name]["dim"]},
+            )
+        items = list(build_task_card_items())
+        item = next(((i, d, m) for i, d, m in items if i == f"task_{task_id}"), None)
+        if not item:
+            print(f"  task card {task_id} not found in {name}")
+            results[name] = "not_found"
+            continue
+        item_id, doc_text, meta = item
+        existing = collection_records(client, name)
+        if item_id in existing and existing[item_id] == doc_text and not dry_run:
+            results[name] = "unchanged"
+            continue
+        if dry_run:
+            results[name] = "would_sync"
+            continue
+        emb = load_embedding_model()
+        force_tier2 = COLLECTIONS[name]["tier"] == 2
+        vectors, tiers_used = zip(*embed_texts(emb, [doc_text], force_tier2=force_tier2))
+        if item_id in existing:
+            coll.update(ids=[item_id], embeddings=list(vectors),
+                        documents=[doc_text], metadatas=[meta])
+            results[name] = "updated"
+        else:
+            coll.add(ids=[item_id], embeddings=list(vectors),
+                     documents=[doc_text], metadatas=[meta])
+            results[name] = "added"
+    return results
 
 
-def main():
+def sync_message_thread(thread_id, dry_run=False):
+    """Index all messages in a thread into both tier1 and tier2 collections."""
+    client = chromadb.PersistentClient(path=str(CHROMA_PATH))
+    results = {}
+    for tier in (1, 2):
+        name = f"message_threads_tier{tier}"
+        if name not in COLLECTIONS:
+            continue
+        try:
+            coll = client.get_collection(name)
+        except Exception:
+            coll = client.create_collection(
+                name=name,
+                metadata={"hnsw:space": "cosine", "dimension": COLLECTIONS[name]["dim"]},
+            )
+        items = list(build_message_thread_items())
+        thread_items = [(i, d, m) for i, d, m in items if m.get("thread") == thread_id]
+        if not thread_items:
+            print(f"  thread {thread_id} not found in {name}")
+            results[name] = "not_found"
+            continue
+        emb = load_embedding_model()
+        force_tier2 = COLLECTIONS[name]["tier"] == 2
+        for item_id, doc_text, meta in thread_items:
+            existing = collection_records(client, name)
+            if item_id in existing and existing[item_id] == doc_text and not dry_run:
+                results.setdefault(name, []).append("unchanged")
+                continue
+            if dry_run:
+                results.setdefault(name, []).append("would_sync")
+                continue
+            vectors, tiers_used = zip(*embed_texts(emb, [doc_text], force_tier2=force_tier2))
+            if item_id in existing:
+                coll.update(ids=[item_id], embeddings=list(vectors),
+                            documents=[doc_text], metadatas=[meta])
+                results.setdefault(name, []).append("updated")
+            else:
+                coll.add(ids=[item_id], embeddings=list(vectors),
+                         documents=[doc_text], metadatas=[meta])
+                results.setdefault(name, []).append("added")
+    return results
+
+
+def verify_sync(target_collection):
+    """Compare DB row count to vector DB row count; report drift."""
+    client = chromadb.PersistentClient(path=str(CHROMA_PATH))
+    if target_collection not in COLLECTIONS:
+        return {"ok": False, "error": f"unknown collection {target_collection}"}
+    config = COLLECTIONS[target_collection]
+    tier = config["tier"]
+    source = config["source"]
+    try:
+        coll = client.get_collection(target_collection)
+        vector_count = coll.count()
+    except Exception as e:
+        return {"ok": False, "error": str(e), "vector_count": 0}
+    if "task_cards" in target_collection:
+        db_count = len(list(file_items(VAULT / source)))
+    elif "message_threads" in target_collection:
+        import sqlite3
+        conn = sqlite3.connect(f'file:{DB_PATH}?mode=ro', uri=True)
+        cursor = conn.cursor()
+        db_count = cursor.execute("SELECT COUNT(DISTINCT thread) FROM messages").fetchone()[0]
+        conn.close()
+    else:
+        db_count = len(list(file_items(VAULT / source)))
+    drift = vector_count - db_count
+    return {
+        "ok": drift == 0,
+        "collection": target_collection,
+        "tier": tier,
+        "db_count": db_count,
+        "vector_count": vector_count,
+        "drift": drift,
+    }
+
     parser = argparse.ArgumentParser(description="Vector sync for ChromaDB")
     parser.add_argument("--dry-run", action="store_true", help="Show what would change without writing")
     parser.add_argument("--force-full", action="store_true", help="Force full re-index")

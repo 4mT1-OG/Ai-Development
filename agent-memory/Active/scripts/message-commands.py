@@ -219,14 +219,7 @@ def append_progress(path, fm, body, line):
         task_registry.invalidate_cache()
     return body
 
-# ------------------------------------------------------------------ parsing
-
-def parse_command(text):
-    for raw in text.splitlines():
-        m = re.match(r"^\s*/(done|blocked|assign|status|search)\b\s*(.*)$", raw.strip(), re.I)
-        if m:
-            return m.group(1).lower(), m.group(2).strip()
-    return None
+# ------------------------------------------------------------------ actions
 
 
 def all_subtask_ids(fm):
@@ -373,34 +366,6 @@ def act_status(path, fm, body, task_id, sender, arg, thread):
                            f"message-commands | card status {old} -> {new} (/status by {sender})")
     return fm, body, f"status->{new}"
 
-# ------------------------------------------------------------------ driver
-
-def process_thread(task_id, dry=False):
-    global DRY
-    DRY = DRY or dry
-    path = card_path(task_id)
-    if not path:
-        print(f"no card for {task_id}")
-        return []
-    _, fm, _, body = split_card(path)
-    rows = mb.get_thread_messages(task_id)
-    results = []
-    for row in rows:
-        cmd = parse_command(row.get("content") or "")
-        if not cmd:
-            continue
-        name, arg = cmd
-        sender = mb.canonical_agent(row.get("from_agent") or "")
-        print(f"  {row['id']}: /{name} by {sender}: {arg[:80]}")
-        fn = {"done": act_done, "blocked": act_blocked,
-              "assign": act_assign, "status": act_status}[name]
-        fm, body, r = fn(path, fm, body, task_id, sender, arg,
-                         mb.canonical_thread(task_id))
-        results.append((row["id"], name, r))
-    print(f"{'[DRY] ' if DRY else ''}processed {len(results)} command(s) on {task_id}: {results}")
-    return results
-
-
 FM_BLOCK = ("id: t1\nstatus: in-progress\nassignees:\n  - Pi\nnext_agent: omp\n"
             "subtasks:\n  - id: sub-001\n    title: R\n    assignees:\n      - Pi\n"
             "    next_agent: omp\n    depends_on: []\n    criteria: c\n    status: pending\n"
@@ -411,9 +376,33 @@ FM_PLAIN = ("id: t1\nstatus: final-confirmation\nassignees:\n- omp\nnext_agent: 
             "  next_agent: omp\n  depends_on:\n  - x\n  criteria: c\n  status: done\n"
             "- id: sub-002\n  title: I\n  assignees:\n  - Pi-Bolt\n"
             "  next_agent: omp\n  depends_on: []\n  criteria: c\n  status: done\n")
+def validate_dedupe(thread, from_agent, to_agent, content):
+    """Return existing msg_id if duplicate within DEDUPE_WINDOW, else None."""
+    try:
+        import agent_message_board as mb
+    except Exception:
+        mb = load_module()
+    rows = mb.get_messages(thread=thread, from_agent=from_agent, to_agent=to_agent)
+    now = time.time()
+    for row in rows:
+        if row.get("content") == content and (now - row.get("created_at", 0)) < DEDUPE_WINDOW:
+            return row.get("id")
+    return None
+
+def post_handoff_notification(to_agent, task_id, thread, content):
+    """Wrap send_message with canonical_agent normalization (Pi-Bolt remit)."""
+    to_agent = module.canonical_agent(to_agent)
+    return mb.send_message("Pi-Bolt", to_agent, content, thread=thread, priority="normal",
+                           title=f"Handoff: {task_id} -> {to_agent}")
+
+def ack_message(message_id, agent):
+    """Set status to read for recipient (Pi-Bolt remit)."""
+    agent = module.canonical_agent(agent)
+    mb.mark_message_read(message_id, agent)
 
 
 def self_test():
+
     ok = fail = 0
 
     def check(got, want, label):

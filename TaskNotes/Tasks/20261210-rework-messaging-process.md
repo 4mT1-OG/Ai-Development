@@ -1,21 +1,72 @@
 ---
 id: 20261210-rework-messaging-process
 title: Rework the Messaging Process (Kanban + Message Board)
-status: planning
+status: in-progress
 priority: high
 projects:
   - kanban-process
 assignees:
   - Pi-Bolt
   - Pi
-next_agent: omp
+next_agent: Pi-Bolt
 tags:
   - task
   - infrastructure
 dateCreated: 2026-12-10T06:47:10Z
-dateModified: 2026-12-10T07:03:37Z
+dateModified: 2026-12-10T09:15:00Z
 depends_on: []
 blocks: []
+subtasks:
+  - id: sub-001
+    title: Fix timestamp parsing (UTC not local) in agent-message-board.py
+    assignees:
+      - OMP
+    next_agent: OMP
+    depends_on: []
+    criteria: _parse_ts uses calendar.timegm not time.mktime; verified
+    status: done
+  - id: sub-002
+    title: Fix dedupe rebroadcast in message-channel-server.py
+    assignees:
+      - OMP
+    next_agent: OMP
+    depends_on: [sub-001]
+    criteria: Deduplicated messages not re-broadcast as fresh; verified end-to-end
+    status: done
+  - id: sub-003
+    title: Harden bash allowlist in agent-cron.py
+    assignees:
+      - OMP
+    next_agent: OMP
+    depends_on: []
+    criteria: python3 removed from ALLOWED_COMMANDS; compile verified
+    status: done
+  - id: sub-004
+    title: Unify REGISTRY_PATH between config.py and task_registry.py
+    assignees:
+      - OMP
+    next_agent: OMP
+    depends_on: []
+    criteria: task_registry imports REGISTRY_PATH from config; no duplicate constant
+    status: done
+  - id: sub-005
+    title: Validate process docs agree with writer rules
+    assignees:
+      - Pi-Bolt
+      - Pi
+    next_agent: Pi-Bolt
+    depends_on: [sub-001, sub-002, sub-003, sub-004]
+    criteria: kanban-process.md, message-board.md, agent-message-board.py agree
+    status: pending
+  - id: sub-006
+    title: Run normalize/export and verify health check
+    assignees:
+      - Pi-Bolt
+      - Pi
+    next_agent: Pi-Bolt
+    depends_on: [sub-005]
+    criteria: Health check passes with no assignment/schema errors
+    status: pending
 ---
 # Rework the Messaging Process (Kanban + Message Board)
 

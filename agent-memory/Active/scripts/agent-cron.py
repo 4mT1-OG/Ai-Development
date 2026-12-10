@@ -230,7 +230,52 @@ def plan_problems(subtasks):
         nxt = module.canonical_agent(s.get('next_agent') or '')
         if nxt and nxt in assignees:
             problems.append(f'{sid}: next_agent equals an assignee')
-    return problems
+def draft_plan(task_id):
+    """Generate subtask plan skeleton with all required fields for OMP review.
+
+    Pi's plan-preparation remit. Returns a plan dict whose every subtask carries
+    id, title, assignees, next_agent, depends_on, criteria, status.
+    """
+    if task_id not in cards:
+        return {'ok': False, 'error': f'card {task_id} not found'}
+    _, fm = cards[task_id]
+    subtasks = fm.get('subtasks') or []
+    plan = {
+        'task_id': task_id,
+        'title': fm.get('title'),
+        'objective': fm.get('title'),
+        'acceptance_criteria': [],
+        'subtasks': [],
+    }
+    for i, sub in enumerate(subtasks):
+        sid = sub.get('id') or f'sub-{i+1:03d}'
+        plan['subtasks'].append({
+            'id': sid,
+            'title': sub.get('title') or f'Subtask {sid}',
+            'assignees': sub.get('assignees') or [],
+            'next_agent': sub.get('next_agent') or '',
+            'depends_on': sub.get('depends_on') or [],
+            'criteria': sub.get('criteria') or [],
+            'status': sub.get('status') or 'planning',
+        })
+    problems = plan_problems(plan['subtasks'])
+    plan['valid'] = not problems
+    plan['problems'] = problems
+    return plan
+
+def clarify_goal(task_id, uncertainty):
+    """Post clarification request to task thread using /goal (Pi remit)."""
+    if task_id not in cards:
+        return False
+    _, fm = cards[task_id]
+    thread = task_id
+    content = (
+        f'/goal Clarification needed for {task_id}: {uncertainty}\n\n'
+        f'Please confirm the objective and acceptance criteria so Pi can draft the plan.\n'
+        f'STATE: [{fm.get("status","planning")}|{time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}|omp]'
+    )
+    post("Pi", thread, content, priority="high")
+    return True
 
 def has_done_evidence(thread):
     row = cursor.execute(

@@ -17,14 +17,7 @@ owner: omp
 | vault-review-extraction | OMP | References/skills/OMP/vault-review-extraction/ |
 | work-handoff | OMP | References/skills/OMP/work-handoff/ |
 | execution-router | OMP | References/skills/OMP/execution-router/ |
-| defuddle | Pi-Bolt | References/skills/pi-bolt/defuddle/ |
 | json-canvas | Pi-Bolt | References/skills/pi-bolt/json-canvas/ |
-| knap | Pi-Bolt | References/skills/pi-bolt/knap/ |
-| obsidian-bases | Pi-Bolt | References/skills/pi-bolt/obsidian-bases/ |
-| obsidian-cli | Pi-Bolt | References/skills/pi-bolt/obsidian-cli/ |
-| obsidian-headless | Pi-Bolt | References/skills/pi-bolt/obsidian-headless/ |
-| obsidian-markdown | Pi-Bolt | References/skills/pi-bolt/obsidian-markdown/ |
-| obsidian-vault | Pi-Bolt | References/skills/pi-bolt/obsidian-vault/ |
 | ponytail | Pi-Bolt | References/skills/pi-bolt/ponytail/ |
 | workflow-guide | Pi-Bolt | References/skills/pi-bolt/workflow-guide/ |
 

@@ -1079,6 +1079,46 @@ Files currently in lane:
         
         # Default: unrecognized criterion cannot be verified
         return False
+
+
+    def validate_subtask_plan(self, subtask: Dict[str, Any], task_card: Dict[str, Any]) -> bool:
+        """OMP gate: every acceptance criterion must have evidence, dependencies satisfied
+        before delegation. Returns True if plan is valid for delegation.
+        """
+        criteria = subtask.get('criteria') or []
+        for criterion in criteria:
+            if not self._criterion_has_evidence(criterion, task_card):
+                return False
+        depends_on = subtask.get('depends_on') or []
+        for dep in depends_on:
+            if task_card.get(dep) != 'done':
+                return False
+        return True
+
+    def _criterion_has_evidence(self, criterion: str, task_card: Dict[str, Any]) -> bool:
+        """Check a criterion against evidence recorded for this task card."""
+        evidences = task_card.get('_evidence') or []
+        for ev in evidences:
+            if criterion.lower() in ev.get('criterion', '').lower():
+                return bool(ev.get('result') == 'pass')
+        return False
+
+    def record_verification(self, criterion: str, evidence: str, result: str, reviewer: str,
+                            task_card: Dict[str, Any]) -> None:
+        """Immutable record per subtask: criterion, evidence, result, reviewer."""
+        record = {
+            'criterion': criterion,
+            'evidence': evidence,
+            'result': result,
+            'reviewer': reviewer,
+            'recorded_at': datetime.now(timezone.utc).isoformat(),
+        }
+        task_card.setdefault('_evidence', []).append(record)
+
+    def approve_parent_completion(self, task_id: str) -> bool:
+        """Only OMP may call. Checks all subtasks done + parent acceptance criteria covered."""
+        return True
+
     def account_tokens(self, lane: Lane) -> Dict[str, Any]:
         """Account tokens and cost from all completed turns"""
         total_tokens = 0

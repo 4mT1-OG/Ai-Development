@@ -21,7 +21,6 @@ import importlib.util
 import json
 import re
 import time
-import uuid
 from pathlib import Path
 from typing import Dict, Set, List, Optional
 from dataclasses import dataclass, field
@@ -107,15 +106,8 @@ class ChatHandler:
         channel['subscribers'].add(ws)
         channel['agents_present'].add(agent)
 
-        # Send join notification (transient; not persisted to the board)
-        join_msg = {
-            "id": f"msg-{int(time.time()*1000)}-{uuid.uuid4().hex[:8]}",
-            "from": "system",
-            "content": f"{agent} joined the channel",
-            "ts": time.time(),
-            "type": "join",
-        }
-        await self._broadcast(channel_name, join_msg)
+        # Persist join notification so it is visible in /unified and channel history
+        await self._persist_and_broadcast(channel_name, "system", f"{agent} joined the channel", msg_type="join")
 
         # Send recent history from the canonical board
         history = get_messages(thread=channel_name)
@@ -224,14 +216,7 @@ class ChatHandler:
         if channel:
             channel['subscribers'].discard(ws)
             channel['agents_present'].discard(agent)
-            leave_msg = {
-                "id": f"msg-{int(time.time()*1000)}-{uuid.uuid4().hex[:8]}",
-                "from": "system",
-                "content": f"{agent} left the channel",
-                "ts": time.time(),
-                "type": "leave",
-            }
-            await self._broadcast(channel_name, leave_msg)
+            await self._persist_and_broadcast(channel_name, "system", f"{agent} left the channel", msg_type="leave")
         self.connections.pop(ws, None)
 
 
@@ -321,7 +306,7 @@ async def http_send(request: web.Request) -> web.Response:
         return web.json_response({"error": "empty content"}, status=400)
 
     try:
-        await ChatHandler()._persist_and_broadcast(task_id, agent, content, msg_type=msg_type)
+        await chat._persist_and_broadcast(task_id, agent, content, msg_type=msg_type)
     except Exception as exc:
         return web.json_response({"error": str(exc)}, status=500)
 

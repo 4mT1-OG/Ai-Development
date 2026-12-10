@@ -3,11 +3,13 @@
 Single source of truth for finding task files by ID."""
 import os
 import re
+import sys
 import yaml
 from pathlib import Path
 from functools import lru_cache
+sys.path.insert(0, '/home/amti/AiResearch/agent-memory/Active/scripts')
+from config import REGISTRY_PATH
 TASK_DIR = Path('/home/amti/AiResearch/TaskNotes/Tasks')
-REGISTRY_PATH = Path('/home/amti/AiResearch/agent-memory/Active/project/REGISTRY.md')
 
 
 def parse_frontmatter(text):

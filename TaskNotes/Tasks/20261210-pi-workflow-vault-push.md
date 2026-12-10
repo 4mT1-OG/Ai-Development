@@ -1,21 +1,54 @@
 ---
 id: 20261210-pi-workflow-vault-push
 title: Push pi-workflow Materials into Kanban/Vault
-status: planning
+status: in-progress
 priority: high
 projects:
   - kanban-process
 assignees:
   - Pi-Bolt
   - Pi
-next_agent: omp
+next_agent: Pi-Bolt
 tags:
   - task
   - infrastructure
 dateCreated: 2026-12-10T06:46:32Z
-dateModified: 2026-12-10T07:03:31Z
+dateModified: 2026-12-10T09:53:51Z
 depends_on: []
 blocks: []
+subtasks:
+  - id: sub-001
+    title: Copy workflow-guide skill to vault
+    assignees:
+      - Pi-Bolt
+    next_agent: Pi-Bolt
+    depends_on: []
+    criteria: workflow-guide skill copied (44 files) under agent-memory/References/skills/pi-bolt/workflow-guide/
+    status: done
+  - id: sub-002
+    title: Adjust SKILL.md path references
+    assignees:
+      - Pi
+    next_agent: Pi
+    depends_on: [sub-001]
+    criteria: usage.md and workflows docs point at source clone
+    status: pending
+  - id: sub-003
+    title: Create pi-workflow summary note
+    assignees:
+      - Pi-Bolt
+    next_agent: Pi-Bolt
+    depends_on: [sub-001]
+    criteria: agent-memory/References/pi-workflow.md created
+    status: pending
+  - id: sub-004
+    title: Update skill registry and Pi-Bolt settings
+    assignees:
+      - Pi-Bolt
+    next_agent: Pi-Bolt
+    depends_on: [sub-001]
+    criteria: skills/index.md updated; skills[] array in Pi-Bolt settings includes SKILL.md path
+    status: pending
 ---
 # Push pi-workflow Materials into Kanban/Vault
 
