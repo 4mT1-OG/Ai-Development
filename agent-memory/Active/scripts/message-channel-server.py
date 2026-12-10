@@ -12,6 +12,24 @@ from pathlib import Path
 from typing import Dict, Set, List, Optional
 from dataclasses import dataclass, field
 from aiohttp import web, WSMsgType
+import importlib.util
+
+# Load agent-message-board for canonical_agent (alias normalization)
+_mb_spec = importlib.util.spec_from_file_location(
+    'agent_message_board',
+    '/home/amti/AiResearch/agent-memory/Active/scripts/agent-message-board.py'
+)
+_mb_module = importlib.util.module_from_spec(_mb_spec)
+_mb_spec.loader.exec_module(_mb_module)
+canonical_agent = _mb_module.canonical_agent
+
+# Known agents allowed to send on the message channel (matches
+# agent-message-board.py ALLOWED_FROM_AGENTS).
+ALLOWED_CHANNEL_AGENTS = frozenset({"omp", "OMP", "Pi", "Pi-Bolt", "Operator", "OpenCode", "system", "Antigravity", "Freebuff"})
+
+def _valid_agent(agent: str) -> bool:
+    """True when agent is a known, canonicalized identity."""
+    return agent in ALLOWED_CHANNEL_AGENTS
 import weakref
 
 # ─── Data Models ────────────────────────────────────────────────────────
@@ -134,10 +152,14 @@ class ChatHandler:
     async def handle_ws(self, request: web.Request) -> web.WebSocketResponse:
         ws = web.WebSocketResponse()
         await ws.prepare(request)
-        
+
         channel_name = request.query.get('channel', 'lobby')
         agent = request.query.get('agent', 'anonymous')
-        
+        agent = canonical_agent(agent)
+        if not _valid_agent(agent):
+            await ws.close(code=1008, message=f'unknown agent: {agent}'.encode())
+            return ws
+
         channel = self.manager.get_or_create(channel_name)
         
         # Register connection
@@ -313,16 +335,17 @@ async def http_send(request: web.Request) -> web.Response:
     channel_name = task_id
     
     data = await request.json()
-    agent = data.get('agent', 'unknown')
+    agent = data.get('agent', 'unknown').strip()
+    agent = canonical_agent(agent)
     content = data.get('content', '')
     msg_type = data.get('type', 'message')
-    
+
+    # Reject unknown identities (anti-spoofing)
+    if not _valid_agent(agent):
+        return web.json_response({"error": f"unknown agent: {agent}"}, status=403)
+
     manager = request.app['manager']
     channel = manager.get_or_create(task_id)
-    
-    from agent_memory.Active.scripts.agent_message_board import canonical_agent
-    agent = canonical_agent(agent)
-    
     msg = Message(
         id=f"msg-{int(time.time()*1000)}-{uuid.uuid4().hex[:8]}",
         channel=channel_name,

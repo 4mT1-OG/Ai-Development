@@ -3,7 +3,7 @@
 Integration tests for OMP Orchestrator
 """
 import sys
-import os
+import subprocess
 import tempfile
 import shutil
 from pathlib import Path
@@ -97,6 +97,42 @@ def test_build_launch_command():
         assert any('@' in arg for arg in cmd)  # prompt file
         
     print("✓ Build launch command")
+
+def test_build_launch_command_local_model():
+    """Test _build_launch_command routes local through effort proxy, openrouter direct"""
+    orch = OMPOrchestrator()
+
+    with tempfile.TemporaryDirectory() as tmpdir:
+        lane = orch.create_lane(
+            goal="Test goal",
+            provider="local",
+            model="qwen2.5-coder",
+            lane_dir=Path(tmpdir) / "test_lane"
+        )
+        orch.decompose_goal(lane, num_turns=1)
+
+        cmd, log_file = orch._build_launch_command(lane, 1)
+
+        assert isinstance(cmd, list)
+        assert '--model' in cmd
+        model_idx = cmd.index('--model')
+        assert cmd[model_idx + 1] == 'local/qwen2.5-coder'
+
+        # Openrouter should use direct provider string, not local proxy
+        lane_or = orch.create_lane(
+            goal="Test goal",
+            provider="openrouter",
+            model="anthropic/claude-3.5-sonnet",
+            lane_dir=Path(tmpdir) / "test_lane_or"
+        )
+        orch.decompose_goal(lane_or, num_turns=1)
+
+        cmd_or, _ = orch._build_launch_command(lane_or, 1)
+        model_idx_or = cmd_or.index('--model')
+        assert cmd_or[model_idx_or + 1] == 'openrouter/anthropic/claude-3.5-sonnet'
+
+    print("✓ Build launch command local model")
+
 
 
 def test_check_criterion_file_existence():
@@ -257,6 +293,99 @@ def test_git_integration_methods():
     
     print("✓ Git integration methods")
 
+def test_git_commit_lane_changes():
+    """Test commit_lane_changes creates a git commit"""
+    orch = OMPOrchestrator()
+
+    with tempfile.TemporaryDirectory() as tmpdir:
+        lane = orch.create_lane(
+            goal="Test goal",
+            provider="openrouter",
+            model="anthropic/claude-3.5-sonnet",
+            lane_dir=Path(tmpdir) / "test_lane"
+        )
+
+        # Modify a source file in the lane
+        src_file = lane.lane_dir / 'src' / 'test.py'
+        src_file.parent.mkdir(parents=True, exist_ok=True)
+        src_file.write_text("print('hello')\n")
+
+        result = orch.commit_lane_changes(lane, "Add test file")
+        assert result is True
+
+        # Verify commit exists
+        commit_result = subprocess.run(
+            ['git', 'log', '--oneline', '-1'],
+            cwd=str(lane.lane_dir),
+            capture_output=True, text=True
+        )
+        assert commit_result.returncode == 0
+        assert 'Add test file' in commit_result.stdout
+
+    print("✓ Git commit lane changes")
+
+
+def test_git_create_restore_checkpoint():
+    """Test create_checkpoint and restore_checkpoint round-trip"""
+    orch = OMPOrchestrator()
+
+    with tempfile.TemporaryDirectory() as tmpdir:
+        lane = orch.create_lane(
+            goal="Test goal",
+            provider="openrouter",
+            model="anthropic/claude-3.5-sonnet",
+            lane_dir=Path(tmpdir) / "test_lane"
+        )
+
+        # Need a git repo first: commit something to create .git
+        src_file = lane.lane_dir / 'src' / 'test.py'
+        src_file.parent.mkdir(parents=True, exist_ok=True)
+        src_file.write_text("version 1\n")
+        orch.commit_lane_changes(lane, "Initial commit")
+
+        # Create checkpoint
+        tag = orch.create_checkpoint(lane, turn_num=1)
+        assert tag is not None
+
+        # Modify file again
+        src_file.write_text("version 2\n")
+
+        # Restore checkpoint
+        result = orch.restore_checkpoint(lane, tag)
+        assert result is True
+
+        # Verify content restored
+        assert src_file.read_text() == "version 1\n"
+
+    print("✓ Git create/restore checkpoint")
+
+
+def test_git_list_checkpoints():
+    """Test list_checkpoints returns created checkpoints"""
+    orch = OMPOrchestrator()
+
+    with tempfile.TemporaryDirectory() as tmpdir:
+        lane = orch.create_lane(
+            goal="Test goal",
+            provider="openrouter",
+            model="anthropic/claude-3.5-sonnet",
+            lane_dir=Path(tmpdir) / "test_lane"
+        )
+
+        src_file = lane.lane_dir / 'src' / 'test.py'
+        src_file.parent.mkdir(parents=True, exist_ok=True)
+        src_file.write_text("v1\n")
+        orch.commit_lane_changes(lane, "Initial commit")
+
+        tag = orch.create_checkpoint(lane, turn_num=1)
+        assert tag is not None
+
+        checkpoints = orch.list_checkpoints(lane)
+        assert len(checkpoints) >= 1
+        assert checkpoints[0]['tag'] == tag
+
+    print("✓ Git list checkpoints")
+
 
 def test_spend_gate():
     """Test spend gate checking"""
@@ -275,6 +404,7 @@ if __name__ == '__main__':
         test_lane_creation,
         test_goal_decomposition,
         test_build_launch_command,
+        test_build_launch_command_local_model,
         test_check_criterion_file_existence,
         test_check_criterion_syntax,
         test_check_criterion_imports,
@@ -283,6 +413,9 @@ if __name__ == '__main__':
         test_effort_proxy_methods,
         test_parallel_lanes_method,
         test_git_integration_methods,
+        test_git_commit_lane_changes,
+        test_git_create_restore_checkpoint,
+        test_git_list_checkpoints,
         test_spend_gate,
     ]
     

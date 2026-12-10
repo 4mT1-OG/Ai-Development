@@ -124,7 +124,7 @@ class OMPOrchestrator:
                  omp_binary: str = "omp",
                  conflict_ledger: Optional[Path] = None):
         self.base_dir = base_dir or Path('/home/amti/AiResearch')
-        self.omp_binary = omp_binary
+        self.omp_binary = os.environ.get("OMP_BINARY", omp_binary)
         self.conflict_ledger = conflict_ledger or Path(
             '/home/amti/AiResearch/TaskNotes/Messages/conflict_ledger.md'
         )
@@ -923,7 +923,7 @@ Files currently in lane:
                 if line.strip().startswith('- [ ]'):
                     criteria.append(line.strip()[5:].strip())
                 elif line.strip().startswith('- [x]'):
-                    criteria.append(line.strip()[5:].strip())
+                    criteria.append(line.strip()[6:].strip())
                 elif line.strip() == '' or line.startswith('#'):
                     if criteria:  # End of criteria section
                         break
@@ -964,15 +964,25 @@ Files currently in lane:
                 except Exception:
                     continue
             
-            # Check for function definitions
-            for func in func_matches:
-                if f"def {func}" not in all_source:
+            # Signature verification: "function X has signature def X(...)"
+            sig_match = re.search(r'has signature\s+(.+)', criterion)
+            if sig_match:
+                expected_sig = sig_match.group(1).strip()
+                sig_ok = False
+                for line in all_source.splitlines():
+                    if re.search(re.escape(expected_sig), line):
+                        sig_ok = True
+                        break
+                if not sig_ok:
                     return False
-            
-            # Check for class definitions
-            for cls in class_matches:
-                if f"class {cls}" not in all_source:
-                    return False
+            else:
+                # Fall back to name-only check
+                for func in func_matches:
+                    if f"def {func}" not in all_source:
+                        return False
+                for cls in class_matches:
+                    if f"class {cls}" not in all_source:
+                        return False
             
             return True
         
@@ -1054,7 +1064,7 @@ Files currently in lane:
             # Extract potential file paths from criterion
             import re
             # Look for paths like src/foo.py, tests/bar.py, etc.
-            path_matches = re.findall(r'([a-zA-Z0-9_\-./]+\.py)', criterion)
+            path_matches = re.findall(r'([a-zA-Z0-9_\-./]+\.\w+)', criterion)
             if path_matches:
                 for path_str in path_matches:
                     file_path = lane.lane_dir / path_str
@@ -1067,10 +1077,7 @@ Files currently in lane:
                 return len(files) > 0
             return False
         
-        # Default: basic file existence
-        if src_dir.exists():
-            files = list(src_dir.rglob('*.py'))
-            return len(files) > 0
+        # Default: unrecognized criterion cannot be verified
         return False
     def account_tokens(self, lane: Lane) -> Dict[str, Any]:
         """Account tokens and cost from all completed turns"""

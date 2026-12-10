@@ -207,8 +207,8 @@ def set_fields(task_id, status, assignees, next_agent):
             fh.close()
         task_registry.invalidate_cache()
     return fm_text if not DRY else None
-
 PLAN_FIELDS = ('id', 'title', 'assignees', 'next_agent', 'depends_on', 'criteria', 'status')
+
 
 def plan_problems(subtasks):
     if not subtasks:
@@ -745,13 +745,21 @@ for (raw_thread,) in threads:
                             fm_text
                         )
                         fm_text = re.sub(r'(?m)^dateModified:.*$', f'dateModified: {time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}', fm_text, count=1)
-                        task_path.write_text(f'---\n{fm_text}\n---\n{m.group(4)}')
+                        fh = open(task_path, 'r+')
+                        try:
+                            fcntl.flock(fh.fileno(), fcntl.LOCK_EX)
+                            fh.seek(0)
+                            fh.write(f'---\n{fm_text}\n---\n{m.group(4)}')
+                            fh.truncate()
+                        finally:
+                            fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+                            fh.close()
                         task_registry.invalidate_cache()
-                    
+
                     # Post SDD dispatch message to Pi with instructions
                     model = select_implementer_model(ready)
                     impl = _impl_for(ready)
-                    
+
                     post_message = f'''SDD DISPATCH: {title}
 
 Plan approved for subagent-driven development. First subtask: {sid}
@@ -770,8 +778,8 @@ Follow the subagent-driven-development process:
 4. Post /done with evidence
 
 {vec}STATE: [in-progress|{ts}|omp]'''
-                    
                     post(impl[0], 'task-' + task_id, post_message, 'high')
+
                 else:
                     # SDD prep failed, fall back to direct dispatch
                     print(f'  SDD prep failed: {sdd_result.get("error")}, falling back to direct dispatch')
@@ -785,7 +793,15 @@ Follow the subagent-driven-development process:
                         fm_text = re.sub(r'(?m)^assignees:[^\n]*\n(?:  - [^\n]*\n)*', 'assignees:\n' + ''.join(f'  - {a}\n' for a in impl), fm_text, count=1)
                         fm_text = re.sub(r'(?m)^next_agent:.*$', 'next_agent: omp', fm_text, count=1)
                         fm_text = re.sub(r'(?m)^dateModified:.*$', f'dateModified: {time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}', fm_text, count=1)
-                        task_path.write_text(f'---\n{fm_text}\n---\n{m.group(4)}')
+                        fh = open(task_path, 'r+')
+                        try:
+                            fcntl.flock(fh.fileno(), fcntl.LOCK_EX)
+                            fh.seek(0)
+                            fh.write(f'---\n{fm_text}\n---\n{m.group(4)}')
+                            fh.truncate()
+                        finally:
+                            fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+                            fh.close()
                         task_registry.invalidate_cache()
                     post(impl[0], 'task-' + task_id,
                          f'PLAN APPROVED: {title}\n\nAll required plan fields present. '
@@ -804,7 +820,15 @@ Follow the subagent-driven-development process:
                     fm_text = re.sub(r'(?m)^assignees:[^\n]*\n(?:  - [^\n]*\n)*', 'assignees:\n' + ''.join(f'  - {a}\n' for a in impl), fm_text, count=1)
                     fm_text = re.sub(r'(?m)^next_agent:.*$', 'next_agent: omp', fm_text, count=1)
                     fm_text = re.sub(r'(?m)^dateModified:.*$', f'dateModified: {time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}', fm_text, count=1)
-                    task_path.write_text(f'---\n{fm_text}\n---\n{m.group(4)}')
+                    fh = open(task_path, 'r+')
+                    try:
+                        fcntl.flock(fh.fileno(), fcntl.LOCK_EX)
+                        fh.seek(0)
+                        fh.write(f'---\n{fm_text}\n---\n{m.group(4)}')
+                        fh.truncate()
+                    finally:
+                        fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+                        fh.close()
                     task_registry.invalidate_cache()
                 post(impl[0], 'task-' + task_id,
                      f'PLAN APPROVED: {title}\n\nAll required plan fields present. '
@@ -871,7 +895,15 @@ Follow the subagent-driven-development process:
                 fm_text = re.sub(r'(?m)^status:.*$', 'status: done', fm_text, count=1)
                 fm_text = re.sub(r'(?m)^assignees:[^\n]*\n(?:  - [^\n]*\n)*', 'assignees:\n  - omp\n', fm_text, count=1)
                 fm_text = re.sub(r'(?m)^next_agent:.*$', 'next_agent: omp', fm_text, count=1)
-                path.write_text(f'---\n{fm_text}\n---\n{m.group(4)}')
+                fh = open(path, 'r+')
+                try:
+                    fcntl.flock(fh.fileno(), fcntl.LOCK_EX)
+                    fh.seek(0)
+                    fh.write(f'---\n{fm_text}\n---\n{m.group(4)}')
+                    fh.truncate()
+                finally:
+                    fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+                    fh.close()
                 task_registry.invalidate_cache()
             post('omp', 'task-' + task_id,
                  f'VERIFICATION PASSED & TASK COMPLETED: {title}\n\nAll subtasks done and /done evidence recorded. '
@@ -896,7 +928,15 @@ Follow the subagent-driven-development process:
                 fm_text = re.sub(r'(?m)^status:.*$', 'status: final-confirmation', fm_text, count=1)
                 fm_text = re.sub(r'(?m)^assignees:[^\n]*\n(?:  - [^\n]*\n)*', 'assignees:\n  - omp\n', fm_text, count=1)
                 fm_text = re.sub(r'(?m)^next_agent:.*$', 'next_agent: Operator', fm_text, count=1)
-                path.write_text(f'---\n{fm_text}\n---\n{m.group(4)}')
+                fh = open(path, 'r+')
+                try:
+                    fcntl.flock(fh.fileno(), fcntl.LOCK_EX)
+                    fh.seek(0)
+                    fh.write(f'---\n{fm_text}\n---\n{m.group(4)}')
+                    fh.truncate()
+                finally:
+                    fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+                    fh.close()
                 task_registry.invalidate_cache()
             post('Operator', 'task-' + task_id,
                  f'VERIFICATION PASSED: {title}\n\nAll subtasks done and /done evidence recorded. '
@@ -940,7 +980,15 @@ Follow the subagent-driven-development process:
             if m:
                 fm_text = m.group(2)
                 fm_text = re.sub(r'(?m)^status:.*$', 'status: done', fm_text, count=1)
-                path.write_text(f'---\n{fm_text}\n---\n{m.group(4)}')
+                fh = open(path, 'r+')
+                try:
+                    fcntl.flock(fh.fileno(), fcntl.LOCK_EX)
+                    fh.seek(0)
+                    fh.write(f'---\n{fm_text}\n---\n{m.group(4)}')
+                    fh.truncate()
+                finally:
+                    fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+                    fh.close()
                 task_registry.invalidate_cache()
             post('omp', 'task-' + task_id,
                  f'TASK COMPLETED: {title}\n\nOperator approved. Task moved to done.\n'

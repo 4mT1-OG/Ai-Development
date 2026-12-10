@@ -94,7 +94,7 @@ def get_task_frontmatter(task_id: str):
 
 def invalidate_cache():
     """Clear the cached task scan (call after writing task files)."""
-
+    _scan_tasks.cache_clear()
 
 def detect_duplicate_task_ids():
     """Scan all task files and return dict of duplicate task IDs and their file paths.
