@@ -1,0 +1,57 @@
+{
+  "cwd": "/home/amti/AiResearch",
+  "backend": "headless",
+  "runId": "run_mxh6kkgq_fbfc3e",
+  "attemptId": "attempt_mxh6kkgq_287b16",
+  "startedAt": "2026-12-10T06:33:09.530Z",
+  "input": {
+    "backend": "headless",
+    "workspace": "shared",
+    "worktreePolicy": "never",
+    "cwd": "/home/amti/AiResearch",
+    "runsDir": ".pi/workflow-subagents/workflow_mxh5e07j_4e6d83/task-7",
+    "correlationId": "workflow_mxh5e07j_4e6d83:task-7",
+    "sessionId": "pi-workflow.workflow_mxh5e07j_4e6d83.task-7",
+    "async": true,
+    "durableLaunchBarrier": {
+      "schema": "pi-subagent-durable-launch-barrier-v2",
+      "directory": "/home/amti/AiResearch/.pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-7/.launch-barrier-35511282641610a6-a7ef437d12ced280",
+      "readyPath": "/home/amti/AiResearch/.pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-7/.launch-barrier-35511282641610a6-a7ef437d12ced280/ready-v2.json",
+      "decisionPath": "/home/amti/AiResearch/.pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-7/.launch-barrier-35511282641610a6-a7ef437d12ced280/decision-v2.json",
+      "ackPath": "/home/amti/AiResearch/.pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-7/.launch-barrier-35511282641610a6-a7ef437d12ced280/ack-v2.json",
+      "challenge": "a41ae1ce4e578450f47993c72a23a24fcb3559c93fbc8f25dba517d5cb731104",
+      "decisionNonce": "725bcb957864b394e151ddb764c93317fdf3adcc1ba361cdcc1f842a052f8a2d",
+      "subjectSha256": "35511282641610a650efe9f9be90f3fc5451251fe43c9c60613c00c168e04043",
+      "directoryIdentity": {
+        "device": 65024,
+        "inode": 2898349,
+        "uid": 1000
+      },
+      "timeoutMs": 120000,
+      "pollIntervalMs": 10,
+      "identitySha256": "a196a45451b65b58b5b437a72c8694f258286066eab3bf6120fc3e2a9341890a"
+    },
+    "onComplete": "detach",
+    "asyncDependency": "needed-before-final",
+    "timeoutMs": 1800000,
+    "model": "radius/recursive/flint",
+    "tools": [
+      "workflow_artifact"
+    ],
+    "extensions": [
+      "/home/amti/AiResearch/.pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-7/workflow-artifact-extension.ts"
+    ],
+    "noExtensions": true,
+    "thinking": "medium",
+    "taskRef": {
+      "path": "task.md",
+      "bytes": 5337,
+      "sha256": "0f2e0f470bb2e31df569d3d6b6bdf7b6597dc3964f48702f6031576526d7ef54"
+    },
+    "systemPromptRef": {
+      "path": "system-prompt.md",
+      "bytes": 2140,
+      "sha256": "9704307777b184730408342829a281906ac4cffc52de9a15ab8e9c8d1e92c920"
+    }
+  }
+}

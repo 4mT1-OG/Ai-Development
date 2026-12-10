@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 2,
+  "runId": "run_mxh6kkgq_fbfc3e",
+  "attemptId": "attempt_mxh6kkgq_287b16",
+  "correlationId": "workflow_mxh5e07j_4e6d83:task-7",
+  "backend": "headless",
+  "status": "completed",
+  "failureKind": null,
+  "cwd": "/home/amti/AiResearch",
+  "startedAt": "2026-12-10T06:33:09.803Z",
+  "completedAt": "2026-12-10T06:38:33.903Z",
+  "durationMs": 324100,
+  "workspace": {
+    "mode": "shared",
+    "cwd": "/home/amti/AiResearch",
+    "worktreePath": null
+  },
+  "sandbox": {
+    "enabled": false
+  },
+  "exitCode": 0,
+  "signal": null,
+  "artifacts": [
+    {
+      "type": "stderr",
+      "path": ".pi/workflow-subagents/workflow_mxh5e07j_4e6d83/task-7/run_mxh6kkgq_fbfc3e/attempts/attempt_mxh6kkgq_287b16/stderr.log",
+      "bytes": 126
+    },
+    {
+      "type": "output",
+      "path": ".pi/workflow-subagents/workflow_mxh5e07j_4e6d83/task-7/run_mxh6kkgq_fbfc3e/attempts/attempt_mxh6kkgq_287b16/output.log",
+      "bytes": 2633
+    },
+    {
+      "type": "result",
+      "path": ".pi/workflow-subagents/workflow_mxh5e07j_4e6d83/task-7/run_mxh6kkgq_fbfc3e/attempts/attempt_mxh6kkgq_287b16/result.json"
+    }
+  ],
+  "metadata": {
+    "contextLengthExceeded": false,
+    "provider": "radius",
+    "model": "recursive/flint",
+    "usage": {
+      "input": 7623,
+      "output": 9621,
+      "cacheRead": 37376,
+      "cacheWrite": 0,
+      "reasoning": 10063,
+      "totalTokens": 54620,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    },
+    "stopReason": "stop",
+    "sessionId": "pi-workflow.workflow_mxh5e07j_4e6d83.task-7",
+    "session": {
+      "id": "pi-workflow.workflow_mxh5e07j_4e6d83.task-7",
+      "requested": true,
+      "disposition": "unavailable",
+      "reason": "session_store_error"
+    }
+  }
+}

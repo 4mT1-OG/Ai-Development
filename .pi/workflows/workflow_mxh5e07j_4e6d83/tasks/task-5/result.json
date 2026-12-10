@@ -1,0 +1,25 @@
+{
+  "schema": "workflow-task-result-v1",
+  "protocol": "workflow-output-sections-v1",
+  "status": "completed",
+  "artifacts": {
+    "control": "control.json",
+    "analysis": "analysis.md",
+    "refs": "refs.json",
+    "raw": "raw.md",
+    "result": "result.json"
+  },
+  "controlDigest": "partition: keep=0, weaken=0, drop=0, needsHuman=0, missingVerdicts=0, partialFailures=2, supportNotes=0, ledgerDigest=d9a5253c4d7aa6a1868a7266ce574b41eb72fa9dfa6adc3ceea23c8c0cf5a417",
+  "completedAt": "2026-12-10T06:33:07.960Z",
+  "exitCode": 0,
+  "outputValidation": {
+    "valid": true,
+    "issues": []
+  },
+  "rawIntegrity": {
+    "version": 1,
+    "owner": "947c16f96a5f1cb232b23e55fd7d214cb5567d5ca4313a08c919453123f89a10",
+    "bytes": 7036,
+    "sha256": "da5f39fa86ea608e32f952abfac181079265746cd4e37029290a4791bb942998"
+  }
+}

@@ -1,0 +1,1 @@
+/workflow run deep-review "Review the current uncommitted diff in this repository from multiple perspectives."

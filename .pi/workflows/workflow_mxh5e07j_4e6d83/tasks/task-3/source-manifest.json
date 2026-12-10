@@ -1,0 +1,34 @@
+{
+  "schema": "workflow-source-manifest-v1",
+  "runId": "workflow_mxh5e07j_4e6d83",
+  "taskId": "task-3",
+  "sources": [
+    {
+      "source": "triage",
+      "displayName": "triage.main",
+      "taskId": "task-1",
+      "specId": "triage.main",
+      "stageId": "triage",
+      "status": "interrupted",
+      "statusDetail": "interrupted",
+      "lastMessage": "pi-subagent run was cancelled",
+      "errorType": "model_failure",
+      "artifacts": {}
+    },
+    {
+      "source": "reviewers",
+      "displayName": "reviewers.item",
+      "taskId": "task-2",
+      "specId": "reviewers.item",
+      "stageId": "reviewers",
+      "status": "skipped",
+      "statusDetail": "skipped_after_dependency_failure",
+      "lastMessage": "skipped because dependency triage.main did not complete",
+      "errorType": "skipped",
+      "artifacts": {}
+    }
+  ],
+  "policy": {
+    "accessMode": "workflow-task"
+  }
+}

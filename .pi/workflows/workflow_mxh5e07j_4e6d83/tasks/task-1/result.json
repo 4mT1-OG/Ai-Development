@@ -1,0 +1,60 @@
+{
+  "status": "interrupted",
+  "failureKind": "cancelled",
+  "exitCode": 1,
+  "completedAt": "2026-12-10T06:22:20.561Z",
+  "startedAt": "2026-12-10T06:00:06.883Z",
+  "errorMessage": "pi-subagent run was cancelled",
+  "noFinalOutput": false,
+  "contextLengthExceeded": false,
+  "subagent": {
+    "runId": "run_mxh5e2fn_37ad5d",
+    "attemptId": "attempt_mxh5e2fn_301cd2",
+    "backend": "headless",
+    "failureKind": "cancelled",
+    "resultPath": ".pi/workflow-subagents/workflow_mxh5e07j_4e6d83/task-1/run_mxh5e2fn_37ad5d/attempts/attempt_mxh5e2fn_301cd2/result.json",
+    "artifactCwd": "/home/amti/AiResearch/.pi/workflows/workflow_mxh5e07j_4e6d83/worktrees/task-1",
+    "metadata": {
+      "contextLengthExceeded": false,
+      "outputPartial": true,
+      "provider": "radius",
+      "model": "recursive/flint",
+      "usage": {
+        "input": 99973,
+        "output": 29763,
+        "cacheRead": 3763200,
+        "cacheWrite": 0,
+        "reasoning": 23782,
+        "totalTokens": 3892936,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0,
+          "totalFromProvider": false
+        }
+      },
+      "stopReason": "toolUse",
+      "sessionId": "pi-workflow.workflow_mxh5e07j_4e6d83.task-1",
+      "session": {
+        "id": "pi-workflow.workflow_mxh5e07j_4e6d83.task-1",
+        "requested": true,
+        "disposition": "unavailable",
+        "reason": "session_store_error"
+      }
+    },
+    "toolsConfigured": [
+      "read",
+      "grep",
+      "find",
+      "ls",
+      "codemode",
+      "tool_search",
+      "mcp__*",
+      "list_mcp_resources",
+      "list_mcp_resource_templates",
+      "read_mcp_resource"
+    ]
+  }
+}

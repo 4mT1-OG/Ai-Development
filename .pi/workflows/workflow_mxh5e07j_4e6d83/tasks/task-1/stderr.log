@@ -1,0 +1,26 @@
+Warning: No project session found with id 'pi-workflow.workflow_mxh5e07j_4e6d83.task-1'; creating a new session with that id.
+
+<--- Last few GCs --->
+
+[452872:0x1a007000]  1315847 ms: Mark-Compact (reduce) 4096.6 (4133.2) -> 4095.2 (4129.9) MB, pooled: 0 MB, 237.28 / 0.00 ms  (+ 12.5 ms in 0 steps since start of marking, biggest step 0.0 ms, walltime since start of marking 258 ms) (average mu = 0.327, c
+
+<--- JS stacktrace --->
+
+FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 0xe48c12 node::OOMErrorHandler(char const*, v8::OOMDetails const&) [pi]
+ 2: 0x1249780 v8::Utils::ReportOOMFailure(v8::internal::Isolate*, char const*, v8::OOMDetails const&) [pi]
+ 3: 0x1249a57 v8::internal::V8::FatalProcessOutOfMemory(v8::internal::Isolate*, char const*, v8::OOMDetails const&) [pi]
+ 4: 0x1478965  [pi]
+ 5: 0x14921f9 v8::internal::Heap::CollectGarbage(v8::internal::AllocationSpace, v8::internal::GarbageCollectionReason, v8::GCCallbackFlags) [pi]
+ 6: 0x14668f8 v8::internal::HeapAllocator::AllocateRawWithLightRetrySlowPath(int, v8::internal::AllocationType, v8::internal::AllocationOrigin, v8::internal::AllocationAlignment) [pi]
+ 7: 0x1467825 v8::internal::HeapAllocator::AllocateRawWithRetryOrFailSlowPath(int, v8::internal::AllocationType, v8::internal::AllocationOrigin, v8::internal::AllocationAlignment) [pi]
+ 8: 0x143fb4e v8::internal::Factory::AllocateRaw(int, v8::internal::AllocationType, v8::internal::AllocationAlignment) [pi]
+ 9: 0x142e984 v8::internal::FactoryBase<v8::internal::Factory>::AllocateRawWithImmortalMap(int, v8::internal::AllocationType, v8::internal::Tagged<v8::internal::Map>, v8::internal::AllocationAlignment) [pi]
+10: 0x14308df v8::internal::FactoryBase<v8::internal::Factory>::NewRawTwoByteString(int, v8::internal::AllocationType) [pi]
+11: 0x1455377 v8::internal::Factory::NewStringFromTwoByte(v8::base::Vector<unsigned short const>, v8::internal::AllocationType) [pi]
+12: 0x15bd1b6 v8::internal::JsonStringifier::Stringify(v8::internal::Handle<v8::internal::Object>, v8::internal::Handle<v8::internal::Object>, v8::internal::Handle<v8::internal::Object>) [pi]
+13: 0x15bd2a4 v8::internal::JsonStringify(v8::internal::Isolate*, v8::internal::Handle<v8::internal::Object>, v8::internal::Handle<v8::internal::Object>, v8::internal::Handle<v8::internal::Object>) [pi]
+14: 0x12c7942 v8::internal::Builtin_JsonStringify(int, unsigned long*, v8::internal::Isolate*) [pi]
+15: 0x1e02a36  [pi]

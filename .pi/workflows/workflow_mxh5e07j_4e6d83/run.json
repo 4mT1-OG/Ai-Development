@@ -1,0 +1,1031 @@
+{
+  "schemaVersion": 1,
+  "runId": "workflow_mxh5e07j_4e6d83",
+  "name": "deep-review",
+  "description": "Planner-gated deep review workflow: cheap triage selects review lenses, reviewers produce findings, deterministic dedup collapses duplicates, devil's advocate challenges findings, deterministic partition applies verdicts, bounded packet isolation feeds narrative synthesis, and the final renderer writes the full-ledger evidence-backed report.",
+  "type": "artifact-graph",
+  "artifactGraph": {
+    "enabled": true
+  },
+  "status": "running",
+  "taskSummary": {
+    "total": 8,
+    "pending": 1,
+    "running": 1,
+    "blocked": 0,
+    "completed": 4,
+    "failed": 0,
+    "skipped": 1,
+    "interrupted": 1
+  },
+  "cwd": "/home/amti/AiResearch",
+  "backend": {
+    "type": "local-pi",
+    "mode": "headless"
+  },
+  "nativeHost": {
+    "version": 1,
+    "cwd": "/home/amti/AiResearch",
+    "agentDir": "/home/amti/.pi-bolt/agent",
+    "projectTrusted": false
+  },
+  "createdAt": "2026-12-10T06:00:03.727Z",
+  "updatedAt": "2026-12-10T06:33:32.849Z",
+  "specPath": "/home/amti/.pi-bolt/agent/git/github.com/AgwaB/pi-workflow/workflows/deep-review/spec.json",
+  "tasks": [
+    {
+      "taskId": "task-1",
+      "specId": "triage.main",
+      "displayName": "triage.main",
+      "agent": "scout",
+      "agentDescription": "Read-only codebase explorer for repo maps and context.",
+      "agentFile": "/home/amti/.pi-bolt/agent/git/github.com/AgwaB/pi-workflow/agents/scout.md",
+      "roles": [],
+      "status": "interrupted",
+      "statusDetail": "interrupted",
+      "runtime": {
+        "model": "radius/recursive/flint",
+        "thinking": "medium",
+        "thinkingResolution": {
+          "requested": "medium",
+          "resolved": "medium"
+        },
+        "approvalMode": "non-interactive",
+        "maxRuntimeMs": 1800000
+      },
+      "tools": [
+        "read",
+        "grep",
+        "find",
+        "ls",
+        "codemode",
+        "tool_search",
+        "mcp__*",
+        "list_mcp_resources",
+        "list_mcp_resource_templates",
+        "read_mcp_resource"
+      ],
+      "cwd": "/home/amti/AiResearch/.pi/workflows/workflow_mxh5e07j_4e6d83/worktrees/task-1",
+      "worktree": {
+        "enabled": true,
+        "path": "/home/amti/AiResearch/.pi/workflows/workflow_mxh5e07j_4e6d83/worktrees/task-1",
+        "branch": "pi-workflow/workflow_mxh5e07j_4e6d83-task-1",
+        "baseCwd": "/home/amti/AiResearch",
+        "warning": null,
+        "snapshot": {
+          "createdAt": "2026-12-10T06:00:03.842Z",
+          "sourceGitRoot": "/home/amti/AiResearch",
+          "baseHead": "0bbe0c7f28815d0bb84a3435442c7904dbab4c2a",
+          "dirty": false,
+          "trackedPatch": null,
+          "trackedPatchSha256": null,
+          "trackedFileCount": 0,
+          "untrackedFileCount": 0,
+          "untrackedFiles": [],
+          "untrackedFileSha256": {},
+          "ignoredExcluded": true
+        }
+      },
+      "backendTaskId": "run_mxh5e2fn_37ad5d",
+      "kind": "single",
+      "stageId": "triage",
+      "dependsOn": [],
+      "artifactGraph": {
+        "enabled": true,
+        "output": {
+          "analysisRequired": true,
+          "refsRequired": true,
+          "controlSchema": "./schemas/deep-review-triage-control.schema.json",
+          "controlSchemaPath": "/home/amti/AiResearch/.pi/workflows/workflow_mxh5e07j_4e6d83/bundle/schemas/deep-review-triage-control.schema.json",
+          "maxDigestChars": 1200
+        },
+        "requiredReads": [],
+        "artifactAccess": "none"
+      },
+      "files": {
+        "systemPrompt": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-1/system-prompt.md",
+        "taskPrompt": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-1/task.md",
+        "output": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-1/output.log",
+        "stderr": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-1/stderr.log",
+        "result": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-1/result.json"
+      },
+      "launchBootstrap": {
+        "version": 1,
+        "records": [
+          {
+            "schema": "pi-workflow-launch-bootstrap-provenance-v2",
+            "workflow": {
+              "type": "artifact-graph",
+              "specPathSha256": "aaf9850ef5fc9b8a04f6b791fa2f4d19a6e5c7274845a02a02f4fa0998fd71f5"
+            },
+            "runId": "workflow_mxh5e07j_4e6d83",
+            "task": {
+              "taskId": "task-1",
+              "specId": "triage.main"
+            },
+            "attempt": {
+              "key": "launch-retry:0;output-retry:0;resume:0;session:pi-workflow.workflow_mxh5e07j_4e6d83.task-1",
+              "launchRetry": 0,
+              "outputRetry": 0,
+              "resume": 0
+            },
+            "sessionId": "pi-workflow.workflow_mxh5e07j_4e6d83.task-1",
+            "backend": {
+              "id": "pi-subagent/headless",
+              "type": "local-pi",
+              "mode": "headless"
+            },
+            "prompt": {
+              "sha256": "f919599e3e8799713b7fa07b83c85e9837be9d1861a015bd97e60268086d8f30",
+              "bytes": 2910
+            },
+            "effectiveLaunch": {
+              "noExtensions": true,
+              "extensions": [
+                {
+                  "pathSha256": "ec85eb5d55d44b2a5a325977269938723fa30fded8627f8b9e563a012deca1ff",
+                  "generated": {
+                    "kind": "native-host",
+                    "wrapperSha256": "2b5e3f3776b8b2033a9a4dc2e88d656b2af7c020e42fdab1d6430d21329d5ed2",
+                    "configSha256": "b4677c51f7081ef8d6a08177591a42a04ee18fb07bd7d03f2f2e50b98f9699af"
+                  }
+                }
+              ],
+              "captureToolCalls": false
+            },
+            "effectivePolicy": {
+              "tools": [
+                "read",
+                "grep",
+                "find",
+                "ls",
+                "codemode",
+                "tool_search",
+                "mcp__*",
+                "list_mcp_resources",
+                "list_mcp_resource_templates",
+                "read_mcp_resource"
+              ],
+              "toolProvidersSha256": "df8659e258cca5b2e61f5186e357eb55c9223be3d9fc0f0e5c3930dfc9dd3144",
+              "model": "radius/recursive/flint",
+              "thinking": "medium",
+              "approvalMode": "non-interactive",
+              "maxRuntimeMs": 1800000,
+              "cwdSha256": "213290480cb11ebc18ef83f6ac64002b925da8856e1628d3b70d94ce8c928b34",
+              "stateRootSha256": "7c3959ff75e7dc15008b551d09e7a0d2dc8a1aefbb7d3d0e559f49d60be0c44d",
+              "worktree": {
+                "enabled": true,
+                "pathSha256": "213290480cb11ebc18ef83f6ac64002b925da8856e1628d3b70d94ce8c928b34",
+                "branchSha256": "506b8ae1a21fdf40770777dae2126a579e9a6e3b4f9bbe4ef76bc31552adeffe",
+                "baseCwdSha256": "a281a8ca24c3147d11c371002a9e554c1651e29be548b25872a34dc924887e1a"
+              }
+            },
+            "sourceDependencies": {
+              "contextDependsOn": [],
+              "requiredReads": [],
+              "artifactAccess": "none"
+            },
+            "resourcePolicy": {
+              "version": 1,
+              "skillDiscovery": "ambient",
+              "contextFiles": "disabled"
+            },
+            "identitySha256": "ab48774918ee6e0d06347d41170f0e163c101e800bf2c8e7c22ec54fa4aff411"
+          }
+        ]
+      },
+      "launchAuthority": {
+        "version": 1,
+        "records": [
+          {
+            "grant": {
+              "schema": "pi-workflow-launch-authority-v1",
+              "issuer": "pi-workflow-engine",
+              "operation": "launch-task",
+              "runId": "workflow_mxh5e07j_4e6d83",
+              "task": {
+                "taskId": "task-1",
+                "specId": "triage.main"
+              },
+              "attemptKey": "launch-retry:0;output-retry:0;resume:0;session:pi-workflow.workflow_mxh5e07j_4e6d83.task-1",
+              "backendId": "pi-subagent/headless",
+              "launchBootstrapSha256": "ab48774918ee6e0d06347d41170f0e163c101e800bf2c8e7c22ec54fa4aff411",
+              "identitySha256": "bb2f0adb89f9c4d1b23e58c57da64919e6e7c7f7dc65d4978469f367c19ce4be"
+            },
+            "state": {
+              "phase": "consumed",
+              "backendRunId": "run_mxh5e2fn_37ad5d",
+              "backendAttemptId": "attempt_mxh5e2fn_301cd2"
+            }
+          }
+        ]
+      },
+      "startedAt": "2026-12-10T06:00:05.718Z",
+      "lastMessage": "pi-subagent run was cancelled",
+      "durableLaunchBarrier": {
+        "version": 2,
+        "records": [
+          {
+            "attemptKey": "launch-retry:0;output-retry:0;resume:0;session:pi-workflow.workflow_mxh5e07j_4e6d83.task-1",
+            "launchAuthoritySha256": "bb2f0adb89f9c4d1b23e58c57da64919e6e7c7f7dc65d4978469f367c19ce4be",
+            "descriptor": {
+              "schema": "pi-subagent-durable-launch-barrier-v2",
+              "directory": "/home/amti/AiResearch/.pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-1/.launch-barrier-bb2f0adb89f9c4d1-e17df14c815b355c",
+              "readyPath": "/home/amti/AiResearch/.pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-1/.launch-barrier-bb2f0adb89f9c4d1-e17df14c815b355c/ready-v2.json",
+              "decisionPath": "/home/amti/AiResearch/.pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-1/.launch-barrier-bb2f0adb89f9c4d1-e17df14c815b355c/decision-v2.json",
+              "ackPath": "/home/amti/AiResearch/.pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-1/.launch-barrier-bb2f0adb89f9c4d1-e17df14c815b355c/ack-v2.json",
+              "challenge": "4a479d279932c252116e77f6a43ab240ffdc5a3e7bc99e96b398ac1e395e0b69",
+              "decisionNonce": "ed712bbee7f2868de1a9f7186144f354a48b1f10e004ced9c504661781dac63c",
+              "subjectSha256": "bb2f0adb89f9c4d1b23e58c57da64919e6e7c7f7dc65d4978469f367c19ce4be",
+              "directoryIdentity": {
+                "device": 65024,
+                "inode": 2896490,
+                "uid": 1000
+              },
+              "timeoutMs": 120000,
+              "pollIntervalMs": 10,
+              "identitySha256": "f9553d385c05210a4640021da3882b626d515c42b8fadd0c89e4f430c1d8dd14"
+            },
+            "phase": "acknowledged",
+            "readySha256": "cdc1897b6bc90deb47dde224bccdafba5df80459785788a8e754c1b83e5b2c2e",
+            "launchPayloadSha256": "2e13a91e436ad0fa5e9c5f5491a7725d79d080f5031870828b8516ea83f95e49",
+            "executionPlanSha256": "275a146be5c57629c86606c9e727b13cfd3c2eb65978f47a4e2b06ca1d88197d",
+            "backendRunId": "run_mxh5e2fn_37ad5d",
+            "backendAttemptId": "attempt_mxh5e2fn_301cd2",
+            "releasePayloadSha256": "bb9f0aa076d28c8791d61f899913ba59107ffdf69dd09e1c42b9a3eed5bcaad0",
+            "decisionSha256": "173b50387d542bc7f0644525739cb8fe0f2aab0adc53f73e136787842e079ea2",
+            "releaseWinner": true,
+            "ackSha256": "7417eccef779fa4b55f9d29fabd6c6deece55c3cf770b05c5fca7f200b994822"
+          }
+        ]
+      },
+      "timing": {
+        "source": "pi-workflow",
+        "capturedAt": "2026-12-10T06:33:07.895Z",
+        "launchQueuedAt": "2026-12-10T06:00:05.731Z",
+        "launchStartedAt": "2026-12-10T06:00:05.732Z",
+        "launchCompletedAt": "2026-12-10T06:00:06.626Z",
+        "launchWaitMs": 1,
+        "launchDurationMs": 894,
+        "launchSlotReleaseDelayMs": 3000,
+        "maxConcurrentLaunches": 6,
+        "refreshReconcileMs": 2,
+        "refreshStatusPollMs": 2,
+        "terminalOutputCopyMs": 0,
+        "terminalStderrCopyMs": 0,
+        "terminalOutputBytes": 68,
+        "terminalStderrBytes": 2488,
+        "executionStartedAt": "2026-12-10T06:00:06.883Z",
+        "executionCompletedAt": "2026-12-10T06:22:20.561Z",
+        "executionMs": 1333678,
+        "totalMs": 1334843,
+        "aggregate": {
+          "attempts": 1,
+          "launchWaitMs": 1,
+          "launchDurationMs": 894,
+          "executionMs": 1333678,
+          "totalMs": 1334843
+        },
+        "attempts": [
+          {
+            "source": "pi-subagent",
+            "capturedAt": "2026-12-10T06:33:07.895Z",
+            "backendRunId": "run_mxh5e2fn_37ad5d",
+            "backendAttemptId": "attempt_mxh5e2fn_301cd2",
+            "launchQueuedAt": "2026-12-10T06:00:05.731Z",
+            "launchStartedAt": "2026-12-10T06:00:05.732Z",
+            "launchCompletedAt": "2026-12-10T06:00:06.626Z",
+            "launchWaitMs": 1,
+            "launchDurationMs": 894,
+            "executionStartedAt": "2026-12-10T06:00:06.883Z",
+            "executionCompletedAt": "2026-12-10T06:22:20.561Z",
+            "executionMs": 1333678,
+            "totalMs": 1334843
+          }
+        ]
+      },
+      "pid": 452852,
+      "usage": {
+        "source": "pi-subagent",
+        "capturedAt": "2026-12-10T06:33:07.895Z",
+        "provider": "radius",
+        "model": "recursive/flint",
+        "thinking": "medium",
+        "inputTokens": 99973,
+        "outputTokens": 29763,
+        "totalTokens": 3892936,
+        "cacheCreationInputTokens": 0,
+        "cacheReadInputTokens": 3763200,
+        "reasoningTokens": 23782,
+        "costUsd": 0,
+        "aggregate": {
+          "attempts": 1,
+          "inputTokens": 99973,
+          "outputTokens": 29763,
+          "totalTokens": 3892936,
+          "cacheCreationInputTokens": 0,
+          "cacheReadInputTokens": 3763200,
+          "reasoningTokens": 23782,
+          "costUsd": 0
+        },
+        "attempts": [
+          {
+            "source": "subagent-result-metadata",
+            "capturedAt": "2026-12-10T06:33:07.895Z",
+            "backendRunId": "run_mxh5e2fn_37ad5d",
+            "backendAttemptId": "attempt_mxh5e2fn_301cd2",
+            "provider": "radius",
+            "model": "recursive/flint",
+            "thinking": "medium",
+            "raw": {
+              "input": 99973,
+              "output": 29763,
+              "cacheRead": 3763200,
+              "cacheWrite": 0,
+              "reasoning": 23782,
+              "totalTokens": 3892936,
+              "cost": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "total": 0,
+                "totalFromProvider": false
+              }
+            },
+            "inputTokens": 99973,
+            "outputTokens": 29763,
+            "totalTokens": 3892936,
+            "cacheCreationInputTokens": 0,
+            "cacheReadInputTokens": 3763200,
+            "reasoningTokens": 23782,
+            "costUsd": 0
+          }
+        ]
+      },
+      "completedAt": "2026-12-10T06:22:20.561Z",
+      "exitCode": 1
+    },
+    {
+      "taskId": "task-2",
+      "specId": "reviewers.item",
+      "displayName": "reviewers.item",
+      "agent": "scout",
+      "agentDescription": "Read-only codebase explorer for repo maps and context.",
+      "agentFile": "/home/amti/.pi-bolt/agent/git/github.com/AgwaB/pi-workflow/agents/scout.md",
+      "roles": [],
+      "status": "skipped",
+      "statusDetail": "skipped_after_dependency_failure",
+      "runtime": {
+        "model": "radius/recursive/flint",
+        "thinking": "medium",
+        "thinkingResolution": {
+          "requested": "medium",
+          "resolved": "medium"
+        },
+        "approvalMode": "non-interactive",
+        "maxRuntimeMs": 1800000
+      },
+      "tools": [
+        "read",
+        "grep",
+        "find",
+        "ls",
+        "codemode",
+        "tool_search",
+        "mcp__*",
+        "list_mcp_resources",
+        "list_mcp_resource_templates",
+        "read_mcp_resource"
+      ],
+      "cwd": "/home/amti/AiResearch",
+      "worktree": {
+        "enabled": false,
+        "path": null,
+        "branch": null,
+        "baseCwd": null,
+        "warning": null
+      },
+      "backendTaskId": "task-2",
+      "kind": "foreach",
+      "stageId": "reviewers",
+      "dependsOn": [
+        "triage.main"
+      ],
+      "artifactGraph": {
+        "enabled": true,
+        "output": {
+          "analysisRequired": true,
+          "refsRequired": true,
+          "controlSchema": "./schemas/deep-review-reviewers-control.schema.json",
+          "controlSchemaPath": "/home/amti/AiResearch/.pi/workflows/workflow_mxh5e07j_4e6d83/bundle/schemas/deep-review-reviewers-control.schema.json",
+          "maxDigestChars": 1200
+        },
+        "requiredReads": [],
+        "artifactAccess": "none"
+      },
+      "files": {
+        "systemPrompt": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-2/system-prompt.md",
+        "taskPrompt": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-2/task.md",
+        "output": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-2/output.log",
+        "stderr": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-2/stderr.log",
+        "result": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-2/result.json"
+      },
+      "completedAt": "2026-12-10T06:33:07.903Z",
+      "lastMessage": "skipped because dependency triage.main did not complete"
+    },
+    {
+      "taskId": "task-3",
+      "specId": "dedup-findings.main",
+      "displayName": "dedup-findings.main",
+      "agent": "support",
+      "agentDescription": "Workflow-local support helper",
+      "agentFile": ".pi/workflows/workflow_mxh5e07j_4e6d83/bundle/helpers/finding-pipeline.mjs",
+      "roles": [],
+      "status": "completed",
+      "statusDetail": "support_completed",
+      "runtime": {
+        "approvalMode": "non-interactive"
+      },
+      "cwd": "/home/amti/AiResearch",
+      "worktree": {
+        "enabled": false,
+        "path": null,
+        "branch": null,
+        "baseCwd": null,
+        "warning": null
+      },
+      "backendTaskId": "task-3",
+      "kind": "support",
+      "stageId": "dedup-findings",
+      "dependsOn": [
+        "triage.main",
+        "reviewers.item"
+      ],
+      "artifactGraph": {
+        "enabled": true,
+        "output": {
+          "analysisRequired": true,
+          "refsRequired": true,
+          "controlSchema": "./schemas/deep-review-dedup-control.schema.json",
+          "controlSchemaPath": "/home/amti/AiResearch/.pi/workflows/workflow_mxh5e07j_4e6d83/bundle/schemas/deep-review-dedup-control.schema.json",
+          "maxDigestChars": 1200
+        },
+        "requiredReads": [],
+        "artifactAccess": "enabled",
+        "inputPolicy": {
+          "invalidateOnDependencyResume": true
+        }
+      },
+      "files": {
+        "systemPrompt": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-3/system-prompt.md",
+        "taskPrompt": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-3/task.md",
+        "output": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-3/output.log",
+        "stderr": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-3/stderr.log",
+        "result": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-3/result.json"
+      },
+      "startedAt": "2026-12-10T06:33:07.915Z",
+      "rawArtifactIntegrity": {
+        "version": 1,
+        "owner": "0429d3d17e08a74e643eb1d07c741fdad88810c3299342291c544fd31fa5b886",
+        "bytes": 2804,
+        "sha256": "5b4384ea06d5f7d4111bd8da28489f28cc8576e76ae4a49c263334699901e7f4"
+      },
+      "completedAt": "2026-12-10T06:33:07.935Z",
+      "exitCode": 0,
+      "lastMessage": "support completed"
+    },
+    {
+      "taskId": "task-4",
+      "specId": "devil-advocate.item",
+      "displayName": "devil-advocate.item",
+      "agent": "scout",
+      "agentDescription": "Read-only codebase explorer for repo maps and context.",
+      "agentFile": "/home/amti/.pi-bolt/agent/git/github.com/AgwaB/pi-workflow/agents/scout.md",
+      "roles": [],
+      "status": "completed",
+      "statusDetail": "foreach_empty",
+      "runtime": {
+        "model": "radius/recursive/flint",
+        "thinking": "medium",
+        "thinkingResolution": {
+          "requested": "medium",
+          "resolved": "medium"
+        },
+        "approvalMode": "non-interactive",
+        "maxRuntimeMs": 1800000
+      },
+      "tools": [
+        "read",
+        "grep",
+        "find",
+        "ls",
+        "codemode",
+        "tool_search",
+        "mcp__*",
+        "list_mcp_resources",
+        "list_mcp_resource_templates",
+        "read_mcp_resource"
+      ],
+      "cwd": "/home/amti/AiResearch",
+      "worktree": {
+        "enabled": false,
+        "path": null,
+        "branch": null,
+        "baseCwd": null,
+        "warning": null
+      },
+      "backendTaskId": "task-4",
+      "kind": "foreach",
+      "stageId": "devil-advocate",
+      "dependsOn": [
+        "dedup-findings.main"
+      ],
+      "artifactGraph": {
+        "enabled": true,
+        "output": {
+          "analysisRequired": true,
+          "refsRequired": true,
+          "controlSchema": "./schemas/deep-review-devil-advocate-control.schema.json",
+          "controlSchemaPath": "/home/amti/AiResearch/.pi/workflows/workflow_mxh5e07j_4e6d83/bundle/schemas/deep-review-devil-advocate-control.schema.json",
+          "maxDigestChars": 1200
+        },
+        "requiredReads": [],
+        "artifactAccess": "none"
+      },
+      "files": {
+        "systemPrompt": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-4/system-prompt.md",
+        "taskPrompt": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-4/task.md",
+        "output": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-4/output.log",
+        "stderr": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-4/stderr.log",
+        "result": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-4/result.json"
+      },
+      "dispatchMap": {
+        "version": 1,
+        "generation": 0,
+        "sourceTaskId": "task-3",
+        "entries": [],
+        "digest": "dfdae5a5f63665560ac26c1a3758dac74221b5d25aada4db17ce9e6ad17f2174"
+      },
+      "completedAt": "2026-12-10T06:33:07.943Z",
+      "lastMessage": "foreach produced 0 item(s)"
+    },
+    {
+      "taskId": "task-5",
+      "specId": "partition-verdicts.main",
+      "displayName": "partition-verdicts.main",
+      "agent": "support",
+      "agentDescription": "Workflow-local support helper",
+      "agentFile": ".pi/workflows/workflow_mxh5e07j_4e6d83/bundle/helpers/finding-pipeline.mjs",
+      "roles": [],
+      "status": "completed",
+      "statusDetail": "support_completed",
+      "runtime": {
+        "approvalMode": "non-interactive"
+      },
+      "cwd": "/home/amti/AiResearch",
+      "worktree": {
+        "enabled": false,
+        "path": null,
+        "branch": null,
+        "baseCwd": null,
+        "warning": null
+      },
+      "backendTaskId": "task-5",
+      "kind": "support",
+      "stageId": "partition-verdicts",
+      "dependsOn": [
+        "dedup-findings.main",
+        "devil-advocate.item"
+      ],
+      "artifactGraph": {
+        "enabled": true,
+        "output": {
+          "analysisRequired": true,
+          "refsRequired": true,
+          "controlSchema": "./schemas/deep-review-partition-control.schema.json",
+          "controlSchemaPath": "/home/amti/AiResearch/.pi/workflows/workflow_mxh5e07j_4e6d83/bundle/schemas/deep-review-partition-control.schema.json",
+          "maxDigestChars": 1200
+        },
+        "requiredReads": [],
+        "artifactAccess": "enabled",
+        "inputPolicy": {
+          "invalidateOnDependencyResume": true
+        }
+      },
+      "files": {
+        "systemPrompt": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-5/system-prompt.md",
+        "taskPrompt": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-5/task.md",
+        "output": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-5/output.log",
+        "stderr": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-5/stderr.log",
+        "result": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-5/result.json"
+      },
+      "startedAt": "2026-12-10T06:33:07.952Z",
+      "rawArtifactIntegrity": {
+        "version": 1,
+        "owner": "947c16f96a5f1cb232b23e55fd7d214cb5567d5ca4313a08c919453123f89a10",
+        "bytes": 7036,
+        "sha256": "da5f39fa86ea608e32f952abfac181079265746cd4e37029290a4791bb942998"
+      },
+      "completedAt": "2026-12-10T06:33:07.970Z",
+      "exitCode": 0,
+      "lastMessage": "support completed"
+    },
+    {
+      "taskId": "task-6",
+      "specId": "report-packet.main",
+      "displayName": "report-packet.main",
+      "agent": "support",
+      "agentDescription": "Workflow-local support helper",
+      "agentFile": ".pi/workflows/workflow_mxh5e07j_4e6d83/bundle/helpers/finding-pipeline.mjs",
+      "roles": [],
+      "status": "completed",
+      "statusDetail": "support_completed",
+      "runtime": {
+        "approvalMode": "non-interactive"
+      },
+      "cwd": "/home/amti/AiResearch",
+      "worktree": {
+        "enabled": false,
+        "path": null,
+        "branch": null,
+        "baseCwd": null,
+        "warning": null
+      },
+      "backendTaskId": "task-6",
+      "kind": "support",
+      "stageId": "report-packet",
+      "dependsOn": [
+        "partition-verdicts.main"
+      ],
+      "artifactGraph": {
+        "enabled": true,
+        "output": {
+          "analysisRequired": true,
+          "refsRequired": true,
+          "controlSchema": "./schemas/deep-review-report-packet-control.schema.json",
+          "controlSchemaPath": "/home/amti/AiResearch/.pi/workflows/workflow_mxh5e07j_4e6d83/bundle/schemas/deep-review-report-packet-control.schema.json",
+          "maxDigestChars": 1200
+        },
+        "requiredReads": [],
+        "artifactAccess": "enabled"
+      },
+      "files": {
+        "systemPrompt": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-6/system-prompt.md",
+        "taskPrompt": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-6/task.md",
+        "output": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-6/output.log",
+        "stderr": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-6/stderr.log",
+        "result": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-6/result.json"
+      },
+      "startedAt": "2026-12-10T06:33:07.978Z",
+      "rawArtifactIntegrity": {
+        "version": 1,
+        "owner": "55e2046d60d7be070ec25c3f8d3dfd1aef20b5b49f4e9f64495c9c0af981aef2",
+        "bytes": 1410,
+        "sha256": "6d099212f3cd12a83b88635ff0cb5e22e5a4ed39c015ab8ae33e2b9797f3d255"
+      },
+      "completedAt": "2026-12-10T06:33:07.987Z",
+      "exitCode": 0,
+      "lastMessage": "support completed"
+    },
+    {
+      "taskId": "task-7",
+      "specId": "report.main",
+      "displayName": "report.main",
+      "agent": "scout",
+      "agentDescription": "Read-only codebase explorer for repo maps and context.",
+      "agentFile": "/home/amti/.pi-bolt/agent/git/github.com/AgwaB/pi-workflow/agents/scout.md",
+      "roles": [],
+      "status": "running",
+      "statusDetail": "running",
+      "runtime": {
+        "model": "radius/recursive/flint",
+        "thinking": "medium",
+        "thinkingResolution": {
+          "requested": "medium",
+          "resolved": "medium"
+        },
+        "approvalMode": "non-interactive",
+        "maxRuntimeMs": 1800000
+      },
+      "tools": [],
+      "cwd": "/home/amti/AiResearch",
+      "worktree": {
+        "enabled": false,
+        "path": null,
+        "branch": null,
+        "baseCwd": null,
+        "warning": null
+      },
+      "backendTaskId": "run_mxh6kkgq_fbfc3e",
+      "kind": "reduce",
+      "stageId": "report",
+      "dependsOn": [
+        "report-packet.main"
+      ],
+      "artifactGraph": {
+        "enabled": true,
+        "output": {
+          "analysisRequired": true,
+          "refsRequired": true,
+          "controlSchema": "./schemas/deep-review-report-control.schema.json",
+          "controlSchemaPath": "/home/amti/AiResearch/.pi/workflows/workflow_mxh5e07j_4e6d83/bundle/schemas/deep-review-report-control.schema.json",
+          "maxDigestChars": 1200
+        },
+        "requiredReads": [
+          {
+            "source": "report-packet",
+            "artifact": "control",
+            "path": "$",
+            "maxChars": 15000,
+            "count": 1
+          }
+        ],
+        "requiredReadPolicy": [
+          {
+            "source": "report-packet",
+            "artifact": "control",
+            "path": "$",
+            "maxChars": 15000,
+            "mustNotTruncate": true
+          }
+        ],
+        "artifactAccess": "enabled"
+      },
+      "files": {
+        "systemPrompt": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-7/system-prompt.md",
+        "taskPrompt": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-7/task.md",
+        "output": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-7/output.log",
+        "stderr": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-7/stderr.log",
+        "result": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-7/result.json"
+      },
+      "launchBootstrap": {
+        "version": 1,
+        "records": [
+          {
+            "schema": "pi-workflow-launch-bootstrap-provenance-v2",
+            "workflow": {
+              "type": "artifact-graph",
+              "specPathSha256": "aaf9850ef5fc9b8a04f6b791fa2f4d19a6e5c7274845a02a02f4fa0998fd71f5"
+            },
+            "runId": "workflow_mxh5e07j_4e6d83",
+            "task": {
+              "taskId": "task-7",
+              "specId": "report.main"
+            },
+            "attempt": {
+              "key": "launch-retry:0;output-retry:0;resume:0;session:pi-workflow.workflow_mxh5e07j_4e6d83.task-7",
+              "launchRetry": 0,
+              "outputRetry": 0,
+              "resume": 0
+            },
+            "sessionId": "pi-workflow.workflow_mxh5e07j_4e6d83.task-7",
+            "backend": {
+              "id": "pi-subagent/headless",
+              "type": "local-pi",
+              "mode": "headless"
+            },
+            "prompt": {
+              "sha256": "0f2e0f470bb2e31df569d3d6b6bdf7b6597dc3964f48702f6031576526d7ef54",
+              "bytes": 5337
+            },
+            "artifacts": {
+              "manifestSha256": "51cca08319c408105fb5b415fff6b4b3bf02110a8965f3de5e4fe88ae90407ae",
+              "wrapperSha256": "02043b49a92d8f5a1b4c0e927089fc0282f25d3489132b5473a762e5bf7f55f5",
+              "configSha256": "6d983096724a327479b99bdd0e46e1c3274247e5dcb9bbc20d71af282fdd375a"
+            },
+            "effectiveLaunch": {
+              "noExtensions": true,
+              "extensions": [
+                {
+                  "pathSha256": "5f743b964a0f969f512deb8aeebcc374f9d7a13682d1d44d5402f67ed44d5ee6"
+                }
+              ],
+              "captureToolCalls": false,
+              "artifactBinding": {
+                "manifestPathSha256": "6a86c9d15920dec2c075a2e5cfc96fb73f4c513899eb3cc8ff9bc61f4a48dd9d",
+                "manifestBytesSha256": "d0a060998990dfa54851ec6bfdc7570de193b1733a361fa7046995273fccb008",
+                "wrapperPathSha256": "5f743b964a0f969f512deb8aeebcc374f9d7a13682d1d44d5402f67ed44d5ee6",
+                "wrapperBytesSha256": "02043b49a92d8f5a1b4c0e927089fc0282f25d3489132b5473a762e5bf7f55f5"
+              }
+            },
+            "effectivePolicy": {
+              "tools": [
+                "workflow_artifact"
+              ],
+              "toolProvidersSha256": "38bef908bdd1649149a3263dd8f7e1423cd17bd1237f3772d5d85cec525e7763",
+              "model": "radius/recursive/flint",
+              "thinking": "medium",
+              "approvalMode": "non-interactive",
+              "maxRuntimeMs": 1800000,
+              "cwdSha256": "a281a8ca24c3147d11c371002a9e554c1651e29be548b25872a34dc924887e1a",
+              "stateRootSha256": "7c3959ff75e7dc15008b551d09e7a0d2dc8a1aefbb7d3d0e559f49d60be0c44d",
+              "worktree": {
+                "enabled": false
+              }
+            },
+            "sourceDependencies": {
+              "contextDependsOn": [],
+              "requiredReads": [
+                {
+                  "source": "report-packet",
+                  "artifact": "control",
+                  "path": "$",
+                  "maxChars": 15000,
+                  "count": 1
+                }
+              ],
+              "requiredReadPolicy": [
+                {
+                  "source": "report-packet",
+                  "artifact": "control",
+                  "path": "$",
+                  "maxChars": 15000,
+                  "mustNotTruncate": true
+                }
+              ],
+              "artifactAccess": "enabled"
+            },
+            "resourcePolicy": {
+              "version": 1,
+              "skillDiscovery": "ambient",
+              "contextFiles": "disabled"
+            },
+            "identitySha256": "8d0f29bfce55a704988123265e3c13f83416b4a4f09e44bf5ea9b032e6fedaab"
+          }
+        ]
+      },
+      "launchAuthority": {
+        "version": 1,
+        "records": [
+          {
+            "grant": {
+              "schema": "pi-workflow-launch-authority-v1",
+              "issuer": "pi-workflow-engine",
+              "operation": "launch-task",
+              "runId": "workflow_mxh5e07j_4e6d83",
+              "task": {
+                "taskId": "task-7",
+                "specId": "report.main"
+              },
+              "attemptKey": "launch-retry:0;output-retry:0;resume:0;session:pi-workflow.workflow_mxh5e07j_4e6d83.task-7",
+              "backendId": "pi-subagent/headless",
+              "launchBootstrapSha256": "8d0f29bfce55a704988123265e3c13f83416b4a4f09e44bf5ea9b032e6fedaab",
+              "identitySha256": "35511282641610a650efe9f9be90f3fc5451251fe43c9c60613c00c168e04043"
+            },
+            "state": {
+              "phase": "consumed",
+              "backendRunId": "run_mxh6kkgq_fbfc3e",
+              "backendAttemptId": "attempt_mxh6kkgq_287b16"
+            }
+          }
+        ]
+      },
+      "startedAt": "2026-12-10T06:33:08.025Z",
+      "backendFiles": {
+        "runsDir": ".pi/workflow-subagents/workflow_mxh5e07j_4e6d83/task-7",
+        "correlationId": "workflow_mxh5e07j_4e6d83:task-7",
+        "sessionId": "pi-workflow.workflow_mxh5e07j_4e6d83.task-7"
+      },
+      "lastMessage": "pi-subagent heartbeat 2026-12-10T06:33:29.641Z",
+      "durableLaunchBarrier": {
+        "version": 2,
+        "records": [
+          {
+            "attemptKey": "launch-retry:0;output-retry:0;resume:0;session:pi-workflow.workflow_mxh5e07j_4e6d83.task-7",
+            "launchAuthoritySha256": "35511282641610a650efe9f9be90f3fc5451251fe43c9c60613c00c168e04043",
+            "descriptor": {
+              "schema": "pi-subagent-durable-launch-barrier-v2",
+              "directory": "/home/amti/AiResearch/.pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-7/.launch-barrier-35511282641610a6-a7ef437d12ced280",
+              "readyPath": "/home/amti/AiResearch/.pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-7/.launch-barrier-35511282641610a6-a7ef437d12ced280/ready-v2.json",
+              "decisionPath": "/home/amti/AiResearch/.pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-7/.launch-barrier-35511282641610a6-a7ef437d12ced280/decision-v2.json",
+              "ackPath": "/home/amti/AiResearch/.pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-7/.launch-barrier-35511282641610a6-a7ef437d12ced280/ack-v2.json",
+              "challenge": "a41ae1ce4e578450f47993c72a23a24fcb3559c93fbc8f25dba517d5cb731104",
+              "decisionNonce": "725bcb957864b394e151ddb764c93317fdf3adcc1ba361cdcc1f842a052f8a2d",
+              "subjectSha256": "35511282641610a650efe9f9be90f3fc5451251fe43c9c60613c00c168e04043",
+              "directoryIdentity": {
+                "device": 65024,
+                "inode": 2898349,
+                "uid": 1000
+              },
+              "timeoutMs": 120000,
+              "pollIntervalMs": 10,
+              "identitySha256": "a196a45451b65b58b5b437a72c8694f258286066eab3bf6120fc3e2a9341890a"
+            },
+            "phase": "acknowledged",
+            "readySha256": "39bf0e511b4d5c681bd04d07fcbb8062883d4e2f8201d4d8c3224a099602f3ad",
+            "launchPayloadSha256": "2e1ff493f8b1bbffc87eac4ed08481b1b8e21e917268c2feed8414dc6d0ab6b4",
+            "executionPlanSha256": "f0dc063628ec9954239f4ca81b372e98c0736e8e588c4bb9b8f45d60e3199b47",
+            "backendRunId": "run_mxh6kkgq_fbfc3e",
+            "backendAttemptId": "attempt_mxh6kkgq_287b16",
+            "releasePayloadSha256": "c71f3490af9215307221bf618036d71c32c6393ea58448166e9111b54c6a8fed",
+            "decisionSha256": "1b2289c8743224b40251891abf9646b1c3e43c4563aedac9da26171577ac7737",
+            "releaseWinner": true,
+            "ackSha256": "f65017588fb019ad3f2dea0864a4aab0533124fb55eb2d3ce542e6ed3399334c"
+          }
+        ]
+      },
+      "timing": {
+        "source": "pi-workflow",
+        "capturedAt": "2026-12-10T06:33:32.848Z",
+        "launchQueuedAt": "2026-12-10T06:33:08.038Z",
+        "launchStartedAt": "2026-12-10T06:33:08.038Z",
+        "launchCompletedAt": "2026-12-10T06:33:09.546Z",
+        "launchWaitMs": 0,
+        "launchDurationMs": 1508,
+        "launchSlotReleaseDelayMs": 3000,
+        "maxConcurrentLaunches": 6,
+        "refreshReconcileMs": 0,
+        "refreshStatusPollMs": 1
+      },
+      "backendHandle": {
+        "engine": "pi-subagent",
+        "backend": "headless",
+        "runId": "run_mxh6kkgq_fbfc3e",
+        "attemptId": "attempt_mxh6kkgq_287b16",
+        "cwd": "/home/amti/AiResearch",
+        "runsDir": ".pi/workflow-subagents/workflow_mxh5e07j_4e6d83/task-7",
+        "display": "pi-subagent/headless run_mxh6kkgq_fbfc3e/attempt_mxh6kkgq_287b16",
+        "sessionId": "pi-workflow.workflow_mxh5e07j_4e6d83.task-7"
+      },
+      "pid": 484539
+    },
+    {
+      "taskId": "task-8",
+      "specId": "final.main",
+      "displayName": "final.main",
+      "agent": "support",
+      "agentDescription": "Workflow-local support helper",
+      "agentFile": ".pi/workflows/workflow_mxh5e07j_4e6d83/bundle/helpers/render-review-report.mjs",
+      "roles": [],
+      "status": "pending",
+      "statusDetail": "pending",
+      "runtime": {
+        "approvalMode": "non-interactive"
+      },
+      "cwd": "/home/amti/AiResearch",
+      "worktree": {
+        "enabled": false,
+        "path": null,
+        "branch": null,
+        "baseCwd": null,
+        "warning": null
+      },
+      "backendTaskId": "task-8",
+      "kind": "support",
+      "stageId": "final",
+      "dependsOn": [
+        "report.main",
+        "partition-verdicts.main"
+      ],
+      "artifactGraph": {
+        "enabled": true,
+        "output": {
+          "analysisRequired": true,
+          "refsRequired": true,
+          "controlSchema": "./schemas/deep-review-render-control.schema.json",
+          "controlSchemaPath": "/home/amti/AiResearch/.pi/workflows/workflow_mxh5e07j_4e6d83/bundle/schemas/deep-review-render-control.schema.json",
+          "maxDigestChars": 1200
+        },
+        "requiredReads": [],
+        "artifactAccess": "enabled",
+        "inputPolicy": {
+          "invalidateOnDependencyResume": true
+        }
+      },
+      "files": {
+        "systemPrompt": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-8/system-prompt.md",
+        "taskPrompt": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-8/task.md",
+        "output": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-8/output.log",
+        "stderr": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-8/stderr.log",
+        "result": ".pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-8/result.json"
+      }
+    }
+  ],
+  "launch": {
+    "schema": "pi-workflow-run-launch-v1",
+    "source": {
+      "kind": "slash-command",
+      "action": "run"
+    },
+    "requestKind": "named-workflow",
+    "routingMode": "off",
+    "profile": {
+      "kind": "base"
+    },
+    "task": {
+      "characters": 82,
+      "lines": 1
+    },
+    "command": {
+      "state": "captured",
+      "artifact": "launch-command.txt",
+      "encoding": "utf-8",
+      "bytes": 110,
+      "sha256": "efca2f2318ec58548e9ffdadba76ebe8f5d6b5678a250b828dd20b6df041e37e",
+      "fidelity": "pi-extension-command-v1",
+      "sensitivity": "user-input",
+      "disclosure": "explicit-only"
+    }
+  }
+}

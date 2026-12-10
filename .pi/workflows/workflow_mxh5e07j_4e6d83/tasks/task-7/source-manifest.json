@@ -1,0 +1,39 @@
+{
+  "schema": "workflow-source-manifest-v1",
+  "runId": "workflow_mxh5e07j_4e6d83",
+  "taskId": "task-7",
+  "sources": [
+    {
+      "source": "report-packet",
+      "displayName": "report-packet.main",
+      "taskId": "task-6",
+      "specId": "report-packet.main",
+      "stageId": "report-packet",
+      "status": "completed",
+      "statusDetail": "support_completed",
+      "lastMessage": "support completed",
+      "digest": "d9a5253c4d7aa6a1868a7266ce574b41eb72fa9dfa6adc3ceea23c8c0cf5a417",
+      "artifacts": {
+        "control": {
+          "path": "/home/amti/AiResearch/.pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-6/control.json",
+          "mediaType": "application/json"
+        },
+        "analysis": {
+          "path": "/home/amti/AiResearch/.pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-6/analysis.md",
+          "mediaType": "text/markdown"
+        },
+        "refs": {
+          "path": "/home/amti/AiResearch/.pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-6/refs.json",
+          "mediaType": "application/json"
+        },
+        "raw": {
+          "path": "/home/amti/AiResearch/.pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-6/raw.md",
+          "mediaType": "text/markdown"
+        }
+      }
+    }
+  ],
+  "policy": {
+    "accessMode": "workflow-task"
+  }
+}

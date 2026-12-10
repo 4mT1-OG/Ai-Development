@@ -11,6 +11,8 @@ views:
         direction: ASC
       - property: dateCreated
         direction: ASC
+      - property: date
+        direction: ASC
   - type: tasknotesTaskList
     name: By Thread
     sort:

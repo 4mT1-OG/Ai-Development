@@ -26,6 +26,7 @@ owner: omp
 | obsidian-markdown | Pi-Bolt | References/skills/pi-bolt/obsidian-markdown/ |
 | obsidian-vault | Pi-Bolt | References/skills/pi-bolt/obsidian-vault/ |
 | ponytail | Pi-Bolt | References/skills/pi-bolt/ponytail/ |
+| workflow-guide | Pi-Bolt | References/skills/pi-bolt/workflow-guide/ |
 
 ## Loading
 

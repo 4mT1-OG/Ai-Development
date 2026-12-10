@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "ownerId": "484916-ca0c1c56b370bb8433b2260b",
+  "pid": 484916,
+  "updatedAt": "2026-12-10T06:33:32.832Z",
+  "lockFile": ".pi/workflows/workflow_mxh5e07j_4e6d83/supervisor.lock",
+  "observationOnly": true,
+  "lastSupervisorHeartbeat": {
+    "pid": 484916,
+    "updatedAt": "2026-12-10T06:33:32.740Z"
+  },
+  "lastTaskTransitionAt": "2026-12-10T06:33:08.028Z",
+  "taskStatusCounts": {
+    "total": 8,
+    "pending": 1,
+    "running": 1,
+    "blocked": 0,
+    "completed": 4,
+    "failed": 0,
+    "skipped": 1,
+    "interrupted": 1
+  }
+}

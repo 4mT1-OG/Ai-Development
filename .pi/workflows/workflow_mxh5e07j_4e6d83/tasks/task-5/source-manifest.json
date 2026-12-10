@@ -1,0 +1,39 @@
+{
+  "schema": "workflow-source-manifest-v1",
+  "runId": "workflow_mxh5e07j_4e6d83",
+  "taskId": "task-5",
+  "sources": [
+    {
+      "source": "dedup-findings",
+      "displayName": "dedup-findings.main",
+      "taskId": "task-3",
+      "specId": "dedup-findings.main",
+      "stageId": "dedup-findings",
+      "status": "completed",
+      "statusDetail": "support_completed",
+      "lastMessage": "support completed",
+      "digest": "dedup: raw=0, unique=0, duplicates=0, partialFailures=2",
+      "artifacts": {
+        "control": {
+          "path": "/home/amti/AiResearch/.pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-3/control.json",
+          "mediaType": "application/json"
+        },
+        "analysis": {
+          "path": "/home/amti/AiResearch/.pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-3/analysis.md",
+          "mediaType": "text/markdown"
+        },
+        "refs": {
+          "path": "/home/amti/AiResearch/.pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-3/refs.json",
+          "mediaType": "application/json"
+        },
+        "raw": {
+          "path": "/home/amti/AiResearch/.pi/workflows/workflow_mxh5e07j_4e6d83/tasks/task-3/raw.md",
+          "mediaType": "text/markdown"
+        }
+      }
+    }
+  ],
+  "policy": {
+    "accessMode": "workflow-task"
+  }
+}

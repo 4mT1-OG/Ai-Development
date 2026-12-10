@@ -1,0 +1,25 @@
+{
+  "schema": "workflow-task-result-v1",
+  "protocol": "workflow-output-sections-v1",
+  "status": "completed",
+  "artifacts": {
+    "control": "control.json",
+    "analysis": "analysis.md",
+    "refs": "refs.json",
+    "raw": "raw.md",
+    "result": "result.json"
+  },
+  "controlDigest": "dedup: raw=0, unique=0, duplicates=0, partialFailures=2",
+  "completedAt": "2026-12-10T06:33:07.926Z",
+  "exitCode": 0,
+  "outputValidation": {
+    "valid": true,
+    "issues": []
+  },
+  "rawIntegrity": {
+    "version": 1,
+    "owner": "0429d3d17e08a74e643eb1d07c741fdad88810c3299342291c544fd31fa5b886",
+    "bytes": 2804,
+    "sha256": "5b4384ea06d5f7d4111bd8da28489f28cc8576e76ae4a49c263334699901e7f4"
+  }
+}

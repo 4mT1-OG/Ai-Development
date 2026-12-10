@@ -1,0 +1,9 @@
+{
+  "schema": "workflow-parent-usage-v1",
+  "source": "parent-session",
+  "runId": "workflow_mxh5e07j_4e6d83",
+  "sessionId": "01a25e89-7fb4-7679-b231-065da3954fd9",
+  "startedAt": "2026-12-10T06:00:06.901Z",
+  "updatedAt": "2026-12-10T06:00:06.901Z",
+  "assistantMessages": 0
+}

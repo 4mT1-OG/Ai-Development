@@ -10,14 +10,43 @@
           {
             "id": "330e04cae363dda5",
             "type": "leaf",
+            "pinned": true,
             "state": {
               "type": "bases",
               "state": {
                 "file": "TaskNotes/Views/kanban-workflow.base",
                 "viewName": "Kanban Board"
               },
+              "pinned": true,
               "icon": "tasknotes-simple",
               "title": "kanban-workflow"
+            }
+          },
+          {
+            "id": "2690ede0145b40a6",
+            "type": "leaf",
+            "state": {
+              "type": "bases",
+              "state": {
+                "file": "TaskNotes/Views/message-board.base",
+                "viewName": "Message Board"
+              },
+              "icon": "tasknotes-simple",
+              "title": "message-board"
+            }
+          },
+          {
+            "id": "98dbccb4fbde0af5",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "TaskNotes/Tasks/20261210-pi-workflow-vault-push.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "20261210-pi-workflow-vault-push"
             }
           }
         ]
@@ -197,44 +226,43 @@
       "agent-client:Open agent client": false
     }
   },
-  "active": "28d4f1a07a40c7a4",
+  "active": "330e04cae363dda5",
   "lastOpenFiles": [
+    "TaskNotes/Views/message-board.base",
+    "TaskNotes/Views/kanban-workflow.base",
     "TaskNotes/Messages/messages.db-shm",
     "TaskNotes/Messages/messages.db-wal",
+    "TaskNotes/Tasks/20261210-pi-workflow-vault-push.md",
+    "TaskNotes/Messages/msg-1796885452007-3dbbd0bf.md",
+    "TaskNotes/Tasks/20261210-rework-messaging-process.md",
+    "TaskNotes/Messages/msg-1796885384154-dc285e65.md",
+    "Notes/README.md",
     "vectordb/chroma.sqlite3-journal",
     "TaskNotes/Views/mini-calendar-default.base",
-    "TaskNotes/Views/kanban-workflow.base",
+    "Notes/pi-config/pi-config.md",
+    "Notes/pi-packages/pi-packages-inventory.md",
+    "Notes/skills/pi-bolt/workflow-guide.md",
+    "Notes/skills/pi-bolt/ponytail.md",
+    "Notes/skills/pi-bolt/obsidian-headless.md",
+    "Notes/skills/pi-bolt/obsidian-cli.md",
+    "Notes/skills/pi-bolt/obsidian-vault.md",
+    "Notes/skills/omp/conflict-resolution.md",
+    "Notes/skills/omp/vault-review-extraction.md",
+    "Notes/skills/omp/team-utilisation.md",
+    "Notes/skills/omp/subagent-driven-development.md",
+    "Notes/skills/omp/omp-orchestration.md",
+    "Notes/skills/omp/execution-router.md",
+    "Notes/pi-workflow/pi-workflow-blocked-run-postmortem.md",
+    "Notes/pi-workflow/pi-workflow-overview.md",
+    "Notes/skills/pi-bolt",
+    "Notes/skills/pi",
+    "Notes/skills/omp",
+    "Notes/skills",
+    "agent-memory/References/pi-workflow.md",
+    "agent-memory/References/skills/pi-bolt/workflow-guide/scaffolds/README.md",
+    "agent-memory/References/skills/pi-bolt/workflow-guide/SKILL.md",
     "agent-memory/References/skills/OMP/execution-router/SKILL.md",
-    "agent-memory/References/skills/OMP/execution-router",
-    "agent-memory/Active/scripts/__pycache__/integration_test.cpython-313.pyc.140282618605328",
-    "agent-memory/Active/scripts/__pycache__/integration_test.cpython-313.pyc.140581415595792",
-    "agent-memory/Active/scripts/__pycache__/agent-message-board.cpython-313.pyc.140396942487312",
-    "agent-memory/Active/scripts/__pycache__/message-channel-server.cpython-313.pyc.140396942487312",
-    "agent-memory/Active/scripts/__pycache__/message-channel-server.cpython-313.pyc",
     "TaskNotes/Messages/msg-1796874263964-cc16ebf8.md",
-    "TaskNotes/Messages/msg-1796874222763-b596b1d9.md",
-    "TaskNotes/Messages/msg-1796874220514-7d94841d.md",
-    "TaskNotes/Messages/msg-1796874214860-713f37d7.md",
-    "TaskNotes/Messages/msg-1796873571369-86bb8b4c.md",
-    "TaskNotes/Messages/msg-1796873571352-a728d568.md",
-    "TaskNotes/Messages/msg-1796873242660-6394c9be.md",
-    "agent-memory/Active/project/kanban-process.md",
-    "TaskNotes/Messages/msg-1796871716991-cf17247b.md",
-    "TaskNotes/Messages/msg-1796871471453-d0332436.md",
-    "TaskNotes/Messages/msg-1796871409534-106d4acf.md",
-    "TaskNotes/Tasks/vc-owner-rule.md",
-    "TaskNotes/Messages/msg-1796871324867-5ac0b9bb.md",
-    "TaskNotes/Messages/msg-1796871296373-011fa6d7.md",
-    "TaskNotes/Messages/msg-1796871296353-3c97a703.md",
-    "TaskNotes/Messages/msg-1796870476533-e14af738.md",
-    "TaskNotes/Messages/msg-1796870476516-9635b11b.md",
-    "TaskNotes/Messages/msg-1796870476506-9baab5e3.md",
-    "TaskNotes/Messages/msg-1796870476445-f2a21b1b.md",
-    "TaskNotes/Messages/msg-1796870221770-d5ab3e64.md",
-    "TaskNotes/Messages/msg-1796870221763-52d964bf.md",
-    "TaskNotes/Messages/msg-1796870221755-f9434286.md",
-    "TaskNotes/Messages/msg-1796870221736-8bd5db2d.md",
-    "TaskNotes/Messages/msg-1796870221658-e19b2fb2.md",
     "agent-memory/Archive/skill-vendor-backups/archify/story/brand.svg",
     "agent-memory/References/skills/pi/archify/story/brand.svg",
     "agent-memory/Archive/Skill-Vendor-Backups/archify/story/brand.svg",

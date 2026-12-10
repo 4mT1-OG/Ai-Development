@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-10T06:33:32.826Z",
+  "runs": [
+    {
+      "runId": "workflow_mxh5e07j_4e6d83",
+      "name": "deep-review",
+      "type": "artifact-graph",
+      "artifactGraph": {
+        "enabled": true
+      },
+      "status": "running",
+      "taskSummary": {
+        "total": 8,
+        "pending": 1,
+        "running": 1,
+        "blocked": 0,
+        "completed": 4,
+        "failed": 0,
+        "skipped": 1,
+        "interrupted": 1
+      },
+      "createdAt": "2026-12-10T06:00:03.727Z",
+      "updatedAt": "2026-12-10T06:33:32.818Z",
+      "runJson": ".pi/workflows/workflow_mxh5e07j_4e6d83/run.json"
+    }
+  ]
+}
