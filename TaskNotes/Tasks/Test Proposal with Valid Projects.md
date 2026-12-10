@@ -7,7 +7,7 @@ projects:
 - kanban-process
 assignees:
   - omp
-- Pi
+  - Pi
 next_agent: omp
 tags:
 - task
@@ -17,7 +17,9 @@ dateModified: 2026-12-09T22:59:34Z
 subtasks:
 - id: sub-001
   title: Define the objective via the /plan skill
-  assignees: *id001
+  assignees:
+    - omp
+    - Pi
   next_agent: omp
   depends_on: []
   criteria: Objective defined and stated in the thread/card

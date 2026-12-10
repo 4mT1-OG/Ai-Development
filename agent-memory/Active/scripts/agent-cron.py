@@ -14,11 +14,22 @@ import os
 import sys
 import re
 import time
+import fcntl
 import sqlite3
 import json
 import subprocess
 import yaml
 from pathlib import Path
+
+import logging
+import sys as _sys
+
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s %(levelname)s %(name)s %(message)s',
+    stream=_sys.stdout
+)
+log = logging.getLogger('agent-cron')
 
 sys.path.insert(0, '/home/amti/AiResearch/agent-memory/Active/scripts')
 import importlib.util
@@ -28,7 +39,19 @@ spec = importlib.util.spec_from_file_location(
     '/home/amti/AiResearch/agent-memory/Active/scripts/agent-message-board.py'
 )
 module = importlib.util.module_from_spec(spec)
+spec = importlib.util.spec_from_file_location(
+    'agent_message_board',
+    '/home/amti/AiResearch/agent-memory/Active/scripts/agent-message-board.py'
+)
+module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
+
+# Task registry for cache invalidation
+spec_tr = importlib.util.spec_from_file_location(
+    'task_registry',
+    '/home/amti/AiResearch/agent-memory/Active/scripts/task_registry.py'
+)
+task_registry = importlib.util.module_from_spec(spec_tr)
 
 # SDD integration (optional, falls back to direct dispatch)
 try:
@@ -104,42 +127,72 @@ for path in sorted(Path('/home/amti/AiResearch/TaskNotes/Tasks').glob('*.md')):
         cards[fm['id']] = (path, fm)
 
 def post(to_agent, thread, content, priority='normal'):
-    """Automation messages come from `system` so they land in the agent's inbox."""
-    if DRY:
-        print(f'  [DRY] system->{to_agent} {thread}:')
-        for _line in content.splitlines():
-            print(f'    | {_line}')
-        return
-    import importlib.util
+    """Automation messages come from `system` so they land in the agent's inbox.
+    Retries up to 3 times with backoff on failure. Writes to dead letter
+    queue if all retries fail."""
+    import importlib.util, time, json
+    from pathlib import Path
     spec = importlib.util.spec_from_file_location(
         'agent_message_board',
         '/home/amti/AiResearch/agent-memory/Active/scripts/agent-message-board.py'
     )
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    module.send_message(
-        from_agent='system', to_agent=to_agent, thread=thread,
-        content=content, priority=priority,
-    )
+    
+    last_error = None
+    for attempt in range(3):
+        try:
+            module.send_message(
+                from_agent='system', to_agent=to_agent, thread=thread,
+                content=content, priority=priority
+            )
+            return True
+        except Exception as e:
+            last_error = e
+            time.sleep(0.5 * (attempt + 1))
+    
+    # Dead letter queue
+    dlq_dir = Path('/home/amti/AiResearch/TaskNotes/Messages/failed_dispatches')
+    dlq_dir.mkdir(parents=True, exist_ok=True)
+    dlq_file = dlq_dir / f'failed_{time.strftime("%Y%m%d_%H%M%S")}.json'
+    dlq_file.write_text(json.dumps({
+        'to_agent': to_agent, 'thread': thread, 'content': content[:500],
+        'priority': priority, 'error': str(last_error),
+        'failed_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+    }, indent=2))
+    print(f'  DEAD LETTER: dispatch to {to_agent} failed after 3 retries: {last_error}')
+    return False
+
+
 
 def state_sig(status, next_agent):
     return f'{status}|{ts}|{next_agent}'
 
 def set_fields(task_id, status, assignees, next_agent):
-    """Write only status/assignees/next_agent/dateModified; body untouched."""
+    """Write only status/assignees/next_agent/dateModified; body untouched.
+    Uses file locking to prevent race conditions on concurrent card writes."""
     path, fm = cards[task_id]
-    text = path.read_text()
-    m = re.match(r'^(---\s*\n)(.*?)(\n---\s*\n)(.*)$', text, re.DOTALL)
-    if not m:
-        return
-    fm_text = m.group(2)
-    block = 'assignees:\n' + ''.join(f'  - {a}\n' for a in assignees)
-    fm_text = re.sub(r'(?m)^status:.*$', f'status: {status}', fm_text, count=1)
-    fm_text = re.sub(r'(?m)^assignees:[^\n]*\n(?:  - [^\n]*\n)*', block, fm_text, count=1)
-    fm_text = re.sub(r'(?m)^next_agent:.*$', f'next_agent: {next_agent}', fm_text, count=1)
-    fm_text = re.sub(r'(?m)^dateModified:.*$', f'dateModified: {time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}', fm_text, count=1)
     if not DRY:
-        path.write_text(f'---\n{fm_text}\n---\n{m.group(4)}')
+        fh = open(path, 'r+')
+        try:
+            fcntl.flock(fh.fileno(), fcntl.LOCK_EX)
+            text = fh.read()
+            m = re.match(r'^(---\s*\n)(.*?)(\n---\s*\n)(.*)$', text, re.DOTALL)
+            if not m:
+                return
+            fm_text = m.group(2)
+            block = 'assignees:\n' + ''.join(f'  - {a}\n' for a in assignees)
+            fm_text = re.sub(r'(?m)^status:.*$', f'status: {status}', fm_text, count=1)
+            fm_text = re.sub(r'(?m)^assignees:[^\n]*\n(?:[ \t]*- [^\n]*\n)*', block, fm_text, count=1)
+            fm_text = re.sub(r'(?m)^next_agent:.*$', f'next_agent: {next_agent}', fm_text, count=1)
+            fm_text = re.sub(r'(?m)^dateModified:.*$', f'dateModified: {time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}', fm_text, count=1)
+            fh.seek(0)
+            fh.write(f'---\n{fm_text}\n---\n{m.group(4)}')
+            fh.truncate()
+        finally:
+            fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+            fh.close()
+        task_registry.invalidate_cache()
     return fm_text
 
 PLAN_FIELDS = ('id', 'title', 'assignees', 'next_agent', 'depends_on', 'criteria', 'status')
@@ -411,8 +464,28 @@ def is_complex_implementation_task(subtask, task_id):
     # Complex integration or design work needs SDD
     return title_has_complex or criteria_has_complex
 
+ALLOWED_COMMANDS = ('git', 'cp', 'mkdir', 'cat', 'head', 'tail', 'ls', 'find', 'python3')
+
+
+def _validate_command(args):
+    """Validate command args against allowlist and path containment."""
+    if not args or not isinstance(args, list):
+        return False, "empty or invalid command args"
+    if args[0] not in ALLOWED_COMMANDS:
+        return False, f"command '{args[0]}' not in allowlist"
+    for arg in args[1:]:
+        if not isinstance(arg, str):
+            return False, f"non-string arg: {arg}"
+        if any(danger in arg for danger in ('../', '~', '$', ';', '|', '`')):
+            return False, f"dangerous chars in arg: {arg}"
+    return True, ""
+
+
 def run_bash(args, check=True):
     """Run a bash command and return result dict."""
+    ok, err = _validate_command(args)
+    if not ok:
+        return {'success': False, 'output': '', 'error': f'command blocked: {err}'}
     try:
         result = subprocess.run(
             args,
@@ -590,14 +663,17 @@ for (raw_thread,) in threads:
     print(f'  {task_id} | {status} | assignees={assignees} | next={next_agent}')
 
     # GATE 1: proposition -> planning (Pi-Bolt intake)
+    # Standing rule (2026-12-10): Pi-Bolt stays owner and Pi is ALWAYS added as
+    # second owner; Pi authors the detailed subtask plan for OMP's approval.
     if status == 'proposition' and agent == 'Pi-Bolt':
-        set_fields(task_id, 'planning', ['Pi'], 'omp')
+        set_fields(task_id, 'planning', ['Pi-Bolt', 'Pi'], 'omp')
         vec = _vector_ctx(title, fm, path)
         post('Pi', 'task-' + task_id,
              f'TASK READY FOR PLANNING: {title}\n\nTask ID: {task_id}\n'
-             f'Use the plan skill (/plan) to define the objective, then write the card '
-             f'`subtasks` with every field: id, title, assignees, next_agent, depends_on, '
-             f'criteria, status.\nPost the plan to omp and set assignees: [omp], next_agent: Pi.\n'
+             f'Pi-Bolt (intake) and Pi are co-owners. Pi (second owner) uses the plan '
+             f'skill (/plan) to define the objective, then writes the card `subtasks` '
+             f'in detail for OMP review: every field id, title, assignees, next_agent, '
+             f'depends_on, criteria, status.\nPost the plan to omp and set assignees: [omp], next_agent: Pi.\n'
              f'{vec}STATE: [{status}|{ts}|omp]', 'high')
 
     # GATE 2: planning -> in-progress (OMP approval)
@@ -656,8 +732,8 @@ for (raw_thread,) in threads:
                             fm_text
                         )
                         fm_text = re.sub(r'(?m)^dateModified:.*$', f'dateModified: {time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}', fm_text, count=1)
-                        task_path = sorted(Path('/home/amti/AiResearch/TaskNotes/Tasks').glob(f'{task_id}.md'))[0]
                         task_path.write_text(f'---\n{fm_text}\n---\n{m.group(4)}')
+                        task_registry.invalidate_cache()
                     
                     # Post SDD dispatch message to Pi with instructions
                     model = select_implementer_model(ready)
@@ -696,8 +772,8 @@ Follow the subagent-driven-development process:
                         fm_text = re.sub(r'(?m)^assignees:[^\n]*\n(?:  - [^\n]*\n)*', 'assignees:\n' + ''.join(f'  - {a}\n' for a in impl), fm_text, count=1)
                         fm_text = re.sub(r'(?m)^next_agent:.*$', 'next_agent: omp', fm_text, count=1)
                         fm_text = re.sub(r'(?m)^dateModified:.*$', f'dateModified: {time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}', fm_text, count=1)
-                        task_path = sorted(Path('/home/amti/AiResearch/TaskNotes/Tasks').glob(f'{task_id}.md'))[0]
                         task_path.write_text(f'---\n{fm_text}\n---\n{m.group(4)}')
+                        task_registry.invalidate_cache()
                     post(impl[0], 'task-' + task_id,
                          f'PLAN APPROVED: {title}\n\nAll required plan fields present. '
                          f'Task is in-progress; execute the first ready subtask and post /done with evidence.\n'
@@ -715,8 +791,8 @@ Follow the subagent-driven-development process:
                     fm_text = re.sub(r'(?m)^assignees:[^\n]*\n(?:  - [^\n]*\n)*', 'assignees:\n' + ''.join(f'  - {a}\n' for a in impl), fm_text, count=1)
                     fm_text = re.sub(r'(?m)^next_agent:.*$', 'next_agent: omp', fm_text, count=1)
                     fm_text = re.sub(r'(?m)^dateModified:.*$', f'dateModified: {time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}', fm_text, count=1)
-                    task_path = sorted(Path('/home/amti/AiResearch/TaskNotes/Tasks').glob(f'{task_id}.md'))[0]
                     task_path.write_text(f'---\n{fm_text}\n---\n{m.group(4)}')
+                    task_registry.invalidate_cache()
                 post(impl[0], 'task-' + task_id,
                      f'PLAN APPROVED: {title}\n\nAll required plan fields present. '
                      f'Task is in-progress; execute the first ready subtask and post /done with evidence.\n'
@@ -782,8 +858,8 @@ Follow the subagent-driven-development process:
                 fm_text = re.sub(r'(?m)^status:.*$', 'status: done', fm_text, count=1)
                 fm_text = re.sub(r'(?m)^assignees:[^\n]*\n(?:  - [^\n]*\n)*', 'assignees:\n  - omp\n', fm_text, count=1)
                 fm_text = re.sub(r'(?m)^next_agent:.*$', 'next_agent: omp', fm_text, count=1)
-                fm_text = re.sub(r'(?m)^dateModified:.*$', f'dateModified: {time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}', fm_text, count=1)
                 path.write_text(f'---\n{fm_text}\n---\n{m.group(4)}')
+                task_registry.invalidate_cache()
             post('omp', 'task-' + task_id,
                  f'VERIFICATION PASSED & TASK COMPLETED: {title}\n\nAll subtasks done and /done evidence recorded. '
                  f'OMP verified evidence and closed task.\nSTATE: [done|{ts}|omp]', 'high')
@@ -807,8 +883,8 @@ Follow the subagent-driven-development process:
                 fm_text = re.sub(r'(?m)^status:.*$', 'status: final-confirmation', fm_text, count=1)
                 fm_text = re.sub(r'(?m)^assignees:[^\n]*\n(?:  - [^\n]*\n)*', 'assignees:\n  - omp\n', fm_text, count=1)
                 fm_text = re.sub(r'(?m)^next_agent:.*$', 'next_agent: Operator', fm_text, count=1)
-                fm_text = re.sub(r'(?m)^dateModified:.*$', f'dateModified: {time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}', fm_text, count=1)
                 path.write_text(f'---\n{fm_text}\n---\n{m.group(4)}')
+                task_registry.invalidate_cache()
             post('Operator', 'task-' + task_id,
                  f'VERIFICATION PASSED: {title}\n\nAll subtasks done and /done evidence recorded. '
                  f'Operator approval required.\nSTATE: [final-confirmation|{ts}|Operator]', 'high')
@@ -851,8 +927,8 @@ Follow the subagent-driven-development process:
             if m:
                 fm_text = m.group(2)
                 fm_text = re.sub(r'(?m)^status:.*$', 'status: done', fm_text, count=1)
-                fm_text = re.sub(r'(?m)^dateModified:.*$', f'dateModified: {time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}', fm_text, count=1)
                 path.write_text(f'---\n{fm_text}\n---\n{m.group(4)}')
+                task_registry.invalidate_cache()
             post('omp', 'task-' + task_id,
                  f'TASK COMPLETED: {title}\n\nOperator approved. Task moved to done.\n'
                  f'STATE: [done|{ts}|omp]', 'high')
@@ -916,8 +992,8 @@ if agent == 'omp' and not DRY:
         # Handle assignees: can be multi-line with anchors/aliases and various indentations
         fm_text = re.sub(r'(?ms)^assignees:.*?(?=^\w+:)', 'assignees:\n  - omp\n', fm_text, count=1)
         fm_text = re.sub(r'(?m)^next_agent:\s*.*$', 'next_agent: omp', fm_text, count=1)
-        fm_text = re.sub(r'(?m)^dateModified:\s*.*$', f'dateModified: {time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}', fm_text, count=1)
         path.write_text(f'---\n{fm_text}\n---\n{body}')
+        task_registry.invalidate_cache()
         print(f'  AUTO-COMPLETED: {task_id} (final-confirmation -> done)')
         post('omp', 'task-' + task_id,
              f'TASK AUTO-COMPLETED: {title}\n\nAll subtasks done and /done evidence recorded. '

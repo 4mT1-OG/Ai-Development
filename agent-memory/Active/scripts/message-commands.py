@@ -67,11 +67,23 @@ def load_module():
         "agent_message_board", SCRIPTS / "agent-message-board.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
+import importlib.util
+
+def load_module():
+    spec = importlib.util.spec_from_file_location(
+        "agent_message_board", SCRIPTS / "agent-message-board.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
     return module
 
+# Task registry for cache invalidation
+spec_tr = importlib.util.spec_from_file_location(
+    "task_registry", SCRIPTS / "task_registry.py"
+)
+task_registry = importlib.util.module_from_spec(spec_tr)
+spec_tr.loader.exec_module(task_registry)
 
 mb = load_module()
-
 # ------------------------------------------------------------------ card IO
 
 def card_path(task_id):
@@ -135,7 +147,10 @@ def list_items(block, key):
 
 def replace_list(fm, key, items, indent="  "):
     """Replace a block or inline list under key with a block list at indent."""
-    block_pat = rf"(?ms)^([ \t]*){re.escape(key)}:\s*\n(?:[ \t]*-[ \t]*.*\n?)+"
+    # (?m) only - never (?ms): with DOTALL the item pattern's .* swallows
+    # every later key in the card (observed: replace_list destroyed the keys
+    # after assignees; the ORIG_KEYS write guard caught it).
+    block_pat = rf"(?m)^([ \t]*){re.escape(key)}:\s*\n(?:[ \t]*-[ \t]*.*\n?)+"
     inline_pat = rf"(?m)^([ \t]*){re.escape(key)}:\s*\[.*\]"
     new = "".join(f"{indent}- {it}\n" for it in items)
     if re.search(block_pat, fm):
@@ -152,6 +167,7 @@ def touch(path, fm, body):
     guard_keys(fm)
     if not DRY:
         path.write_text(f"---\n{fm}\n---\n{body}")
+        task_registry.invalidate_cache()
     return fm
 
 
@@ -164,6 +180,7 @@ def append_progress(path, fm, body, line):
     guard_keys(fm)
     if not DRY:
         path.write_text(f"---\n{fm}\n---\n{body}")
+        task_registry.invalidate_cache()
     return body
 
 # ------------------------------------------------------------------ parsing

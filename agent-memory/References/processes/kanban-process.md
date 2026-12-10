@@ -175,9 +175,9 @@ flowchart TD
 ```
 ### 2.4 Transition gates
 
-Pi-Bolt retrieves proposals from `agent-memory/Active/proposals`, performs intake and deduplication checks, and creates or updates the parent task in `proposition`. After intake checks pass, Pi-Bolt moves the parent to `planning` and assigns Pi-agent to prepare a plan using `/goal`.
+Pi-Bolt retrieves proposals from `agent-memory/Active/proposals`, performs intake and deduplication checks, and creates or updates the parent task in `proposition`. After intake checks pass, Pi-Bolt moves the parent to `planning`, stays on the card as co-owner, and always adds Pi-agent as a **second owner** (standing rule, 2026-12-10: `assignees` = [Pi-Bolt, Pi], `next_agent` = omp).
 
-Pi-agent develops the plan, including the objective, acceptance criteria, and atomic subtasks. OMP reviews it against the parent’s objective and acceptance criteria. If changes are needed, OMP returns the plan to Pi-agent for adjustment; the parent remains in `planning`. OMP does not create subtask cards during this review loop.
+Pi-agent, as second owner, develops the plan in detail for OMP's review using `/plan`: the objective, acceptance criteria, and atomic subtasks with every field (id, title, assignees, next_agent, depends_on, criteria, status). OMP reviews it against the parent’s objective and acceptance criteria. If changes are needed, OMP returns the plan to Pi-agent for adjustment; the parent remains in `planning`. OMP does not create subtask cards during this review loop.
 
 Once OMP confirms the plan, OMP creates the linked subtask cards, validates their owners, dependencies, criteria, and IDs, then delegates eligible subtasks across the agent network. OpenCode handles implementation and tests; Pi-agent handles research and analysis; Pi-Bolt handles Obsidian and file operations. OMP moves the parent from `planning` to `in-progress` only after the subtasks are created and delegation is recorded.
 

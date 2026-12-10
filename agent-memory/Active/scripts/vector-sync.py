@@ -38,7 +38,26 @@ from typing import Dict, List, Tuple, Optional, Generator, Any
 sys.path.insert(0, str(Path(__file__).parent))
 from dual_tier_embedder import embed, embed_with_tier, should_use_tier2
 
+# Stale deletion guard - track missing items across sync runs
+STALE_STATE_FILE = Path("/home/amti/AiResearch/TaskNotes/Messages/stale_sync_state.json")
+STALE_THRESHOLD = 3  # Number of consecutive syncs before deletion
+
+def load_stale_state():
+    """Load persistent stale tracking state."""
+    if STALE_STATE_FILE.exists():
+        try:
+            return json.loads(STALE_STATE_FILE.read_text())
+        except Exception:
+            return {}
+    return {}
+
+def save_stale_state(state):
+    """Save persistent stale tracking state."""
+    STALE_STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    STALE_STATE_FILE.write_text(json.dumps(state, indent=2))
+
 # Configuration
+
 VAULT = Path("/home/amti/AiResearch")
 DB_PATH = VAULT / "TaskNotes" / "Messages" / "messages.db"
 TASKS_DIR = VAULT / "TaskNotes" / "Tasks"
@@ -457,38 +476,48 @@ def sync(dry_run=False, force_full=False, target_collection=None):
             seen_ids.add(item_id)
             dedup_items.append((item_id, doc_text, meta))
         items = dedup_items
-
+        emb = get_embedder()
         # Prune: existing ids not produced by current sources are stale
+        # But guard: only delete after STALE_THRESHOLD consecutive syncs missing
         expected_ids = {i for i, _, _ in items}
-        stale_ids = [i for i in existing if i not in expected_ids]
+        missing_ids = [i for i in existing if i not in expected_ids]
+
+        # Load stale tracking state
+        stale_state = load_stale_state()
+        collection_state = stale_state.get(name, {})
+        
+        # Update counters for missing items
+        new_collection_state = {}
+        for missing_id in missing_ids:
+            count = collection_state.get(missing_id, 0) + 1
+            new_collection_state[missing_id] = count
+        
+        # Items present in this sync reset their counter
+        for item_id in expected_ids:
+            if item_id in collection_state:
+                # Item reappeared - remove from stale tracking
+                pass
+            else:
+                new_collection_state[item_id] = 0
+        
+        # Determine which items to actually delete
+        stale_ids = [i for i, count in new_collection_state.items() if count >= STALE_THRESHOLD]
+        
+        # Save updated state
+        stale_state[name] = new_collection_state
+        save_stale_state(stale_state)
 
         adds, updates = [], []
         for item_id, doc_text, meta in items:
             if force_full:
+                if item_id in existing and existing[item_id] == doc_text:
+                    continue  # skip unchanged even on force_full
                 updates.append((item_id, doc_text, meta))
             elif item_id in existing:
                 if existing[item_id] != doc_text:
                     updates.append((item_id, doc_text, meta))
             else:
                 adds.append((item_id, doc_text, meta))
-
-        print(f"\n=== Syncing {name} (tier={collection_config.get('tier', 1)}, dim={collection_config.get('dim', 384)}) ===")
-        if stale_ids:
-            print(f"  would remove {len(stale_ids)} stale item(s)")
-        if adds:
-            print(f"  would add/update {len(adds)} item(s)")
-        if updates:
-            print(f"  would update {len(updates)} item(s)")
-        if dry_run:
-            for item_id, doc_text, meta in adds[:5]:
-                print(f"    + {item_id}")
-            for item_id, doc_text, meta in updates[:5]:
-                print(f"    ~ {item_id}")
-            for item_id in stale_ids[:5]:
-                print(f"    - {item_id}")
-            continue
-        emb = get_embedder()
-        
         # Determine force_tier2 based on collection tier config
         force_tier2 = (tier == 2)
         

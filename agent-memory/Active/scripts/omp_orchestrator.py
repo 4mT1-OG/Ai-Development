@@ -278,7 +278,7 @@ class OMPOrchestrator:
         - lane_dir/build/ (output artifacts)
         """
         # Generate lane ID
-        lane_id = hashlib.md5(f"{goal}{provider}{model}{time.time()}".encode()).hexdigest()[:8]
+        lane_id = uuid.uuid4().hex[:12]
         
         if lane_dir is None:
             lane_dir = self.base_dir / 'omp_lanes' / lane_id

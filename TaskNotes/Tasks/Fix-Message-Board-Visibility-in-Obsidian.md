@@ -7,7 +7,7 @@ projects:
 - - - Agent-Skill-Workflow-Program
 assignees:
   - omp
-- Pi-Bolt
+  - Pi-Bolt
 next_agent: omp
 tags:
 - task

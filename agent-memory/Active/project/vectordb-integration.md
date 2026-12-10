@@ -254,21 +254,21 @@ lifecycle_framework: project-process.md
 | Execution | | | |
 | Verification | | | |
 | Coordination | | | |
-## sub-001: Configure free-tier model providers
+## sub-001: Write the dual-tier process doc (data-process.md v1.0)
 
-**Task**: Configure free-tier model providers (sub-001)
+**Task**: Write the dual-tier process doc (data-process.md v1.0) (sub-001)
 **Owner**: Pi
-**Date Completed**: 2026-12-09
+**Date Completed**: 2026-12-10
 
 **Outcome**: 
 Research task completed with evidence. See task thread for full details.
 
 **Key Takeaways**:
-- Original task: Configure free-tier model providers
-- Criteria addressed: m, o, d, e, l, s, ., y, m, l,  , u, p, d, a, t, e, d,  , w, i, t, h,  , w, o, r, k, i, n, g,  , f, r, e, e, -, t, i, e, r,  , e, n, d, p, o, i, n, t, s,  , (, O, l, l, a, m, a, /, O, p, e, n, R, o, u, t, e, r,  , f, r, e, e, ), ;,  , O, M, P,  , c, r, o, n,  , c, o, m, p, l, e, t, e, s,  , w, i, t, h,  , r, e, a, l,  , m, o, d, e, l,  , c, a, l, l, s
-- Evidence recorded in message thread: `task-20261209-agent-network-persistence`
+- Original task: Write the dual-tier process doc (data-process.md v1.0)
+- Criteria addressed: d, a, t, a, -, p, r, o, c, e, s, s, ., m, d,  , d, o, c, u, m, e, n, t, s,  , t, i, e, r, -, 1, /, t, i, e, r, -, 2,  , m, o, d, e, l, s, ,,  , r, o, u, t, i, n, g,  , r, u, l, e,  , a, n, d,  , c, o, l, l, e, c, t, i, o, n, s
+- Evidence recorded in message thread: `task-20261210-dual-tier-embedding-integration`
 
 **Sources**:
-- Task card: `TaskNotes/Tasks/20261209-agent-network-persistence.md`
-- Message thread: `TaskNotes/Messages/20261209-agent-network-persistence.md`
+- Task card: `TaskNotes/Tasks/20261210-dual-tier-embedding-integration.md`
+- Message thread: `TaskNotes/Messages/20261210-dual-tier-embedding-integration.md`
 - Project: kanban-process

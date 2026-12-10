@@ -94,6 +94,37 @@ def get_task_frontmatter(task_id: str):
 
 def invalidate_cache():
     """Clear the cached task scan (call after writing task files)."""
+
+
+def detect_duplicate_task_ids():
+    """Scan all task files and return dict of duplicate task IDs and their file paths.
+    
+    Returns a dict mapping task_id -> list of file paths that have that ID.
+    Only includes IDs that appear in more than one file.
+    """
+    import yaml
+    from pathlib import Path
+    
+    task_dir = Path('/home/amti/AiResearch/TaskNotes/Tasks')
+    id_to_paths = {}
+    
+    for path in sorted(task_dir.glob("*.md")):
+        text = path.read_text()
+        m = re.match(r"^---\\s*\\n(.*?)\\n---", text, re.DOTALL)
+        if not m:
+            continue
+        try:
+            fm = yaml.safe_load(m.group(1)) or {}
+        except Exception:
+            continue
+        tid = fm.get("id", "")
+        if tid:
+            if tid not in id_to_paths:
+                id_to_paths[tid] = []
+            id_to_paths[tid].append(str(path))
+    
+    # Return only duplicates
+    return {tid: paths for tid, paths in id_to_paths.items() if len(paths) > 1}
     _scan_tasks.cache_clear()
 
 

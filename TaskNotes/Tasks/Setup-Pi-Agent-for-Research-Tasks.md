@@ -7,7 +7,7 @@ projects:
 - - - Agent-Skill-Workflow-Program
 assignees:
   - omp
-- Pi
+  - Pi
 next_agent: omp
 tags:
 - task
@@ -22,7 +22,9 @@ blocks:
 subtasks:
 - id: sub-001
   title: Research and design
-  assignees: *id001
+  assignees:
+    - omp
+    - Pi
   next_agent: omp
   depends_on:
   - 20261208-setup-cron-services
