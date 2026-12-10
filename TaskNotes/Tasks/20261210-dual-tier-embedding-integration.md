@@ -7,13 +7,13 @@ projects:
   - kanban-process
 assignees:
   - omp
-next_agent: omp
+next_agent: Pi-Bolt
 tags:
   - task
   - infrastructure
   - vector-db
 dateCreated: 2026-12-10T00:07:54Z
-dateModified: 2026-12-10T02:55:24Z
+dateModified: 2026-12-10T10:00:00Z
 depends_on: []
 blocks: []
 subtasks:

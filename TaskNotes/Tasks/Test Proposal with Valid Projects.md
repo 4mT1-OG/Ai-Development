@@ -8,19 +8,19 @@ projects:
 assignees:
   - omp
   - Pi
-next_agent: omp
+next_agent: Pi-Bolt
 tags:
 - task
 - verification
 dateCreated: 2026-12-09 12:00:31+00:00
-dateModified: 2026-12-09T22:59:34Z
+dateModified: 2026-12-10T10:00:00Z
 subtasks:
 - id: sub-001
   title: Define the objective via the /plan skill
   assignees:
     - omp
     - Pi
-  next_agent: omp
+  next_agent: Pi-Bolt
   depends_on: []
   criteria: Objective defined and stated in the thread/card
   status: done

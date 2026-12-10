@@ -179,11 +179,11 @@ flowchart TD
 
 Pi-Bolt retrieves proposals from `agent-memory/Active/proposals`, performs intake and deduplication checks, and creates or updates the parent task in `proposition`. After intake checks pass, Pi-Bolt moves the parent to `planning`, stays on the card as co-owner, and always adds Pi-agent as a **second owner** (standing rule, 2026-12-10: `assignees` = [Pi-Bolt, Pi], `next_agent` = omp).
 
-Pi-agent, as second owner, develops the plan in detail for OMP's review using `/plan`: the objective, acceptance criteria, and atomic subtasks with every field (id, title, assignees, next_agent, depends_on, criteria, status). OMP reviews it against the parent’s objective and acceptance criteria. If changes are needed, OMP returns the plan to Pi-agent for adjustment; the parent remains in `planning`. OMP does not create subtask cards during this review loop.
+Pi-agent, as second owner, develops the plan in detail for OMP's review using `/plan`: the objective, acceptance criteria, and atomic subtasks with every field (id, title, assignees, next_agent, depends_on, criteria, status). OMP reviews it against the parent's objective and acceptance criteria. If changes are needed, OMP returns the plan to Pi-agent for adjustment; the parent remains in `planning`. OMP does not create subtask cards during this review loop.
 
 Once OMP confirms the plan, OMP creates the linked subtask cards, validates their owners, dependencies, criteria, and IDs, then delegates eligible subtasks across the agent network. OMP handles implementation and tests; Pi-agent handles research and analysis; Pi-Bolt handles Obsidian and file operations. OMP moves the parent from `planning` to `in-progress` only after the subtasks are created and delegation is recorded.
 
-When subtask work is submitted, OMP verifies each subtask against its criteria and records criterion, evidence, result, and reviewer. Failed or partial checks trigger rework; the subtask remains unverified. Once all subtasks are `done`, all verification checks pass, and the parent’s acceptance criteria are covered, OMP moves the parent from `verification` to `final-confirmation`. OMP alone may move the parent from `final-confirmation` to `completed`.
+When subtask work is submitted, OMP verifies each subtask against its criteria and records criterion, evidence, result, and reviewer. Failed or partial checks trigger rework; the subtask remains unverified. Once all subtasks are `done`, all verification checks pass, and the parent's acceptance criteria are covered, OMP moves the parent from `verification` to `final-confirmation`. OMP alone may move the parent from `final-confirmation` to `completed`.
 
 The automated parent transitions are therefore: Pi-Bolt moves `proposition` → `planning` after intake checks; OMP moves `planning` → `in-progress` after plan approval, subtask creation, and delegation; and OMP moves `verification` → `final-confirmation` after evidence passes. The agent responsible for the completed parent work—or OMP—moves the parent into `verification`; automation may prompt for this handoff but does not make it.
   
@@ -243,13 +243,28 @@ flowchart TD
 
 OMP periodically reviews the project board to identify tasks that are unfinished, blocked, missing an owner, waiting on a dependency, or lacking completion evidence. The purpose is to ensure every unfinished task is visible and has a clear path to proceed.
 
-For each incomplete task, OMP records the task ID, current status, responsible agent, what remains unresolved, and the reason or information required to proceed. OMP asks the responsible agent for missing details when necessary, then records the blocker and next action on the task’s message thread. If no one can provide a valid reason or next action, OMP flags the task for its own final-judge decision.
+For each incomplete task, OMP records the task ID, current status, responsible agent, what remains unresolved, and the reason or information required to proceed. OMP asks the responsible agent for missing details when necessary, then records the blocker and next action on the task's message thread. If no one can provide a valid reason or next action, OMP flags the task for its own final-judge decision.
 
 ---
 
-## ## 3. Progress and Stuck-Task Recovery
+## 2.8 Plan preparation requirements
 
-The workflow should aim for visible progress, not promise “zero idle.” A task is considered stuck when its owner cannot take the next agreed action, a dependency or decision is blocking progress, or repeated handoffs have not produced a workable plan. OMP reviews active tasks and coordinates recovery; it does not change statuses automatically.
+Before OMP reviews any plan, every subtask must carry all required fields: `id`, `title`, `assignees`, `next_agent`, `depends_on`, `criteria`, `status`.
+
+Rules:
+- `assignees` must never be empty and must never contain `next_agent` (ensures a real handoff).
+- `next_agent` names a single different agent who takes over after the current phase.
+- `criteria` must be concrete, testable acceptance criteria (not boilerplate).
+- `depends_on` lists subtask IDs this subtask blocks on; empty list `[]` if none.
+- `status` is one of: planning, in-progress, verification, done.
+- Pi-agent (Planner/Synthesis) owns drafting this plan; OMP reviews and either approves or returns exact gaps (kanban-process §2.2 / §2.4).
+- OMP does NOT create subtask cards during the Pi↔OMP review loop; subtask cards are created only after OMP approves the plan.
+
+---
+
+## 3. Process Overview
+
+The workflow should aim for visible progress, not promise "zero idle." A task is considered stuck when its owner cannot take the next agreed action, a dependency or decision is blocking progress, or repeated handoffs have not produced a workable plan. OMP reviews active tasks and coordinates recovery; it does not change statuses automatically.
 
 When blocked, the current owner posts in the task thread: what is blocked, what they tried, what information or decision is needed, and a proposed next action. Keep the task in its current status until an authorized agent updates it.
 
@@ -291,7 +306,7 @@ Reclaiming work does not mean marking it complete or bypassing a gate. OMP recor
 -----
 ### 5. Task Schema
 
-Each parent and subtask is a task card. The parent’s `subtasks` field contains the IDs of its subtask cards. Use only the defined statuses: `proposition`, `planning`, `in-progress`, `verification`, `final-confirmation`, `done` for subtasks, and `completed` for parent tasks.
+Each parent and subtask is a task card. The parent's `subtasks` field contains the IDs of its subtask cards. Use only the defined statuses: `proposition`, `planning`, `in-progress`, `verification`, `final-confirmation`, `done` for subtasks, and `completed` for parent tasks.
 
 yaml
 
@@ -324,9 +339,22 @@ depends_on: []
 dateCreated: "2026-12-09"
 dateModified: "2026-12-09"
 
+# Another subtask card
+id: "sub-002"
+title: "Verify message board tests"
+status: "verification"
+priority: "high"
+projects: ["[[Agent-Skill-Workflow-Program]]"]
+assignees: ["OMP"]
+tags: ["task"]
+subtasks: []
+depends_on: ["sub-001"]
+dateCreated: "2026-12-09"
+dateModified: "2026-12-09"
+
 ```
  
- A subtask waiting on dependencies stays in `planning`; `in-progress` means it has been dispatched. A dependency is ready only after the referenced subtask is `done` and its evidence passes OMP verification. `depends_on` enables parallel work when dependencies permit it. `assignees` identifies the current owner; `next_agent` identifies a different handoff recipient. `startedAt` and `dateModified` are useful timestamps, but they do not by themselves establish that work is stalled. Use agreed checkpoints and task-thread updates to identify blockers rather than promising “zero idle.”
+ A subtask waiting on dependencies stays in `planning`; `in-progress` means it has been dispatched. A dependency is ready only after the referenced subtask is `done` and its evidence passes OMP verification. `depends_on` enables parallel work when dependencies permit it. `assignees` identifies the current owner; `next_agent` identifies a different handoff recipient. `startedAt` and `dateModified` are useful timestamps, but they do not by themselves establish that work is stalled. Use agreed checkpoints and task-thread updates to identify blockers rather than promising "zero idle."
 ---
 
 ## 6. Message Board Protocol: Universal Visibility
@@ -340,13 +368,15 @@ The full lifecycle, deduplication, and maintenance procedures are in `References
 - Commands: `/done [evidence]`, `/blocked [reason]`, and `/assign @agent`.
 - Handoffs: Post an update when completing or delegating work, and direct it to `next_agent` when applicable.
 ---
+
 ### 6.1 Archive on Completion
 
 - Subtasks: After an agent sets a subtask to `done` and OMP verifies its evidence, move its card from `TaskNotes/Tasks/` to `TaskNotes/Archive/` and remove it from the active Kanban view.
 - Parent tasks: Archive only after OMP moves the parent from `final-confirmation` to `completed`. Remove it from the active Kanban view at the same time.
-- Message threads: Preserve the thread as the task’s coordination record. Do not mark it globally `read`; use per-agent read state if available. Keep archived threads accessible for reference.
+- Message threads: Preserve the thread as the task's coordination record. Do not mark it globally `read`; use per-agent read state if available. Keep archived threads accessible for reference.
 
 ---
+
 ## 7. Operating Rules
 
 1. Proposal and project aim: OMP owns the project aim in the authoritative project note. Pi-Bolt retrieves proposals from `agent-memory/Active/proposals`, checks for duplicates, and moves accepted tasks from `proposition` to `planning`.

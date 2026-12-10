@@ -41,6 +41,7 @@ canonical_thread = _mb_module.canonical_thread
 ALLOWED_FROM_AGENTS = _mb_module.ALLOWED_FROM_AGENTS
 init_db = _mb_module.init_db
 DB_PATH = _mb_module.DB_PATH
+DEDUPE_WINDOW = _mb_module.DEDUPE_WINDOW
 
 # Known agents allowed to send on the message channel.
 ALLOWED_CHANNEL_AGENTS = frozenset({"omp", "OMP", "Pi", "Pi-Bolt", "Operator", "OpenCode", "system", "Antigravity", "Freebuff"})
@@ -52,6 +53,32 @@ DASHBOARD_INDEX = _Path('/home/amti/AiResearch/agent-memory/Active/scripts/unifi
 def _valid_agent(agent: str) -> bool:
     """True when agent is a known, canonicalized identity."""
     return agent in ALLOWED_CHANNEL_AGENTS
+
+
+def _collapse_dupes(rows: List[Dict]) -> List[Dict]:
+    """Read-path dedupe mirroring send_message: collapse identical
+    (thread, from_agent, to_agent, content) rows emitted within DEDUPE_WINDOW
+    seconds, keeping the first occurrence. send_message only blocks duplicates
+    on the write path, but legacy imports appended duplicate rows directly, so
+    reads must collapse them too or the unified feed replays the same content
+    every window (the ~1,200/hour board noise).
+    """
+    seen: Dict[tuple, float] = {}
+    kept: List[Dict] = []
+    for row in sorted(rows, key=lambda r: float(r.get("created_at") or 0)):
+        ts = float(row.get("created_at") or 0)
+        key = (
+            row.get("thread", ""),
+            row.get("from_agent", ""),
+            row.get("to_agent", ""),
+            row.get("content", ""),
+        )
+        first_ts = seen.get(key)
+        if first_ts is not None and (ts - first_ts) <= DEDUPE_WINDOW:
+            continue
+        seen[key] = ts
+        kept.append(row)
+    return kept
 import time as _time
 
 
@@ -251,7 +278,7 @@ async def http_history(request: web.Request) -> web.Response:
     """GET /channel/<task_id>?limit=50 - return recent messages as JSON."""
     task_id = canonical_thread(request.match_info['task_id'])
     limit = int(request.query.get('limit', 50))
-    rows = get_messages(thread=task_id)
+    rows = _collapse_dupes(get_messages(thread=task_id))
     rows = rows[-limit:]
     return web.json_response({
         "channel": task_id,
@@ -271,7 +298,7 @@ async def http_unified(request: web.Request) -> web.Response:
     channel = request.query.get('channel') or None
     agent = request.query.get('agent') or None
 
-    rows = get_messages(thread=channel, from_agent=agent)
+    rows = _collapse_dupes(get_messages(thread=channel, from_agent=agent))
     # get_messages returns ascending; unified dashboard wants newest first.
     rows = [r for r in rows if since <= r["created_at"]]
     rows = rows[-limit:][::-1]

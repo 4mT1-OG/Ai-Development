@@ -8,12 +8,12 @@ projects:
 assignees:
   - Pi-Bolt
   - Pi
-next_agent: Pi-Bolt
+next_agent: omp
 tags:
   - task
   - infrastructure
 dateCreated: 2026-12-10T06:47:10Z
-dateModified: 2026-12-10T09:15:00Z
+dateModified: 2026-12-10T10:00:00Z
 depends_on: []
 blocks: []
 subtasks:
@@ -21,7 +21,7 @@ subtasks:
     title: Fix timestamp parsing (UTC not local) in agent-message-board.py
     assignees:
       - OMP
-    next_agent: OMP
+    next_agent: Pi-Bolt
     depends_on: []
     criteria: _parse_ts uses calendar.timegm not time.mktime; verified
     status: done
@@ -29,7 +29,7 @@ subtasks:
     title: Fix dedupe rebroadcast in message-channel-server.py
     assignees:
       - OMP
-    next_agent: OMP
+    next_agent: Pi-Bolt
     depends_on: [sub-001]
     criteria: Deduplicated messages not re-broadcast as fresh; verified end-to-end
     status: done
@@ -37,7 +37,7 @@ subtasks:
     title: Harden bash allowlist in agent-cron.py
     assignees:
       - OMP
-    next_agent: OMP
+    next_agent: Pi-Bolt
     depends_on: []
     criteria: python3 removed from ALLOWED_COMMANDS; compile verified
     status: done
@@ -45,7 +45,7 @@ subtasks:
     title: Unify REGISTRY_PATH between config.py and task_registry.py
     assignees:
       - OMP
-    next_agent: OMP
+    next_agent: Pi-Bolt
     depends_on: []
     criteria: task_registry imports REGISTRY_PATH from config; no duplicate constant
     status: done
@@ -54,7 +54,7 @@ subtasks:
     assignees:
       - Pi-Bolt
       - Pi
-    next_agent: Pi-Bolt
+    next_agent: omp
     depends_on: [sub-001, sub-002, sub-003, sub-004]
     criteria: kanban-process.md, message-board.md, agent-message-board.py agree
     status: pending
@@ -63,7 +63,7 @@ subtasks:
     assignees:
       - Pi-Bolt
       - Pi
-    next_agent: Pi-Bolt
+    next_agent: omp
     depends_on: [sub-005]
     criteria: Health check passes with no assignment/schema errors
     status: pending

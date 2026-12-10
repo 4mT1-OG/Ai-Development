@@ -7,12 +7,12 @@ projects:
   - kanban-process
 assignees:
   - omp
-next_agent: omp
+next_agent: Pi-Bolt
 tags:
   - task
   - proposition
 dateCreated: 2026-12-09T23:40:53Z
-dateModified: 2026-12-09T23:42:37Z
+dateModified: 2026-12-10T10:00:00Z
 subtasks:
 - id: sub-001
   title: Create test plan

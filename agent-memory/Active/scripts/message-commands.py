@@ -69,13 +69,6 @@ def load_module():
         "agent_message_board", SCRIPTS / "agent-message-board.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-import importlib.util
-
-def load_module():
-    spec = importlib.util.spec_from_file_location(
-        "agent_message_board", SCRIPTS / "agent-message-board.py")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
     return module
 
 # Task registry for cache invalidation
@@ -385,19 +378,19 @@ def validate_dedupe(thread, from_agent, to_agent, content):
     rows = mb.get_messages(thread=thread, from_agent=from_agent, to_agent=to_agent)
     now = time.time()
     for row in rows:
-        if row.get("content") == content and (now - row.get("created_at", 0)) < DEDUPE_WINDOW:
+        if row.get("content") == content and (now - row.get("created_at", 0)) < mb.DEDUPE_WINDOW:
             return row.get("id")
     return None
 
 def post_handoff_notification(to_agent, task_id, thread, content):
     """Wrap send_message with canonical_agent normalization (Pi-Bolt remit)."""
-    to_agent = module.canonical_agent(to_agent)
+    to_agent = mb.canonical_agent(to_agent)
     return mb.send_message("Pi-Bolt", to_agent, content, thread=thread, priority="normal",
                            title=f"Handoff: {task_id} -> {to_agent}")
 
 def ack_message(message_id, agent):
     """Set status to read for recipient (Pi-Bolt remit)."""
-    agent = module.canonical_agent(agent)
+    agent = mb.canonical_agent(agent)
     mb.mark_message_read(message_id, agent)
 
 

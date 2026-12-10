@@ -8,12 +8,12 @@ projects:
 assignees:
   - Pi-Bolt
   - Pi
-next_agent: Pi-Bolt
+next_agent: omp
 tags:
   - task
   - infrastructure
 dateCreated: 2026-12-10T09:00:00Z
-dateModified: 2026-12-10T09:53:51Z
+dateModified: 2026-12-10T10:00:00Z
 depends_on: []
 blocks: []
 subtasks:
@@ -21,7 +21,7 @@ subtasks:
     title: Locate pibolt-phase1 service definition
     assignees:
       - Pi-Bolt
-    next_agent: Pi-Bolt
+    next_agent: Pi
     depends_on: []
     criteria: Service definition file or systemd unit located and documented
     status: done
@@ -29,7 +29,7 @@ subtasks:
     title: Read logs and identify failure cause
     assignees:
       - Pi
-    next_agent: Pi
+    next_agent: Pi-Bolt
     depends_on: [sub-001]
     criteria: Failure cause documented from o2ctl services logs output
     status: pending
@@ -37,7 +37,7 @@ subtasks:
     title: Fix root cause and restart service
     assignees:
       - Pi-Bolt
-    next_agent: Pi-Bolt
+    next_agent: OMP
     depends_on: [sub-002]
     criteria: Root cause fixed; service restarted successfully
     status: pending
@@ -45,7 +45,7 @@ subtasks:
     title: Verify service is running and post evidence
     assignees:
       - OMP
-    next_agent: OMP
+    next_agent: Pi-Bolt
     depends_on: [sub-003]
     criteria: o2ctl services status reports running; evidence posted to thread
     status: pending

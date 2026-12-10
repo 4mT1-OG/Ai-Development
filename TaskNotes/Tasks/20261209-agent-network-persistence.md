@@ -7,12 +7,12 @@ projects:
   - kanban-process
 assignees:
   - omp
-next_agent: omp
+next_agent: Pi-Bolt
 tags:
   - task
   - proposition
 dateCreated: 2026-12-09T23:34:57Z
-dateModified: 2026-12-09T23:44:20Z
+dateModified: 2026-12-10T10:00:00Z
 subtasks:
 - id: sub-001
   title: Configure free-tier model providers

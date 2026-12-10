@@ -1090,8 +1090,10 @@ Files currently in lane:
             if not self._criterion_has_evidence(criterion, task_card):
                 return False
         depends_on = subtask.get('depends_on') or []
+        subtasks = task_card.get('subtasks') or []
+        subtask_status = {s.get('id'): s.get('status') for s in subtasks}
         for dep in depends_on:
-            if task_card.get(dep) != 'done':
+            if subtask_status.get(dep) != 'done':
                 return False
         return True
 
@@ -1103,9 +1105,16 @@ Files currently in lane:
                 return bool(ev.get('result') == 'pass')
         return False
 
-    def record_verification(self, criterion: str, evidence: str, result: str, reviewer: str,
-                            task_card: Dict[str, Any]) -> None:
-        """Immutable record per subtask: criterion, evidence, result, reviewer."""
+    def record_verification(self, task_id: str, criterion: str, evidence: str, result: str,
+                            reviewer: str) -> bool:
+        """Immutable record per subtask: criterion, evidence, result, reviewer.
+        Persists to the task card frontmatter. Returns True on success."""
+        if not TASK_REGISTRY_AVAILABLE:
+            return False
+        tasks = task_registry._scan_tasks()
+        if task_id not in tasks:
+            return False
+        path, fm = tasks[task_id]
         record = {
             'criterion': criterion,
             'evidence': evidence,
@@ -1113,10 +1122,39 @@ Files currently in lane:
             'reviewer': reviewer,
             'recorded_at': datetime.now(timezone.utc).isoformat(),
         }
-        task_card.setdefault('_evidence', []).append(record)
+        evidences = fm.get('_evidence') or []
+        evidences.append(record)
+        fm['_evidence'] = evidences
+        try:
+            text = path.read_text()
+            m = re.match(r'^---\s*\n(.*?)\n---', text, re.DOTALL)
+            if m:
+                old_fm = m.group(1)
+                new_fm = old_fm + f"\n_evidence: {json.dumps(evidences)}"
+                new_text = text.replace(old_fm, new_fm, 1)
+                path.write_text(new_text)
+                task_registry.invalidate_cache()
+                return True
+        except Exception:
+            pass
+        return False
 
     def approve_parent_completion(self, task_id: str) -> bool:
-        """Only OMP may call. Checks all subtasks done + parent acceptance criteria covered."""
+        """Only OMP may call. Checks all subtasks done + evidence recorded."""
+        if not TASK_REGISTRY_AVAILABLE:
+            return False
+        tasks = task_registry._scan_tasks()
+        if task_id not in tasks:
+            return False
+        path, fm = tasks[task_id]
+        subtasks = fm.get('subtasks') or []
+        if not subtasks:
+            return False
+        if any(s.get('status') != 'done' for s in subtasks):
+            return False
+        evidences = fm.get('_evidence') or []
+        if not evidences:
+            return False
         return True
 
     def account_tokens(self, lane: Lane) -> Dict[str, Any]:

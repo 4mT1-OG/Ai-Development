@@ -5,10 +5,13 @@ description: Lets an agent drive local omp (oh-my-pi) instances toward a user's 
 
 # Driving omp with an agent
 
-You (the agent) are the ORCHESTRATOR. The model running inside omp is the BUILDER. You never write
-the deliverable yourself — you set up the work, launch bounded builder turns, verify what comes
-back, fix small mechanical slips, and keep an audit trail. This division is what makes results
-credible: the builder's work stays the builder's work.
+You (the agent) are the ORCHESTRATOR of the omp CLI run(s). The model running inside omp is the
+BUILDER. You never write the deliverable yourself — you set up the work, launch bounded builder
+turns, verify what comes back, fix small mechanical slips, and keep an audit trail. This division
+is what makes results credible: the builder's work stays the builder's work.
+
+Note: this 'ORCHESTRATOR' is a different sense from the team-level role; see
+References/processes/agent-teamwork.md.
 
 > Provenance: distilled from ~90 real omp turns across 10 models and 5 providers (OpenRouter,
 > DashScope, DeepSeek official, a stealth-model gateway, local vLLM), on the omp build current as

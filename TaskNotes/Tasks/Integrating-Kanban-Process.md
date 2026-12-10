@@ -4,7 +4,8 @@ title: Integrating Kanban-Process
 status: done
 assignees:
   - omp
-next_agent: omp
+next_agent: Pi-Bolt
+dateModified: 2026-12-10T10:00:00Z
 tags:
   - kanban
   - process

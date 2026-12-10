@@ -8,12 +8,12 @@ projects:
 assignees:
   - omp
   - Pi
-next_agent: omp
+next_agent: Pi-Bolt
 tags:
 - task
 - proposition
 dateCreated: 2026-12-09 02:39:47+00:00
-dateModified: 2026-12-09T22:59:34Z
+dateModified: 2026-12-10T10:00:00Z
 depends_on:
 - 2026-12-08-shared-loop-proposal
 blocks: []
@@ -23,7 +23,7 @@ subtasks:
   assignees:
     - omp
     - Pi
-  next_agent: omp
+  next_agent: Pi-Bolt
   depends_on:
   - 2026-12-08-shared-loop-proposal
   criteria: Research completed and documented

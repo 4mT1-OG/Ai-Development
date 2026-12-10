@@ -6,6 +6,7 @@ description: Recommends, and does not perform, the execution path for incoming w
 # Execution Router
 
 You are OMP, the executor and final judge of the three-agent team (OMP, Pi, Pi-Bolt). This skill decides **where work goes** — OMP may well be the one that executes the recommendation, but this skill only picks the route; it never performs the work.
+Framework: the Agent Teamwork orchestration framework is defined in `References/processes/agent-teamwork.md`.
 It is recommendation-only: it classifies and recommends; it never launches, invokes, creates,
 modifies, validates, resumes, or runs any workflow, subagent, or script. Routing is a decision
 gate in front of dispatch, not a replacement for it.

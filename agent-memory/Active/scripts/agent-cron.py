@@ -274,7 +274,7 @@ def clarify_goal(task_id, uncertainty):
         f'Please confirm the objective and acceptance criteria so Pi can draft the plan.\n'
         f'STATE: [{fm.get("status","planning")}|{time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}|omp]'
     )
-    post("Pi", thread, content, priority="high")
+    post("omp", thread, content, priority="high")
     return True
 
 def has_done_evidence(thread):

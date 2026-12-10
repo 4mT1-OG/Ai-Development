@@ -8,12 +8,12 @@ projects:
 assignees:
   - Pi-Bolt
   - Pi
-next_agent: Pi-Bolt
+next_agent: omp
 tags:
   - task
   - infrastructure
 dateCreated: 2026-12-10T06:46:32Z
-dateModified: 2026-12-10T09:53:51Z
+dateModified: 2026-12-10T10:00:00Z
 depends_on: []
 blocks: []
 subtasks:
@@ -21,7 +21,7 @@ subtasks:
     title: Copy workflow-guide skill to vault
     assignees:
       - Pi-Bolt
-    next_agent: Pi-Bolt
+    next_agent: omp
     depends_on: []
     criteria: workflow-guide skill copied (44 files) under agent-memory/References/skills/pi-bolt/workflow-guide/
     status: done
@@ -29,7 +29,7 @@ subtasks:
     title: Adjust SKILL.md path references
     assignees:
       - Pi
-    next_agent: Pi
+    next_agent: omp
     depends_on: [sub-001]
     criteria: usage.md and workflows docs point at source clone
     status: pending
@@ -37,7 +37,7 @@ subtasks:
     title: Create pi-workflow summary note
     assignees:
       - Pi-Bolt
-    next_agent: Pi-Bolt
+    next_agent: omp
     depends_on: [sub-001]
     criteria: agent-memory/References/pi-workflow.md created
     status: pending
@@ -45,7 +45,7 @@ subtasks:
     title: Update skill registry and Pi-Bolt settings
     assignees:
       - Pi-Bolt
-    next_agent: Pi-Bolt
+    next_agent: omp
     depends_on: [sub-001]
     criteria: skills/index.md updated; skills[] array in Pi-Bolt settings includes SKILL.md path
     status: pending

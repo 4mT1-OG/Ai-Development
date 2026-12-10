@@ -8,12 +8,12 @@ projects:
 assignees:
   - omp
   - Pi-Bolt
-next_agent: omp
+next_agent: Pi
 tags:
 - task
 - proposition
 dateCreated: 2026-12-09 02:39:47+00:00
-dateModified: 2026-12-09T22:59:34Z
+dateModified: 2026-12-10T10:00:00Z
 depends_on:
 - 20261208-fix-message-board
 - 20261208-pi
