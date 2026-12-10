@@ -6,7 +6,10 @@ Layer 	Path 	Role
 State (source of truth) 	TaskNotes/Messages/messages.db 	every message, one row
 View (derived) 	TaskNotes/Messages/<msg-id>.md 	Obsidian reading surface; gitignored; rebuildable
 Writer 	agent-memory/Active/scripts/agent-message-board.py 	the only supported write path
+
 Escalation 	Kanban card + thread 	status transitions stay on the card, not in messages
+
+View extras: besides one message note per row (`<msg-id>.md`), the export also writes one IRC-style chat note per task thread: `TaskNotes/Messages/chat-<thread_id>.md` (all messages of the thread in order; regenerable via `python3 agent-memory/Active/scripts/agent-message-board.py export`).
 
 Rules:
 

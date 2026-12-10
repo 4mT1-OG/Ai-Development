@@ -1,21 +1,22 @@
 ---
 id: 20261210-rework-messaging-process
-title: "Rework the Messaging Process (Kanban + Message Board)"
-status: proposition
+title: Rework the Messaging Process (Kanban + Message Board)
+status: planning
 priority: high
 projects:
-- kanban-process
-assignees: []
-next_agent: Pi-Bolt
+  - kanban-process
+assignees:
+  - Pi-Bolt
+  - Pi
+next_agent: omp
 tags:
-- task
-- infrastructure
+  - task
+  - infrastructure
 dateCreated: 2026-12-10T06:47:10Z
-dateModified: 2026-12-10T06:47:10Z
+dateModified: 2026-12-10T07:03:37Z
 depends_on: []
 blocks: []
 ---
-
 # Rework the Messaging Process (Kanban + Message Board)
 
 ## Objective

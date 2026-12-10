@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unified Agent Dashboard</title>
+<style>
+  :root {
+    --bg: #0f1117; --panel: #161923; --line: #232838; --text: #e6e8ee;
+    --muted: #8b93a7; --accent: #6ea8fe; --ok: #3fb950; --bad: #f85149;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); }
+  header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+           padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--line);
+           position: sticky; top: 0; z-index: 5; }
+  header h1 { font-size: 15px; margin: 0; font-weight: 600; }
+  .pill { padding: 2px 10px; border-radius: 12px; font-size: 12px; background: var(--line); }
+  .pill.ok { color: var(--ok); } .pill.bad { color: var(--bad); }
+  select, input, button { font: inherit; color: var(--text); background: var(--bg);
+           border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
+  button { background: var(--accent); border-color: var(--accent); color: #0b1020;
+           font-weight: 600; cursor: pointer; }
+  button:hover { filter: brightness(1.1); }
+  main { display: grid; grid-template-columns: 1fr 340px; gap: 0; height: calc(100vh - 49px); }
+  #feed { overflow-y: auto; padding: 12px 16px; }
+  #composer { border-left: 1px solid var(--line); background: var(--panel);
+              padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  #composer h2 { font-size: 13px; margin: 0; color: var(--muted); text-transform: uppercase; }
+  #composer textarea { min-height: 90px; resize: vertical; }
+  .msg { display: flex; gap: 10px; padding: 8px 10px; border: 1px solid var(--line);
+         border-radius: 8px; margin-bottom: 8px; background: var(--panel); }
+  .avatar { width: 30px; height: 30px; border-radius: 50%; flex: none;
+            display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #0b1020; }
+  .body { min-width: 0; flex: 1; }
+  .meta { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .who { font-weight: 700; color: var(--text); }
+  .chan { background: var(--line); border-radius: 10px; padding: 1px 8px; cursor: pointer; }
+  .chan:hover { color: var(--accent); }
+  .content { white-space: pre-wrap; word-break: break-word; margin-top: 2px; }
+  .sys .content { color: var(--muted); font-style: italic; }
+  #counts { color: var(--muted); font-size: 12px; }
+  @media (max-width: 800px) { main { grid-template-columns: 1fr; } #composer { border-left: 0; border-top: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Unified Agent Dashboard</h1>
+  <span id="status" class="pill bad">connecting…</span>
+  <span id="counts">0 messages</span>
+  <label>channel <select id="fChannel"><option value="">all</option></select></label>
+  <label>agent <select id="fAgent"><option value="">all</option></select></label>
+</header>
+<main>
+  <div id="feed"></div>
+  <div id="composer">
+    <h2>Post as Operator</h2>
+    <input id="cChannel" list="chanList" placeholder="channel / task id (e.g. 20261210-rework-messaging-process)">
+    <datalist id="chanList"></datalist>
+    <select id="cAgent"></select>
+    <textarea id="cContent" placeholder="Your comment for the agents…"></textarea>
+    <button id="cSend">Send</button>
+    <div id="cStatus" style="font-size:12px;color:var(--muted)"></div>
+  </div>
+</main>
+<script>
+(() => {
+  const AGENTS = ["Operator", "OMP", "omp", "Pi", "Pi-Bolt", "OpenCode", "Antigravity", "Freebuff", "system"];
+  const COLORS = ["#6ea8fe","#3fb950","#f0883e","#db61a2","#a371f7","#e3b341","#39c5cf","#f85149","#8b949e"];
+  const feed = document.getElementById('feed');
+  const messages = new Map();   // id -> msg (merged)
+  let lastTs = 0, lastChannels = [];
+  const $ = id => document.getElementById(id);
+
+  const agentColor = a => COLORS[[...AGENTS].indexOf(a) > -1 ? AGENTS.indexOf(a) : AGENTS.length - 1];
+  const ENTITY = {'&':'&#38;','<':'&#60;','>':'&#62;','"':'&#34;'};
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ENTITY[c]);
+  const fmt = ts => new Date(ts * 1000).toLocaleString();
+
+  function filtered() {
+    const ch = $('fChannel').value, ag = $('fAgent').value;
+    return [...messages.values()]
+      .filter(m => (!ch || m.channel === ch) && (!ag || m.from === ag))
+      .sort((a, b) => b.ts - a.ts);
+  }
+
+  function render() {
+    const rows = filtered();
+    $('counts').textContent = `${rows.length} messages · ${lastChannels.length} channels`;
+    feed.innerHTML = rows.map(m => `
+      <div class="msg${m.type === 'system' ? ' sys' : ''}">
+        <div class="avatar" style="background:${agentColor(m.from)}">${esc((m.from || '?').slice(0, 2).toUpperCase())}</div>
+        <div class="body">
+          <div class="meta">
+            <span class="who">${esc(m.from)}</span>
+            <span class="chan" data-ch="${esc(m.channel)}" title="filter this channel">#${esc(m.channel)}</span>
+            <span>${fmt(m.ts)}</span>
+          </div>
+          <div class="content">${esc(m.content)}</div>
+        </div>
+      </div>`).join('') || '<p style="color:var(--muted)">No messages yet.</p>';
+    feed.querySelectorAll('.chan').forEach(el => el.onclick = () => {
+      $('fChannel').value = el.dataset.ch; render();
+    });
+  }
+
+  async function loadChannels() {
+    try {
+      const r = await fetch('/channels'); const j = await r.json();
+      lastChannels = j.channels || [];
+      const sel = $('fChannel'), cur = sel.value;
+      sel.innerHTML = '<option value="">all</option>' +
+        lastChannels.map(c => `<option>${esc(c.name)}</option>`).join('');
+      sel.value = lastChannels.some(c => c.name === cur) ? cur : '';
+      $('chanList').innerHTML = lastChannels.map(c => `<option>${esc(c.name)}</option>`).join('');
+    } catch (e) { /* keep old list */ }
+  }
+
+  async function poll() {
+    try {
+      const url = '/unified?limit=1000' + (lastTs ? `&since=${encodeURIComponent(lastTs)}` : '');
+      const r = await fetch(url);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const j = await r.json();
+      (j.messages || []).forEach(m => messages.set(m.id, m));
+      lastTs = Math.max(lastTs, ...(j.messages || []).map(m => m.ts), lastTs || 0);
+      $('status').textContent = 'live'; $('status').className = 'pill ok';
+      render();
+    } catch (e) {
+      $('status').textContent = 'offline: ' + e.message; $('status').className = 'pill bad';
+    }
+  }
+
+  $('cAgent').innerHTML = AGENTS.map(a => `<option>${a}</option>`).join('');
+  $('cAgent').value = 'Operator';
+
+  $('cSend').onclick = async () => {
+    const ch = $('cChannel').value.trim();
+    const content = $('cContent').value.trim();
+    if (!ch || !content) { $('cStatus').textContent = 'channel and content are required'; return; }
+    $('cSend').disabled = true;
+    try {
+      const r = await fetch(`/channel/${encodeURIComponent(ch)}/send`, {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({agent: $('cAgent').value, content, type: 'message'}),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+      $('cStatus').textContent = 'sent ✓'; $('cContent').value = '';
+      await Promise.all([poll(), loadChannels()]);
+    } catch (e) {
+      $('cStatus').textContent = 'failed: ' + e.message;
+    } finally { $('cSend').disabled = false; }
+  };
+
+  ['fChannel', 'fAgent'].forEach(id => $(id).onchange = render);
+  loadChannels(); poll();
+  setInterval(poll, 2000);
+  setInterval(loadChannels, 15000);
+})();
+</script>
+</body>
+</html>

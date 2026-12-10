@@ -49,7 +49,8 @@
               "title": "20261210-pi-workflow-vault-push"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -127,7 +128,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "TaskNotes/Views/kanban-workflow.base",
+                "file": "TaskNotes/Views/message-board.base",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -175,7 +176,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "TaskNotes/Views/kanban-workflow.base",
+                "file": "TaskNotes/Views/message-board.base",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -190,7 +191,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "TaskNotes/Views/kanban-workflow.base",
+                "file": "TaskNotes/Views/message-board.base",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -226,43 +227,44 @@
       "agent-client:Open agent client": false
     }
   },
-  "active": "330e04cae363dda5",
+  "active": "2690ede0145b40a6",
   "lastOpenFiles": [
-    "TaskNotes/Views/message-board.base",
-    "TaskNotes/Views/kanban-workflow.base",
+    "agent-memory/Active/scripts/test_unified_dashboard.py",
+    "agent-memory/Active/scripts/unified-dashboard/index.html",
+    "agent-memory/Active/scripts/unified-dashboard",
+    "TaskNotes/Messages/msg-1796889002355-268de9a8.md",
+    "TaskNotes/Messages/msg-1796889002174-776a7d44.md",
+    "vectordb/chroma.sqlite3-journal",
+    "TaskNotes/Messages/msg-1796889001539-521c6bdb.md",
+    "TaskNotes/Messages/msg-1796889001509-137f91ff.md",
     "TaskNotes/Messages/messages.db-shm",
     "TaskNotes/Messages/messages.db-wal",
-    "TaskNotes/Tasks/20261210-pi-workflow-vault-push.md",
-    "TaskNotes/Messages/msg-1796885452007-3dbbd0bf.md",
-    "TaskNotes/Tasks/20261210-rework-messaging-process.md",
-    "TaskNotes/Messages/msg-1796885384154-dc285e65.md",
-    "Notes/README.md",
-    "vectordb/chroma.sqlite3-journal",
+    "TaskNotes/Messages/msg-1796888714114-74657007.md",
+    "TaskNotes/Views/kanban-workflow.base",
+    "TaskNotes/Messages/msg-1796888608448-f32bc961.md",
+    "TaskNotes/Messages/msg-1796888557255-e4604d16.md",
+    "TaskNotes/Messages/msg-1796888548532-2c13fa0b.md",
+    "TaskNotes/Messages/msg-1796888548293-7af85190.md",
+    "agent-memory/Active/proposals/20261210-pi-dispatch.md",
+    "agent-memory/Active/proposals/20261210-pibolt-phase1.md",
+    "agent-memory/Active/proposals/20261210-pibolt-p1-clean.md",
+    "TaskNotes/Messages/msg-1796888051788-aaf5c2b5.md",
+    "TaskNotes/Messages/msg-1796888051766-1068e48d.md",
+    "TaskNotes/Messages/msg-1796887148029-a361b7c2.md",
+    "TaskNotes/Messages/msg-1796887147863-14848d3d.md",
+    "TaskNotes/Messages/msg-1796887147289-82a7deea.md",
+    "TaskNotes/Messages/msg-1796887147269-520f2adc.md",
+    "TaskNotes/Messages/msg-1796887029924-fb090516.md",
+    "TaskNotes/Messages/msg-1796887029907-c023b0e4.md",
+    "TaskNotes/Messages/msg-1796887029885-8ff4fdba.md",
+    "TaskNotes/Messages/msg-1796887029860-026ca68c.md",
+    "TaskNotes/Messages/chat-test-thread.md",
+    "TaskNotes/Messages/chat-test-proposal-001.md",
+    "TaskNotes/Messages/chat-t1.md",
+    "TaskNotes/Views/message-board.base",
+    "TaskNotes/Tasks/20261210-rework-messaging-process.md.r9o_fqq7.tmp",
+    "TaskNotes/Tasks/20261210-pi-workflow-vault-push.md.nh58gw8n.tmp",
     "TaskNotes/Views/mini-calendar-default.base",
-    "Notes/pi-config/pi-config.md",
-    "Notes/pi-packages/pi-packages-inventory.md",
-    "Notes/skills/pi-bolt/workflow-guide.md",
-    "Notes/skills/pi-bolt/ponytail.md",
-    "Notes/skills/pi-bolt/obsidian-headless.md",
-    "Notes/skills/pi-bolt/obsidian-cli.md",
-    "Notes/skills/pi-bolt/obsidian-vault.md",
-    "Notes/skills/omp/conflict-resolution.md",
-    "Notes/skills/omp/vault-review-extraction.md",
-    "Notes/skills/omp/team-utilisation.md",
-    "Notes/skills/omp/subagent-driven-development.md",
-    "Notes/skills/omp/omp-orchestration.md",
-    "Notes/skills/omp/execution-router.md",
-    "Notes/pi-workflow/pi-workflow-blocked-run-postmortem.md",
-    "Notes/pi-workflow/pi-workflow-overview.md",
-    "Notes/skills/pi-bolt",
-    "Notes/skills/pi",
-    "Notes/skills/omp",
-    "Notes/skills",
-    "agent-memory/References/pi-workflow.md",
-    "agent-memory/References/skills/pi-bolt/workflow-guide/scaffolds/README.md",
-    "agent-memory/References/skills/pi-bolt/workflow-guide/SKILL.md",
-    "agent-memory/References/skills/OMP/execution-router/SKILL.md",
-    "TaskNotes/Messages/msg-1796874263964-cc16ebf8.md",
     "agent-memory/Archive/skill-vendor-backups/archify/story/brand.svg",
     "agent-memory/References/skills/pi/archify/story/brand.svg",
     "agent-memory/Archive/Skill-Vendor-Backups/archify/story/brand.svg",

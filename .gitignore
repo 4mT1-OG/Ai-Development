@@ -22,6 +22,7 @@ agent-memory/.pi-hermes-locks.sqlite-shm
 
 # message-board notes are regenerable from messages.db (cron writes ~90/hour)
 TaskNotes/Messages/msg-*.md
+TaskNotes/Messages/chat-*.md
 TaskNotes/Messages/messages.db-wal
 TaskNotes/Messages/messages.db-shm
 

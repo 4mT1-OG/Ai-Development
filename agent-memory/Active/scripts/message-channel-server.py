@@ -1,389 +1,337 @@
 #!/usr/bin/env python3
 """
-Message Channel Server - Real-time IRC-style chat per task
-Each task gets a channel. Agents connect via WebSocket and communicate live.
-Obsidian can view via webview or a simple HTTP endpoint.
+Real-time chat layer over the canonical message board.
+
+Write path: every posted message goes through agent-message-board.send_message()
+(one task = one thread = thread_id = task_id, canonical agent names, 30-min
+dedupe, markdown export). This server is only a thin WebSocket + HTTP read
+layer on top of the board's SQLite state — it no longer maintains a separate
+channel_messages table or duplicate Message/Channel models.
+
+Endpoints (chat-ui/index.html needs no edit):
+  GET    /channels              list threads as channels
+  GET    /channel/<task_id>     message history for a task thread
+  POST   /channel/<task_id>/send post a message to a task thread
+  GET    /unified               aggregated feed across all channels
+  GET    /dashboard             unified dashboard UI (all channels, one view)
+  WS     /ws?channel=&agent=    real-time push (join/leave/message)
 """
 import asyncio
+import importlib.util
 import json
+import re
 import time
 import uuid
 from pathlib import Path
 from typing import Dict, Set, List, Optional
 from dataclasses import dataclass, field
+from pathlib import Path as _Path
 from aiohttp import web, WSMsgType
-import importlib.util
 
-# Load agent-message-board for canonical_agent (alias normalization)
+# ── Load the canonical message board for all persistence ──────────────────
 _mb_spec = importlib.util.spec_from_file_location(
     'agent_message_board',
     '/home/amti/AiResearch/agent-memory/Active/scripts/agent-message-board.py'
 )
 _mb_module = importlib.util.module_from_spec(_mb_spec)
 _mb_spec.loader.exec_module(_mb_module)
+send_message = _mb_module.send_message
+get_messages = _mb_module.get_messages
 canonical_agent = _mb_module.canonical_agent
+canonical_thread = _mb_module.canonical_thread
+ALLOWED_FROM_AGENTS = _mb_module.ALLOWED_FROM_AGENTS
+init_db = _mb_module.init_db
+DB_PATH = _mb_module.DB_PATH
 
-# Known agents allowed to send on the message channel (matches
-# agent-message-board.py ALLOWED_FROM_AGENTS).
+# Known agents allowed to send on the message channel.
 ALLOWED_CHANNEL_AGENTS = frozenset({"omp", "OMP", "Pi", "Pi-Bolt", "Operator", "OpenCode", "system", "Antigravity", "Freebuff"})
+
+# Unified dashboard (single self-contained page served by this server).
+DASHBOARD_INDEX = _Path('/home/amti/AiResearch/agent-memory/Active/scripts/unified-dashboard/index.html')
+
 
 def _valid_agent(agent: str) -> bool:
     """True when agent is a known, canonicalized identity."""
     return agent in ALLOWED_CHANNEL_AGENTS
-import weakref
 
-# ─── Data Models ────────────────────────────────────────────────────────
+
+# ── In-memory WebSocket presence (not persisted) ──────────────────────────
 
 @dataclass
-class Message:
-    id: str
+class WSClient:
+    ws: web.WebSocketResponse
     channel: str
-    from_agent: str
-    content: str
-    timestamp: float
-    msg_type: str = "message"  # message, join, leave, system, command
-    
-    def to_dict(self):
-        return {
-            "id": self.id,
-            "channel": self.channel,
-            "from": self.from_agent,
-            "content": self.content,
-            "ts": self.timestamp,
-            "type": self.msg_type
-        }
+    agent: str
 
-@dataclass
-class Channel:
-    name: str
-    task_id: str
-    created_at: float
-    messages: List[Message] = field(default_factory=list)
-    subscribers: Set = field(default_factory=set)  # weakrefs to WebSocket connections
-    agents_present: Set[str] = field(default_factory=set)
-    max_history: int = 500
-    
-    def add_message(self, msg: Message):
-        self.messages.append(msg)
-        if len(self.messages) > self.max_history:
-            self.messages = self.messages[-self.max_history:]
-    
-    def get_recent(self, limit: int = 50) -> List[dict]:
-        return [m.to_dict() for m in self.messages[-limit:]]
-
-# ─── Channel Manager ────────────────────────────────────────────────────
-
-class ChannelManager:
-    def __init__(self, db_path: str = "/home/amti/AiResearch/TaskNotes/Messages/messages.db"):
-        self.channels: Dict[str, Channel] = {}
-        self.db_path = db_path
-        self._init_db()
-    
-    def _init_db(self):
-        import sqlite3
-        conn = sqlite3.connect(self.db_path)
-        conn.execute("""
-            CREATE TABLE IF NOT EXISTS channel_messages (
-                id TEXT PRIMARY KEY,
-                channel TEXT NOT NULL,
-                from_agent TEXT NOT NULL,
-                content TEXT NOT NULL,
-                msg_type TEXT NOT NULL,
-                created_at REAL NOT NULL
-            )
-        """)
-        conn.execute("CREATE INDEX IF NOT EXISTS idx_channel ON channel_messages(channel)")
-        conn.commit()
-        conn.close()
-    
-    def get_or_create(self, task_id: str, title: str = "") -> Channel:
-        channel_name = task_id
-        if channel_name not in self.channels:
-            self.channels[channel_name] = Channel(
-                name=channel_name,
-                task_id=task_id,
-                created_at=time.time()
-            )
-            # Load recent history from DB
-            self._load_history(channel_name)
-        return self.channels[channel_name]
-    
-    def _load_history(self, channel_name: str):
-        import sqlite3
-        conn = sqlite3.connect(self.db_path)
-        conn.row_factory = sqlite3.Row
-        cursor = conn.cursor()
-        cursor.execute(
-            "SELECT * FROM channel_messages WHERE channel = ? ORDER BY created_at DESC LIMIT 100",
-            (channel_name,)
-        )
-        rows = cursor.fetchall()
-        conn.close()
-        
-        channel = self.channels[channel_name]
-        for row in reversed(rows):
-            msg = Message(
-                id=row['id'],
-                channel=row['channel'],
-                from_agent=row['from_agent'],
-                content=row['content'],
-                timestamp=row['created_at'],
-                msg_type=row['msg_type']
-            )
-            channel.messages.append(msg)
-    
-    def persist_message(self, msg: Message):
-        import sqlite3
-        conn = sqlite3.connect(self.db_path)
-        conn.execute(
-            "INSERT INTO channel_messages (id, channel, from_agent, content, msg_type, created_at) VALUES (?, ?, ?, ?, ?, ?)",
-            (msg.id, msg.channel, msg.from_agent, msg.content, msg.msg_type, msg.timestamp)
-        )
-        conn.commit()
-        conn.close()
-
-# ─── WebSocket Handler ──────────────────────────────────────────────────
 
 class ChatHandler:
-    def __init__(self, manager: ChannelManager):
-        self.manager = manager
-        self.connections: Dict[web.WebSocketResponse, dict] = {}  # ws -> {channel, agent}
-    
+    def __init__(self):
+        self.connections: Dict[web.WebSocketResponse, WSClient] = {}  # ws -> WSClient
+        self.channels: Dict[str, dict] = {}  # channel_name -> {subscribers, agents_present}
+
+    def _channel(self, name: str) -> dict:
+        if name not in self.channels:
+            self.channels[name] = {'subscribers': set(), 'agents_present': set()}
+        return self.channels[name]
+
     async def handle_ws(self, request: web.Request) -> web.WebSocketResponse:
         ws = web.WebSocketResponse()
         await ws.prepare(request)
 
-        channel_name = request.query.get('channel', 'lobby')
-        agent = request.query.get('agent', 'anonymous')
-        agent = canonical_agent(agent)
+        channel_name = canonical_thread(request.query.get('channel', 'lobby'))
+        agent = canonical_agent(request.query.get('agent', 'anonymous'))
         if not _valid_agent(agent):
             await ws.close(code=1008, message=f'unknown agent: {agent}'.encode())
             return ws
 
-        channel = self.manager.get_or_create(channel_name)
-        
-        # Register connection
-        self.connections[ws] = {'channel': channel_name, 'agent': agent}
-        channel.subscribers.add(ws)
-        channel.agents_present.add(agent)
-        
-        # Send join notification
-        join_msg = Message(
-            id=f"msg-{int(time.time()*1000)}-{uuid.uuid4().hex[:8]}",
-            channel=channel_name,
-            from_agent="system",
-            content=f"{agent} joined the channel",
-            timestamp=time.time(),
-            msg_type="join"
-        )
-        channel.add_message(join_msg)
-        await self.broadcast(channel_name, join_msg.to_dict())
-        
-        # Send recent history
+        channel = self._channel(channel_name)
+        client = WSClient(ws=ws, channel=channel_name, agent=agent)
+        self.connections[ws] = client
+        channel['subscribers'].add(ws)
+        channel['agents_present'].add(agent)
+
+        # Send join notification (transient; not persisted to the board)
+        join_msg = {
+            "id": f"msg-{int(time.time()*1000)}-{uuid.uuid4().hex[:8]}",
+            "from": "system",
+            "content": f"{agent} joined the channel",
+            "ts": time.time(),
+            "type": "join",
+        }
+        await self._broadcast(channel_name, join_msg)
+
+        # Send recent history from the canonical board
+        history = get_messages(thread=channel_name)
+        history = history[-50:]
         await ws.send_json({
             "type": "history",
             "channel": channel_name,
-            "messages": channel.get_recent(50),
-            "agents_present": list(channel.agents_present)
+            "messages": [self._row_to_dict(r) for r in history],
+            "agents_present": list(channel['agents_present']),
         })
-        
+
         try:
             async for msg in ws:
                 if msg.type == WSMsgType.TEXT:
-                    await self.handle_message(ws, channel_name, agent, msg.data)
+                    await self._handle_message(ws, channel_name, agent, msg.data)
                 elif msg.type == WSMsgType.ERROR:
                     print(f"WS error: {ws.exception()}")
         finally:
             await self.disconnect(ws, channel_name, agent)
-        
+
         return ws
-    
-    async def handle_message(self, ws: web.WebSocketResponse, channel_name: str, agent: str, data: str):
+
+    async def _handle_message(self, ws: web.WebSocketResponse, channel_name: str, agent: str, data: str):
         try:
-            data = json.loads(data)
+            payload = json.loads(data)
         except json.JSONDecodeError:
             return
-        
-        msg_type = data.get('type', 'message')
-        content = data.get('content', '')
-        channel = self.manager.channels.get(channel_name)
-        
-        if not channel:
+
+        msg_type = payload.get('type', 'message')
+        content = (payload.get('content') or '').strip()
+        if not content:
             return
-        
-        if msg_type == 'message':
-            msg = Message(
-                id=f"msg-{int(time.time()*1000)}-{uuid.uuid4().hex[:8]}",
-                channel=channel_name,
+
+        if msg_type == 'command' and content.startswith('/done'):
+            # /done commands are evidence — persist them on the task thread.
+            await self._persist_and_broadcast(channel_name, agent, content, msg_type="command")
+        else:
+            await self._persist_and_broadcast(channel_name, agent, content, msg_type="message")
+
+    async def _persist_and_broadcast(self, channel_name: str, agent: str, content: str, msg_type: str = "message"):
+        """Persist through the canonical board, then broadcast to WS clients."""
+        try:
+            msg_id = send_message(
                 from_agent=agent,
+                to_agent="all",
                 content=content,
-                timestamp=time.time(),
-                msg_type="message"
+                thread=channel_name,
+                priority="normal",
             )
-            channel.add_message(msg)
-            # Persist to DB
-            import asyncio
-            asyncio.create_task(self._persist_async(msg))
-            await self.broadcast(channel_name, msg.to_dict())
-        
-        elif msg_type == 'command':
-            await self.handle_command(channel_name, agent, content)
-        
-        elif msg_type == 'ping':
-            await ws.send_json({"type": "pong", "ts": time.time()})
-    
-    async def _persist_async(self, msg: Message):
-        import asyncio
-        loop = asyncio.get_event_loop()
-        await loop.run_in_executor(None, self.manager.persist_message, msg)
-    
-    async def handle_command(self, channel_name: str, agent: str, content: str):
-        """Handle /done, /blocked, /assign, etc."""
-        channel = self.manager.channels.get(channel_name)
+        except Exception as exc:
+            print(f"board send_message failed: {exc}")
+            return
+
+        row = {
+            "id": msg_id,
+            "thread": channel_name,
+            "from_agent": agent,
+            "to_agent": "all",
+            "status": "pending",
+            "priority": "normal",
+            "title": f"Message from {agent} to all",
+            "content": content,
+            "created_at": time.time(),
+            "updated_at": time.time(),
+        }
+        await self._broadcast(channel_name, self._row_to_dict(row, msg_type=msg_type))
+
+    @staticmethod
+    def _row_to_dict(row: dict, msg_type: str = "message") -> dict:
+        return {
+            "id": row["id"],
+            "channel": row.get("thread"),
+            "from": row["from_agent"],
+            "content": row["content"],
+            "ts": row["created_at"],
+            "type": msg_type,
+        }
+
+    async def _broadcast(self, channel_name: str, message: dict):
+        channel = self.channels.get(channel_name)
         if not channel:
             return
-        
-        # Parse /done sub-001 Evidence...
-        import re
-        if content.startswith('/done'):
-            match = re.match(r'/done\s+(\S+)\s+(.+)', content)
-            if match:
-                subtask_id, evidence = match.groups()
-                msg = Message(
-                    id=f"msg-{int(time.time()*1000)}-{uuid.uuid4().hex[:8]}",
-                    channel=channel_name,
-                    from_agent=agent,
-                    content=f"/done {subtask_id} {evidence}",
-                    timestamp=time.time(),
-                    msg_type="command"
-                )
-                channel.add_message(msg)
-                import asyncio
-                asyncio.create_task(self._persist_async(msg))
-                await self.broadcast(channel_name, msg.to_dict())
-    
-    async def broadcast(self, channel_name: str, message: dict):
-        channel = self.manager.channels.get(channel_name)
-        if not channel:
-            return
-        
         dead = []
-        for ws in channel.subscribers:
+        for ws in list(channel['subscribers']):
             try:
                 await ws.send_json(message)
             except Exception:
                 dead.append(ws)
-        
         for ws in dead:
-            channel.subscribers.discard(ws)
-    
+            channel['subscribers'].discard(ws)
+            self.connections.pop(ws, None)
+
     async def disconnect(self, ws: web.WebSocketResponse, channel_name: str, agent: str):
-        channel = self.manager.channels.get(channel_name)
+        channel = self.channels.get(channel_name)
         if channel:
-            channel.subscribers.discard(ws)
-            channel.agents_present.discard(agent)
-            
-            leave_msg = Message(
-                id=f"msg-{int(time.time()*1000)}-{uuid.uuid4().hex[:8]}",
-                channel=channel_name,
-                from_agent="system",
-                content=f"{agent} left the channel",
-                timestamp=time.time(),
-                msg_type="leave"
-            )
-            channel.add_message(leave_msg)
-            await self.broadcast(channel_name, leave_msg.to_dict())
-        
+            channel['subscribers'].discard(ws)
+            channel['agents_present'].discard(agent)
+            leave_msg = {
+                "id": f"msg-{int(time.time()*1000)}-{uuid.uuid4().hex[:8]}",
+                "from": "system",
+                "content": f"{agent} left the channel",
+                "ts": time.time(),
+                "type": "leave",
+            }
+            await self._broadcast(channel_name, leave_msg)
         self.connections.pop(ws, None)
 
-# ─── HTTP Endpoints ─────────────────────────────────────────────────────
 
-async def http_history(request: web.Request) -> web.Response:
-    """GET /channel/<task_id>?limit=50 - return recent messages as JSON"""
-    task_id = request.match_info['task_id']
-    limit = int(request.query.get('limit', 50))
-    channel_name = task_id
-    
-    manager = request.app['manager']
-    channel = manager.get_or_create(task_id)
-    
-    return web.json_response({
-        "channel": channel_name,
-        "messages": channel.get_recent(limit),
-        "agents_present": list(channel.agents_present)
-    })
+# ── HTTP endpoints ────────────────────────────────────────────────────────
+async def http_index(request: web.Request) -> web.Response:
+    """GET / - serve the chat UI."""
+    return web.FileResponse('/home/amti/AiResearch/agent-memory/Active/scripts/chat-ui/index.html')
+
 
 async def http_channels(request: web.Request) -> web.Response:
-    """GET /channels - list all active channels"""
-    manager = request.app['manager']
+    """GET /channels - list all task threads as channels."""
+    init_db()
+    import sqlite3
+    with sqlite3.connect(DB_PATH, timeout=30) as db:
+        db.row_factory = sqlite3.Row
+        rows = db.execute("""
+            SELECT thread AS name, thread AS task_id,
+                   COUNT(*) AS message_count,
+                   MAX(created_at) AS created_at
+            FROM messages
+            GROUP BY thread
+            ORDER BY MAX(created_at) DESC
+        """).fetchall()
+    channels = []
+    for r in rows:
+        ch = dict(r)
+        ch['agents_present'] = []
+        channels.append(ch)
+    return web.json_response({"channels": channels})
+
+
+async def http_history(request: web.Request) -> web.Response:
+    """GET /channel/<task_id>?limit=50 - return recent messages as JSON."""
+    task_id = canonical_thread(request.match_info['task_id'])
+    limit = int(request.query.get('limit', 50))
+    rows = get_messages(thread=task_id)
+    rows = rows[-limit:]
     return web.json_response({
-        "channels": [
-            {
-                "name": c.name,
-                "task_id": c.task_id,
-                "created_at": c.created_at,
-                "message_count": len(c.messages),
-                "agents_present": list(c.agents_present)
-            }
-            for c in manager.channels.values()
-        ]
+        "channel": task_id,
+        "messages": [ChatHandler._row_to_dict(r) for r in rows],
+        "agents_present": [],
     })
 
+
+async def http_unified(request: web.Request) -> web.Response:
+    """GET /unified?limit=200&since=<epoch>&channel=&agent=
+    One chronological feed across every channel (the unified dashboard's API).
+    "since" lets the UI poll incrementally without re-rendering old rows.
+    """
+    init_db()
+    limit = min(int(request.query.get('limit', 200)), 1000)
+    since = float(request.query.get('since', 0) or 0)
+    channel = canonical_thread(request.query['channel']) if request.query.get('channel') else None
+    agent = canonical_agent(request.query['agent']) if request.query.get('agent') else None
+    sql = ("SELECT id, thread, from_agent, to_agent, status, priority, title, "
+           "content, created_at, updated_at FROM messages")
+    conds, args = [], []
+    if since > 0:
+        conds.append("created_at > ?")
+        args.append(since)
+    if channel:
+        conds.append("thread = ?")
+        args.append(channel)
+    if agent:
+        conds.append("from_agent = ?")
+        args.append(agent)
+    if conds:
+        sql += " WHERE " + " AND ".join(conds)
+    sql += " ORDER BY created_at DESC LIMIT ?"
+    args.append(limit)
+    import sqlite3
+    with sqlite3.connect(DB_PATH, timeout=30) as db:
+        db.row_factory = sqlite3.Row
+        rows = db.execute(sql, args).fetchall()
+    return web.json_response({
+        "messages": [ChatHandler._row_to_dict(dict(r)) for r in rows],
+        "server_time": time.time(),
+    })
+
+
+async def http_dashboard(request: web.Request) -> web.Response:
+    """GET /dashboard - serve the unified dashboard UI."""
+    if not DASHBOARD_INDEX.is_file():
+        return web.json_response(
+            {"error": f"dashboard UI not installed at {DASHBOARD_INDEX}"}, status=404)
+    return web.FileResponse(DASHBOARD_INDEX)
+
+
 async def http_send(request: web.Request) -> web.Response:
-    """POST /channel/<task_id>/send - agents can POST messages via HTTP"""
-    task_id = request.match_info['task_id']
-    channel_name = task_id
-    
+    """POST /channel/<task_id>/send - post a message to a task thread."""
+    task_id = canonical_thread(request.match_info['task_id'])
     data = await request.json()
-    agent = data.get('agent', 'unknown').strip()
-    agent = canonical_agent(agent)
-    content = data.get('content', '')
+    agent = canonical_agent(data.get('agent', 'unknown').strip())
+    content = (data.get('content') or '').strip()
     msg_type = data.get('type', 'message')
 
     # Reject unknown identities (anti-spoofing)
     if not _valid_agent(agent):
         return web.json_response({"error": f"unknown agent: {agent}"}, status=403)
+    if not content:
+        return web.json_response({"error": "empty content"}, status=400)
 
-    manager = request.app['manager']
-    channel = manager.get_or_create(task_id)
-    msg = Message(
-        id=f"msg-{int(time.time()*1000)}-{uuid.uuid4().hex[:8]}",
-        channel=channel_name,
-        from_agent=agent,
-        content=content,
-        timestamp=time.time(),
-        msg_type=msg_type
-    )
-    channel.add_message(msg)
-    manager.persist_message(msg)
-    
-    # Broadcast to WebSocket clients
-    await request.app['chat'].broadcast(channel_name, msg.to_dict())
-    
-    return web.json_response({"status": "sent", "message": msg.to_dict()})
+    try:
+        await ChatHandler()._persist_and_broadcast(task_id, agent, content, msg_type=msg_type)
+    except Exception as exc:
+        return web.json_response({"error": str(exc)}, status=500)
 
-# ─── Server Setup ───────────────────────────────────────────────────────
+    return web.json_response({"status": "sent"})
+
+
+# ── Server Setup ──────────────────────────────────────────────────────────
+
+# One shared handler instance so WS presence and HTTP sends talk to the same
+# set of subscribers.
+chat = ChatHandler()
 
 def create_app():
-    manager = ChannelManager()
-    chat = ChatHandler(manager)
-    
     app = web.Application()
-    app['manager'] = manager
-    app['chat'] = chat
-    
-    # WebSocket endpoint
+    app.router.add_get('/', http_index)
     app.router.add_get('/ws', chat.handle_ws)
-    
-    # HTTP endpoints
     app.router.add_get('/channels', http_channels)
     app.router.add_get('/channel/{task_id}', http_history)
     app.router.add_post('/channel/{task_id}/send', http_send)
-    
-    # Static file for simple web UI
+    app.router.add_get('/unified', http_unified)
+    app.router.add_get('/dashboard', http_dashboard)
     app.router.add_static('/', path='/home/amti/AiResearch/agent-memory/Active/scripts/chat-ui', name='ui')
-    
     return app
+
 
 if __name__ == '__main__':
     app = create_app()

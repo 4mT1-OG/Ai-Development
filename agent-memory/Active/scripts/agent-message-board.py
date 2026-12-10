@@ -170,6 +170,62 @@ next_agent: {row['to_agent']}
     return path
 
 
+def write_thread_chat(thread_id: str) -> Path:
+    """Write one IRC-style chat note per task thread (all messages of the thread, in order)."""
+    rows = get_thread_messages(thread_id)
+    ts0 = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+    lines = [
+        "---",
+        f"id: chat-{thread_id}",
+        f'title: "Chat: {thread_id}"',
+        "status: pending",
+        "priority: normal",
+        f'thread: "{thread_id}"',
+        'from: "system"',
+        'to: "Operator"',
+        "projects:",
+        "  - [[Agent-Skill-Workflow-Program]]",
+        "tags:",
+        "  - task",
+        "  - agent-comm",
+        f"dateCreated: {ts0}",
+        f"dateModified: {ts0}",
+        'owner: "system"',
+        'next_agent: "Operator"',
+        "---",
+        "",
+        f"# Chat: {thread_id}",
+        "",
+        "## Conversation",
+        "",
+    ]
+    if not rows:
+        lines.append("_No messages._")
+    for row in rows:
+        created = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(row["created_at"]))
+        lines.append(f"- **{row['from_agent']} -> {row['to_agent']}** ({created}) — {row['title']}")
+        for ln in (row["content"] or "").splitlines():
+            lines.append(f"  {ln}")
+    MESSAGES_DIR.mkdir(parents=True, exist_ok=True)
+    path = MESSAGES_DIR / f"chat-{thread_id}.md"
+    path.write_text("\n".join(lines) + "\n")
+    return path
+
+
+def write_thread_chat_notes() -> int:
+    """Write one chat note per task thread. Returns count."""
+    init_db()
+    with sqlite3.connect(DB_PATH, timeout=30) as db:
+        threads = [r[0] for r in db.execute(
+            "SELECT DISTINCT thread FROM messages WHERE status <> 'duplicate' ORDER BY thread"
+        )]
+    count = 0
+    for t in threads:
+        write_thread_chat(t)
+        count += 1
+    return count
+
+
 def export_markdown() -> int:
     """Rebuild the markdown view from the DB (skips duplicates). Returns file count."""
     init_db()
@@ -183,30 +239,119 @@ def export_markdown() -> int:
     return len(rows)
 
 def get_messages(to_agent: Optional[str] = None, thread: Optional[str] = None, status: Optional[str] = None, from_agent: Optional[str] = None) -> List[Dict]:
-    """Query messages from SQLite."""
-    init_db()
-    with sqlite3.connect(DB_PATH, timeout=30) as db:
-        db.execute("PRAGMA journal_mode=WAL")
-        db.execute("PRAGMA busy_timeout=30000")
-        db.row_factory = sqlite3.Row
-        cursor = db.cursor()
-        query = "SELECT * FROM messages WHERE 1=1"
-        params = []
-        if to_agent:
-            query += " AND to_agent = ?"
-            params.append(to_agent)
-        if thread:
-            query += " AND thread = ?"
-            params.append(canonical_thread(thread))
-        if status:
-            query += " AND status = ?"
-            params.append(status)
-        if from_agent:
-            query += " AND from_agent = ?"
-            params.append(from_agent)
-        query += " ORDER BY created_at ASC"
-        cursor.execute(query, params)
-        return [dict(row) for row in cursor.fetchall()]
+    """Query messages from markdown (source of truth)."""
+    return get_messages_from_markdown(
+        to_agent=to_agent, thread=thread, status=status, from_agent=from_agent
+    )
+def _parse_md_message(path: Path) -> Optional[Dict[str, Any]]:
+    """Parse a message markdown file into a message dict. Markdown is the source of truth."""
+    try:
+        text = path.read_text()
+    except OSError:
+        return None
+    if not text.startswith("---\n"):
+        return None
+    parts = text.split("---\n", 2)
+    if len(parts) < 3:
+        return None
+    fm_text, rest = parts[1], parts[2]
+    fm: Dict[str, Any] = {}
+    list_key = None
+    for line in fm_text.splitlines():
+        line = line.rstrip()
+        if not line or line.startswith("#"):
+            continue
+        stripped = line.lstrip()
+        if stripped.startswith("- "):
+            if list_key is not None:
+                fm.setdefault(list_key, []).append(stripped[2:].strip())
+            continue
+        if ": " in line:
+            key, _, val = line.partition(": ")
+            key = key.strip()
+            val = val.strip()
+            list_key = None
+            if val == "":
+                list_key = key
+                fm[key] = []
+            else:
+                fm[key] = val.strip('"').strip("'")
+    content = ""
+    if "## Context" in rest:
+        ctx_part = rest.split("## Context", 1)[1]
+        for marker in ("## Thread", "## Progress"):
+            if marker in ctx_part:
+                ctx_part = ctx_part.split(marker, 1)[0]
+                break
+        content = ctx_part.strip()
+    return {
+        "id": fm.get("id", path.stem),
+        "thread": fm.get("thread", ""),
+        "from_agent": fm.get("from", fm.get("owner", "")),
+        "to_agent": fm.get("to", fm.get("next_agent", "all")),
+        "status": fm.get("status", "pending"),
+        "priority": fm.get("priority", "normal"),
+        "title": fm.get("title", ""),
+        "content": content,
+        "created_at": _parse_ts(fm.get("dateCreated", "")),
+        "updated_at": _parse_ts(fm.get("dateModified", "")),
+    }
+
+
+def _parse_ts(ts: str) -> float:
+    """Parse an ISO-ish timestamp to epoch seconds."""
+    if not ts:
+        return 0.0
+    try:
+        return time.mktime(time.strptime(ts[:19], "%Y-%m-%dT%H:%M:%S"))
+    except ValueError:
+        return 0.0
+
+
+def get_messages_from_markdown(
+    to_agent: Optional[str] = None,
+    thread: Optional[str] = None,
+    status: Optional[str] = None,
+    from_agent: Optional[str] = None,
+) -> List[Dict]:
+    """Read messages from markdown files (source of truth) with optional filters."""
+    results: List[Dict] = []
+    MESSAGES_DIR.mkdir(parents=True, exist_ok=True)
+    for path in MESSAGES_DIR.glob("msg-*.md"):
+        row = _parse_md_message(path)
+        if row is None:
+            continue
+        if thread is not None and row["thread"] != canonical_thread(thread):
+            continue
+        if to_agent is not None and row["to_agent"] != canonical_agent(to_agent):
+            continue
+        if from_agent is not None and row["from_agent"] != canonical_agent(from_agent):
+            continue
+        if status is not None and row["status"] != status:
+            continue
+        results.append(row)
+    results.sort(key=lambda r: r["created_at"])
+    return results
+
+
+def _message_path(msg_id: str) -> Path:
+    return MESSAGES_DIR / f"{msg_id}.md"
+
+
+def _markdown_row(row: Dict[str, Any], projects: Optional[List[str]] = None) -> Dict[str, Any]:
+    """Normalize a row dict to match markdown file shape."""
+    return {
+        "id": row["id"],
+        "thread": row.get("thread", ""),
+        "from_agent": row.get("from_agent", ""),
+        "to_agent": row.get("to_agent", "all"),
+        "status": row.get("status", "normal"),
+        "priority": row.get("priority", "normal"),
+        "title": row.get("title", ""),
+        "content": row.get("content", ""),
+        "created_at": row.get("created_at", time.time()),
+        "updated_at": row.get("updated_at", time.time()),
+    }
 
 def get_thread_messages(thread: str) -> List[Dict]:
     """Get all messages in a thread."""
@@ -351,7 +496,9 @@ if __name__ == "__main__":
     elif len(sys.argv) > 1 and sys.argv[1] == "normalize":
         print(normalize_board())
     elif len(sys.argv) > 1 and sys.argv[1] == "export":
-        print(f"exported {export_markdown()} message notes")
+        n = export_markdown()
+        m = write_thread_chat_notes()
+        print(f"exported {n} message notes, {m} chat notes")
     elif len(sys.argv) > 2 and sys.argv[1] == "ack":
         print(f"acked {mark_thread_read(sys.argv[2], sys.argv[3])} messages")
     elif len(sys.argv) > 2 and sys.argv[1] == "unread":

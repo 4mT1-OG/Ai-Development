@@ -1,21 +1,22 @@
 ---
 id: 20261210-pi-workflow-vault-push
-title: "Push pi-workflow Materials into Kanban/Vault"
-status: proposition
+title: Push pi-workflow Materials into Kanban/Vault
+status: planning
 priority: high
 projects:
-- kanban-process
-assignees: []
-next_agent: Pi-Bolt
+  - kanban-process
+assignees:
+  - Pi-Bolt
+  - Pi
+next_agent: omp
 tags:
-- task
-- infrastructure
+  - task
+  - infrastructure
 dateCreated: 2026-12-10T06:46:32Z
-dateModified: 2026-12-10T06:46:32Z
+dateModified: 2026-12-10T07:03:31Z
 depends_on: []
 blocks: []
 ---
-
 # Push pi-workflow Materials into Kanban/Vault
 
 ## Objective
