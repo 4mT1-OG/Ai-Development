@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "name": "rd-review",
+  "description": "Project R&D review workflow: inspect specs, partition scope, map implementation, verify findings, and render a review report.",
+  "routing": {
+    "useWhen": [
+      "The task needs a structured code or spec review within the AiResearch project.",
+      "The requested output is a findings report with remediation guidance."
+    ],
+    "avoidWhen": [
+      "Fresh research gathering is the primary goal rather than review of existing material."
+    ],
+    "outputs": [
+      "Review findings report with remediation guidance."
+    ]
+  },
+  "defaults": {
+    "maxRuntimeMs": 14400000,
+    "agent": "researcher",
+    "readOnly": true,
+    "tools": [
+      "read",
+      "grep",
+      "find",
+      "ls",
+      "workflow_web_search"
+    ],
+    "thinking": "medium"
+  },
+  "input": {
+    "scope": "project"
+  },
+  "defaultExecutionProfile": "medium",
+  "executionProfiles": {
+    "low": {
+      "inspect-specs": {
+        "thinking": "low"
+      },
+      "partition-scope": {
+        "thinking": "medium"
+      },
+      "map-implementation": {
+        "thinking": "medium"
+      },
+      "verify-findings": {
+        "thinking": "medium"
+      },
+      "render-report": {
+        "thinking": "medium"
+      }
+    },
+    "medium": {
+      "inspect-specs": {
+        "thinking": "medium"
+      },
+      "partition-scope": {
+        "thinking": "medium"
+      },
+      "map-implementation": {
+        "thinking": "high"
+      },
+      "verify-findings": {
+        "thinking": "high"
+      },
+      "render-report": {
+        "thinking": "medium"
+      }
+    },
+    "high": {
+      "inspect-specs": {
+        "thinking": "high"
+      },
+      "partition-scope": {
+        "thinking": "high"
+      },
+      "map-implementation": {
+        "thinking": "high"
+      },
+      "verify-findings": {
+        "thinking": "high"
+      },
+      "render-report": {
+        "thinking": "medium"
+      }
+    }
+  },
+  "artifactGraph": {
+    "stages": [
+      {
+        "id": "inspect-specs",
+        "agent": "scout",
+        "tools": ["read", "grep", "find", "ls"],
+        "thinking": "medium",
+        "inputs": ["scope"],
+        "outputs": ["spec-inventory"]
+      },
+      {
+        "id": "partition-scope",
+        "agent": "researcher",
+        "tools": ["read", "grep", "find", "ls"],
+        "thinking": "medium",
+        "inputs": ["spec-inventory"],
+        "outputs": ["review-partitions"]
+      },
+      {
+        "id": "map-implementation",
+        "agent": "goal-coder",
+        "tools": ["read", "grep", "find", "ls"],
+        "thinking": "high",
+        "inputs": ["review-partitions"],
+        "outputs": ["implementation-map"]
+      },
+      {
+        "id": "verify-findings",
+        "agent": "researcher",
+        "tools": ["read", "grep", "find", "ls", "workflow_web_search"],
+        "thinking": "high",
+        "inputs": ["implementation-map"],
+        "outputs": ["verified-findings"]
+      },
+      {
+        "id": "render-report",
+        "agent": "goal-coder",
+        "tools": ["read", "grep", "find", "ls"],
+        "thinking": "medium",
+        "inputs": ["verified-findings"],
+        "outputs": ["review-report"]
+      }
+    ]
+  }
+}

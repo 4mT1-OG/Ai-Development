@@ -3,14 +3,14 @@ title: Data Process (Vector Database & Embeddings)
 date: 2026-12-10
 status: proposed
 owner: Pi (vector-ops)
-version: 1.0
+version: 1.1
 ---
 
 # Data Process: Vector Database & Embedding Operations
 
 ## 1. Purpose
 
-This document defines the canonical process for managing the ChromaDB vector database, embedding models, and the dual-tier embedding pipeline. It governs how data flows from vault sources (task cards, message threads, reports, archive) into ChromaDB, how embeddings are generated, and how agents query the vector store.
+This document defines the canonical process for managing the ChromaDB vector database, embedding models, and the dual-tier embedding pipeline. It governs how data flows from vault sources (task cards, message threads, reports, project/process notes, memory layer, skill docs, archive, general sweep) into ChromaDB, how embeddings are generated, and how agents query the vector store.
 
 This process links to:
 - [kanban-process.md](kanban-process.md) — task lifecycle triggers sync
@@ -23,14 +23,22 @@ This process links to:
 ## 2. Architecture Overview
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│                      VAULT SOURCES                              │
-│  TaskNotes/Tasks/*.md  │  TaskNotes/Messages/messages.db       │
-│  agent-memory/Reports/ │  agent-memory/Archive/                 │
-│  agent-memory/Active/project/*.md                               │
-└──────────────────────────┬──────────────────────────────────────┘
-                           │
-                           ▼
+Sources (each group feeds the item builders in `vector-sync.py`):
+
+- Task cards: `TaskNotes/Tasks/*.md` (frontmatter with `id` required)
+- Message threads: `TaskNotes/Messages/messages.db` (threads with non-empty content)
+- Reports: `agent-memory/Reports/*.md` (frontmatter optional)
+- Project notes: `agent-memory/Active/project/*.md`
+- Process docs: `agent-memory/References/processes/*.md`
+- Memory layer: `MEMORY.md`, `Operation-Guide.md`, `USER.md`, `References/agent-remits.md`
+- Skill docs: all `*.md` under `agent-memory/References/skills/`
+- Archive docs: `agent-memory/Archive/**/*.md` (recursive, frontmatter optional)
+- General sweep: `agent-memory/References/pi-workflow.md`, `agent-memory/Active/ledger.md`,
+  `agent-memory/Active/scripts/PONYTAIL_AUDIT_REPORT.md`, `agent-memory/Active/tasks/handoff-*.md`,
+  `agent-memory/local/*.md`
+```
+
+```
 ┌─────────────────────────────────────────────────────────────────┐
 │                  VECTOR-SYNC.PY (Incremental)                   │
 │  • Parses sources → (id, doc_text, metadata)                   │
@@ -94,6 +102,7 @@ def should_use_tier2(text: str, force_tier2: bool = False) -> bool:
 | Archive Docs | `archive_docs_tier1` | `archive_docs_tier2` |
 
 Legacy names (`task_cards`, `message_threads`, etc.) map to Tier 1 for backward compatibility.
+The `reports_*` collections also carry the project notes, process docs, memory layer files, skill docs, and general sweep items (ids `project_*`, `process_*`, `mem_*`, `skill_*`, `general_*`).
 
 ---
 
@@ -106,7 +115,7 @@ Legacy names (`task_cards`, `message_threads`, etc.) map to Tier 1 for backward 
 ### 4.2 Incremental Logic
 For each source item:
 1. Compute stable ID (e.g., `task_20261209-xyz`, `thread_task-abc`)
-2. Extract document text (frontmatter + body, truncated to 3000 chars)
+2. Extract document text (frontmatter + body, truncated to 3000 chars; task cards require frontmatter with `id`, while report/project/process/archive/general items may lack frontmatter and then index the body with the filename as title)
 3. Check ChromaDB:
    - **New ID** → `add` (embed + insert)
    - **Existing ID, different text** → `upsert` (re-embed + update)
@@ -117,7 +126,7 @@ For each source item:
 - Source-level dedupe by ID before embedding
 
 ### 4.4 Stale Pruning
-IDs present in ChromaDB but not in current source scan → `delete`
+IDs present in ChromaDB but not in current source scan are deleted only after `STALE_THRESHOLD = 3` consecutive sync runs (tracked in `TaskNotes/Messages/stale_sync_state.json`); an ID that reappears resets its counter.
 
 ---
 
@@ -249,6 +258,7 @@ for name in ['task_cards_tier1','task_cards_tier2','message_threads_tier1','mess
 | Version | Date | Changes |
 |---------|------|---------|
 | 1.0 | 2026-12-10 | Initial: dual-tier embeddings, 8 collections, incremental sync, /search routing, fine-tuning pipeline |
+| 1.1 | 2026-12-10 | Review sync: complete source inventory (project/process/memory-layer/skill/general sweep), no-frontmatter item indexing, stale pruning via STALE_THRESHOLD=3, --dry-run honored, verify_sync counts from builders |
 
 ---
 
@@ -276,3 +286,7 @@ Additional log entries (2026-12-10):
 - Stray collection `test_archive_tier1` found in the ChromaDB store (1 vector, duplicate of `archive_Agent-Skill-Workflow-Program.md`); removed during consolidation (2026-12-10); the store now contains exactly the 8 tier collections.
 - `--force-full` reindex completed (exit 0): all 228 items re-upserted across the 8 tier collections (task_cards 8, message_threads 19, reports 17, archive_docs 70 per tier).
 - `/search --tier` routing verified end-to-end: auto short query → tier1 collections; auto long query (>300 words) → tier2 collections; `--tier 2` → tier2 collections; `--collection task_cards` → `task_cards_tier1`; `--tier 3` rejected; message-commands self-test 25/25.
+- 2026-12-10 (review): source inventory completed. Sources now also include project notes (`Active/project/`), process docs (`References/processes/`), memory layer files (`MEMORY.md`, `Operation-Guide.md`, `USER.md`, `References/agent-remits.md`), skill docs (all `*.md` under `References/skills/`), and a general sweep (`References/pi-workflow.md`, `Active/ledger.md`, `Active/scripts/PONYTAIL_AUDIT_REPORT.md`, `Active/tasks/handoff-*.md`, `agent-memory/local/*.md`). Files without frontmatter (report/project/process/archive/general) are indexed with the body and filename as title; task cards still require frontmatter with `id`.
+- 2026-12-10 (review): stale pruning now requires STALE_THRESHOLD=3 consecutive sync runs; counter reset for ids that reappear is fixed; `--dry-run` now reports would add/update/remove without writing (no vector writes, no stale-state persistence, no model loading).
+- 2026-12-10 (review): 29 stale skill items (OMP/team-utilisation and related skill docs) removed after reaching STALE_THRESHOLD=3; their files moved out of the vault (still present in `/home/amti/.ao/data/worktrees/...` worktrees).
+- 2026-12-10 (review): current per-tier item counts: task_cards 25, message_threads 33, reports 112 (8 report_*, 5 project_*, 12 process_*, 4 mem_*, 76 skill_*, 7 general_*), archive_docs 146.

@@ -35,64 +35,9 @@
               "icon": "lucide-file",
               "title": "20261210-pi-workflow-vault-push"
             }
-          },
-          {
-            "id": "2690ede0145b40a6",
-            "type": "leaf",
-            "state": {
-              "type": "bases",
-              "state": {
-                "file": "TaskNotes/Views/message-board.base",
-                "viewName": "Message Board"
-              },
-              "icon": "tasknotes-simple",
-              "title": "message-board"
-            }
-          },
-          {
-            "id": "98dbccb4fbde0af5",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "TaskNotes/Tasks/20261210-pi-workflow-vault-push.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "20261210-pi-workflow-vault-push"
-            }
-          },
-          {
-            "id": "d2d10b6f5d87be89",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "agent-memory/References/processes/data-process.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "data-process"
-            }
-          },
-          {
-            "id": "4fbff207a5c91b13",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "agent-memory/References/processes/data-process.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "data-process"
-            }
           }
         ],
-        "currentTab": 5
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -170,7 +115,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "agent-memory/References/processes/data-process.md",
+                "file": "TaskNotes/Tasks/20261210-pi-workflow-vault-push.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -218,7 +163,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "agent-memory/References/processes/data-process.md",
+                "file": "TaskNotes/Tasks/20261210-pi-workflow-vault-push.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -233,7 +178,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "agent-memory/References/processes/data-process.md",
+                "file": "TaskNotes/Tasks/20261210-pi-workflow-vault-push.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -269,48 +214,54 @@
       "agent-client:Open agent client": false
     }
   },
-  "active": "4fbff207a5c91b13",
+  "active": "246e35e6cb87c46f",
   "lastOpenFiles": [
     "TaskNotes/Messages/messages.db-shm",
     "TaskNotes/Messages/messages.db-wal",
+    "agent-memory/Active/scripts/__pycache__/omp_orchestrator.cpython-313.pyc.139968215836848",
+    "workflows/rd-review/spec.json",
+    "workflows/rd-research/spec.json",
+    "workflows/rd-review",
+    "workflows/rd-research",
+    "workflows",
+    "agent-memory/Archive/references/T2-Handoff.md",
+    "TaskNotes/Tasks/20261210-pi-workflow-vault-push.md",
     "vectordb/chroma.sqlite3-journal",
-    "TaskNotes/Messages/msg-1796899399198-fa7102a8.md",
-    "TaskNotes/Messages/msg-1796899396169-7f72fe1a.md",
-    "TaskNotes/Messages/msg-1796899396155-73e41950.md",
-    "TaskNotes/Messages/msg-1796899396129-fc8671ec.md",
-    "TaskNotes/Messages/msg-1796899286141-9c9f9333.md",
-    "agent-memory/References/processes/agent-teamwork.md",
-    "TaskNotes/Messages/msg-1796898664817-2c1c97ed.md",
-    "TaskNotes/Messages/msg-1796898449820-7bfa8d7e.md",
-    "TaskNotes/Messages/msg-1796898449793-d77ad87e.md",
-    "TaskNotes/Messages/msg-1796898351647-96462bbd.md",
-    "TaskNotes/Messages/msg-1796898051454-c9d593a7.md",
-    "TaskNotes/Messages/msg-1796898051439-3b78d762.md",
-    "TaskNotes/Messages/msg-1796898051419-421afd4d.md",
-    "TaskNotes/Messages/msg-1796898051406-b2c2b31b.md",
-    "TaskNotes/Messages/msg-1796898051390-b6127d99.md",
-    "TaskNotes/Messages/msg-1796898051378-69858240.md",
-    "TaskNotes/Messages/msg-1796898051363-3dbe14c5.md",
-    "TaskNotes/Messages/msg-1796898051345-cea90601.md",
-    "agent-memory/References/processes/drift-audit.md",
-    "agent-memory/References/processes/data-process.md",
-    "agent-memory/Active/ledger.md",
-    "TaskNotes/Views/kanban-workflow.base",
-    "TaskNotes/Messages/msg-1796897691365-462770a6.md",
-    "TaskNotes/Messages/msg-1796897691347-d028f184.md",
-    "TaskNotes/Messages/msg-1796897444095-7b8af803.md",
-    "TaskNotes/Messages/msg-1796897444080-c65a7547.md",
-    "agent-memory/Active/scripts/__pycache__/stall_monitor.cpython-313.pyc.140138122473232",
-    "agent-memory/Active/scripts/__pycache__/vector-sync.cpython-313.pyc.139875461820576",
-    "agent-memory/Active/scripts/__pycache__/agent-message-board.cpython-313.pyc.139961065303824",
-    "agent-memory/Active/scripts/__pycache__/message-commands.cpython-313.pyc.139961065303824",
-    "TaskNotes/Tasks/20261210-pibolt-phase1.md.b29f4xuw.tmp",
-    "TaskNotes/Tasks/20261210-pibolt-p1-clean.md.aex1gf0l.tmp",
-    "agent-memory/Archive/skill-vendor-backups/archify/story/brand.svg",
-    "agent-memory/References/skills/pi/archify/story/brand.svg",
-    "agent-memory/Archive/Skill-Vendor-Backups/archify/story/brand.svg",
-    "agent-memory/Skills/pi-agent/archify/story/brand.svg",
-    "AgentMemory/Skills/opencode/archify/story/brand.svg",
+    "TaskNotes/Messages/msg-1796905560478-867f7304.md",
+    "TaskNotes/Messages/msg-1796905560462-57f85a88.md",
+    "TaskNotes/Messages/msg-1796905557953-6c49fcfc.md",
+    "agent-memory/References/skills/pi-workflow/node_modules/@mixmark-io/domino/test/w3c/level1/html/obsolete/HTMLTextAreaElement12.js",
+    "agent-memory/References/skills/pi-workflow/node_modules/@mixmark-io/domino/test/w3c/level1/html/obsolete/HTMLHeadingElement06.js",
+    "agent-memory/References/skills/pi-workflow/node_modules/cpu-features/deps/cpu_features/cmake/ci/doc/docker.svg",
+    "agent-memory/References/skills/pi-workflow/node_modules/cpu-features/deps/cpu_features/bazel/ci/README.md",
+    "agent-memory/References/skills/pi-workflow/node_modules/cpu-features/deps/cpu_features/cmake/ci/README.md",
+    "agent-memory/References/skills/pi-workflow/node_modules/cpu-features/deps/cpu_features/cmake/README.md",
+    "agent-memory/References/skills/pi-workflow/node_modules/cpu-features/deps/cpu_features/ndk_compat/README.md",
+    "agent-memory/References/skills/pi-workflow/node_modules/@mixmark-io/domino/test/w3c/README.md",
+    "agent-memory/References/skills/pi-workflow/node_modules/undici/docs/docs/api/Debug.md",
+    "agent-memory/References/skills/pi-workflow/node_modules/undici/docs/docs/api/CacheStore.md",
+    "agent-memory/References/skills/pi-workflow/node_modules/undici/docs/docs/api/RetryAgent.md",
+    "agent-memory/References/skills/pi-workflow/node_modules/undici/docs/docs/api/ProxyAgent.md",
+    "agent-memory/References/skills/pi-workflow/node_modules/undici/docs/docs/api/EnvHttpProxyAgent.md",
+    "agent-memory/References/skills/pi-workflow/node_modules/undici/docs/docs/api/RedirectHandler.md",
+    "agent-memory/References/skills/pi-workflow/node_modules/undici/docs/docs/api/CacheStorage.md",
+    "agent-memory/References/skills/pi-workflow/node_modules/undici/docs/docs/api/Cookies.md",
+    "agent-memory/References/skills/pi-workflow/node_modules/undici/docs/docs/api/WebSocket.md",
+    "agent-memory/References/skills/pi-workflow/node_modules/undici/docs/docs/api/MockCallHistory.md",
+    "agent-memory/References/skills/pi-workflow/node_modules/undici/docs/docs/api/Util.md",
+    "agent-memory/References/skills/pi-workflow/node_modules/undici/docs/docs/api/Agent.md",
+    "agent-memory/References/skills/pi-workflow/node_modules/undici/docs/docs/api/ContentType.md",
+    "agent-memory/References/skills/pi-workflow/node_modules/undici/docs/docs/api/Errors.md",
+    "agent-memory/References/skills/pi-workflow/node_modules/undici/docs/docs/api/GlobalInstallation.md",
+    "agent-memory/References/skills/pi-workflow/node_modules/@agwab/pi-subagent/assets/subagent-panel.png",
+    "agent-memory/References/skills/pi-workflow/node_modules/proper-lockfile/node_modules/retry/equation.gif",
+    "agent-memory/References/skills/pi-workflow/tools/release/goal-sdk-memory-engine-candidate/assets/subagent-panel.png",
+    "agent-memory/References/skills/pi-workflow/node_modules/pi-web-access/banner.png",
+    "agent-memory/References/skills/pi-workflow/docs/assets/readme/deep-review-flow.png",
+    "agent-memory/References/skills/pi-workflow/docs/assets/readme/spec-review-flow.png",
+    "agent-memory/References/skills/pi-workflow/docs/assets/readme/deep-research-flow.png",
+    "agent-memory/References/skills/pi-workflow/docs/assets/readme/workflow-board-stages.png",
+    "agent-memory/References/skills/pi-workflow/docs/assets/readme/stage-types.png",
     "Untitled.canvas"
   ]
 }

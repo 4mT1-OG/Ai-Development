@@ -38,6 +38,6 @@ Return: path + short summary + checked/not-checked.
 - Evidence over claims: keep the card at `verification` until the artifact is checked.
 - No re-dispatch while the same card is owned and a job is running.
 
-## Anti-flood
+## Anti-flood 
 - One draft output per job. Queue the rest.
 - No per-task reports or extra notes.

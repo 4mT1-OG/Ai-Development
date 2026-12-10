@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "name": "rd-research",
+  "description": "Project R&D research workflow: plan research questions, gather and rank evidence, verify key claims, render a research report with audit trail.",
+  "routing": {
+    "useWhen": [
+      "The task needs broad source gathering, cross-source comparison, or claim verification within the AiResearch project.",
+      "The requested output is an evidence-qualified research report or decision memo."
+    ],
+    "avoidWhen": [
+      "A single narrow fact or a code patch is the final artifact."
+    ],
+    "outputs": [
+      "Source-grounded R&D report with limitations and claim audit."
+    ]
+  },
+  "defaults": {
+    "maxRuntimeMs": 14400000,
+    "agent": "researcher",
+    "readOnly": true,
+    "tools": [
+      "read",
+      "grep",
+      "find",
+      "ls",
+      "workflow_web_search",
+      "workflow_web_fetch_source",
+      "workflow_web_source_read"
+    ],
+    "thinking": "medium"
+  },
+  "input": {
+    "depth": "standard"
+  },
+  "defaultExecutionProfile": "medium",
+  "executionProfiles": {
+    "low": {
+      "research-questions": {
+        "thinking": "low"
+      },
+      "normalize-claims": {
+        "thinking": "medium"
+      },
+      "verify-claims": {
+        "thinking": "medium"
+      },
+      "final-audit": {
+        "thinking": "high"
+      }
+    },
+    "medium": {
+      "research-questions": {
+        "thinking": "medium"
+      },
+      "normalize-claims": {
+        "thinking": "medium"
+      },
+      "verify-claims": {
+        "thinking": "high"
+      },
+      "final-audit": {
+        "thinking": "high"
+      }
+    },
+    "high": {
+      "research-questions": {
+        "thinking": "high"
+      },
+      "normalize-claims": {
+        "thinking": "high"
+      },
+      "verify-claims": {
+        "thinking": "high"
+      },
+      "final-audit": {
+        "thinking": "high"
+      }
+    }
+  },
+  "artifactGraph": {
+    "stages": [
+      {
+        "id": "research-questions",
+        "agent": "scout",
+        "tools": ["read", "grep", "find", "ls", "workflow_web_search"],
+        "thinking": "medium",
+        "inputs": ["query", "depth"],
+        "outputs": ["research-questions"]
+      },
+      {
+        "id": "normalize-claims",
+        "agent": "researcher",
+        "tools": ["read", "grep", "find", "ls"],
+        "thinking": "medium",
+        "inputs": ["research-questions"],
+        "outputs": ["normalized-claims"]
+      },
+      {
+        "id": "verify-claims",
+        "agent": "researcher",
+        "tools": ["read", "grep", "find", "ls", "workflow_web_search", "workflow_web_fetch_source", "workflow_web_source_read"],
+        "thinking": "high",
+        "inputs": ["normalized-claims"],
+        "outputs": ["verified-claims"]
+      },
+      {
+        "id": "final-audit",
+        "agent": "goal-coder",
+        "tools": ["read", "grep", "find", "ls"],
+        "thinking": "high",
+        "inputs": ["verified-claims"],
+        "outputs": ["research-report", "audit-trail"]
+      }
+    ]
+  }
+}

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """vector-sync.py - Incremental vector synchronization for ChromaDB.
 
-Syncs Obsidian vault content (TaskNotes/Tasks, message board threads,
-agent-memory/Reports, agent-memory/Archive) to ChromaDB with incremental
-updates. An item is (re-)embedded only when its computed id is missing from
+Syncs Obsidian vault content (task cards, message threads, reports,
+project notes, process docs, memory layer, skill docs, archive, general
+sweep) to ChromaDB with incremental updates. An item is (re-)embedded only when its computed id is missing from
 the target collection or its computed document text differs from the stored
 one. --dry-run reports what would change without writing.
 
@@ -165,7 +165,7 @@ def build_message_thread_items():
     for row in rows:
         thread_id = row["thread"]
         content = row["content"] or ""
-        if not content or len(content.strip()) < 10:
+        if not content or not content.strip():
             continue
         thread_name = canonical_thread(thread_id)
         doc_text = (
@@ -214,7 +214,11 @@ def build_report_items():
         text = f.read_text()
         fm, body = parse_frontmatter(text)
         if not fm:
-            continue
+            # No frontmatter (e.g. bare report) - index the body
+            if not text.strip():
+                continue
+            fm = {}
+            body = text
         title = fm.get("title", f.name)
         doc_text = f"Report: {title}\n\n{body[:3000]}"
         meta = {
@@ -230,7 +234,11 @@ def build_report_items():
             text = f.read_text()
             fm, body = parse_frontmatter(text)
             if not fm:
-                continue
+                # No frontmatter - index the body
+                if not text.strip():
+                    continue
+                fm = {}
+                body = text
             title = fm.get("title", f.name)
             doc_text = f"Project Note: {title}\n\n{body[:3000]}"
             meta = {
@@ -267,6 +275,8 @@ def build_report_items():
 
     # Memory layer core files and skill docs
     yield from build_memory_layer_items()
+    # General data sweep: uncovered vault .md files
+    yield from build_general_items()
 
 
 def build_archive_doc_items():
@@ -274,7 +284,11 @@ def build_archive_doc_items():
         text = f.read_text()
         fm, body = parse_frontmatter(text)
         if not fm:
-            continue
+            # No frontmatter - index the body
+            if not text.strip():
+                continue
+            fm = {}
+            body = text
         title = fm.get("title", f.name)
         rel_path = f.relative_to(ARCHIVE_DIR).as_posix()
         doc_text = f"Archive: {title}\n\n{body[:3000]}"
@@ -284,6 +298,40 @@ def build_archive_doc_items():
             "file": rel_path,
         }
         yield "archive_" + rel_path.replace('/', '_'), doc_text, meta
+
+
+def build_general_items():
+    """Index vault .md files not covered by the structured sources:
+    References/pi-workflow.md, Active/ledger.md, Active/scripts/PONYTAIL_AUDIT_REPORT.md,
+    Active/tasks/handoff-20261210-orchestration-complete.md, and agent-memory/local/**."""
+    general_files = [
+        AGENT_MEMORY_DIR / "References" / "pi-workflow.md",
+        AGENT_MEMORY_DIR / "Active" / "ledger.md",
+        AGENT_MEMORY_DIR / "Active" / "scripts" / "PONYTAIL_AUDIT_REPORT.md",
+        AGENT_MEMORY_DIR / "Active" / "tasks" / "handoff-20261210-orchestration-complete.md",
+    ]
+    for path in sorted(AGENT_MEMORY_DIR.glob("local/*.md")):
+        general_files.append(path)
+    for f in general_files:
+        if not f.is_file():
+            continue
+        text = f.read_text()
+        fm, body = parse_frontmatter(text)
+        if fm is None:
+            # No frontmatter - index the body
+            if not text.strip():
+                continue
+            title = f.name
+            body = text
+        else:
+            title = fm.get("title", f.name)
+        doc_text = f"General: {title}\n\n{body[:3000]}"
+        meta = {
+            "title": title,
+            "source": "general",
+            "file": f.relative_to(VAULT).as_posix(),
+        }
+        yield "general_" + f.relative_to(VAULT).as_posix().replace('/', '_'), doc_text, meta
 
 
 # Each builder now produces items for both tiers
@@ -476,7 +524,7 @@ def sync(dry_run=False, force_full=False, target_collection=None):
             seen_ids.add(item_id)
             dedup_items.append((item_id, doc_text, meta))
         items = dedup_items
-        emb = get_embedder()
+        emb = None if dry_run else get_embedder()
         # Prune: existing ids not produced by current sources are stale
         # But guard: only delete after STALE_THRESHOLD consecutive syncs missing
         expected_ids = {i for i, _, _ in items}
@@ -494,18 +542,15 @@ def sync(dry_run=False, force_full=False, target_collection=None):
         
         # Items present in this sync reset their counter
         for item_id in expected_ids:
-            if item_id in collection_state:
-                # Item reappeared - remove from stale tracking
-                pass
-            else:
-                new_collection_state[item_id] = 0
+            new_collection_state[item_id] = 0
         
         # Determine which items to actually delete
         stale_ids = [i for i, count in new_collection_state.items() if count >= STALE_THRESHOLD]
         
         # Save updated state
-        stale_state[name] = new_collection_state
-        save_stale_state(stale_state)
+        if not dry_run:
+            stale_state[name] = new_collection_state
+            save_stale_state(stale_state)
 
         adds, updates = [], []
         for item_id, doc_text, meta in items:
@@ -521,29 +566,37 @@ def sync(dry_run=False, force_full=False, target_collection=None):
         # Determine force_tier2 based on collection tier config
         force_tier2 = (tier == 2)
         
-        if adds:
-            vectors, tiers_used = zip(*embed_texts(emb, [d for _, d, _ in adds], force_tier2=force_tier2))
-            coll.add(
-                ids=[i for i, _, _ in adds],
-                embeddings=list(vectors),
-                documents=[d for _, d, _ in adds],
-                metadatas=[m for _, _, m in adds],
-            )
-            print(f"  added {len(adds)} (tiers: {set(tiers_used)})")
+        if dry_run:
+            if adds:
+                print(f"  dry-run: would add {len(adds)}")
+            if updates:
+                print(f"  dry-run: would update {len(updates)}")
+            if stale_ids:
+                print(f"  dry-run: would remove {len(stale_ids)} stale item(s)")
+        else:
+            if adds:
+                vectors, tiers_used = zip(*embed_texts(emb, [d for _, d, _ in adds], force_tier2=force_tier2))
+                coll.add(
+                    ids=[i for i, _, _ in adds],
+                    embeddings=list(vectors),
+                    documents=[d for _, d, _ in adds],
+                    metadatas=[m for _, _, m in adds],
+                )
+                print(f"  added {len(adds)} (tiers: {set(tiers_used)})")
 
-        if updates:
-            vectors, tiers_used = zip(*embed_texts(emb, [d for _, d, _ in updates], force_tier2=force_tier2))
-            coll.update(
-                ids=[i for i, _, _ in updates],
-                embeddings=list(vectors),
-                documents=[d for _, d, _ in updates],
-                metadatas=[m for _, _, m in updates],
-            )
-            print(f"  updated {len(updates)} (tiers: {set(tiers_used)})")
+            if updates:
+                vectors, tiers_used = zip(*embed_texts(emb, [d for _, d, _ in updates], force_tier2=force_tier2))
+                coll.update(
+                    ids=[i for i, _, _ in updates],
+                    embeddings=list(vectors),
+                    documents=[d for _, d, _ in updates],
+                    metadatas=[m for _, _, m in updates],
+                )
+                print(f"  updated {len(updates)} (tiers: {set(tiers_used)})")
 
-        if stale_ids:
-            coll.delete(ids=stale_ids)
-            print(f"  removed {len(stale_ids)} stale item(s)")
+            if stale_ids:
+                coll.delete(ids=stale_ids)
+                print(f"  removed {len(stale_ids)} stale item(s)")
 def sync_task_card(task_id, dry_run=False):
     """Index a single task card into both tier1 and tier2 collections."""
     client = chromadb.PersistentClient(path=str(CHROMA_PATH))
@@ -652,7 +705,7 @@ def verify_sync(target_collection):
         db_count = cursor.execute("SELECT COUNT(DISTINCT thread) FROM messages").fetchone()[0]
         conn.close()
     else:
-        db_count = len(list(file_items(VAULT / source)))
+        db_count = len(list(BUILDERS[target_collection]()))
     drift = vector_count - db_count
     return {
         "ok": drift == 0,
@@ -663,20 +716,16 @@ def verify_sync(target_collection):
         "drift": drift,
     }
 
+def main():
     parser = argparse.ArgumentParser(description="Vector sync for ChromaDB")
     parser.add_argument("--dry-run", action="store_true", help="Show what would change without writing")
     parser.add_argument("--force-full", action="store_true", help="Force full re-index")
     parser.add_argument("--collection", type=str, help="Sync only specific collection (task_cards, message_threads, reports, archive_docs)")
     args = parser.parse_args()
-
-    global DRY_RUN, FORCE_FULL, TARGET_COLLECTION
-    DRY_RUN = args.dry_run or os.environ.get("DRY_RUN") == "1"
-    FORCE_FULL = args.force_full or os.environ.get("FORCE_FULL") == "1"
-    TARGET_COLLECTION = args.collection
-
-    sync(dry_run=DRY_RUN, force_full=FORCE_FULL, target_collection=TARGET_COLLECTION)
-    return 0
+    dry_run = args.dry_run or os.environ.get("DRY_RUN") == "1"
+    force_full = args.force_full or os.environ.get("FORCE_FULL") == "1"
+    sync(dry_run=dry_run, force_full=force_full, target_collection=args.collection)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()

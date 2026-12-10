@@ -50,7 +50,7 @@ Return exactly these four short items:
 4. **Next action** — a user-controlled follow-up only (dispatch instruction, a workflow
    reference, a clarification request, or a separate authoring request).
 
-End every response with: **No execution performed.**
+End every response with: **No execution performed.** 
 
 Do not require a graph, schema, helper, storage layout, or validation protocol for a routing
 answer. Provide a detailed comparison or score only when explicitly asked.
