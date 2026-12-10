@@ -28,12 +28,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "TaskNotes/Tasks/20261210-pi-workflow-vault-push.md",
+                "file": "AGENTS.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "20261210-pi-workflow-vault-push"
+              "title": "AGENTS"
             }
           }
         ],
@@ -115,7 +115,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "TaskNotes/Tasks/20261210-pi-workflow-vault-push.md",
+                "file": "AGENTS.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -163,7 +163,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "TaskNotes/Tasks/20261210-pi-workflow-vault-push.md",
+                "file": "AGENTS.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -178,7 +178,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "TaskNotes/Tasks/20261210-pi-workflow-vault-push.md",
+                "file": "AGENTS.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -218,20 +218,27 @@
   "lastOpenFiles": [
     "TaskNotes/Messages/messages.db-shm",
     "TaskNotes/Messages/messages.db-wal",
-    "agent-memory/Active/scripts/__pycache__/omp_orchestrator.cpython-313.pyc.139968215836848",
-    "workflows/rd-review/spec.json",
-    "workflows/rd-research/spec.json",
-    "workflows/rd-review",
-    "workflows/rd-research",
-    "workflows",
-    "agent-memory/Archive/references/T2-Handoff.md",
+    "TaskNotes/Messages/msg-1796909938387-eb0dc719.md",
+    "TaskNotes/Messages/msg-1796909337376-a791434f.md",
+    "TaskNotes/Messages/msg-1796909337353-e0a242d8.md",
     "TaskNotes/Tasks/20261210-pi-workflow-vault-push.md",
-    "vectordb/chroma.sqlite3-journal",
+    "TaskNotes/Messages/msg-1796908669066-042cc9bd.md",
+    "omp_lanes/verify-b/build/turn-logs/01.log",
+    "omp_lanes/verify-a/build/turn-logs/01.log",
+    "omp_lanes/verify-b/prompts/01-verify.md",
+    "omp_lanes/verify-b/prompts",
+    "omp_lanes/verify-b/prompts_placeholder.md",
+    "omp_lanes/verify-a/prompts/01-verify.md",
+    "omp_lanes/verify-a/prompts",
+    "omp_lanes/verify-a/prompts_placeholder.md",
+    "omp_lanes/verify-b/build/turn-logs",
+    "omp_lanes/verify-a/build/turn-logs",
+    "omp_lanes/verify-b/ref",
+    "omp_lanes/verify-b/build",
+    "agent-memory/Archive/references/T2-Handoff.md",
     "TaskNotes/Messages/msg-1796905560478-867f7304.md",
     "TaskNotes/Messages/msg-1796905560462-57f85a88.md",
     "TaskNotes/Messages/msg-1796905557953-6c49fcfc.md",
-    "agent-memory/References/skills/pi-workflow/node_modules/@mixmark-io/domino/test/w3c/level1/html/obsolete/HTMLTextAreaElement12.js",
-    "agent-memory/References/skills/pi-workflow/node_modules/@mixmark-io/domino/test/w3c/level1/html/obsolete/HTMLHeadingElement06.js",
     "agent-memory/References/skills/pi-workflow/node_modules/cpu-features/deps/cpu_features/cmake/ci/doc/docker.svg",
     "agent-memory/References/skills/pi-workflow/node_modules/cpu-features/deps/cpu_features/bazel/ci/README.md",
     "agent-memory/References/skills/pi-workflow/node_modules/cpu-features/deps/cpu_features/cmake/ci/README.md",
@@ -245,14 +252,6 @@
     "agent-memory/References/skills/pi-workflow/node_modules/undici/docs/docs/api/EnvHttpProxyAgent.md",
     "agent-memory/References/skills/pi-workflow/node_modules/undici/docs/docs/api/RedirectHandler.md",
     "agent-memory/References/skills/pi-workflow/node_modules/undici/docs/docs/api/CacheStorage.md",
-    "agent-memory/References/skills/pi-workflow/node_modules/undici/docs/docs/api/Cookies.md",
-    "agent-memory/References/skills/pi-workflow/node_modules/undici/docs/docs/api/WebSocket.md",
-    "agent-memory/References/skills/pi-workflow/node_modules/undici/docs/docs/api/MockCallHistory.md",
-    "agent-memory/References/skills/pi-workflow/node_modules/undici/docs/docs/api/Util.md",
-    "agent-memory/References/skills/pi-workflow/node_modules/undici/docs/docs/api/Agent.md",
-    "agent-memory/References/skills/pi-workflow/node_modules/undici/docs/docs/api/ContentType.md",
-    "agent-memory/References/skills/pi-workflow/node_modules/undici/docs/docs/api/Errors.md",
-    "agent-memory/References/skills/pi-workflow/node_modules/undici/docs/docs/api/GlobalInstallation.md",
     "agent-memory/References/skills/pi-workflow/node_modules/@agwab/pi-subagent/assets/subagent-panel.png",
     "agent-memory/References/skills/pi-workflow/node_modules/proper-lockfile/node_modules/retry/equation.gif",
     "agent-memory/References/skills/pi-workflow/tools/release/goal-sdk-memory-engine-candidate/assets/subagent-panel.png",

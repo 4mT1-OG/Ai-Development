@@ -1,7 +1,7 @@
 ---
 id: 20261210-pi-workflow-vault-push
 title: Push pi-workflow Materials into Kanban/Vault
-status: in-progress
+status: verification
 priority: high
 projects:
   - kanban-process
@@ -13,7 +13,7 @@ tags:
   - task
   - infrastructure
 dateCreated: 2026-12-10T06:46:32Z
-dateModified: 2026-12-10T10:00:00Z
+dateModified: 2026-12-10T09:30:00Z
 depends_on: []
 blocks: []
 subtasks:
@@ -32,7 +32,7 @@ subtasks:
     next_agent: omp
     depends_on: [sub-001]
     criteria: usage.md and workflows docs point at source clone
-    status: pending
+    status: done
   - id: sub-003
     title: Create pi-workflow summary note
     assignees:
@@ -40,7 +40,7 @@ subtasks:
     next_agent: omp
     depends_on: [sub-001]
     criteria: agent-memory/References/pi-workflow.md created
-    status: pending
+    status: done
   - id: sub-004
     title: Update skill registry and Pi-Bolt settings
     assignees:
@@ -48,7 +48,23 @@ subtasks:
     next_agent: omp
     depends_on: [sub-001]
     criteria: skills/index.md updated; skills[] array in Pi-Bolt settings includes SKILL.md path
-    status: pending
+    status: done
+  - id: sub-005
+    title: Install @agwab/pi-workflow@0.18.0 for all agents
+    assignees:
+      - OMP
+    next_agent: omp
+    depends_on: [sub-001]
+    criteria: Pi, Pi-Bolt, OMP all have pi-workflow CLI working; bundled workflows present
+    status: done
+  - id: sub-006
+    title: Configure all agents to use nvidia/nemotron-3.5-super-vl-120b-a12b / high
+    assignees:
+      - OMP
+    next_agent: omp
+    depends_on: []
+    criteria: Pi, Pi-Bolt, OMP settings.json all set defaultProvider=nvidia, defaultModel=nvidia/nemotron-3.5-super-vl-120b-a12b, defaultEffort=high
+    status: done
 ---
 # Push pi-workflow Materials into Kanban/Vault
 
@@ -72,10 +88,15 @@ Copy the pi-workflow system materials into the vault (task card source of truth)
 - Add the workflow-guide SKILL.md path to the `skills[]` array in `/home/amti/.pi-bolt/agent/settings.json`
 
 ## Acceptance Criteria
-- [ ] workflow-guide skill copied (44 files) under `agent-memory/References/skills/pi-bolt/workflow-guide/`
-- [ ] `agent-memory/References/pi-workflow.md` created
-- [ ] skill registry index updated with workflow-guide
-- [ ] Pi-Bolt settings `skills[]` includes the workflow-guide SKILL.md path
+- [x] workflow-guide skill copied (44 files) under `agent-memory/References/skills/pi-bolt/workflow-guide/`
+- [x] `agent-memory/References/pi-workflow.md` created
+- [x] skill registry index updated with workflow-guide
+- [x] Pi-Bolt settings `skills[]` includes the workflow-guide SKILL.md path
+- [x] @agwab/pi-workflow@0.18.0 installed for Pi, Pi-Bolt, OMP
+- [x] All agents configured with nvidia/nemotron-3.5-super-vl-120b-a12b / high
 
 ## Evidence Location
 All coordination in thread `20261210-pi-workflow-vault-push`
+
+## Progress
+- 2026-12-10T09:30:00Z | OMP | in-progress | All subtasks complete: workflow-guide skill copied, summary note created, skill registry and settings updated, @agwab/pi-workflow@0.18.0 installed for all agents, all agents configured with nvidia/nemotron-3.5-super-vl-120b-a12b / high. OMP to verify acceptance criteria. | next: omp
