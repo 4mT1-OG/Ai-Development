@@ -595,7 +595,7 @@ for (raw_thread,) in threads:
         vec = _vector_ctx(title, fm, path)
         post('Pi', 'task-' + task_id,
              f'TASK READY FOR PLANNING: {title}\n\nTask ID: {task_id}\n'
-             f'Use the goal skill (/goal) to define the objective, then write the card '
+             f'Use the plan skill (/plan) to define the objective, then write the card '
              f'`subtasks` with every field: id, title, assignees, next_agent, depends_on, '
              f'criteria, status.\nPost the plan to omp and set assignees: [omp], next_agent: Pi.\n'
              f'{vec}STATE: [{status}|{ts}|omp]', 'high')
@@ -626,7 +626,7 @@ for (raw_thread,) in threads:
         if problems:
             post('Pi', 'task-' + task_id,
                  f'PLAN REJECTED: {title}\n\n' + '\n'.join(f'- {p}' for p in problems[:12]) +
-                 f'\n\nRevise with /goal and re-post to omp. Task stays in planning.\n'
+                 f'\n\nRevise with /plan and re-post to omp. Task stays in planning.\n'
                  f'STATE: [planning|{ts}|Pi]', 'high')
         else:
             ready = next((s for s in subtasks if s.get('status') in ('pending', 'in-progress')), subtasks[0])
@@ -726,7 +726,7 @@ Follow the subagent-driven-development process:
         vec = _vector_ctx(title, fm, path)
         post('Pi', 'task-' + task_id,
              f'PLANNING REQUIRED: {title} ({task_id})\n\n'
-             f'Use the goal skill (/goal) and define all subtask fields: '
+             f'Use the plan skill (/plan) and define all subtask fields: '
              f'id, title, assignees, next_agent, depends_on, criteria, status.\n'
              f'Assignees and next_agent must differ. Do not advance until OMP approves.\n'
              f'{vec}STATE: [planning|{ts}|omp]', 'high')

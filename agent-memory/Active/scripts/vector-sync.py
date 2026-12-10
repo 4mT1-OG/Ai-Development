@@ -46,6 +46,14 @@ REPORTS_DIR = VAULT / "agent-memory" / "Reports"
 PROCESSES_DIR = VAULT / "agent-memory" / "References" / "processes"
 PROJECTS_DIR = VAULT / "agent-memory" / "Active" / "project"
 ARCHIVE_DIR = VAULT / "agent-memory" / "Archive"
+AGENT_MEMORY_DIR = VAULT / "agent-memory"
+MEMORY_LAYER_FILES = [
+    AGENT_MEMORY_DIR / "MEMORY.md",
+    AGENT_MEMORY_DIR / "Operation-Guide.md",
+    AGENT_MEMORY_DIR / "USER.md",
+    AGENT_MEMORY_DIR / "References" / "agent-remits.md",
+]
+SKILLS_DIR = AGENT_MEMORY_DIR / "References" / "skills"
 CHROMA_PATH = VAULT / "vectordb"
 
 # Embedding configuration
@@ -157,6 +165,30 @@ def build_message_thread_items():
         yield f"thread_{thread_name}", doc_text, meta
 
 
+def build_memory_layer_items():
+    """Index the agent-memory core layer files (MEMORY.md, Operation-Guide.md,
+    USER.md, References/agent-remits.md) and all skill docs under
+    References/skills/ (memory consolidation: extract context + learn skills)."""
+    for path in MEMORY_LAYER_FILES:
+        if not path.is_file():
+            continue
+        text = path.read_text()
+        fm, _ = parse_frontmatter(text)
+        title = fm.get("title", path.name) if fm else path.name
+        doc_text = f"Memory Layer: {title}\n\n{text[:3000]}"
+        meta = {"title": title, "source": "memory_layer", "file": path.name}
+        yield f"mem_{path.name}", doc_text, meta
+    if SKILLS_DIR.exists():
+        for f in sorted(SKILLS_DIR.glob("**/*.md")):
+            text = f.read_text()
+            title = f.name
+            doc_text = f"Skill: {title}\n\n{text[:3000]}"
+            meta = {"title": title, "source": "skill",
+                    "file": f.relative_to(VAULT).as_posix()}
+            yield f"skill_{f.relative_to(SKILLS_DIR).as_posix().replace('/', '_')}", \
+                   doc_text, meta
+
+
 def build_report_items():
     # Index both Reports/ and Active/project/ (project notes per projects-process.md)
     for f in file_items(REPORTS_DIR):
@@ -213,6 +245,9 @@ def build_report_items():
                 "file": f.name,
             }
             yield f"process_{f.name}", doc_text, meta
+
+    # Memory layer core files and skill docs
+    yield from build_memory_layer_items()
 
 
 def build_archive_doc_items():
@@ -347,7 +382,14 @@ def query_context(query_text, collections=None, top_k=5, max_chars=3000):
         lines = ["Related context (vector):"]
         used = len(lines[0]) + 1
         for score, name, doc_id, doc in hits[:top_k]:
-            preview = " ".join((doc or "").split())[:140]
+            # thread docs embed a volatile 'Agents: <roster>' / 'Messages: N' roster:
+            # normalize both to a placeholder BEFORE truncation so an active thread
+            # cannot change the block (and defeat board/handover dedupe) just by
+            # receiving new messages. Other collection docs never contain these
+            # patterns, so they are unaffected.
+            d = re.sub(r"Agents: [^\n]*", "Agents: _", doc or "")
+            d = re.sub(r"Messages: \d+", "Messages: _", d)
+            preview = " ".join(d.split())[:140]
             line = f"- [{name}] {doc_id}: {preview}"
             if len(lines) > 1 and used + len(line) + 1 > max_chars:
                 break

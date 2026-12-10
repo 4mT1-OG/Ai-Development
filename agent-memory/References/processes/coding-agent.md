@@ -21,7 +21,7 @@ How the team runs **selectable coding agents** with free tiers, using one at a t
 - **This process** covers normal execution and the fallback path when the active agent cannot do that work. OMP/Operator owns every decision here; any fallback agent inherits the *remit*, never the *orchestration*.
 - **Zero spend** unless Operator explicitly approves a paid path. Prefer an already-installed or free-tier/local agent.
 
-## 2. Terms
+## 2. TermsPlugins appear in the **Marketplace** panel in the VS Code extension. Select a plugin, then choose a scope:
 
 | Term | Meaning |
 |---|---|

@@ -187,7 +187,7 @@ Collections: task_cards_tier1, message_threads_tier1, reports_tier1, archive_doc
 # Extract triplets from vault
 python extract_triplets.py --output triplets.jsonl --min-triplets 500
 ```
-Sources: message board threads (instruction → evidence), task card subtask pairs, report ↔ task cross-references.
+Sources: message board threads (instruction → evidence), task card subtask pairs, report ↔ task cross-references, cross-task pairs (as hard negatives).
 
 ### 7.2 LoRA Training (Overnight)
 ```bash
@@ -268,4 +268,11 @@ for name in ['task_cards_tier1','task_cards_tier2','message_threads_tier1','mess
 - 2026-12-10: Created (frontmatter + full dual-tier workflow). Routing rule confirmed from `dual_tier_embedder.py` (`should_use_tier2`: force_tier2 or word count > 300); `/search` auto-routing threshold corrected to match (>300 words).
 - Clean benchmark (this session, warmup + trimmed outliers): bge-small ~7.3 emb/s (dim 384), nomic ~3.9 emb/s (dim 768); the performance table above records operator baselines (~19 / ~6 emb/s).
 - `vector-sync.py` is wired for the 8 tier collections; legacy names map to tier1.
-- Open items per `20261210-dual-tier-embedding-integration`: `/search --tier` routing in `message-commands.py`, and `extract_triplets.py` / `train_lora.py` (optional fine-tuning pipeline).
+- Optional fine-tuning pipeline: `extract_triplets.py` (consolidated version; emits 1679 triplets from all documented sources: message thread instruction->evidence, task card subtask pairs, report<->task cross-references, plus cross-task hard negatives) and `train_lora.py` (consolidated version per data-process.md section 7.2; not runnable in this environment - no GPU/torch/transformers/peft/accelerate).
+
+Additional log entries (2026-12-10):
+- `/search --tier` implemented in `message-commands.py`: `--tier 1|2|auto` (default auto; auto routes >300 words to tier 2 via `should_use_tier2`); legacy collection names (`task_cards`, `message_threads`, `reports`, `archive_docs`) map to their `_tier1` collections; rendering now keys off the base collection name.
+- `vector-sync.py` full run populated all 8 collections: task_cards 8/tier, message_threads 19/tier, reports 17/tier, archive_docs 70/tier.
+- Stray collection `test_archive_tier1` found in the ChromaDB store (1 vector, duplicate of `archive_Agent-Skill-Workflow-Program.md`); removed during consolidation (2026-12-10); the store now contains exactly the 8 tier collections.
+- `--force-full` reindex completed (exit 0): all 228 items re-upserted across the 8 tier collections (task_cards 8, message_threads 19, reports 17, archive_docs 70 per tier).
+- `/search --tier` routing verified end-to-end: auto short query → tier1 collections; auto long query (>300 words) → tier2 collections; `--tier 2` → tier2 collections; `--collection task_cards` → `task_cards_tier1`; `--tier 3` rejected; message-commands self-test 25/25.

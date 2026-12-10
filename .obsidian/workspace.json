@@ -11,14 +11,13 @@
             "id": "330e04cae363dda5",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "bases",
               "state": {
-                "file": "AGENTS.md",
-                "mode": "source",
-                "source": false
+                "file": "TaskNotes/Views/kanban-default.base",
+                "viewName": "Kanban Board"
               },
-              "icon": "lucide-file",
-              "title": "AGENTS"
+              "icon": "tasknotes-simple",
+              "title": "kanban-default"
             }
           }
         ]
@@ -99,7 +98,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "AGENTS.md",
+                "file": "TaskNotes/Views/kanban-default.base",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -147,7 +146,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "AGENTS.md",
+                "file": "TaskNotes/Views/kanban-default.base",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -162,7 +161,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "AGENTS.md",
+                "file": "TaskNotes/Views/kanban-default.base",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -198,44 +197,43 @@
       "agent-client:Open agent client": false
     }
   },
-  "active": "28d4f1a07a40c7a4",
+  "active": "330e04cae363dda5",
   "lastOpenFiles": [
     "vectordb/chroma.sqlite3-journal",
     "TaskNotes/Messages/messages.db-shm",
     "TaskNotes/Messages/messages.db-wal",
+    "agent-memory/MEMORY.md",
+    "agent-memory/References/processes/extensive-workflows.md",
+    "agent-memory/Active/tasks/handoff-20261210-orchestration-complete.md",
+    "agent-memory/Active/tasks",
     "TaskNotes/Views/kanban-default.base",
-    "vectordb/3fcf78db-d3e0-454d-b305-fdaa517d4c32/link_lists.bin",
-    "vectordb/3fcf78db-d3e0-454d-b305-fdaa517d4c32/length.bin",
-    "vectordb/3fcf78db-d3e0-454d-b305-fdaa517d4c32/data_level0.bin",
-    "vectordb/3fcf78db-d3e0-454d-b305-fdaa517d4c32/header.bin",
-    "vectordb/3fcf78db-d3e0-454d-b305-fdaa517d4c32",
-    "TaskNotes/Messages/msg-1796862831886-8005ba4d.md",
-    "vectordb/d641b1cd-3d76-4da3-88ab-19d25bc4471c/link_lists.bin",
-    "vectordb/d641b1cd-3d76-4da3-88ab-19d25bc4471c/length.bin",
-    "TaskNotes/Messages/msg-1796862231381-2774fa4d.md",
-    "TaskNotes/Messages/msg-1796862231359-76481bdc.md",
-    "TaskNotes/Messages/msg-1796861452285-7792af6d.md",
-    "agent-memory/Archive/proposals/2026-12-10-dual-tier-embedding-integration.md",
-    "agent-memory/References/processes/data-process.md",
-    "TaskNotes/Tasks/20261210-dual-tier-embedding-integration.md",
-    "TaskNotes/Messages/msg-1796861274500-34289389.md",
-    "TaskNotes/Tasks/Dual-Tier Embedding Integration for ChromaDB.md",
-    "agent-memory/Archive/proposals/2026-12-09-test-pipeline.md",
-    "agent-memory/Active/proposals/2026-12-10-dual-tier-embedding-integration.md",
-    "TaskNotes/Tasks/test-vctx-obsidian.md",
-    "TaskNotes/Tasks/test-vctx-planning.md",
-    "TaskNotes/Tasks/test-vctx-gate1.md",
-    "TaskNotes/Messages/msg-1796860528486-16446b89.md",
-    "TaskNotes/Tasks/test-vector-ctx-throwaway.md",
-    "TaskNotes/Messages/msg-1796859860723-63773249.md",
-    "TaskNotes/Messages/msg-1796859842328-c1d4b5db.md",
-    "TaskNotes/Messages/msg-1796859830919-32f0bd53.md",
-    "TaskNotes/Messages/msg-1796859803977-d91202be.md",
-    "TaskNotes/Messages/msg-1796859803957-22f4bbd0.md",
-    "TaskNotes/Messages/msg-1796859798991-0e467d81.md",
-    "TaskNotes/Messages/msg-1796859785797-ffc76db4.md",
-    "TaskNotes/Messages/msg-1796859757053-85b4786c.md",
-    "TaskNotes/Messages/msg-1796859738299-b212036c.md",
+    "agent-memory/References/processes/kanban-process.md",
+    "agent-memory/References/processes/coding-agent.md",
+    "agent-memory/Active/scripts/train_lora_v2.py",
+    "agent-memory/Active/scripts/__pycache__/train_lora_v2.cpython-313.pyc",
+    "TaskNotes/Messages/msg-1796866914466-00ede76a.md",
+    "agent-memory/Active/scripts/__pycache__/extract_triplets.cpython-313.pyc",
+    "agent-memory/Active/scripts/__pycache__/train_lora.cpython-313.pyc",
+    "agent-memory/Active/scripts/train_lora.py",
+    "TaskNotes/Messages/msg-1796866589454-a51343d5.md",
+    "TaskNotes/Tasks/vc-g1-throwaway.md",
+    "TaskNotes/Messages/msg-1796866361646-e2998882.md",
+    "agent-memory/References/processes/common-variables.md",
+    "agent-memory/References/processes/drift-audit.md",
+    "agent-memory/USER.md",
+    "agent-memory/Operation-Guide.md",
+    "agent-memory/References/agent-remits.md",
+    "TaskNotes/Messages/msg-1796866091307-e3040e1d.md",
+    "AGENTS.md",
+    "agent-memory/Archive/proposals/rejected/kilo-agent-manager-tool.md",
+    "TaskNotes/Messages/msg-1796866035902-6c0ba21e.md",
+    "TaskNotes/Messages/msg-1796865999476-de4aff30.md",
+    "TaskNotes/Messages/msg-1796865999197-f510dfe8.md",
+    "TaskNotes/Messages/msg-1796865951342-69889976.md",
+    "TaskNotes/Tasks/vc-throwaway.md",
+    "TaskNotes/Messages/msg-1796865371097-32199c33.md",
+    "agent-memory/Active/proposals/kilo-agent-manager-tool.md",
+    "TaskNotes/Messages/msg-1796865102712-84230f98.md",
     "agent-memory/Archive/skill-vendor-backups/archify/story/brand.svg",
     "agent-memory/References/skills/pi/archify/story/brand.svg",
     "agent-memory/Archive/Skill-Vendor-Backups/archify/story/brand.svg",
