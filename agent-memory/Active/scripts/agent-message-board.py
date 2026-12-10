@@ -5,6 +5,7 @@ Thread ID = Task ID. All agents see all messages on a thread.
 Commands: /done [evidence], /blocked [reason], /assign @agent
 """
 
+import calendar
 import sqlite3
 import time
 import uuid
@@ -76,7 +77,7 @@ def send_message(
     projects: Optional[List[str]] = None,
     _db: Optional[sqlite3.Connection] = None
 ) -> str:
-    """Send a message - dual writes to SQLite and Markdown.
+    """Send a message - markdown is source of truth, SQLite is derived cache.
     
     thread = task_id (enforces 1 taskid = 1 thread = 1 message board)
     """
@@ -299,11 +300,11 @@ def _parse_md_message(path: Path) -> Optional[Dict[str, Any]]:
 
 
 def _parse_ts(ts: str) -> float:
-    """Parse an ISO-ish timestamp to epoch seconds."""
+    """Parse an ISO-ish timestamp to epoch seconds (UTC)."""
     if not ts:
         return 0.0
     try:
-        return time.mktime(time.strptime(ts[:19], "%Y-%m-%dT%H:%M:%S"))
+        return calendar.timegm(time.strptime(ts[:19], "%Y-%m-%dT%H:%M:%S"))
     except ValueError:
         return 0.0
 

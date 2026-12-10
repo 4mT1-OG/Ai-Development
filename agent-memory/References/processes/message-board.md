@@ -3,9 +3,9 @@ Message Board Process v2.0
 The message board is the team's communication log: one SQLite table, one thread per task, rendered into Obsidian as read-only notes. This document is the canonical rule set.
 1. Architecture (who owns what)
 Layer 	Path 	Role
-State (source of truth) 	TaskNotes/Messages/messages.db 	every message, one row
-View (derived) 	TaskNotes/Messages/<msg-id>.md 	Obsidian reading surface; gitignored; rebuildable
-Writer 	agent-memory/Active/scripts/agent-message-board.py 	the only supported write path
+State (source of truth) 	TaskNotes/Messages/<msg-id>.md 	Obsidian markdown; read by all agents
+View (derived) 	TaskNotes/Messages/messages.db 	SQLite cache rebuilt from markdown via `export`
+Writer 	agent-memory/Active/scripts/agent-message-board.py 	the only supported write path; writes markdown first, SQLite derived
 
 Escalation 	Kanban card + thread 	status transitions stay on the card, not in messages
 

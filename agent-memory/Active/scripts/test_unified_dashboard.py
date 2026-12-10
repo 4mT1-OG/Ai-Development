@@ -45,10 +45,11 @@ async def main():
 
     tmpdir = Path(tempfile.mkdtemp(prefix='unified-dash-test-'))
     tmp_db = tmpdir / 'messages.db'
-    # Redirect ALL persistence at the temp DB; stub markdown export.
+    tmp_msgs = tmpdir / 'Messages'
+    # Redirect ALL persistence at temp locations (markdown is source of truth).
     mod.DB_PATH = tmp_db
     board.DB_PATH = tmp_db
-    board._write_md = lambda row, projects=None: tmpdir / 'stub.md'
+    board.MESSAGES_DIR = tmp_msgs
     mod.init_db()
 
     app = mod.create_app()

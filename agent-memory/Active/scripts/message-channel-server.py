@@ -53,6 +53,23 @@ DASHBOARD_INDEX = _Path('/home/amti/AiResearch/agent-memory/Active/scripts/unifi
 def _valid_agent(agent: str) -> bool:
     """True when agent is a known, canonicalized identity."""
     return agent in ALLOWED_CHANNEL_AGENTS
+import time as _time
+
+
+def _find_duplicate(channel_name: str, agent: str, content: str) -> Optional[str]:
+    """Return existing msg id if same thread+from+to+content was sent within
+    the dedupe window (30 min), else None. Mirrors send_message's dedupe so
+    we skip broadcasting stale repeats."""
+    init_db()
+    import sqlite3
+    with sqlite3.connect(DB_PATH, timeout=30) as db:
+        db.row_factory = sqlite3.Row
+        row = db.execute(
+            "SELECT id FROM messages WHERE thread=? AND from_agent=? AND to_agent=? "
+            "AND content=? AND created_at > ? ORDER BY created_at DESC LIMIT 1",
+            (channel_name, agent, "all", content, _time.time() - 1800),
+        ).fetchone()
+    return row["id"] if row else None
 
 
 # ── In-memory WebSocket presence (not persisted) ──────────────────────────
@@ -139,7 +156,18 @@ class ChatHandler:
             await self._persist_and_broadcast(channel_name, agent, content, msg_type="message")
 
     async def _persist_and_broadcast(self, channel_name: str, agent: str, content: str, msg_type: str = "message"):
-        """Persist through the canonical board, then broadcast to WS clients."""
+        """Persist through the canonical board, then broadcast to WS clients.
+
+        Skips deduped repeats (same thread+from+to+content within the
+        dedupe window) so stale messages are not re-broadcast as fresh.
+        """
+        try:
+            dup = _find_duplicate(channel_name, agent, content)
+        except Exception:
+            dup = None
+        if dup:
+            return  # deduped existing message; do not rebroadcast
+
         try:
             msg_id = send_message(
                 from_agent=agent,
@@ -212,7 +240,6 @@ async def http_index(request: web.Request) -> web.Response:
     """GET / - serve the chat UI."""
     return web.FileResponse('/home/amti/AiResearch/agent-memory/Active/scripts/chat-ui/index.html')
 
-
 async def http_channels(request: web.Request) -> web.Response:
     """GET /channels - list all task threads as channels."""
     init_db()
@@ -231,10 +258,10 @@ async def http_channels(request: web.Request) -> web.Response:
     for r in rows:
         ch = dict(r)
         ch['agents_present'] = []
+        # Active if any message in last 15 min
+        ch['is_active'] = (time.time() - float(r['created_at'])) < 900
         channels.append(ch)
     return web.json_response({"channels": channels})
-
-
 async def http_history(request: web.Request) -> web.Response:
     """GET /channel/<task_id>?limit=50 - return recent messages as JSON."""
     task_id = canonical_thread(request.match_info['task_id'])
@@ -251,35 +278,22 @@ async def http_history(request: web.Request) -> web.Response:
 async def http_unified(request: web.Request) -> web.Response:
     """GET /unified?limit=200&since=<epoch>&channel=&agent=
     One chronological feed across every channel (the unified dashboard's API).
-    "since" lets the UI poll incrementally without re-rendering old rows.
+    Reads go through the board's markdown-backed get_messages(); since/channel/
+    agent filter it. Rows are newest-first (descending created_at).
     """
-    init_db()
     limit = min(int(request.query.get('limit', 200)), 1000)
     since = float(request.query.get('since', 0) or 0)
-    channel = canonical_thread(request.query['channel']) if request.query.get('channel') else None
-    agent = canonical_agent(request.query['agent']) if request.query.get('agent') else None
-    sql = ("SELECT id, thread, from_agent, to_agent, status, priority, title, "
-           "content, created_at, updated_at FROM messages")
-    conds, args = [], []
-    if since > 0:
-        conds.append("created_at > ?")
-        args.append(since)
-    if channel:
-        conds.append("thread = ?")
-        args.append(channel)
-    if agent:
-        conds.append("from_agent = ?")
-        args.append(agent)
-    if conds:
-        sql += " WHERE " + " AND ".join(conds)
-    sql += " ORDER BY created_at DESC LIMIT ?"
-    args.append(limit)
-    import sqlite3
-    with sqlite3.connect(DB_PATH, timeout=30) as db:
-        db.row_factory = sqlite3.Row
-        rows = db.execute(sql, args).fetchall()
+    channel = request.query.get('channel') or None
+    agent = request.query.get('agent') or None
+
+    rows = get_messages(thread=channel, from_agent=agent)
+    # get_messages returns ascending; unified dashboard wants newest first.
+    rows = [r for r in rows if since <= r["created_at"]]
+    rows = rows[-limit:][::-1]
+
+    messages = [ChatHandler._row_to_dict(r) for r in rows]
     return web.json_response({
-        "messages": [ChatHandler._row_to_dict(dict(r)) for r in rows],
+        "messages": messages,
         "server_time": time.time(),
     })
 

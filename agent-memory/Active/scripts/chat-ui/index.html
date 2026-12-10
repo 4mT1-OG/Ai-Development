@@ -241,6 +241,7 @@
                 li.innerHTML = `
                     <div class="channel-name">${c.name}</div>
                     <div class="channel-meta">
+                        <span class="status ${c.is_active ? 'online' : 'offline'}"></span>
                         Task: ${c.task_id} | ${c.message_count} msgs | Agents: ${c.agents_present?.join(', ') || 'none'}
                     </div>
                 `;

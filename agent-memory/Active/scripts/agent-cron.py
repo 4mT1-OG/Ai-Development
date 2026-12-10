@@ -477,7 +477,7 @@ def is_complex_implementation_task(subtask, task_id):
     # Complex integration or design work needs SDD
     return title_has_complex or criteria_has_complex
 
-ALLOWED_COMMANDS = ('git', 'cp', 'mkdir', 'cat', 'head', 'tail', 'ls', 'find', 'python3')
+ALLOWED_COMMANDS = ('git', 'cp', 'mkdir', 'cat', 'head', 'tail', 'ls', 'find')
 
 
 def _validate_command(args):

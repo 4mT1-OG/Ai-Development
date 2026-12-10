@@ -17,6 +17,8 @@ YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
 CYAN='\033[0;36m'
 NC='\033[0m' # No Color
+# Markdown is source of truth; rebuild SQLite cache from markdown before querying
+python3 "$SCRIPTS_DIR/agent-message-board.py" export >/dev/null 2>&1 || true
 
 echo -e "${CYAN}═══════════════════════════════════════════════════════════════${NC}"
 echo -e "${CYAN}           OMP AGENT TEAM - HEALTH DASHBOARD${NC}"
