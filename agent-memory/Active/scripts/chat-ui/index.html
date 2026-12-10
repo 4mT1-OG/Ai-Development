@@ -108,6 +108,19 @@
         .status.online { background: #4ecdc4; }
         .status.offline { background: #888; }
         
+
+        .channel-filter { margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px; font-size: 11px; }
+        .channel-filter label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; color: #888; }
+        .channel-filter input:checked + span, .channel-filter label:hover { color: #00d9ff; }
+        .status-badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 10px; font-weight: bold; margin-right: 6px; text-transform: uppercase; }
+        .status-badge.status-in-progress { background: #ffd700; color: #1a1a2e; }
+        .status-badge.status-planning { background: #4ecdc4; color: #1a1a2e; }
+        .status-badge.status-verification { background: #c084fc; color: #1a1a2e; }
+        .status-badge.status-done { background: #4ecdc4; color: #1a1a2e; }
+        .status-badge.status-proposition { background: #888; color: #eee; }
+        .status-badge.status-final-confirmation { background: #ff6b6b; color: #1a1a2e; }
+        .status-badge.status-unknown { background: #333; color: #888; }
+
         .toast { position: fixed; bottom: 20px; right: 20px; background: #0f3460; border: 1px solid #00d9ff; padding: 12px 20px; border-radius: 8px; z-index: 1000; display: none; }
         .toast.show { display: block; animation: slideIn 0.3s; }
     </style>
@@ -143,9 +156,17 @@
             
             <div class="sidebar">
                 <h3>📋 Active Channels</h3>
+                <div class="channel-filter">
+                    <label><input type="radio" name="statusFilter" value="all" checked> All</label>
+                    <label><input type="radio" name="statusFilter" value="in-progress"> In Progress</label>
+                    <label><input type="radio" name="statusFilter" value="planning"> Planning</label>
+                    <label><input type="radio" name="statusFilter" value="verification"> Verification</label>
+                    <label><input type="radio" name="statusFilter" value="done"> Done</label>
+                    <label><input type="radio" name="statusFilter" value="proposition"> Proposition</label>
+                    <label><input type="radio" name="statusFilter" value="final-confirmation"> Final Confirmation</label>
+                </div>
                 <ul class="channel-list" id="channelList"></ul>
             </div>
-        </div>
     </div>
     
     <div class="toast" id="toast"></div>
@@ -235,12 +256,15 @@
         
         function renderChannels() {
             channelList.innerHTML = '';
+            const filter = document.querySelector('input[name="statusFilter"]:checked')?.value || 'all';
             channels.forEach(c => {
+                if (filter !== 'all' && c.status !== filter) return;
                 const li = document.createElement('li');
                 li.className = `channel-item ${c.name === currentChannel ? 'active' : ''}`;
                 li.innerHTML = `
                     <div class="channel-name">${c.name}</div>
                     <div class="channel-meta">
+                        <span class="status-badge status-${c.status || 'unknown'}">${c.status || 'unknown'}</span>
                         <span class="status ${c.is_active ? 'online' : 'offline'}"></span>
                         Task: ${c.task_id} | ${c.message_count} msgs | Agents: ${c.agents_present?.join(', ') || 'none'}
                     </div>

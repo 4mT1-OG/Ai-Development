@@ -23,6 +23,8 @@ Usage:
   message-commands.py --self-test
 """
 
+import importlib
+import importlib.util
 import os
 import fcntl
 import tempfile
@@ -632,3 +634,57 @@ def main(argv):
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))
+
+
+def post_completion_feedback(task_id: str, thread: str, outcome: str) -> dict:
+    """After a task reaches done, read its thread and card, extract lessons,
+    and return a feedback summary the caller can persist to a skill doc."""
+    path = card_path(task_id)
+    if not path:
+        return {'task_id': task_id, 'feedback': 'no card found'}
+    _, fm, _, body = split_card(path)
+    rows = mb.get_thread_messages(thread)
+    msgs = [r for r in rows if (r.get('content') or '').strip()]
+    lessons = []
+    failures = []
+    unclear = []
+    for r in msgs:
+        c = (r.get('content') or '').strip()
+        fa = r.get('from_agent') or '?'
+        if c.startswith('/done'):
+            lessons.append(f'{fa} completed work with evidence: {c[:120]}')
+        elif c.startswith('/blocked'):
+            failures.append(f'{fa} blocked: {c[:120]}')
+        elif 'rejected' in c.lower():
+            failures.append(f'rejection: {c[:120]}')
+        elif 'unclear' in c.lower() or 'ambiguous' in c.lower():
+            unclear.append(f'{fa}: {c[:120]}')
+    # Determine which skill this task touched from card tags/projects/title
+    title = (fm.get('title') or '')
+    tags = fm.get('tags') or []
+    projects = fm.get('projects') or []
+    hint = ' | '.join([title] + [str(t) for t in tags] + [str(p) for p in projects])
+    skill = _infer_skill(hint)
+    return {
+        'task_id': task_id,
+        'thread': thread,
+        'outcome': outcome,
+        'skill': skill,
+        'lessons': lessons,
+        'failures': failures,
+        'unclear': unclear,
+        'message_count': len(msgs),
+    }
+
+def _infer_skill(hint: str) -> str:
+    h = hint.lower()
+    if 'message-commands' in h or 'message board' in h or '/done' in h:
+        return 'message-commands'
+    if 'agent-cron' in h or 'cron' in h:
+        return 'agent-cron'
+    if 'vector' in h or 'embedding' in h:
+        return 'vector-sync'
+    if 'kanban' in h:
+        return 'kanban'
+    return 'general'
+

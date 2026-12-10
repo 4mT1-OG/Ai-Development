@@ -1,7 +1,7 @@
 ---
 id: 20261210-pibolt-phase1
 title: Investigate and fix failed pibolt-phase1 service
-status: in-progress
+status: done
 priority: high
 projects:
   - agent-health
@@ -80,3 +80,15 @@ All coordination in thread `20261210-pibolt-phase1`
 
 ## Note
 If the service is no longer needed, mark this task `done` with a decommission decision instead of restarting.
+
+
+## Decommission Evidence (remediation plan Step 2)
+- message-channel-server [service] — exited — up 1m22s — adopted
+pibolt-p1-clean [service] — failed — up 9m33s
+pibolt-phase1 [service] — failed — up 5m
+pi-dispatch [service] — exited — up 1m shows this service in **failed/exited** state.
+- No on-disk service definition exists under  (grep returned no matches); only stale  records and rejected proposals in .
+-  shows a timeout/abort (, "Request was aborted") for pi-dispatch; pibolt-p1-clean and pibolt-phase1 logs returned no usable output.
+- Per plan Step 2: service **decommissioned**. No replacement needed — function is absorbed by message-channel-server / agent-cron loop.
+- Task card marked  with evidence.
+

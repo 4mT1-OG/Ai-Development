@@ -309,3 +309,26 @@ When authoring or reviewing a workflow, report:
 - which quality design patterns were applied and any deliberately omitted,
 - whether the workflow was dry-run or is validation-only,
 - any blockers before running the workflow.
+
+## Learned Patterns from Completed Tasks (self-improvement loop)
+
+This section is updated by the post-completion hook in `agent-cron.py` /
+`message_commands.post_completion_feedback()` whenever a task reaches `done`.
+Each entry records: the task that triggered it, what worked, what failed, what
+was unclear, and the skill it applies to. When a similar task is scheduled next,
+consult this section first and adopt the recorded pattern.
+
+### Template (one entry per completed task)
+
+- **Task:** `<task_id>` — `<title>`
+- **Outcome:** done / blocked / failed
+- **Skill:** `<skill name inferred from card tags/projects/title>`
+- **What worked:** bullets from `/done` messages with evidence
+- **What failed:** `/blocked` messages and rejected `/done` attempts
+- **What was unclear:** messages containing "unclear"/"ambiguous"
+- **Pattern to reuse:** one-line actionable takeaway for the next similar task
+
+### Entries
+
+(None yet — first completed task will seed this section.)
+

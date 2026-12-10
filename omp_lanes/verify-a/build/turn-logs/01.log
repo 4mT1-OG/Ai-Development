@@ -1,2 +1,5 @@
 Working...
 Retrying (1/10): OpenAI responses stream closed before a terminal response event was received
+Retrying (2/10): OpenAI responses stream closed before a terminal response event was received
+omp: `omp launch` ended before completing: the event loop drained while it was still pending (rerun with PI_DEBUG_STARTUP=1 to see the last phase reached)
+EXIT 1

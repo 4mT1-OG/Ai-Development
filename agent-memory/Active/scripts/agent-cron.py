@@ -55,6 +55,13 @@ spec_tr = importlib.util.spec_from_file_location(
 task_registry = importlib.util.module_from_spec(spec_tr)
 spec_tr.loader.exec_module(task_registry)
 
+spec_mc = importlib.util.spec_from_file_location(
+    'message_commands',
+    '/home/amti/AiResearch/agent-memory/Active/scripts/message-commands.py'
+)
+message_commands = importlib.util.module_from_spec(spec_mc)
+spec_mc.loader.exec_module(message_commands)
+
 # SDD integration (optional, falls back to direct dispatch)
 try:
     import sdd_dispatcher
@@ -953,6 +960,12 @@ Follow the subagent-driven-development process:
             post('omp', 'task-' + task_id,
                  f'VERIFICATION PASSED & TASK COMPLETED: {title}\n\nAll subtasks done and /done evidence recorded. '
                  f'OMP verified evidence and closed task.\nSTATE: [done|{ts}|omp]', 'high')
+            # --- self-improvement hook: post-completion feedback ---
+            try:
+                fb = message_commands.post_completion_feedback(task_id, 'task-' + task_id, 'done')
+                print(f'  post-completion feedback for {task_id}: skill={fb.get("skill")} lessons={len(fb.get("lessons",[]))} failures={len(fb.get("failures",[]))}')
+            except Exception as _e:
+                print(f'  post-completion feedback skipped: {_e}')
         
         elif fm.get('subtasks') and not incomplete and evidence:
             # Has subtasks, all done, evidence exists → final-confirmation path (Operator approval)
@@ -1038,6 +1051,12 @@ Follow the subagent-driven-development process:
             post('omp', 'task-' + task_id,
                  f'TASK COMPLETED: {title}\n\nOperator approved. Task moved to done.\n'
                  f'STATE: [done|{ts}|omp]', 'high')
+            # --- self-improvement hook: post-completion feedback ---
+            try:
+                fb = message_commands.post_completion_feedback(task_id, 'task-' + task_id, 'done')
+                print(f'  post-completion feedback for {task_id}: skill={fb.get("skill")} lessons={len(fb.get("lessons",[]))} failures={len(fb.get("failures",[]))}')
+            except Exception as _e:
+                print(f'  post-completion feedback skipped: {_e}')
         else:
             post('Operator', 'task-' + task_id,
                  f'OPERATOR APPROVAL REQUIRED: {title}\n\nOMP verification is recorded. '
@@ -1104,6 +1123,12 @@ if agent == 'omp' and not DRY:
         post('omp', 'task-' + task_id,
              f'TASK AUTO-COMPLETED: {title}\n\nAll subtasks done and /done evidence recorded. '
              f'OMP auto-completed task (subtask-based card with evidence).\nSTATE: [done|{time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}|omp]', 'high')
+        # --- self-improvement hook: post-completion feedback ---
+        try:
+            fb = message_commands.post_completion_feedback(task_id, 'task-' + task_id, 'done')
+            print(f'  post-completion feedback for {task_id}: skill={fb.get("skill")} lessons={len(fb.get("lessons",[]))} failures={len(fb.get("failures",[]))}')
+        except Exception as _e:
+            print(f'  post-completion feedback skipped: {_e}')
         # Mark Operator's pending approval messages for this task as read
         try:
             import importlib.util

@@ -255,7 +255,21 @@ async def http_index(request: web.Request) -> web.Response:
 async def http_channels(request: web.Request) -> web.Response:
     """GET /channels - list all task threads as channels."""
     init_db()
-    import sqlite3
+    import sqlite3, re
+    from pathlib import Path as _Path
+    TASKS_DIR = _Path('/home/amti/AiResearch/TaskNotes/Tasks')
+    def _task_status(task_id: str) -> str:
+        p = TASKS_DIR / f'{task_id}.md'
+        if not p.exists():
+            return 'unknown'
+        text = p.read_text(errors='replace')
+        m = re.match(r'^---\s*\n(.*?)\n---', text, re.DOTALL)
+        if not m:
+            return 'unknown'
+        for line in m.group(1).splitlines():
+            if line.strip().lower().startswith('status:'):
+                return line.split(':',1)[1].strip()
+        return 'unknown'
     with sqlite3.connect(DB_PATH, timeout=30) as db:
         db.row_factory = sqlite3.Row
         rows = db.execute("""
@@ -270,7 +284,7 @@ async def http_channels(request: web.Request) -> web.Response:
     for r in rows:
         ch = dict(r)
         ch['agents_present'] = []
-        # Active if any message in last 15 min
+        ch['status'] = _task_status(r['task_id'])
         ch['is_active'] = (time.time() - float(r['created_at'])) < 900
         channels.append(ch)
     return web.json_response({"channels": channels})
