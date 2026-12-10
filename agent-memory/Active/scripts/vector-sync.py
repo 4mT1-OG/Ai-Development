@@ -25,7 +25,18 @@ from pathlib import Path
 
 import chromadb
 import yaml
-from llama_cpp import Llama
+import os
+import sys
+import argparse
+import hashlib
+import sqlite3
+import chromadb
+from pathlib import Path
+from typing import Dict, List, Tuple, Optional, Generator, Any
+
+# Add scripts directory for dual-tier embedder
+sys.path.insert(0, str(Path(__file__).parent))
+from dual_tier_embedder import embed, embed_with_tier, should_use_tier2
 
 # Configuration
 VAULT = Path("/home/amti/AiResearch")
@@ -36,20 +47,29 @@ PROCESSES_DIR = VAULT / "agent-memory" / "References" / "processes"
 PROJECTS_DIR = VAULT / "agent-memory" / "Active" / "project"
 ARCHIVE_DIR = VAULT / "agent-memory" / "Archive"
 CHROMA_PATH = VAULT / "vectordb"
-EMBEDDING_MODEL = "/home/amti/local-ai/models/bge-small-en-v1.5-f16.gguf"
 
-# Collections
+# Embedding configuration
+EMBEDDING_MODEL_TIER1 = "/home/amti/local-ai/models/bge-small-en-v1.5-f16.gguf"  # 384-dim
+EMBEDDING_MODEL_TIER2 = "/home/amti/local-ai/models/nomic-embed-text-v1.5.Q4_K_M.gguf"  # 768-dim
+# Collections (dual-tier: tier1=384-dim, tier2=768-dim)
 COLLECTIONS = {
-    "task_cards": {"source": "TaskNotes/Tasks", "id_prefix": "task_"},
-    "message_threads": {"source": "TaskNotes/Messages/messages.db", "id_prefix": "thread_"},
-    "reports": {"source": "agent-memory/Reports", "id_prefix": "report_"},
-    "archive_docs": {"source": "agent-memory/Archive", "id_prefix": "archive_"},
+    "task_cards_tier1": {"source": "TaskNotes/Tasks", "id_prefix": "task_", "tier": 1, "dim": 384},
+    "task_cards_tier2": {"source": "TaskNotes/Tasks", "id_prefix": "task_", "tier": 2, "dim": 768},
+    "message_threads_tier1": {"source": "TaskNotes/Messages/messages.db", "id_prefix": "thread_", "tier": 1, "dim": 384},
+    "message_threads_tier2": {"source": "TaskNotes/Messages/messages.db", "id_prefix": "thread_", "tier": 2, "dim": 768},
+    "reports_tier1": {"source": "agent-memory/Reports", "id_prefix": "report_", "tier": 1, "dim": 384},
+    "reports_tier2": {"source": "agent-memory/Reports", "id_prefix": "report_", "tier": 2, "dim": 768},
+    "archive_docs_tier1": {"source": "agent-memory/Archive", "id_prefix": "archive_", "tier": 1, "dim": 384},
+    "archive_docs_tier2": {"source": "agent-memory/Archive", "id_prefix": "archive_", "tier": 2, "dim": 768},
 }
 
-DRY_RUN = False
-FORCE_FULL = False
-TARGET_COLLECTION = None
-
+# Legacy collection names for backward compatibility
+LEGACY_COLLECTIONS = {
+    "task_cards": "task_cards_tier1",
+    "message_threads": "message_threads_tier1",
+    "reports": "reports_tier1",
+    "archive_docs": "archive_docs_tier1",
+}
 
 # ===== source parsing helpers =====
 
@@ -212,32 +232,64 @@ def build_archive_doc_items():
         yield "archive_" + rel_path.replace('/', '_'), doc_text, meta
 
 
+# Each builder now produces items for both tiers
+# The tier is determined by the collection config, not the builder
+def build_task_card_items_tier1():
+    for item in build_task_card_items():
+        yield item
+def build_task_card_items_tier2():
+    for item in build_task_card_items():
+        yield item
+def build_message_thread_items_tier1():
+    for item in build_message_thread_items():
+        yield item
+def build_message_thread_items_tier2():
+    for item in build_message_thread_items():
+        yield item
+def build_report_items_tier1():
+    for item in build_report_items():
+        yield item
+def build_report_items_tier2():
+    for item in build_report_items():
+        yield item
+def build_archive_doc_items_tier1():
+    for item in build_archive_doc_items():
+        yield item
+def build_archive_doc_items_tier2():
+    for item in build_archive_doc_items():
+        yield item
+
 BUILDERS = {
-    "task_cards": build_task_card_items,
-    "message_threads": build_message_thread_items,
-    "reports": build_report_items,
-    "archive_docs": build_archive_doc_items,
+    "task_cards_tier1": build_task_card_items_tier1,
+    "task_cards_tier2": build_task_card_items_tier2,
+    "message_threads_tier1": build_message_thread_items_tier1,
+    "message_threads_tier2": build_message_thread_items_tier2,
+    "reports_tier1": build_report_items_tier1,
+    "reports_tier2": build_report_items_tier2,
+    "archive_docs_tier1": build_archive_doc_items_tier1,
+    "archive_docs_tier2": build_archive_doc_items_tier2,
+}
+
+# Legacy BUILDERS for backward compatibility
+LEGACY_BUILDERS = {
+    "task_cards": build_task_card_items_tier1,
+    "message_threads": build_message_thread_items_tier1,
+    "reports": build_report_items_tier1,
+    "archive_docs": build_archive_doc_items_tier1,
 }
 
 
 # ===== sync engine =====
 
 def load_embedding_model():
-    from llama_cpp import Llama
-    return Llama(
-        model_path=EMBEDDING_MODEL,
-        embedding=True,
-        n_gpu_layers=0,
-        verbose=False
-    )
+    """Return the dual-tier embedder module (functions: embed, embed_with_tier, should_use_tier2)."""
+    from dual_tier_embedder import embed, embed_with_tier, should_use_tier2
+    return {"embed": embed, "embed_with_tier": embed_with_tier, "should_use_tier2": should_use_tier2}
 
 
-def embed_texts(llm, texts):
-    return [llm.embed(t) for t in texts]
-
-
-# ===== query helper (dispatch context injection) =====
-
+def embed_texts(embedder, texts, force_tier2=None):
+    """Embed texts using dual-tier router. Returns list of (vector, tier_used) tuples."""
+    return [embedder["embed_with_tier"](t, force_tier2=force_tier2) for t in texts]
 _QUERY_LLM = None  # lazy singleton: bge-small loads at most once per process
 
 
@@ -257,11 +309,17 @@ def query_context(query_text, collections=None, top_k=5, max_chars=3000):
     try:
         if not query_text or not str(query_text).strip():
             return ""
-        names = list(collections) if collections else list(COLLECTIONS.keys())
+        requested = list(collections) if collections else list(LEGACY_COLLECTIONS.keys())
+        names = list(dict.fromkeys(LEGACY_COLLECTIONS.get(n, n) for n in requested))
         client = chromadb.PersistentClient(path=str(CHROMA_PATH))
         if _QUERY_LLM is None:
             _QUERY_LLM = load_embedding_model()
-        q_emb = _QUERY_LLM.embed(str(query_text)[:1800])
+        # force_tier2=False pins the query to tier1 (384-dim): the four default
+        # collections are all tier1, so auto-routing a long query to tier2 would
+        # just dim-mismatch. Explicit tier2 collection names still work when asked.
+        q_emb, _tier = _QUERY_LLM["embed_with_tier"](
+            str(query_text)[:1800], force_tier2=False
+        )
         hits = []
         for name in names:
             if name not in COLLECTIONS:
@@ -310,19 +368,40 @@ def collection_records(client, name):
 
 def sync(dry_run=False, force_full=False, target_collection=None):
     client = chromadb.PersistentClient(path=str(CHROMA_PATH))
-    llm = None
+    embedder = None
 
-    def get_llm():
-        nonlocal llm
-        if llm is None:
-            llm = load_embedding_model()
-        return llm
+    def get_embedder():
+        nonlocal embedder
+        if embedder is None:
+            embedder = load_embedding_model()
+        return embedder
+
+    # Handle legacy collection names
+    if target_collection and target_collection in LEGACY_COLLECTIONS:
+        target_collection = LEGACY_COLLECTIONS[target_collection]
 
     names = [target_collection] if target_collection else list(COLLECTIONS.keys())
     for name in names:
         if name not in COLLECTIONS:
             print(f"Unknown collection: {name}")
             continue
+        
+        collection_config = COLLECTIONS[name]
+        tier = collection_config.get("tier", 1)
+        dim = collection_config.get("dim", 384)
+        
+        # Get or create collection
+        try:
+            coll = client.get_collection(name)
+            print(f"  Using existing collection: {name}")
+        except Exception:
+            coll = client.create_collection(
+                name=name,
+                metadata={"hnsw:space": "cosine", "dimension": collection_config.get("dim", 384)}
+            )
+            print(f"  Created new collection: {name} (dim={collection_config.get('dim', 384)})")
+        
+        # Get the appropriate builder
         builder = BUILDERS[name]
         existing = collection_records(client, name)
 
@@ -351,7 +430,7 @@ def sync(dry_run=False, force_full=False, target_collection=None):
             else:
                 adds.append((item_id, doc_text, meta))
 
-        print(f"\n=== Syncing {name} ===")
+        print(f"\n=== Syncing {name} (tier={collection_config.get('tier', 1)}, dim={collection_config.get('dim', 384)}) ===")
         if stale_ids:
             print(f"  would remove {len(stale_ids)} stale item(s)")
         if adds:
@@ -366,25 +445,32 @@ def sync(dry_run=False, force_full=False, target_collection=None):
             for item_id in stale_ids[:5]:
                 print(f"    - {item_id}")
             continue
-
+        emb = get_embedder()
+        
+        # Determine force_tier2 based on collection tier config
+        force_tier2 = (tier == 2)
+        
         if adds:
-            coll = client.get_collection(name)
+            vectors, tiers_used = zip(*embed_texts(emb, [d for _, d, _ in adds], force_tier2=force_tier2))
             coll.add(
                 ids=[i for i, _, _ in adds],
-                embeddings=embed_texts(get_llm(), [d for _, d, _ in adds]),
-                metadatas=[m for _, _, m in adds],
+                embeddings=list(vectors),
                 documents=[d for _, d, _ in adds],
+                metadatas=[m for _, _, m in adds],
             )
-            print(f"  added {len(adds)}")
+            print(f"  added {len(adds)} (tiers: {set(tiers_used)})")
+
         if updates:
-            coll = client.get_collection(name)
-            ids = [i for i, _, _ in updates]
-            docs = [d for _, d, _ in updates]
-            metas = [m for _, _, m in updates]
-            coll.upsert(ids=ids, embeddings=embed_texts(get_llm(), docs), metadatas=metas, documents=docs)
-            print(f"  updated {len(updates)}")
+            vectors, tiers_used = zip(*embed_texts(emb, [d for _, d, _ in updates], force_tier2=force_tier2))
+            coll.update(
+                ids=[i for i, _, _ in updates],
+                embeddings=list(vectors),
+                documents=[d for _, d, _ in updates],
+                metadatas=[m for _, _, m in updates],
+            )
+            print(f"  updated {len(updates)} (tiers: {set(tiers_used)})")
+
         if stale_ids:
-            coll = client.get_collection(name)
             coll.delete(ids=stale_ids)
             print(f"  removed {len(stale_ids)} stale item(s)")
 

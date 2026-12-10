@@ -11,13 +11,14 @@
             "id": "330e04cae363dda5",
             "type": "leaf",
             "state": {
-              "type": "bases",
+              "type": "markdown",
               "state": {
-                "file": "TaskNotes/Views/kanban-default.base",
-                "viewName": "Kanban Board"
+                "file": "AGENTS.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "tasknotes-simple",
-              "title": "kanban-default"
+              "icon": "lucide-file",
+              "title": "AGENTS"
             }
           }
         ]
@@ -98,7 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "TaskNotes/Views/kanban-default.base",
+                "file": "AGENTS.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -146,7 +147,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "TaskNotes/Views/kanban-default.base",
+                "file": "AGENTS.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -161,7 +162,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "TaskNotes/Views/kanban-default.base",
+                "file": "AGENTS.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -197,11 +198,30 @@
       "agent-client:Open agent client": false
     }
   },
-  "active": "330e04cae363dda5",
+  "active": "28d4f1a07a40c7a4",
   "lastOpenFiles": [
     "vectordb/chroma.sqlite3-journal",
     "TaskNotes/Messages/messages.db-shm",
     "TaskNotes/Messages/messages.db-wal",
+    "TaskNotes/Views/kanban-default.base",
+    "vectordb/3fcf78db-d3e0-454d-b305-fdaa517d4c32/link_lists.bin",
+    "vectordb/3fcf78db-d3e0-454d-b305-fdaa517d4c32/length.bin",
+    "vectordb/3fcf78db-d3e0-454d-b305-fdaa517d4c32/data_level0.bin",
+    "vectordb/3fcf78db-d3e0-454d-b305-fdaa517d4c32/header.bin",
+    "vectordb/3fcf78db-d3e0-454d-b305-fdaa517d4c32",
+    "TaskNotes/Messages/msg-1796862831886-8005ba4d.md",
+    "vectordb/d641b1cd-3d76-4da3-88ab-19d25bc4471c/link_lists.bin",
+    "vectordb/d641b1cd-3d76-4da3-88ab-19d25bc4471c/length.bin",
+    "TaskNotes/Messages/msg-1796862231381-2774fa4d.md",
+    "TaskNotes/Messages/msg-1796862231359-76481bdc.md",
+    "TaskNotes/Messages/msg-1796861452285-7792af6d.md",
+    "agent-memory/Archive/proposals/2026-12-10-dual-tier-embedding-integration.md",
+    "agent-memory/References/processes/data-process.md",
+    "TaskNotes/Tasks/20261210-dual-tier-embedding-integration.md",
+    "TaskNotes/Messages/msg-1796861274500-34289389.md",
+    "TaskNotes/Tasks/Dual-Tier Embedding Integration for ChromaDB.md",
+    "agent-memory/Archive/proposals/2026-12-09-test-pipeline.md",
+    "agent-memory/Active/proposals/2026-12-10-dual-tier-embedding-integration.md",
     "TaskNotes/Tasks/test-vctx-obsidian.md",
     "TaskNotes/Tasks/test-vctx-planning.md",
     "TaskNotes/Tasks/test-vctx-gate1.md",
@@ -216,24 +236,6 @@
     "TaskNotes/Messages/msg-1796859785797-ffc76db4.md",
     "TaskNotes/Messages/msg-1796859757053-85b4786c.md",
     "TaskNotes/Messages/msg-1796859738299-b212036c.md",
-    "TaskNotes/Messages/msg-1796859723922-fa6dd706.md",
-    "test-pipeline-evidence.md",
-    "TaskNotes/Messages/msg-1796859693515-fc108655.md",
-    "TaskNotes/Messages/msg-1796859684380-5eec3736.md",
-    "TaskNotes/Messages/msg-1796859679489-cbab717d.md",
-    "TaskNotes/Messages/msg-1796859661321-8bd148af.md",
-    "TaskNotes/Tasks/20261209-test-pipeline.md",
-    "TaskNotes/Messages/msg-1796859655942-906e4efa.md",
-    "TaskNotes/Messages/msg-1796859653362-85e0dd53.md",
-    "TaskNotes/Tasks/Test Pipeline Integration.md",
-    "agent-memory/Active/proposals/2026-12-09-test-pipeline.md",
-    "TaskNotes/Views/kanban-default.base",
-    "BASE.base",
-    "agent-memory/local/local/fb-anchor-test/050-idle.txt",
-    "agent-memory/local/local/freebuff-pane-probe.sh",
-    "agent-memory/local/local/freebuff-anchor-test.sh",
-    "omp_lanes/ea0dede9/build/turn-logs/01.log",
-    "omp_lanes/ea0dede9/ref",
     "agent-memory/Archive/skill-vendor-backups/archify/story/brand.svg",
     "agent-memory/References/skills/pi/archify/story/brand.svg",
     "agent-memory/Archive/Skill-Vendor-Backups/archify/story/brand.svg",

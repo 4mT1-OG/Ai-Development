@@ -10,18 +10,67 @@ TASK_DIR = Path('/home/amti/AiResearch/TaskNotes/Tasks')
 REGISTRY_PATH = Path('/home/amti/AiResearch/agent-memory/Active/project/REGISTRY.md')
 
 
+def parse_frontmatter(text):
+    """Parse frontmatter using regex to handle YAML anchors/aliases."""
+    m = re.match(r'^---\s*\n(.*?)\n---', text, re.DOTALL)
+    if not m:
+        return {}
+    fm_text = m.group(1)
+    # Extract key fields using regex to avoid YAML anchor issues
+    result = {}
+    id_match = re.search(r'(?m)^id:\s*(.+)$', fm_text)
+    if id_match:
+        result['id'] = id_match.group(1).strip()
+    status_match = re.search(r'(?m)^status:\s*(.+)$', fm_text)
+    if status_match:
+        result['status'] = status_match.group(1).strip()
+    title_match = re.search(r'(?m)^title:\s*(.+)$', fm_text)
+    if title_match:
+        result['title'] = title_match.group(1).strip()
+    priority_match = re.search(r'(?m)^priority:\s*(.+)$', fm_text)
+    if priority_match:
+        result['priority'] = priority_match.group(1).strip()
+    # assignees
+    assignees_match = re.search(r'(?m)^assignees:\s*\n((?:\s+- .+\n)*)', fm_text)
+    if assignees_match:
+        assignees = re.findall(r'-\s*(.+)', assignees_match.group(1))
+        result['assignees'] = [a.strip() for a in assignees]
+    next_agent_match = re.search(r'(?m)^next_agent:\s*(.+)$', fm_text)
+    if next_agent_match:
+        result['next_agent'] = next_agent_match.group(1).strip()
+    projects_match = re.search(r'(?m)^projects:\s*\n((?:\s+- .+\n)*)', fm_text)
+    if projects_match:
+        projects = re.findall(r'-\s*(.+)', projects_match.group(1))
+        result['projects'] = [p.strip() for p in projects]
+    tags_match = re.search(r'(?m)^tags:\s*\n((?:\s+- .+\n)*)', fm_text)
+    if tags_match:
+        tags = re.findall(r'-\s*(.+)', tags_match.group(1))
+        result['tags'] = [t.strip() for t in tags]
+    depends_match = re.search(r'(?m)^depends_on:\s*\n((?:\s+- .+\n)*)', fm_text)
+    if depends_match:
+        depends = re.findall(r'-\s*(.+)', depends_match.group(1))
+        result['depends_on'] = [d.strip() for d in depends]
+    blocks_match = re.search(r'(?m)^blocks:\s*\n((?:\s+- .+\n)*)', fm_text)
+    if blocks_match:
+        blocks = re.findall(r'-\s*(.+)', blocks_match.group(1))
+        result['blocks'] = [b.strip() for b in blocks]
+    # subtasks
+    subtask_ids = re.findall(r'(?m)^\s+- id:\s*(sub-\d+)', fm_text)
+    result['subtasks'] = [{'id': sid} for sid in subtask_ids]
+    return result
+
+
 @lru_cache(maxsize=1)
 def _scan_tasks():
     """Scan task directory and return dict of task_id -> (path, frontmatter)."""
     tasks = {}
-    for path in sorted(TASK_DIR.glob('*.md')):
+    for path in sorted(TASK_DIR.glob("*.md")):
         text = path.read_text()
-        m = re.match(r'^---\s*\n(.*?)\n---', text, re.DOTALL)
-        if not m:
+        if not text.startswith("---"):
             continue
-        fm = yaml.safe_load(m.group(1)) or {}
-        task_id = fm.get('id') or path.stem
-        tasks[task_id] = (path, fm)
+        fm = parse_frontmatter(text)
+        if fm.get('id'):
+            tasks[fm['id']] = (path, fm)
     return tasks
 
 
@@ -52,30 +101,27 @@ def get_active_projects():
     """Parse REGISTRY.md and return dict of project_id -> status."""
     if not REGISTRY_PATH.exists():
         return {}
-    
-    content = REGISTRY_PATH.read_text()
+    text = REGISTRY_PATH.read_text()
     projects = {}
-    
-    # Match table rows: | `project-id` | ... | status |
-    for match in re.finditer(r'\|\s*`([^`]+)`\s*\|\s*[^|]*\|\s*[^|]*\|\s*(\w+)', content):
-        pid = match.group(1).strip()
-        status = match.group(2).strip().lower()
-        projects[pid] = status
-    
+    for line in text.split('\n'):
+        if '|' in line and 'Project ID' not in line and '---' not in line:
+            parts = [p.strip() for p in line.split('|')]
+            if len(parts) >= 4:
+                pid = parts[1]
+                status = parts[3]
+                if pid and pid != 'Project ID':
+                    projects[pid] = status
     return projects
 
 
 def validate_projects(project_list):
     """Validate all projects exist and are active. Returns (valid, error_msg)."""
     active = get_active_projects()
-    if not active:
-        return True, None  # No registry = skip validation
-    
-    for project in project_list:
-        if project not in active:
-            return False, f"project '{project}' not found in active registry"
-        if active[project] == 'archived':
-            return False, f"project '{project}' is archived"
+    for pid in project_list:
+        if pid not in active:
+            return False, f"Project {pid} not found in registry"
+        if active[pid].lower() not in ('active', 'proposition', 'planning'):
+            return False, f"Project {pid} is {active[pid]} (not active/planning)"
     return True, None
 
 
@@ -98,47 +144,26 @@ def get_ready_subtasks(task_id: str):
 
 
 def is_sdd_task(task_id: str, subtask_id: str) -> bool:
-    """Check if a subtask is flagged for SDD dispatch.
-    
-    Uses the 'requires_sdd' field or keyword analysis.
-    """
+    """Check if a subtask is flagged for SDD dispatch."""
     subtask = get_subtask(task_id, subtask_id)
     if not subtask:
         return False
-    if subtask.get('requires_sdd'):
-        return True
-    
-    # Check title for complexity keywords
-    title = (subtask.get('title') or '').lower()
-    criteria = (subtask.get('criteria') or [])
-    all_criteria = ' '.join(criteria).lower() if isinstance(criteria, list) else str(criteria).lower()
-    
-    complex_keywords = [
-        'integration', 'refactor', 'architect', 'design', 'multi-', 'cross-',
-        'interface', 'api contract', 'shared', 'module', 'package',
-        'migration', 'conversion', 'schema change', 'breaking change',
-        'restructure', 'reorganize', 're-export', 'dependency',
-        'pattern', 'structure', 'organization', 'layout',
-        'dispatch', 'workflow', 'orchestration', 'coordination',
-        'handler', 'middleware', 'interceptor', 'pipeline',
-        'service', 'component', 'feature', 'implement', 'build',
-    ]
-    
-    return any(kw in title for kw in complex_keywords) or any(kw in all_criteria for kw in complex_keywords)
+    title = subtask.get('title', '').lower()
+    criteria = subtask.get('criteria', '').lower()
+    complex_keywords = ['implement', 'code', 'develop', 'build', 'refactor', 'test', 'fix', 'debug', 'api', 'database', 'migration', 'integration', 'deploy', 'security', 'performance', 'optimize']
+    return any(kw in title for kw in complex_keywords) or any(kw in criteria for kw in complex_keywords)
+
+
+def select_implementer_model(subtask):
+    """Select the appropriate model for implementer based on task complexity."""
+    if is_sdd_task(subtask.get('parent_task_id', ''), subtask.get('id', '')):
+        return 'nvidia/nemotron-3-ultra-550b-a55b'
+    return 'poolside/phi-4-mini-3.8b'
 
 
 if __name__ == '__main__':
     import sys
-    if len(sys.argv) > 1:
-        path, fm = get_task(sys.argv[1])
-        if path:
-            print(f"Found: {path}")
-            print(f"Frontmatter: {fm}")
-        else:
-            print(f"Task {sys.argv[1]} not found")
-            sys.exit(1)
-    else:
-        # List all tasks
+    if len(sys.argv) > 1 and sys.argv[1] == 'list':
         tasks = _scan_tasks()
         for tid, (path, fm) in tasks.items():
             print(f"{tid}: {path.name} status={fm.get('status')} assignees={fm.get('assignees')}")

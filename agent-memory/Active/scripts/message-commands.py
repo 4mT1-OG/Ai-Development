@@ -11,7 +11,7 @@ replacing the legacy file-based process-message-commands.sh:
   /assign @agent               reassign sender's single subtask (agent must differ
                                 from every current assignee).
   /status <status>             set card status (validated; never sets done).
-  /search <query>              vector-DB top-k search across all collections.
+  /search <query> [--tier 1|2|auto]  vector-DB top-k search across tier collections.
 
 Card edits are indentation-agnostic frontmatter rewrites (handles both the vault's
 2-space block style and PyYAML column-0 style); the body is never touched; every
@@ -33,6 +33,17 @@ VAULT = Path("/home/amti/AiResearch")
 TASKS_DIR = VAULT / "TaskNotes" / "Tasks"
 SCRIPTS = VAULT / "agent-memory" / "Active" / "scripts"
 CHROMA_PATH = VAULT / "vectordb"
+
+# Allow importing sibling modules (dual_tier_embedder, etc.)
+sys.path.insert(0, str(SCRIPTS))
+
+# Legacy collection names map to their tier1 collection (backward compatibility)
+LEGACY_TO_TIER1 = {
+    "task_cards": "task_cards_tier1",
+    "message_threads": "message_threads_tier1",
+    "reports": "reports_tier1",
+    "archive_docs": "archive_docs_tier1",
+}
 
 STATUSES = ["proposition", "planning", "in-progress", "verification",
             "final-confirmation", "done"]
@@ -401,10 +412,12 @@ def act_search(sender, arg, thread):
     parts = arg.split()
     if not parts:
         usage = (
-            "/search usage: /search <query> [--collection NAME] [--top-k N]\n"
-            "Collections: task_cards, message_threads, reports, archive_docs (default: all)\n"
-            "Example: /search \"kanban process status transitions\"\n"
-            "Example: /search \"vector database config\" --collection reports --top-k 3"
+            "/search usage: /search <query> [--collection NAME] [--top-k N] [--tier 1|2|auto]\n"
+            "Collections: task_cards, message_threads, reports, archive_docs (legacy names map to tier 1)\n"
+            "Tier: 1 (fast, 384-dim), 2 (deep, 768-dim), auto (long queries -> tier 2)\n"
+            "Examples: /search \"kanban process status transitions\"\n"
+            "Example: /search \"vector database config\" --collection reports --top-k 3\n"
+            "Example: /search \"...long query...\" --tier 2"
         )
         mb.send_message("system", sender,
                         usage,
@@ -413,6 +426,7 @@ def act_search(sender, arg, thread):
     query = ""
     collection = None
     top_k = 5
+    tier = "auto"
     i = 0
     while i < len(parts):
         if parts[i] == "--collection" and i + 1 < len(parts):
@@ -424,6 +438,9 @@ def act_search(sender, arg, thread):
             except ValueError:
                 pass
             i += 2
+        elif parts[i] == "--tier" and i + 1 < len(parts):
+            tier = parts[i + 1]
+            i += 2
         else:
             if query:
                 query += " "
@@ -434,18 +451,34 @@ def act_search(sender, arg, thread):
                         "/search requires a query term",
                         thread=thread, title="/search error")
         return
+    if tier not in ("1", "2", "auto"):
+        usage = (
+            "/search usage: /search <query> [--collection NAME] [--top-k N] [--tier 1|2|auto]\n"
+            "Tier must be 1, 2, or auto"
+        )
+        mb.send_message("system", sender,
+                        usage,
+                        thread=thread, title="/search usage")
+        return
+    if tier == "auto":
+        from dual_tier_embedder import should_use_tier2
+        tier = "2" if should_use_tier2(query) else "1"
     try:
         import chromadb
-        from llama_cpp import Llama
+        from dual_tier_embedder import embed_with_tier
         client = chromadb.PersistentClient(path=str(CHROMA_PATH))
-        llm = Llama(
-            model_path="/home/amti/local-ai/models/bge-small-en-v1.5-f16.gguf",
-            embedding=True,
-            n_gpu_layers=0,
-            verbose=False
-        )
-        query_embedding = llm.embed(query)
-        collections = [collection] if collection else ["task_cards", "message_threads", "reports", "archive_docs"]
+        if tier == "2":
+            query_embedding, _ = embed_with_tier(query, force_tier2=True)
+        else:
+            query_embedding, _ = embed_with_tier(query, force_tier2=False)
+        # Resolve collection names: legacy names map to tier1 collections
+        if collection:
+            if collection in LEGACY_TO_TIER1:
+                collection = LEGACY_TO_TIER1[collection]
+            collections = [collection]
+        else:
+            base_names = ["task_cards", "message_threads", "reports", "archive_docs"]
+            collections = [f"{b}_tier{tier}" for b in base_names]
         all_results = []
         for coll_name in collections:
             try:
@@ -479,7 +512,8 @@ def act_search(sender, arg, thread):
         for i, r in enumerate(all_results, 1):
             meta = r["metadata"]
             preview = r["document"][:150].replace("\n", " ")
-            if r["collection"] == "task_cards":
+            base = re.sub(r"_tier\d+$", "", r["collection"])
+            if base == "task_cards":
                 title = meta.get("title", "unknown")
                 status = meta.get("status", "")
                 tags = meta.get("tags", "[]")
@@ -487,17 +521,17 @@ def act_search(sender, arg, thread):
                 lines.append(f"   Task: {title} | status: {status}")
                 lines.append(f"   Tags: {tags}")
                 lines.append(f"   Preview: {preview}...")
-            elif r["collection"] == "message_threads":
+            elif base == "message_threads":
                 agents = meta.get("agents", "")
                 msg_count = meta.get("msg_count", 0)
                 lines.append(f"{i}. [{r['collection']}] {r['id']} (score: {r['score']:.2f})")
                 lines.append(f"   Thread: {meta.get('thread_id', 'unknown')} | Agents: {agents} | Messages: {msg_count}")
                 lines.append(f"   Preview: {preview}...")
-            elif r["collection"] == "reports":
+            elif base == "reports":
                 lines.append(f"{i}. [{r['collection']}] {r['id']} (score: {r['score']:.2f})")
                 lines.append(f"   Report: {meta.get('title', 'unknown')}")
                 lines.append(f"   Preview: {preview}...")
-            elif r["collection"] == "archive_docs":
+            elif base == "archive_docs":
                 lines.append(f"{i}. [{r['collection']}] {r['id']} (score: {r['score']:.2f})")
                 lines.append(f"   Archive: {meta.get('title', 'unknown')} | File: {meta.get('file', 'unknown')}")
                 lines.append(f"   Preview: {preview}...")

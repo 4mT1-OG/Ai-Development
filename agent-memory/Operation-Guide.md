@@ -176,7 +176,7 @@ This is the **agent-memory** vault for the multi-agent research system (OMP, Pi,
 
 | Path | Purpose |
 |------|---------|
-| `agent-memory/References/processes/` | **9 canonical process files** -- never copy/move |
+| `agent-memory/References/processes/` | **10 canonical process files** -- never copy/move |
 | `agent-memory/Active/project/` | Living project instances (created from process defs) |
 | `agent-memory/Active/proposals/` | Incoming proposal markdown files |
 | `agent-memory/Active/scripts/` | Operational scripts (see below) |
@@ -265,6 +265,7 @@ Process-defining files are permanent reference points that must remain in their 
 - `common-variables.md` — Shared variable definitions for consistency
 - `kanban-process.md` — **Process definition** for kanban integration project (14 sections, 7 ADRs, 6 subtasks)
 - `memory-process.md` — Canonical memory lifecycle process (capture → review → store → find → update → retire)
+- `data-process.md` — Dual-tier vector DB & embedding data process (task cards, message threads, reports, archive docs → tier1/tier2 collections)
 
 ### Project Instances (Living Documents — in `agent-memory/Active/project/`)
 - `agent-teamwork.md` — Living project instance (aim, scope, status, decisions) — **created from the process definition**
@@ -342,6 +343,7 @@ Process-defining files are permanent reference points that must remain in their 
 - `agent-memory/References/processes/common-variables.md` — shared variable definitions
 - `agent-memory/References/processes/kanban-process.md` — kanban integration process definition
 - `agent-memory/References/processes/memory-process.md` — canonical memory lifecycle process
+- `agent-memory/References/processes/data-process.md` — dual-tier vector DB & embedding data process
 
 ### ❌ UNACCEPTABLE: Any other file defining or describing processes
 - `agent-memory/Active/project/*.md` — These are project instances, NOT process definitions
@@ -378,6 +380,7 @@ The following files **MUST exist** in `agent-memory/References/processes/` and s
 | `common-variables.md` | Shared variables for consistency |
 | `kanban-process.md` | Kanban integration process definition (14 sections, 7 ADRs, 6 subtasks) |
 | `memory-process.md` | Canonical memory lifecycle process (capture → review → store → find → update → retire) |
+| `data-process.md` | Dual-tier vector DB & embedding data process (task cards, message threads, reports, archive docs → tier1/tier2 collections) |
 
 **No other files defining processes should exist anywhere in the agent-memory hierarchy.** Agents must not consult, reference, or gather operational information from any file outside `agent-memory/References/processes/`.
 
