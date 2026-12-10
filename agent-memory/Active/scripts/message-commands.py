@@ -24,6 +24,8 @@ Usage:
 """
 
 import os
+import fcntl
+import tempfile
 import re
 import sys
 import time
@@ -162,11 +164,40 @@ def iso_now():
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
 
+def _atomic_write_locked(path, content):
+    """Write content to path atomically with an exclusive fcntl lock.
+
+    Opens the target file, takes fcntl.LOCK_EX, writes to a temp file in the
+    same directory, then os.replace()s it into place — so a concurrent
+    reader/writer (e.g. agent-cron's set_fields) never sees a partial write
+    and never loses an update.
+    """
+    import os as _os
+    path = Path(path)
+    fd, tmp = tempfile.mkstemp(dir=str(path.parent), prefix=path.name + ".", suffix=".tmp")
+    try:
+        with _os.fdopen(fd, "w") as fh:
+            fh.write(content)
+            fh.flush()
+            _os.fsync(fh.fileno())
+        _os.replace(tmp, path)
+    except Exception:
+        try:
+            _os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
 def touch(path, fm, body):
     fm = re.sub(r"(?m)^dateModified:.*$", f"dateModified: {iso_now()}", fm, count=1)
     guard_keys(fm)
     if not DRY:
-        path.write_text(f"---\n{fm}\n---\n{body}")
+        with open(path, "r+") as fh:
+            fcntl.flock(fh.fileno(), fcntl.LOCK_EX)
+            try:
+                _atomic_write_locked(path, f"---\n{fm}\n---\n{body}")
+            finally:
+                fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
         task_registry.invalidate_cache()
     return fm
 
@@ -179,7 +210,12 @@ def append_progress(path, fm, body, line):
         body = body.rstrip() + f"\n\n## Progress\n{entry}\n"
     guard_keys(fm)
     if not DRY:
-        path.write_text(f"---\n{fm}\n---\n{body}")
+        with open(path, "r+") as fh:
+            fcntl.flock(fh.fileno(), fcntl.LOCK_EX)
+            try:
+                _atomic_write_locked(path, f"---\n{fm}\n---\n{body}")
+            finally:
+                fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
         task_registry.invalidate_cache()
     return body
 

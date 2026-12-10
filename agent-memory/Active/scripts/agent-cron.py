@@ -13,6 +13,7 @@ notification-first model and the three evidence-gated transitions.
 import os
 import sys
 import re
+import tempfile
 import time
 import fcntl
 import sqlite3
@@ -52,6 +53,7 @@ spec_tr = importlib.util.spec_from_file_location(
     '/home/amti/AiResearch/agent-memory/Active/scripts/task_registry.py'
 )
 task_registry = importlib.util.module_from_spec(spec_tr)
+spec_tr.loader.exec_module(task_registry)
 
 # SDD integration (optional, falls back to direct dispatch)
 try:
@@ -186,14 +188,25 @@ def set_fields(task_id, status, assignees, next_agent):
             fm_text = re.sub(r'(?m)^assignees:[^\n]*\n(?:[ \t]*- [^\n]*\n)*', block, fm_text, count=1)
             fm_text = re.sub(r'(?m)^next_agent:.*$', f'next_agent: {next_agent}', fm_text, count=1)
             fm_text = re.sub(r'(?m)^dateModified:.*$', f'dateModified: {time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}', fm_text, count=1)
-            fh.seek(0)
-            fh.write(f'---\n{fm_text}\n---\n{m.group(4)}')
-            fh.truncate()
+            new_text = f'---\n{fm_text}\n---\n{m.group(4)}'
+            fd, tmp = tempfile.mkstemp(dir=str(path.parent), prefix=path.name + ".", suffix=".tmp")
+            try:
+                with os.fdopen(fd, "w") as tf:
+                    tf.write(new_text)
+                    tf.flush()
+                    os.fsync(tf.fileno())
+                os.replace(tmp, path)
+            except Exception:
+                try:
+                    os.unlink(tmp)
+                except OSError:
+                    pass
+                raise
         finally:
             fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
             fh.close()
         task_registry.invalidate_cache()
-    return fm_text
+    return fm_text if not DRY else None
 
 PLAN_FIELDS = ('id', 'title', 'assignees', 'next_agent', 'depends_on', 'criteria', 'status')
 

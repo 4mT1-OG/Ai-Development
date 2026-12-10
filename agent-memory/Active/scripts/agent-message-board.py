@@ -26,6 +26,7 @@ AGENT_ALIASES = {
     "agy": "Antigravity",
     "freebuff": "Freebuff",
 }
+ALLOWED_FROM_AGENTS = frozenset({"omp", "OMP", "Pi", "Pi-Bolt", "Operator", "OpenCode", "system", "Antigravity", "Freebuff"})
 DEDUPE_WINDOW = 1800  # seconds; same thread+from+to+content inside this is one message
 
 
@@ -83,6 +84,8 @@ def send_message(
     init_db()
 
     from_agent = canonical_agent(from_agent)
+    if from_agent not in ALLOWED_FROM_AGENTS:
+        raise ValueError(f"Unauthorized from_agent: {from_agent!r}")
     to_agent = canonical_agent(to_agent or "all")
     thread_id = canonical_thread(thread)
     content = (content or "").strip()

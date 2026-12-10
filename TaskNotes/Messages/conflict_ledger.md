@@ -2233,3 +2233,223 @@ Append-only record of all detected conflicts. Format:
   "model": "anthropic/claude-3.5-sonnet",
   "lane_dir": "/tmp/tmppjk0htha/test_lane"
 }
+
+## lane_created - 2026-12-10T03:20:59.886071+00:00
+{
+  "timestamp": "2026-12-10T03:20:59.886071+00:00",
+  "event_type": "lane_created",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "c8b582e53f6e",
+  "goal": "Test goal",
+  "provider": "openrouter",
+  "model": "anthropic/claude-3.5-sonnet",
+  "lane_dir": "/tmp/tmp0sn0b8qp/test_lane"
+}
+
+## lane_created - 2026-12-10T03:20:59.888424+00:00
+{
+  "timestamp": "2026-12-10T03:20:59.888424+00:00",
+  "event_type": "lane_created",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "8f2d4765a343",
+  "goal": "Test goal",
+  "provider": "openrouter",
+  "model": "anthropic/claude-3.5-sonnet",
+  "lane_dir": "/tmp/tmppmig1ydz/test_lane"
+}
+
+## goal_decomposed - 2026-12-10T03:20:59.888777+00:00
+{
+  "timestamp": "2026-12-10T03:20:59.888777+00:00",
+  "event_type": "goal_decomposed",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "8f2d4765a343",
+  "num_turns": 3,
+  "prompt_paths": [
+    "/tmp/tmppmig1ydz/test_lane/prompts/turns/01-turn.md",
+    "/tmp/tmppmig1ydz/test_lane/prompts/turns/02-turn.md",
+    "/tmp/tmppmig1ydz/test_lane/prompts/turns/03-turn.md"
+  ]
+}
+
+## lane_created - 2026-12-10T03:20:59.890711+00:00
+{
+  "timestamp": "2026-12-10T03:20:59.890711+00:00",
+  "event_type": "lane_created",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "755b95263373",
+  "goal": "Test goal",
+  "provider": "openrouter",
+  "model": "anthropic/claude-3.5-sonnet",
+  "lane_dir": "/tmp/tmp9_t4fsxc/test_lane"
+}
+
+## goal_decomposed - 2026-12-10T03:20:59.890917+00:00
+{
+  "timestamp": "2026-12-10T03:20:59.890917+00:00",
+  "event_type": "goal_decomposed",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "755b95263373",
+  "num_turns": 1,
+  "prompt_paths": [
+    "/tmp/tmp9_t4fsxc/test_lane/prompts/turns/01-turn.md"
+  ]
+}
+
+## lane_created - 2026-12-10T03:20:59.892553+00:00
+{
+  "timestamp": "2026-12-10T03:20:59.892553+00:00",
+  "event_type": "lane_created",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "8c9a5a076ae9",
+  "goal": "Test goal",
+  "provider": "openrouter",
+  "model": "anthropic/claude-3.5-sonnet",
+  "lane_dir": "/tmp/tmps4c64pji/test_lane"
+}
+
+## lane_created - 2026-12-10T03:20:59.894624+00:00
+{
+  "timestamp": "2026-12-10T03:20:59.894624+00:00",
+  "event_type": "lane_created",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "7060f61ecf3b",
+  "goal": "Test goal",
+  "provider": "openrouter",
+  "model": "anthropic/claude-3.5-sonnet",
+  "lane_dir": "/tmp/tmpi0_r5kbh/test_lane"
+}
+
+## lane_created - 2026-12-10T03:20:59.953747+00:00
+{
+  "timestamp": "2026-12-10T03:20:59.953747+00:00",
+  "event_type": "lane_created",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "5c47fce8af41",
+  "goal": "Test goal",
+  "provider": "openrouter",
+  "model": "anthropic/claude-3.5-sonnet",
+  "lane_dir": "/tmp/tmp26539uq6/test_lane"
+}
+
+## lane_created - 2026-12-10T03:20:59.969387+00:00
+{
+  "timestamp": "2026-12-10T03:20:59.969387+00:00",
+  "event_type": "lane_created",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "4e3151258e46",
+  "goal": "Test goal",
+  "provider": "openrouter",
+  "model": "anthropic/claude-3.5-sonnet",
+  "lane_dir": "/tmp/tmp5925m7hq/test_lane"
+}
+
+## lane_created - 2026-12-10T03:44:30.126881+00:00
+{
+  "timestamp": "2026-12-10T03:44:30.126881+00:00",
+  "event_type": "lane_created",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "b4a098331e56",
+  "goal": "Test goal",
+  "provider": "openrouter",
+  "model": "anthropic/claude-3.5-sonnet",
+  "lane_dir": "/tmp/tmp0jmzx15l/test_lane"
+}
+
+## lane_created - 2026-12-10T03:44:30.138738+00:00
+{
+  "timestamp": "2026-12-10T03:44:30.138738+00:00",
+  "event_type": "lane_created",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "fdc04d48ac49",
+  "goal": "Test goal",
+  "provider": "openrouter",
+  "model": "anthropic/claude-3.5-sonnet",
+  "lane_dir": "/tmp/tmpwqha7q6j/test_lane"
+}
+
+## goal_decomposed - 2026-12-10T03:44:30.139160+00:00
+{
+  "timestamp": "2026-12-10T03:44:30.139160+00:00",
+  "event_type": "goal_decomposed",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "fdc04d48ac49",
+  "num_turns": 3,
+  "prompt_paths": [
+    "/tmp/tmpwqha7q6j/test_lane/prompts/turns/01-turn.md",
+    "/tmp/tmpwqha7q6j/test_lane/prompts/turns/02-turn.md",
+    "/tmp/tmpwqha7q6j/test_lane/prompts/turns/03-turn.md"
+  ]
+}
+
+## lane_created - 2026-12-10T03:44:30.141617+00:00
+{
+  "timestamp": "2026-12-10T03:44:30.141617+00:00",
+  "event_type": "lane_created",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "9c52d2b447e7",
+  "goal": "Test goal",
+  "provider": "openrouter",
+  "model": "anthropic/claude-3.5-sonnet",
+  "lane_dir": "/tmp/tmpmu1zc54p/test_lane"
+}
+
+## goal_decomposed - 2026-12-10T03:44:30.141893+00:00
+{
+  "timestamp": "2026-12-10T03:44:30.141893+00:00",
+  "event_type": "goal_decomposed",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "9c52d2b447e7",
+  "num_turns": 1,
+  "prompt_paths": [
+    "/tmp/tmpmu1zc54p/test_lane/prompts/turns/01-turn.md"
+  ]
+}
+
+## lane_created - 2026-12-10T03:44:30.146210+00:00
+{
+  "timestamp": "2026-12-10T03:44:30.146210+00:00",
+  "event_type": "lane_created",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "ba86e1fe949c",
+  "goal": "Test goal",
+  "provider": "openrouter",
+  "model": "anthropic/claude-3.5-sonnet",
+  "lane_dir": "/tmp/tmpnrtbdv1d/test_lane"
+}
+
+## lane_created - 2026-12-10T03:44:30.148305+00:00
+{
+  "timestamp": "2026-12-10T03:44:30.148305+00:00",
+  "event_type": "lane_created",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "e519b8d9d623",
+  "goal": "Test goal",
+  "provider": "openrouter",
+  "model": "anthropic/claude-3.5-sonnet",
+  "lane_dir": "/tmp/tmpafxfp7xh/test_lane"
+}
+
+## lane_created - 2026-12-10T03:44:30.216692+00:00
+{
+  "timestamp": "2026-12-10T03:44:30.216692+00:00",
+  "event_type": "lane_created",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "a89fe8b6aded",
+  "goal": "Test goal",
+  "provider": "openrouter",
+  "model": "anthropic/claude-3.5-sonnet",
+  "lane_dir": "/tmp/tmpx55cu7j6/test_lane"
+}
+
+## lane_created - 2026-12-10T03:44:30.234147+00:00
+{
+  "timestamp": "2026-12-10T03:44:30.234147+00:00",
+  "event_type": "lane_created",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "82137370e411",
+  "goal": "Test goal",
+  "provider": "openrouter",
+  "model": "anthropic/claude-3.5-sonnet",
+  "lane_dir": "/tmp/tmp_v9568qz/test_lane"
+}

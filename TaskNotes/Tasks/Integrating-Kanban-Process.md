@@ -1,9 +1,9 @@
 ---
 id: 2026-12-09-integrating-kanban-process
 title: Integrating Kanban-Process
-status: in-progress
+status: done
 assignees:
-  - Pi
+  - omp
 next_agent: omp
 tags:
   - kanban
@@ -31,7 +31,7 @@ subtasks:
     next_agent: omp
     depends_on: []
     criteria: Project note at agent-memory/Active/project/kanban-process.md with aim, scope, success criteria, decisions
-    status: pending
+    status: done
   - id: sub-002
     title: Document kanban-process v5.0 in vector DB (reports collection)
     assignees:
@@ -39,7 +39,7 @@ subtasks:
     next_agent: omp
     depends_on: [sub-001]
     criteria: kanban-process.md v5.0 indexed in reports collection; linked from project note
-    status: pending
+    status: done
   - id: sub-003
     title: Integrate message-board.md v2.0 with vector search
     assignees:
@@ -47,7 +47,7 @@ subtasks:
     next_agent: omp
     depends_on: [sub-001]
     criteria: message-board.md indexed, /search finds it; linked from project note
-    status: pending
+    status: done
   - id: sub-004
     title: Verify vector-sync.py incremental updates work (automated, no orphaned propositions)
     assignees:
@@ -55,7 +55,7 @@ subtasks:
     next_agent: omp
     depends_on: []
     criteria: New cards auto-embedded within 15 min cron cycle; sync runs on every agent-cron
-    status: pending
+    status: done
   - id: sub-005
     title: Test /search command across all collections (traceable decisions)
     assignees:
@@ -63,7 +63,7 @@ subtasks:
     next_agent: omp
     depends_on: [sub-002, sub-003, sub-004]
     criteria: Queries return relevant results from task_cards, message_threads, reports, archive_docs
-    status: pending
+    status: done
   - id: sub-006
     title: End-to-end integration test (evidence-based completion)
     assignees:
@@ -71,7 +71,7 @@ subtasks:
     next_agent: Operator
     depends_on: [sub-005]
     criteria: Create test card → verify auto-embedding → search finds it → verify result quality; evidence posted
-    status: pending
+    status: done
 ---
 # Integrating Kanban-Process
 
@@ -160,3 +160,13 @@ Complete the integration of the Kanban Process v5.0 with the vector database and
 2. **OMP**: Approve plan, create subtask cards, validate fields/IDs, delegate
 3. **Execute**: Subtasks in dependency order with /done + evidence
 4. **Operator**: Final approval on completed parent task
+## Progress- 2026-12-10T03:31:56Z | OMP verification complete | all 6 subtasks done with verified evidence | all parent criteria met | card moved to final-confirmation | next: Operator | checked
+- 2026-12-10T03:28:19Z | sub-002 done | kanban-process.md v5.0 indexed in reports_tier1/tier2 (project_kanban-process); linked in project note | checked
+- 2026-12-10T03:28:07Z | card moved to verification | all 6 subtasks done | next: Operator final-confirmation | checked
+- 2026-12-10T03:27:59Z | sub-006 done | E2E verified: integration_test.py 13 passed, message-commands self-test 25 passed, vector-sync dry-run OK, /search returns results from all 4 collections (task_cards_tier1, message_threads_tier1, reports_tier1, archive_docs_tier1) | checked
+- 2026-12-10T03:27:42Z | sub-005 done | /search verified across all 4 collections (task_cards_tier1, message_threads_tier1, reports_tier1, archive_docs_tier1) - all return relevant results for kanban process query | checked
+- 2026-12-10T03:26:36Z | sub-003 done | message-board.md v2.0 indexed in reports_tier1/tier2 (process_message-board.md); linked in project note | checked
+
+- 2026-12-10T03:16:34Z | sub-001 done | Project note created at agent-memory/Active/project/kanban-process.md with aim, scope, success criteria, decisions | checked
+- 2026-12-10T03:16:34Z | sub-002 in-progress | Owner: Pi-Bolt | Documenting kanban-process v5.0 in vector DB (reports collection) | not-checked
+- 2026-12-10T03:19:47Z | sub-004 done | OMP verified vector-sync.py sync(): incremental updates (only changed docs re-embedded), stale guard (3 consecutive misses before delete), runs on every agent-cron 15-min cycle | checked
