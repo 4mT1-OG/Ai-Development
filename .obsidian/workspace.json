@@ -13,11 +13,11 @@
             "state": {
               "type": "bases",
               "state": {
-                "file": "TaskNotes/Views/kanban-default.base",
+                "file": "TaskNotes/Views/kanban-workflow.base",
                 "viewName": "Kanban Board"
               },
               "icon": "tasknotes-simple",
-              "title": "kanban-default"
+              "title": "kanban-workflow"
             }
           }
         ]
@@ -98,7 +98,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "TaskNotes/Views/kanban-default.base",
+                "file": "TaskNotes/Views/kanban-workflow.base",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -146,7 +146,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "TaskNotes/Views/kanban-default.base",
+                "file": "TaskNotes/Views/kanban-workflow.base",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -161,7 +161,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "TaskNotes/Views/kanban-default.base",
+                "file": "TaskNotes/Views/kanban-workflow.base",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -201,22 +201,23 @@
   "lastOpenFiles": [
     "TaskNotes/Messages/messages.db-shm",
     "TaskNotes/Messages/messages.db-wal",
+    "vectordb/chroma.sqlite3-journal",
+    "TaskNotes/Views/mini-calendar-default.base",
+    "TaskNotes/Views/kanban-workflow.base",
+    "agent-memory/References/skills/OMP/execution-router/SKILL.md",
+    "agent-memory/References/skills/OMP/execution-router",
     "agent-memory/Active/scripts/__pycache__/integration_test.cpython-313.pyc.140282618605328",
     "agent-memory/Active/scripts/__pycache__/integration_test.cpython-313.pyc.140581415595792",
-    "vectordb/chroma.sqlite3-journal",
     "agent-memory/Active/scripts/__pycache__/agent-message-board.cpython-313.pyc.140396942487312",
     "agent-memory/Active/scripts/__pycache__/message-channel-server.cpython-313.pyc.140396942487312",
     "agent-memory/Active/scripts/__pycache__/message-channel-server.cpython-313.pyc",
-    "agent-memory/Active/scripts/__pycache__/agent-cron.cpython-313.pyc.139840977673616",
     "TaskNotes/Messages/msg-1796874263964-cc16ebf8.md",
-    "agent-memory/Active/scripts/__pycache__/message-commands.cpython-313.pyc.140550293597968",
     "TaskNotes/Messages/msg-1796874222763-b596b1d9.md",
     "TaskNotes/Messages/msg-1796874220514-7d94841d.md",
     "TaskNotes/Messages/msg-1796874214860-713f37d7.md",
     "TaskNotes/Messages/msg-1796873571369-86bb8b4c.md",
     "TaskNotes/Messages/msg-1796873571352-a728d568.md",
     "TaskNotes/Messages/msg-1796873242660-6394c9be.md",
-    "agent-memory/Active/scripts/__pycache__/omp_orchestrator.cpython-313.pyc.140507280994064",
     "agent-memory/Active/project/kanban-process.md",
     "TaskNotes/Messages/msg-1796871716991-cf17247b.md",
     "TaskNotes/Messages/msg-1796871471453-d0332436.md",
@@ -234,7 +235,6 @@
     "TaskNotes/Messages/msg-1796870221755-f9434286.md",
     "TaskNotes/Messages/msg-1796870221736-8bd5db2d.md",
     "TaskNotes/Messages/msg-1796870221658-e19b2fb2.md",
-    "TaskNotes/Messages/msg-1796870221655-dcb98e16.md",
     "agent-memory/Archive/skill-vendor-backups/archify/story/brand.svg",
     "agent-memory/References/skills/pi/archify/story/brand.svg",
     "agent-memory/Archive/Skill-Vendor-Backups/archify/story/brand.svg",

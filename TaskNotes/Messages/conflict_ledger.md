@@ -3515,3 +3515,256 @@ Append-only record of all detected conflicts. Format:
   "turn": 1,
   "tag": "checkpoint-turn-01-b6f34253"
 }
+
+## lane_created - 2026-12-10T05:04:25.937280+00:00
+{
+  "timestamp": "2026-12-10T05:04:25.937280+00:00",
+  "event_type": "lane_created",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "c8a6875398db",
+  "goal": "Test goal",
+  "provider": "openrouter",
+  "model": "anthropic/claude-3.5-sonnet",
+  "lane_dir": "/tmp/tmpixxwcvl9/test_lane"
+}
+
+## lane_created - 2026-12-10T05:04:25.939938+00:00
+{
+  "timestamp": "2026-12-10T05:04:25.939938+00:00",
+  "event_type": "lane_created",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "821194ab84a0",
+  "goal": "Test goal",
+  "provider": "openrouter",
+  "model": "anthropic/claude-3.5-sonnet",
+  "lane_dir": "/tmp/tmp6fli_fk2/test_lane"
+}
+
+## goal_decomposed - 2026-12-10T05:04:25.940348+00:00
+{
+  "timestamp": "2026-12-10T05:04:25.940348+00:00",
+  "event_type": "goal_decomposed",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "821194ab84a0",
+  "num_turns": 3,
+  "prompt_paths": [
+    "/tmp/tmp6fli_fk2/test_lane/prompts/turns/01-turn.md",
+    "/tmp/tmp6fli_fk2/test_lane/prompts/turns/02-turn.md",
+    "/tmp/tmp6fli_fk2/test_lane/prompts/turns/03-turn.md"
+  ]
+}
+
+## lane_created - 2026-12-10T05:04:25.942418+00:00
+{
+  "timestamp": "2026-12-10T05:04:25.942418+00:00",
+  "event_type": "lane_created",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "d7b126cb627c",
+  "goal": "Test goal",
+  "provider": "openrouter",
+  "model": "anthropic/claude-3.5-sonnet",
+  "lane_dir": "/tmp/tmpb0aokf71/test_lane"
+}
+
+## goal_decomposed - 2026-12-10T05:04:25.942628+00:00
+{
+  "timestamp": "2026-12-10T05:04:25.942628+00:00",
+  "event_type": "goal_decomposed",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "d7b126cb627c",
+  "num_turns": 1,
+  "prompt_paths": [
+    "/tmp/tmpb0aokf71/test_lane/prompts/turns/01-turn.md"
+  ]
+}
+
+## lane_created - 2026-12-10T05:04:25.944151+00:00
+{
+  "timestamp": "2026-12-10T05:04:25.944151+00:00",
+  "event_type": "lane_created",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "b74d2d987c7a",
+  "goal": "Test goal",
+  "provider": "local",
+  "model": "qwen2.5-coder",
+  "lane_dir": "/tmp/tmpqna2zwh9/test_lane"
+}
+
+## goal_decomposed - 2026-12-10T05:04:25.944322+00:00
+{
+  "timestamp": "2026-12-10T05:04:25.944322+00:00",
+  "event_type": "goal_decomposed",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "b74d2d987c7a",
+  "num_turns": 1,
+  "prompt_paths": [
+    "/tmp/tmpqna2zwh9/test_lane/prompts/turns/01-turn.md"
+  ]
+}
+
+## lane_created - 2026-12-10T05:04:25.944833+00:00
+{
+  "timestamp": "2026-12-10T05:04:25.944833+00:00",
+  "event_type": "lane_created",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "3fe32c602ff5",
+  "goal": "Test goal",
+  "provider": "openrouter",
+  "model": "anthropic/claude-3.5-sonnet",
+  "lane_dir": "/tmp/tmpqna2zwh9/test_lane_or"
+}
+
+## goal_decomposed - 2026-12-10T05:04:25.945004+00:00
+{
+  "timestamp": "2026-12-10T05:04:25.945004+00:00",
+  "event_type": "goal_decomposed",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "3fe32c602ff5",
+  "num_turns": 1,
+  "prompt_paths": [
+    "/tmp/tmpqna2zwh9/test_lane_or/prompts/turns/01-turn.md"
+  ]
+}
+
+## lane_created - 2026-12-10T05:04:25.946886+00:00
+{
+  "timestamp": "2026-12-10T05:04:25.946886+00:00",
+  "event_type": "lane_created",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "cb7d842f3a99",
+  "goal": "Test goal",
+  "provider": "openrouter",
+  "model": "anthropic/claude-3.5-sonnet",
+  "lane_dir": "/tmp/tmp9wrziobx/test_lane"
+}
+
+## lane_created - 2026-12-10T05:04:25.948528+00:00
+{
+  "timestamp": "2026-12-10T05:04:25.948528+00:00",
+  "event_type": "lane_created",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "2d73788c6281",
+  "goal": "Test goal",
+  "provider": "openrouter",
+  "model": "anthropic/claude-3.5-sonnet",
+  "lane_dir": "/tmp/tmpgo3yf9d9/test_lane"
+}
+
+## lane_created - 2026-12-10T05:04:26.006107+00:00
+{
+  "timestamp": "2026-12-10T05:04:26.006107+00:00",
+  "event_type": "lane_created",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "b1985ce6cac6",
+  "goal": "Test goal",
+  "provider": "openrouter",
+  "model": "anthropic/claude-3.5-sonnet",
+  "lane_dir": "/tmp/tmp_uveilvl/test_lane"
+}
+
+## lane_created - 2026-12-10T05:04:26.020947+00:00
+{
+  "timestamp": "2026-12-10T05:04:26.020947+00:00",
+  "event_type": "lane_created",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "278e6ba164c1",
+  "goal": "Test goal",
+  "provider": "openrouter",
+  "model": "anthropic/claude-3.5-sonnet",
+  "lane_dir": "/tmp/tmpbdrtcywr/test_lane"
+}
+
+## lane_created - 2026-12-10T05:04:26.026268+00:00
+{
+  "timestamp": "2026-12-10T05:04:26.026268+00:00",
+  "event_type": "lane_created",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "d8b93ea0804d",
+  "goal": "Test goal",
+  "provider": "openrouter",
+  "model": "anthropic/claude-3.5-sonnet",
+  "lane_dir": "/tmp/tmpf4t_97g4/test_lane"
+}
+
+## lane_committed - 2026-12-10T05:04:26.042440+00:00
+{
+  "timestamp": "2026-12-10T05:04:26.042440+00:00",
+  "event_type": "lane_committed",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "d8b93ea0804d",
+  "message": "Add test file",
+  "pathspecs": null
+}
+
+## lane_created - 2026-12-10T05:04:26.047736+00:00
+{
+  "timestamp": "2026-12-10T05:04:26.047736+00:00",
+  "event_type": "lane_created",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "d8631124ef6e",
+  "goal": "Test goal",
+  "provider": "openrouter",
+  "model": "anthropic/claude-3.5-sonnet",
+  "lane_dir": "/tmp/tmpmbbc2pkc/test_lane"
+}
+
+## lane_committed - 2026-12-10T05:04:26.063844+00:00
+{
+  "timestamp": "2026-12-10T05:04:26.063844+00:00",
+  "event_type": "lane_committed",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "d8631124ef6e",
+  "message": "Initial commit",
+  "pathspecs": null
+}
+
+## checkpoint_created - 2026-12-10T05:04:26.066165+00:00
+{
+  "timestamp": "2026-12-10T05:04:26.066165+00:00",
+  "event_type": "checkpoint_created",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "d8631124ef6e",
+  "turn": 1,
+  "tag": "checkpoint-turn-01-d8631124"
+}
+
+## checkpoint_restored - 2026-12-10T05:04:26.070951+00:00
+{
+  "timestamp": "2026-12-10T05:04:26.070951+00:00",
+  "event_type": "checkpoint_restored",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "d8631124ef6e",
+  "tag": "checkpoint-turn-01-d8631124"
+}
+
+## lane_created - 2026-12-10T05:04:26.074797+00:00
+{
+  "timestamp": "2026-12-10T05:04:26.074797+00:00",
+  "event_type": "lane_created",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "c4bbc93edb60",
+  "goal": "Test goal",
+  "provider": "openrouter",
+  "model": "anthropic/claude-3.5-sonnet",
+  "lane_dir": "/tmp/tmpvubs65na/test_lane"
+}
+
+## lane_committed - 2026-12-10T05:04:26.091591+00:00
+{
+  "timestamp": "2026-12-10T05:04:26.091591+00:00",
+  "event_type": "lane_committed",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "c4bbc93edb60",
+  "message": "Initial commit",
+  "pathspecs": null
+}
+
+## checkpoint_created - 2026-12-10T05:04:26.093928+00:00
+{
+  "timestamp": "2026-12-10T05:04:26.093928+00:00",
+  "event_type": "checkpoint_created",
+  "orchestrator": "OMPOrchestrator",
+  "lane_id": "c4bbc93edb60",
+  "turn": 1,
+  "tag": "checkpoint-turn-01-c4bbc93e"
+}

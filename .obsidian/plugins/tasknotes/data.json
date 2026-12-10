@@ -517,7 +517,7 @@
   "autoCreateDefaultBasesFiles": true,
   "commandFileMapping": {
     "open-calendar-view": "TaskNotes/Views/mini-calendar-default.base",
-    "open-kanban-view": "TaskNotes/Views/kanban-default.base",
+    "open-kanban-view": "TaskNotes/Views/kanban-workflow.base",
     "open-tasks-view": "TaskNotes/Views/tasks-default.base",
     "open-advanced-calendar-view": "TaskNotes/Views/calendar-default.base",
     "open-agenda-view": "TaskNotes/Views/agenda-default.base",

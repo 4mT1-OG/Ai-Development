@@ -2,7 +2,7 @@
 title: Agent Remits & Model Policy
 date: 2026-12-09
 status: active
-owner: operator
+owner: omp
 source: TaskNotes/Tasks/Agent Remits & Model Policy.md
 ---
 
@@ -12,29 +12,27 @@ source: TaskNotes/Tasks/Agent Remits & Model Policy.md
 
 | Agent        | Primary Role      | Key Duties                                                                                                                   |
 | ------------ | ----------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| **OMP**      | Orchestrator      | Validate plans, create subtasks, dispatch, verify evidence, final confirmation                                               |
-| **Pi-Bolt**  | Vault Executor    | Execute vault/file operations, message board commands, subtasks                                                              |
-| **Pi**       | Research/Planning | Clarify goals, research, draft plans with atomic subtasks                                                                    |
-| **Operator** | Final Authority   | Approve/reject, canonical decisions, define projects                                                                         |
-| **OpenCode** | Implementation | Primary coding agent (`opencode`) for bounded code implementation, multistep development, and test subtasks assigned by OMP/Operator |
-| **Freebuff** | Unmanaged executor | No agent-manager tool and no non-TUI mode (no `--acp`, no headless): human-launched sessions only. May read its inbox and post evidence to the message board; never spawned, dispatched or assigned a card by script |
+| **OMP**      | Exec / Final Judge | Route and execute work, create subtasks, validate evidence, final confirmation, canonical decisions |
+| **Pi**       | Planner / Synthesis | Clarify goals, research, draft plans with atomic subtasks |
+| **Pi-Bolt**  | Vault Executor / Verifier | Execute vault/file operations and message board commands, subtasks; verify evidence for dispatched work |
+
+**Roster is exactly three agents: OMP, Pi, Pi-Bolt.** Operator's final-authority duties are absorbed into OMP (Exec / Final Judge). Coding agents as a class (OpenCode, Freebuff, Kilo Code, Aider, or any other coding-agent CLI) are NOT team members: they are never dispatched, never assigned a card, subtask, or verification, and never posted board instructions. A user may still invoke one ad hoc as a tool by explicit request — that is a one-off tool use, not a standing agent role.
 
 ## Model Policy
 
 - **All agents**: Local model `nvidia/nemotron-3-ultra-550b-a55b`
 - **No cloud models** for production tasks
-- **Operator** may use cloud for validation
+- **OMP** may use cloud for validation (final-judge validation only)
 
 ## Skill Ownership
 
 Each agent owns specific skills (see `References/skills/index.md`):
-- **OMP / OpenCode**: `team-utilisation`, `vault-review-extraction`, `work-handoff` (canonical source `References/skills/OMP/`; loaded by OMP at `~/.omp/agent/skills/` and by OpenCode via `~/.config/opencode/skills/`)
+- **OMP only**: `team-utilisation`, `vault-review-extraction`, `work-handoff`, `execution-router` (canonical source `References/skills/OMP/`; loaded only by OMP at `~/.omp/agent/skills/`)
+- **OMP only**: `execution-router` (canonical source `References/skills/OMP/execution-router/`; loaded only by OMP at `~/.omp/agent/skills/` — not to be loaded by OpenCode or any other agent)
 - **Pi-Bolt**: 9 Obsidian skills (`defuddle`, `json-canvas`, `knap`, `obsidian-*`, `ponytail`)
 - **Pi**: `archify`, `archify-pr`
 
-Environment note: Freebuff is listed as an agent identity for the message board only. It is
-not a selectable coding agent — see
-`Reports/2026-12-09-freebuff-agent-manager-integration.md`.
+Retired identities: OpenCode, Operator, and Freebuff may still appear in old cards, board aliases, and cron unit names as historical references. They receive no dispatch and no assignments; re-target such cards to OMP, Pi, or Pi-Bolt. See `Reports/2026-12-09-freebuff-agent-manager-integration.md` for the Freebuff background.
 
 ## Task Schema
 

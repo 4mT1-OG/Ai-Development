@@ -16,6 +16,7 @@ owner: omp
 | team-utilisation | OMP | References/skills/OMP/team-utilisation/ |
 | vault-review-extraction | OMP | References/skills/OMP/vault-review-extraction/ |
 | work-handoff | OMP | References/skills/OMP/work-handoff/ |
+| execution-router | OMP | References/skills/OMP/execution-router/ |
 | defuddle | Pi-Bolt | References/skills/pi-bolt/defuddle/ |
 | json-canvas | Pi-Bolt | References/skills/pi-bolt/json-canvas/ |
 | knap | Pi-Bolt | References/skills/pi-bolt/knap/ |
@@ -33,6 +34,7 @@ owner: omp
 - **OpenCode**: `~/.config/opencode/skills/` (from `References/skills/OMP/`)
 - **Freebuff**: `~/.config/manicode/skills/` (from `References/skills/OMP/`) — when `--acp` available
 - **Pi-Bolt**: `~/.pi-bolt/agent/settings.json` `skills[]` -> `References/skills/pi-bolt/`
+- Exception: `execution-router` is OMP-only — do not copy it to OpenCode (`~/.config/opencode/skills/`) or Freebuff (`~/.config/manicode/skills/`) dirs.
 
 ## Skill Gap Proposal
 

@@ -269,7 +269,7 @@ Process-defining files are permanent reference points that must remain in their 
 
 ### Project Instances (Living Documents — in `agent-memory/Active/project/`)
 - `agent-teamwork.md` — Living project instance (aim, scope, status, decisions) — **created from the process definition**
-- `kanban-integration.md` — Living project instance (aim, scope, status, decisions) — **created from the process definition**
+- `kanban-workflow.md` — Living project instance (aim, scope, status, decisions) — **created from the process definition**
 - `REGISTRY.md` — Active project registry
 - `vectordb-integration.md` — Living project instance (aim, scope, status, decisions) — **created from the process definition**
 
@@ -291,7 +291,7 @@ Process-defining files are permanent reference points that must remain in their 
 | **Purpose** | The *rules and template* for a project type | The *living record* of a specific project |
 | **Content** | Framework, gates, rules, ADRs, subtask template | Aim, scope, status, decisions, evidence |
 | **Mutability** | Updated only when the framework changes | Updated continuously as project progresses |
-| **Example** | `kanban-process.md` in `References/processes/` | `kanban-integration.md` in `Active/project/` |
+| **Example** | `kanban-process.md` in `References/processes/` | `kanban-workflow.md` in `Active/project/` |
 
 **Rule:** The file in `References/processes/` is the canonical process definition. The file in `Active/project/` (if it exists) is the living instance created from that definition. They share a name but serve different roles. Never confuse the two.
 

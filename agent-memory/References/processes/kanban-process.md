@@ -3,8 +3,8 @@ title: Kanban Process - Permanent Operating Procedure
 date: 2026-12-09
 status: active
 owner: omp
-version: 5.0
-supersedes: 4.18
+version: 5.1
+supersedes: 5.0
 ---
 
 # Kanban Process v5.0 - Permanent Operating Procedure
@@ -14,6 +14,8 @@ This document defines the canonical Kanban process for the AiResearch agent team
 
 **Core Aim:** Zero idle time — continuous flow from proposition to done with clear evidence gates.
 **Design Principle:** Notification-first, write-second. Automation nudges; agents write cards.
+
+**Revision v5.1 (2026-12-10):** the team is exactly three agents — **OMP** (Exec / Final Judge), **Pi** (Planner / Synthesis), **Pi-Bolt** (Vault Executor / Verifier). Operator's approval and project-aim duties moved to OMP; OpenCode's execution duties moved to OMP. No coding-agent CLI (OpenCode, Freebuff, Kilo Code, Aider, or similar) is a standing team member; one may only be used ad hoc as a tool on explicit user request.
 
 ---
 
@@ -70,11 +72,11 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-  PROJECT["Project note: source of truth for project aim"] --> PROPOSE["Operator or agent proposes a task or change"]
+  PROJECT["Project note: source of truth for project aim"] --> PROPOSE["OMP or agent proposes a task or change"]
   PROPOSE --> LINK["Link proposition to project; derive task aim from project aim"]
   LINK --> AIMCHECK{"Aligned with current project aim?"}
   AIMCHECK -->|Yes| SAVE["Save to Active/proposals"]
-  AIMCHECK -->|No; project aim change proposed| OP_AIM["Operator reviews proposed aim change"]
+  AIMCHECK -->|No; project aim change proposed| OP_AIM["OMP reviews proposed aim change"]
   OP_AIM -->|Approved| UPDATE["Update project note, then revise proposition"]
   OP_AIM -->|Not approved| CLOSE["Return or close proposition"]
   UPDATE --> LINK
@@ -93,7 +95,7 @@ flowchart TD
   PLAN_OK -->|Yes| CREATE["OMP creates linked subtask cards"]
 
   CREATE --> ROUTE{"Route each subtask by type"}
-  ROUTE -->|Code or tests| OC["OpenCode implements"]
+  ROUTE -->|Code or tests| OC["OMP implements"]
   ROUTE -->|Research or analysis| PI_WORK["Pi-agent completes"]
   ROUTE -->|Obsidian or file operations| PB["Pi-Bolt completes"]
 
@@ -111,7 +113,7 @@ flowchart TD
   AGGREGATE -->|No| WAIT["Parent remains in-progress; wait on remaining work"]
   WAIT --> ROUTE
   AGGREGATE -->|Yes| FINAL["Set parent status: final-confirmation"]
-  FINAL --> OP_REVIEW{"Operator accepts?"}
+  FINAL --> OP_REVIEW{"OMP accepts?"}
   OP_REVIEW -->|Yes| COMPLETE["Set status: done; archive as an action"]
   OP_REVIEW -->|No| CHANGE["Record requested changes; reopen affected subtasks"]
   CHANGE --> REWORK
@@ -162,10 +164,10 @@ flowchart TD
   VERIFY -->|Yes| SUBTASK_DONE["Record verification; set subtask done"]
   SUBTASK_DONE --> ALL{"All subtasks done and integration checks pass?"}
   ALL -->|No| WAIT
-  ALL -->|Yes| OP_REVIEW["Set parent final-confirmation; assignees Operator; next_agent OMP"]
+  ALL -->|Yes| OP_REVIEW["Set parent final-confirmation; assignees OMP; next_agent Pi-Bolt"]
   OP_REVIEW --> LOG
 
-  GATE -->|final-confirmation and Operator| ACCEPT{"Operator accepts?"}
+  GATE -->|final-confirmation and OMP| ACCEPT{"OMP accepts?"}
   ACCEPT -->|Yes| DONE["Set status done; archive as an action"]
   ACCEPT -->|No| REOPEN["Record requested changes; set status in-progress; assign OMP; set a different next_agent"]
   REOPEN --> LOG
@@ -179,11 +181,11 @@ Pi-Bolt retrieves proposals from `agent-memory/Active/proposals`, performs intak
 
 Pi-agent, as second owner, develops the plan in detail for OMP's review using `/plan`: the objective, acceptance criteria, and atomic subtasks with every field (id, title, assignees, next_agent, depends_on, criteria, status). OMP reviews it against the parent’s objective and acceptance criteria. If changes are needed, OMP returns the plan to Pi-agent for adjustment; the parent remains in `planning`. OMP does not create subtask cards during this review loop.
 
-Once OMP confirms the plan, OMP creates the linked subtask cards, validates their owners, dependencies, criteria, and IDs, then delegates eligible subtasks across the agent network. OpenCode handles implementation and tests; Pi-agent handles research and analysis; Pi-Bolt handles Obsidian and file operations. OMP moves the parent from `planning` to `in-progress` only after the subtasks are created and delegation is recorded.
+Once OMP confirms the plan, OMP creates the linked subtask cards, validates their owners, dependencies, criteria, and IDs, then delegates eligible subtasks across the agent network. OMP handles implementation and tests; Pi-agent handles research and analysis; Pi-Bolt handles Obsidian and file operations. OMP moves the parent from `planning` to `in-progress` only after the subtasks are created and delegation is recorded.
 
-When subtask work is submitted, OMP verifies each subtask against its criteria and records criterion, evidence, result, and reviewer. Failed or partial checks trigger rework; the subtask remains unverified. Once all subtasks are `done`, all verification checks pass, and the parent’s acceptance criteria are covered, OMP moves the parent from `verification` to `final-confirmation`. The operator alone may move the parent from `final-confirmation` to `completed`.
+When subtask work is submitted, OMP verifies each subtask against its criteria and records criterion, evidence, result, and reviewer. Failed or partial checks trigger rework; the subtask remains unverified. Once all subtasks are `done`, all verification checks pass, and the parent’s acceptance criteria are covered, OMP moves the parent from `verification` to `final-confirmation`. OMP alone may move the parent from `final-confirmation` to `completed`.
 
-The automated parent transitions are therefore: Pi-Bolt moves `proposition` → `planning` after intake checks; OMP moves `planning` → `in-progress` after plan approval, subtask creation, and delegation; and OMP moves `verification` → `final-confirmation` after evidence passes. The agent responsible for the completed parent work—or the operator—moves the parent into `verification`; automation may prompt for this handoff but does not make it.
+The automated parent transitions are therefore: Pi-Bolt moves `proposition` → `planning` after intake checks; OMP moves `planning` → `in-progress` after plan approval, subtask creation, and delegation; and OMP moves `verification` → `final-confirmation` after evidence passes. The agent responsible for the completed parent work—or OMP—moves the parent into `verification`; automation may prompt for this handoff but does not make it.
   
 ### 2.5 Bounded Prepare to Self-Check to Handoff Loop
 
@@ -203,7 +205,7 @@ flowchart TD
   PLANOK -->|No; rounds remain| FEEDBACK["OMP records exact gaps and increments review round"]
   FEEDBACK --> LIMIT{"Fewer than three review rounds used?"}
   LIMIT -->|Yes| PI
-  LIMIT -->|No| OP["Escalate unresolved gaps to operator"]
+  LIMIT -->|No| OP["Escalate unresolved gaps to OMP as final judge"]
   PLANOK -->|Yes| SANDBOX["Create isolated sandbox using current-system interfaces"]
   SANDBOX --> TEST["Assigned agent implements a minimal proof of concept"]
   TEST --> CHECKS["Run acceptance checks, integration tests, and failure-path tests"]
@@ -217,7 +219,7 @@ flowchart TD
 
   TESTOK -->|Yes| APPROVE["Record validated design, evidence, limits, and rollback approach"]
   APPROVE --> TASKS["OMP creates production-integration subtasks with dependencies and owners"]
-  TASKS --> DELEGATE["OMP delegates subtasks to Pi-Bolt, Pi-agent, or OpenCode by task type"]
+  TASKS --> DELEGATE["OMP delegates subtasks to Pi-Bolt, Pi-agent, or OMP by task type"]
 ```
 
 **Revision Limit:** Maximum 3 self-revision passes. If criteria still cannot be met after 3 passes, post exact blocker and request OMP decision.
@@ -230,18 +232,18 @@ flowchart TD
 
 | Gate                          | Check                                                                                                                          | If Fail                                                |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------ |
-| **1. Proposition Quality**    | Aim clear in scope linked to project testable                                                                                  | Send back to Operator agents must not invent the task  |
+| **1. Proposition Quality**    | Aim clear in scope linked to project testable                                                                                  | Send back to the proposer; agents must not invent the task  |
 | **2. Plan Quality**           | Each subtask has one owner a bounded deliverable dependencies acceptance criteria and a fallback assumptions and risks visible | Reject plan return to Pi with blockers                 |
 | **3. Execution Evidence**     | Artifact/result provided checks performed limitations documented                                                               | Done message alone is not evidence request evidence    |
 | **4. Independent Validation** | OMP runs applicable checks inspects deliverable against each criterion                                                         | Implementing agent cannot mark its own work verified   |
 | **5. Integration & Coverage** | Dependencies satisfied subtasks fit together every original acceptance criterion addressed                                     | Reject return with integration gaps                    |
-| **6. Operator Gate**          | Operator acceptance ONLY after OMP verification passes                                                                         | Operator approval distinct from technical verification |
+| **6. Final-Judge Gate**        | OMP acceptance ONLY after OMP verification passes                                                                         | Final judgment is distinct from technical verification |
 
 ### 2.7 Task completion oversight
 
 OMP periodically reviews the project board to identify tasks that are unfinished, blocked, missing an owner, waiting on a dependency, or lacking completion evidence. The purpose is to ensure every unfinished task is visible and has a clear path to proceed.
 
-For each incomplete task, OMP records the task ID, current status, responsible agent, what remains unresolved, and the reason or information required to proceed. OMP asks the responsible agent for missing details when necessary, then records the blocker and next action on the task’s message thread. If no one can provide a valid reason or next action, OMP flags the task for operator attention.
+For each incomplete task, OMP records the task ID, current status, responsible agent, what remains unresolved, and the reason or information required to proceed. OMP asks the responsible agent for missing details when necessary, then records the blocker and next action on the task’s message thread. If no one can provide a valid reason or next action, OMP flags the task for its own final-judge decision.
 
 ---
 
@@ -255,11 +257,10 @@ When blocked, the current owner posts in the task thread: what is blocked, what 
 |---|---|---|
 |Pi-Bolt|Proposal intake, deduplication, or Obsidian/file work cannot proceed|Record the specific intake or file issue, check the project note and proposal source, and state what access, clarification, or decision is needed. Route planning questions to Pi-agent and coordination issues to OMP.|
 |Pi-agent|The objective, acceptance criteria, or plan is unclear or incomplete|Recheck the authoritative project note and parent-task criteria. Use `/goal` to identify the uncertainty, propose a focused clarification or plan revision, and return it to OMP for validation.|
-|OMP|A plan fails validation, a dependency blocks delegation, or the network is not progressing|Identify the exact gap or blocked dependency, request a targeted adjustment from the responsible agent, and assign or re-sequence eligible work. If there is no viable next action, document the decision needed and escalate it to the operator.|
+|OMP|A plan fails validation, a dependency blocks delegation, or the network is not progressing|Identify the exact gap or blocked dependency, request a targeted adjustment from the responsible agent, and assign or re-sequence eligible work. If there is no viable next action, document the decision needed and decide it as final judge, recording the rationale. OMP alone approves a parent task's transition from `final-confirmation` to `completed`.|
 |Subtask owner|Assigned work cannot proceed or a check fails|Post the blocker, attempted steps, evidence or failed check, and the specific help or decision required. Do not claim completion; resume work after the blocker is resolved and submit `/done` with evidence when finished.|
-|Operator|A decision, priority change, scope change, or external authorization is required|Provide the needed decision or explicitly redirect the work. Only the operator approves a parent task’s transition from `final-confirmation` to `completed`.|
 
-OMP tracks unresolved blockers in the task thread and follows up with the named owner or decision-maker. If recovery has not succeeded after three Prepare → Self-Check → Handoff passes, OMP stops repeating the same handoff, records why the current approach is stuck, and requests an operator decision or a revised plan.
+OMP tracks unresolved blockers in the task thread and follows up with the named owner or decision-maker. If recovery has not succeeded after three Prepare → Self-Check → Handoff passes, OMP stops repeating the same handoff, records why the current approach is stuck, and requests an OMP final-judge decision or a revised plan.
 
 ---
 
@@ -267,17 +268,17 @@ OMP tracks unresolved blockers in the task thread and follows up with the named 
 
 RACI means Responsible for doing the work, Accountable for the outcome or gate, Consulted for input, and Informed. Each task has one current owner; collaboration does not create multiple owners. Agents communicate in the shared task thread so everyone can see blockers, decisions, and handoffs.
 
-|Activity|Pi-Bolt|Pi-agent|Implementation agent, if configured|OMP|Operator|
-|---|---|---|---|---|---|
-|Proposal intake and deduplication|A/R|C|I|C|I|
-|Research and plan preparation|C|A/R|C|C|I|
-|Plan validation and requested revisions|C|R for revisions|C|A/R|I|
-|Subtask creation and delegation|C|C|C|A/R|I|
-|Subtask execution and progress updates|C when relevant|C when relevant|R for assigned implementation work|A for coordination; monitors|I|
-|Blocker resolution and cross-agent collaboration|C/R when relevant|C/R when relevant|C/R when relevant|A/R for coordination|C when a decision is needed|
-|Independent verification|C|C|R for supplying evidence|A/R|I|
-|Reassignment of stalled work|C|C|R if accepting reassignment|A/R|I; C if escalation is needed|
-|Final approval of parent task|I|I|I|R for preparing the confirmation record|A/R|
+|Activity|Pi-Bolt|Pi-agent|OMP|
+|---|---|---|---|
+|Proposal intake and deduplication|A/R|C|C|
+|Research and plan preparation|C|A/R|C|
+|Plan validation and requested revisions|C|R for revisions|A/R|
+|Subtask creation and delegation|C|C|A/R|
+|Subtask execution and progress updates|C when relevant|C when relevant|R for executed work; A for coordination and monitoring|
+|Blocker resolution and cross-agent collaboration|C/R when relevant|C/R when relevant|A/R for coordination and decisions|
+|Independent verification|C|C|A/R (never verifies its own work)|
+|Reassignment of stalled work|C|R if accepting reassignment|A/R|
+|Final approval of parent task|I|I|A/R|
 
 Working agreements
 
@@ -285,7 +286,7 @@ The current assignee is responsible for posting progress, evidence, and blockers
 
 OMP coordinates recovery and keeps ownership clear. It may reclaim and reassign a subtask when its owner explicitly cannot continue, misses an agreed checkpoint and does not respond to a follow-up, or the task remains blocked after three Prepare → Self-Check → Handoff passes. Before reassigning, OMP records the reason, preserves the work and evidence already produced, and identifies a capable new owner. The task must never have an empty `assignees` field, and `next_agent` must differ from its current assignee.
 
-Reclaiming work does not mean marking it complete or bypassing a gate. OMP records the handoff in the task thread; the responsible agent updates the task card as appropriate. A subtask is complete only when its owner posts `/done` with evidence and OMP verifies it. The operator alone approves a parent task’s transition from `final-confirmation` to `completed`.
+Reclaiming work does not mean marking it complete or bypassing a gate. OMP records the handoff in the task thread; the responsible agent updates the task card as appropriate. A subtask is complete only when its owner posts `/done` with evidence and OMP verifies it. OMP alone approves a parent task's transition from `final-confirmation` to `completed`.
 
 -----
 ### 5. Task Schema
@@ -315,7 +316,7 @@ title: "Add command parser"
 status: "in-progress"
 priority: "high"
 projects: ["[[Agent-Skill-Workflow-Program]]"]
-assignees: ["Implementation-Agent"]
+assignees: ["OMP"]
 next_agent: "OMP"
 tags: ["task"]
 subtasks: []
@@ -342,25 +343,25 @@ The full lifecycle, deduplication, and maintenance procedures are in `References
 ### 6.1 Archive on Completion
 
 - Subtasks: After an agent sets a subtask to `done` and OMP verifies its evidence, move its card from `TaskNotes/Tasks/` to `TaskNotes/Archive/` and remove it from the active Kanban view.
-- Parent tasks: Archive only after the operator moves the parent from `final-confirmation` to `completed`. Remove it from the active Kanban view at the same time.
+- Parent tasks: Archive only after OMP moves the parent from `final-confirmation` to `completed`. Remove it from the active Kanban view at the same time.
 - Message threads: Preserve the thread as the task’s coordination record. Do not mark it globally `read`; use per-agent read state if available. Keep archived threads accessible for reference.
 
 ---
 ## 7. Operating Rules
 
-1. Proposal and project aim: The operator owns the project aim in the authoritative project note. Pi-Bolt retrieves proposals from `agent-memory/Active/proposals`, checks for duplicates, and moves accepted tasks from `proposition` to `planning`.
+1. Proposal and project aim: OMP owns the project aim in the authoritative project note. Pi-Bolt retrieves proposals from `agent-memory/Active/proposals`, checks for duplicates, and moves accepted tasks from `proposition` to `planning`.
     
 2. Plan and delegation: Pi-agent uses `/goal` to prepare the plan, acceptance criteria, and atomic subtasks. OMP validates the plan and requests revisions as needed. After approval, OMP creates the subtask cards and dispatches those whose dependencies are satisfied. Independent, ready subtasks may proceed in parallel.
     
 3. Ownership and dependencies: Every task has a current assignee, and `next_agent` must differ from every current assignee. Each subtask has one current owner, unique ID, title, criteria, and allowed status. `depends_on` is optional; when present, it must reference valid task IDs without cycles.
     
-4. Communication and recovery: Owners post progress, blockers, and requests for help in the shared task thread. Agents collaborate to resolve blockers. After two unsuccessful self-revisions, the owner involves OMP; after three total handoff passes without a workable path, OMP escalates to the operator. OMP may reclaim and reassign work when the owner cannot continue, misses an agreed checkpoint and does not respond to a follow-up, or the work remains blocked. Reassignment preserves existing work and evidence.
+4. Communication and recovery: Owners post progress, blockers, and requests for help in the shared task thread. Agents collaborate to resolve blockers. After two unsuccessful self-revisions, the owner involves OMP; after three total handoff passes without a workable path, OMP decides as final judge and records the rationale. OMP may reclaim and reassign work when the owner cannot continue, misses an agreed checkpoint and does not respond to a follow-up, or the work remains blocked. Reassignment preserves existing work and evidence.
     
 5. Completion and verification: The subtask owner sets the subtask to `done` and posts `/done [evidence]`. OMP independently records criterion, evidence, result, and reviewer. If evidence is missing or fails, OMP records the gap and returns the subtask—and parent, when needed—to `in-progress`. An agent does not verify its own work.
     
-6. Parent transitions and approval: Pi-Bolt moves `proposition` → `planning` after intake checks. OMP moves `planning` → `in-progress` after plan approval, subtask creation, and delegation. Once submitted subtasks are ready for review, OMP moves the parent to `verification`. OMP moves `verification` → `final-confirmation` only after all subtask evidence passes and parent criteria are met. The operator alone moves the parent to `completed`.
+6. Parent transitions and approval: Pi-Bolt moves `proposition` → `planning` after intake checks. OMP moves `planning` → `in-progress` after plan approval, subtask creation, and delegation. Once submitted subtasks are ready for review, OMP moves the parent to `verification`. OMP moves `verification` → `final-confirmation` only after all subtask evidence passes and parent criteria are met. OMP alone moves the parent to `completed`.
     
-7. Automation and archiving: Automation may surface blockers or prompt agents, but it does not mark work done or approve a parent task. Archive a subtask only after OMP verifies its completion; archive a parent only after operator approval moves it to `completed`. Preserve the task thread.
+7. Automation and archiving: Automation may surface blockers or prompt agents, but it does not mark work done or approve a parent task. Archive a subtask only after OMP verifies its completion; archive a parent only after OMP approval moves it to `completed`. Preserve the task thread.
     
 
 Debugging tip: Validate every new card against the allowed statuses, required fields, and `assignees`/`next_agent` rule before dispatch.
@@ -393,4 +394,4 @@ board_health:
   
 ---
 
-*Canonical process v5.0. OMP Cron-Service (5min) + Task Handover Daemon (5min) + Pi-Bolt Proposal Cron (30min) + Agent Task Cron (15min) are the heartbeats ensuring zero idle time. OpenCode config lives at ~/.config/opencode/ and Antigravity config at ~/.gemini/antigravity-cli/ and ~/.gemini/config/.*
+*Canonical process v5.1. OMP Cron-Service (5min) + Task Handover Daemon (5min) + Pi-Bolt Proposal Cron (30min) + Agent Task Cron (15min) are the heartbeats ensuring flow. Antigravity config lives at ~/.gemini/antigravity-cli/ and ~/.gemini/config/.*

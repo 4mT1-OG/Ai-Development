@@ -24,7 +24,7 @@ PLANS_DIR = VAULT_ROOT / "AgentMemory" / "Plans"
 # Paths (canonical sources)
 DB_PATH = MESSAGES_DB
 TASK_DIR = TASKS_DIR
-REGISTRY_PATH = PROJECT_DIR / "REGISTRY_PATH"
+REGISTRY_PATH = PROJECT_DIR / "REGISTRY.md"
 LEDGER_PATH = ACTIVE_DIR / "ledger.md"
 
 # Agent aliases

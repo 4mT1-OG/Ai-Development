@@ -1,7 +1,7 @@
 ---
-title: Kanban Process Integration Project
-id: kanban-process
-slug: kanban-process
+title: Kanban Workflow Project
+id: kanban-workflow
+slug: kanban-workflow
 status: active
 priority: critical
 created: 2026-12-09
@@ -10,22 +10,22 @@ target_completion: 2026-12-20
 actual_completion: N/A
 owner: OMP
 participants: OMP, Pi, Pi-Bolt, Operator
-tags: kanban, process, vector-db, message-board, integration
+tags: kanban, workflow, vector-db, message-board, integration
 related_proposals:
   - 2026-12-09-integrating-kanban-process
 parent_project: agent-skill-workflow-program
 child_projects: []
 ---
 
-# Kanban Process Integration Project
+# Kanban Workflow Project
 
 ## 1. Project Metadata
 
 | Field | Value |
 |-------|-------|
-| **Project ID** | `kanban-process` |
-| **Title** | Kanban Process Integration Project |
-| **Slug** | `kanban-process` |
+| **Project ID** | `kanban-workflow` |
+| **Title** | Kanban Workflow Project |
+| **Slug** | `kanban-workflow` |
 | **Status** | `Active` |
 | **Priority** | `Critical` |
 | **Created** | 2026-12-09 |
